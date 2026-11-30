@@ -26,3 +26,9 @@ jobs:
           T2: ${{ secrets.FB_ACCESS_TOKEN }}
         run: |
           for n in T1 T2; do t="${!n}"; echo "== $n"; curl -s "https://graph.facebook.com/v21.0/me?fields=name" -G --data-urlencode "access_token=$t" | jq -c '{name,error:.error.message}'; curl -s "https://graph.facebook.com/v21.0/me/accounts?fields=name,id,instagram_business_account%7Busername,followers_count%7D&limit=50" -G --data-urlencode "access_token=$t" | jq -c '.data[]? | {name,id,ig:.instagram_business_account}, (.error.message? // empty)'; done
+      - name: TruLoader IG token check
+        env:
+          A: ${{ secrets.TRULOADER_IG }}
+          B: ${{ secrets.TRULOADER_IG_TOKEN }}
+        run: |
+          for n in A B; do t="${!n}"; echo "== IG $n len=${#t}"; [ -z "$t" ] && continue; curl -s "https://graph.instagram.com/v21.0/me?fields=user_id,username,account_type" -G --data-urlencode "access_token=$t" | jq -c .; curl -s "https://graph.facebook.com/v21.0/me?fields=name" -G --data-urlencode "access_token=$t" | jq -c .; done
