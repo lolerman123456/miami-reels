@@ -20,3 +20,9 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
         run: node pipeline/igcheck.mjs
+      - name: Pages + linked Instagram accounts (names only)
+        env:
+          T1: ${{ secrets.TRULOADER_FB_TOKEN }}
+          T2: ${{ secrets.FB_ACCESS_TOKEN }}
+        run: |
+          for n in T1 T2; do t="${!n}"; echo "== $n"; curl -s "https://graph.facebook.com/v21.0/me?fields=name" -G --data-urlencode "access_token=$t" | jq -c '{name,error:.error.message}'; curl -s "https://graph.facebook.com/v21.0/me/accounts?fields=name,id,instagram_business_account%7Busername,followers_count%7D&limit=50" -G --data-urlencode "access_token=$t" | jq -c '.data[]? | {name,id,ig:.instagram_business_account}, (.error.message? // empty)'; done
