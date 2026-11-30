@@ -42,11 +42,14 @@ jobs:
         with:
           path: node_modules/.remotion
           key: remotion-browser-${{ hashFiles('package-lock.json') }}
+      - name: cloudflared (Instagram needs a public video link)
+        run: sudo curl -sSL -o /usr/local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && sudo chmod +x /usr/local/bin/cloudflared
       - name: Make and post
         env:
           TRULOADER_FB_TOKEN: ${{ secrets.TRULOADER_FB_TOKEN }}
           TRULOADER_FB_PAGE_ID: ${{ secrets.TRULOADER_FB_PAGE_ID }}
           TRULOADER_IG_TOKEN: ${{ secrets.TRULOADER_IG_TOKEN }}
+          CLOUDFLARED_BIN: /usr/local/bin/cloudflared
         run: |
           ARGS=()
           if [ "${{ github.event_name }}" = "push" ] && [ -f requests/truloader.json ]; then
