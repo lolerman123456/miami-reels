@@ -46,6 +46,7 @@ jobs:
         env:
           TRULOADER_FB_TOKEN: ${{ secrets.TRULOADER_FB_TOKEN }}
           TRULOADER_FB_PAGE_ID: ${{ secrets.TRULOADER_FB_PAGE_ID }}
+          TRULOADER_IG_TOKEN: ${{ secrets.TRULOADER_IG_TOKEN }}
         run: |
           ARGS=()
           if [ "${{ github.event_name }}" = "push" ] && [ -f requests/truloader.json ]; then

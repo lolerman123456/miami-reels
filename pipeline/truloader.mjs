@@ -239,12 +239,32 @@ async function main() {
     console.log('(dry run) not posted'); return post;
   }
 
-  step('Posting to the TruLoader Facebook Page');
-  const res = await postPageReel(out, caption);
-  post.posted = res;
+  // Facebook Page Reel; Instagram @truloader (owner, Nov 30: Instagram-Login token TRULOADER_IG_TOKEN, no music until the
+  // account can be linked to a Page). Each side is independent: one failing doesn't stop the other.
+  let fbErr, igErr;
+  try {
+    step('Posting to the TruLoader Facebook Page');
+    const res = await postPageReel(out, caption);
+    post.posted = res;
+    fs.appendFileSync(path.join(ROOT, 'posted.log'), `${new Date().toISOString()}\ttruloader:${id}\t${res.url}\n`);
+    console.log(`✔ posted ${res.url}${res.pending ? ' (still processing)' : ''}`);
+  } catch (e) { fbErr = e; console.error(`✖ Facebook: ${e.message}`); }
+  if (process.env.TRULOADER_IG_TOKEN) {
+    try {
+      step('Posting to Instagram @truloader');
+      const { publishReel } = await import('./publish.mjs');
+      process.env.INSTAGRAM_ACCESS_TOKEN = process.env.TRULOADER_IG_TOKEN;
+      process.env.INSTAGRAM_USER_ID = 'me';
+      const ig = await publishReel(out, caption);
+      post.instagram = ig;
+      const url = typeof ig === 'string' ? ig : (ig?.permalink || ig?.id || 'posted');
+      fs.appendFileSync(path.join(ROOT, 'posted.log'), `${new Date().toISOString()}\ttruloader-ig:${id}\t${url}\n`);
+      console.log(`✔ Instagram ${url}`);
+    } catch (e) { igErr = e; console.error(`✖ Instagram: ${e.message}`); }
+  }
   writeJSON(path.join(dir, 'post.json'), post);
-  fs.appendFileSync(path.join(ROOT, 'posted.log'), `${new Date().toISOString()}\ttruloader:${id}\t${res.url}\n`);
-  console.log(`✔ posted ${res.url}${res.pending ? ' (still processing)' : ''}`);
+  if (fbErr && (igErr || !process.env.TRULOADER_IG_TOKEN)) throw fbErr;
+  if (igErr && !post.posted) throw igErr;
   return post;
 }
 
