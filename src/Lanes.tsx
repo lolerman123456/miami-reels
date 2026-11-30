@@ -181,13 +181,18 @@ export const Lanes: React.FC<LanesProps> = (p) => {
       {p.lanes.map((l, i) => (
         <Sequence key={i} from={starts(p)[i]} durationInFrames={durs(p)[i]}>
           <Card p={p} l={l} idx={i} />
-          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.3} />
+          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.45} />
+          <Sequence from={8}><Audio src={staticFile('sfx/pop.wav')} volume={0.5} /></Sequence>
+          <Sequence from={20}><Audio src={staticFile('sfx/ding.wav')} volume={0.35} /></Sequence>
         </Sequence>
       ))}
       <Sequence from={lanesEnd} durationInFrames={p.outroFrames}><Outro p={p} /></Sequence>
       <Sequence durationInFrames={20}><Audio src={staticFile('sfx/impact.wav')} volume={0.7} /></Sequence>
+      <Sequence from={8} durationInFrames={30}><Audio src={staticFile('sfx/swoosh.wav')} volume={0.4} /></Sequence>
+      <Sequence from={Math.max(0, lanesEnd - 45)} durationInFrames={45}><Audio src={staticFile('sfx/riser.wav')} volume={0.4} /></Sequence>
+      <Sequence from={lanesEnd} durationInFrames={40}><Audio src={staticFile('sfx/boom.wav')} volume={0.55} /></Sequence>
       {p.narration && <Audio src={staticFile(p.narration)} />}
-      {p.music && <Audio src={staticFile(p.music)} volume={(f) => interpolate(f, [0, 15, p.durationInFrames - 45, p.durationInFrames], [0, 0.22, 0.22, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} />}
+      {p.music && <Audio src={staticFile(p.music)} volume={(f) => interpolate(f, [0, 15, p.durationInFrames - 45, p.durationInFrames], [0, 0.3, 0.3, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} />}
       <div style={{ position: 'absolute', bottom: 60, left: 0, right: 0, textAlign: 'center', color: '#7f8ba3', fontFamily: FONT, fontWeight: 600, fontSize: 26 }}>Avg posted rates on load boards this week · source: truloader.com</div>
     </AbsoluteFill>
   );

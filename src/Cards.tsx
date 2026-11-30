@@ -118,13 +118,18 @@ export const Cards: React.FC<CardsProps> = (p) => {
       {p.items.map((it, i) => (
         <Sequence key={i} from={it.start} durationInFrames={it.dur}>
           <Card p={p} it={it} />
-          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.3} />
+          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.45} />
+          <Sequence from={8}><Audio src={staticFile('sfx/pop.wav')} volume={0.5} /></Sequence>
+          <Sequence from={20}><Audio src={staticFile('sfx/ding.wav')} volume={0.35} /></Sequence>
         </Sequence>
       ))}
       <Sequence from={end} durationInFrames={p.outroFrames}><Outro p={p} /></Sequence>
       <Sequence durationInFrames={20}><Audio src={staticFile('sfx/impact.wav')} volume={0.7} /></Sequence>
+      <Sequence from={8} durationInFrames={30}><Audio src={staticFile('sfx/swoosh.wav')} volume={0.4} /></Sequence>
+      <Sequence from={Math.max(0, end - 45)} durationInFrames={45}><Audio src={staticFile('sfx/riser.wav')} volume={0.4} /></Sequence>
+      <Sequence from={end} durationInFrames={40}><Audio src={staticFile('sfx/boom.wav')} volume={0.55} /></Sequence>
       {p.narration && <Audio src={staticFile(p.narration)} />}
-      {p.music && <Audio src={staticFile(p.music)} volume={(f) => interpolate(f, [0, 15, p.durationInFrames - 45, p.durationInFrames], [0, 0.22, 0.22, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} />}
+      {p.music && <Audio src={staticFile(p.music)} volume={(f) => interpolate(f, [0, 15, p.durationInFrames - 45, p.durationInFrames], [0, 0.3, 0.3, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} />}
       {p.source && <div style={{ position: 'absolute', bottom: 60, left: 40, right: 40, textAlign: 'center', color: '#7f8ba3', fontFamily: FONT, fontWeight: 600, fontSize: 26 }}>{p.source}</div>}
     </AbsoluteFill>
   );
