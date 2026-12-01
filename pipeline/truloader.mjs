@@ -241,7 +241,7 @@ async function main() {
 
   // Facebook Page Reel; Instagram @truloader (owner, Nov 30: Instagram-Login token TRULOADER_IG_TOKEN, no music until the
   // account can be linked to a Page). Each side is independent: one failing doesn't stop the other.
-  let fbErr, igErr;
+  let fbErr;
   try {
     step('Posting to the TruLoader Facebook Page');
     const res = await postPageReel(out, caption);
@@ -249,23 +249,10 @@ async function main() {
     fs.appendFileSync(path.join(ROOT, 'posted.log'), `${new Date().toISOString()}\ttruloader:${id}\t${res.url}\n`);
     console.log(`✔ posted ${res.url}${res.pending ? ' (still processing)' : ''}`);
   } catch (e) { fbErr = e; console.error(`✖ Facebook: ${e.message}`); }
-  if (process.env.TRULOADER_IG_TOKEN) {
-    try {
-      step('Posting to Instagram @truloader');
-      const { publishReel } = await import('./publish.mjs');
-      process.env.INSTAGRAM_ACCESS_TOKEN = process.env.TRULOADER_IG_TOKEN;
-      process.env.INSTAGRAM_USER_ID = 'me';
-      // resumable upload (no cloudflared quick tunnel, which kept failing with 'exited 1')
-      const ig = await publishReel(out, caption, { resumable: true });
-      post.instagram = ig;
-      const url = typeof ig === 'string' ? ig : (ig?.permalink || ig?.id || 'posted');
-      fs.appendFileSync(path.join(ROOT, 'posted.log'), `${new Date().toISOString()}\ttruloader-ig:${id}\t${url}\n`);
-      console.log(`✔ Instagram ${url}`);
-    } catch (e) { igErr = e; console.error(`✖ Instagram: ${e.message}`); }
-  }
+  // Instagram @truloader is posted by the next workflow step from the public release copy (truloader-ig.mjs).
+  post.publish = true;
   writeJSON(path.join(dir, 'post.json'), post);
-  if (fbErr && (igErr || !process.env.TRULOADER_IG_TOKEN)) throw fbErr;
-  if (igErr && !post.posted) throw igErr;
+  if (fbErr && !process.env.TRULOADER_IG_TOKEN) throw fbErr;
   return post;
 }
 
