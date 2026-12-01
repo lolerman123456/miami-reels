@@ -38,4 +38,5 @@ jobs:
           TRULOADER_IG_TOKEN: ${{ secrets.TRULOADER_IG_TOKEN }}
         run: |
           [ "$(jq -r '.done // false' requests/truloader-ig.json)" = "true" ] && exit 0
+          npm ci --ignore-scripts --no-audit --no-fund >/dev/null
           node pipeline/truloader-ig.mjs "$(jq -r .file requests/truloader-ig.json)" "$(jq -r .caption requests/truloader-ig.json)"
