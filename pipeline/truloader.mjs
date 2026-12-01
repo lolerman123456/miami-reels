@@ -255,7 +255,8 @@ async function main() {
       const { publishReel } = await import('./publish.mjs');
       process.env.INSTAGRAM_ACCESS_TOKEN = process.env.TRULOADER_IG_TOKEN;
       process.env.INSTAGRAM_USER_ID = 'me';
-      const ig = await publishReel(out, caption);
+      // resumable upload (no cloudflared quick tunnel, which kept failing with 'exited 1')
+      const ig = await publishReel(out, caption, { resumable: true });
       post.instagram = ig;
       const url = typeof ig === 'string' ? ig : (ig?.permalink || ig?.id || 'posted');
       fs.appendFileSync(path.join(ROOT, 'posted.log'), `${new Date().toISOString()}\ttruloader-ig:${id}\t${url}\n`);

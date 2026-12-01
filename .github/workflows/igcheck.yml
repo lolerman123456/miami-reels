@@ -32,3 +32,10 @@ jobs:
           B: ${{ secrets.TRULOADER_IG_TOKEN }}
         run: |
           for n in A B; do t="${!n}"; echo "== IG $n len=${#t}"; [ -z "$t" ] && continue; curl -s "https://graph.instagram.com/v21.0/me?fields=user_id,username,account_type" -G --data-urlencode "access_token=$t" | jq -c .; curl -s "https://graph.facebook.com/v21.0/me?fields=name" -G --data-urlencode "access_token=$t" | jq -c .; done
+      - name: TruLoader IG one-off post
+        if: ${{ hashFiles('requests/truloader-ig.json') != '' }}
+        env:
+          TRULOADER_IG_TOKEN: ${{ secrets.TRULOADER_IG_TOKEN }}
+        run: |
+          [ "$(jq -r '.done // false' requests/truloader-ig.json)" = "true" ] && exit 0
+          node pipeline/truloader-ig.mjs "$(jq -r .file requests/truloader-ig.json)" "$(jq -r .caption requests/truloader-ig.json)"
