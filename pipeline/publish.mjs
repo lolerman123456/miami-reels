@@ -21,7 +21,7 @@ export async function publishReel(videoFile, caption, opts = {}) {
   }
 }
 
-async function publishReelOnce(videoFile, caption, { collaborators = [], resumable = false } = {}) {
+async function publishReelOnce(videoFile, caption, { collaborators = [], resumable = false, videoUrl = null } = {}) {
   const token = process.env.INSTAGRAM_ACCESS_TOKEN;
   const igUser = process.env.INSTAGRAM_USER_ID;
   if (!token || !igUser) throw new Error('Set INSTAGRAM_ACCESS_TOKEN and INSTAGRAM_USER_ID in .env');
@@ -32,7 +32,10 @@ async function publishReelOnce(videoFile, caption, { collaborators = [], resumab
 
   let create, tunnel;
   try {
-    if (host === 'graph.instagram.com' && !resumable) {
+    if (host === 'graph.instagram.com' && videoUrl) {
+      console.log('▶ Instagram: creating Reel container from public URL');
+      create = await call(`${api}/${igUser}/media`, { media_type: 'REELS', video_url: videoUrl, caption, share_to_feed: 'true', access_token: token });
+    } else if (host === 'graph.instagram.com' && !resumable) {
       // Instagram Login only accepts a public video_url → serve the file through a temporary tunnel
       console.log('▶ Instagram: opening temporary public link');
       tunnel = await serveFilePublicly(videoFile);

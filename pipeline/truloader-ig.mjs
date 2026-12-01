@@ -9,5 +9,5 @@ const r = await fetch(url); if (!r.ok) throw new Error(`download ${r.status}`);
 fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
 process.env.INSTAGRAM_ACCESS_TOKEN = process.env.TRULOADER_IG_TOKEN;
 process.env.INSTAGRAM_USER_ID = 'me';
-const ig = await publishReel(file, caption, { resumable: true });
+const ig = await publishReel(file, caption, { videoUrl: url });
 console.log('✔ Instagram', ig);
