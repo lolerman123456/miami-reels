@@ -77,14 +77,16 @@ async function publishReelOnce(videoFile, caption, { collaborators = [], resumab
 // Map Reels with a trending song (owner, Oct 5): the Instagram Audio API only works with a Facebook-Login token
 // (FB_ACCESS_TOKEN, NEAR Social Publisher app, Jacobo's account with access to the "NEAR APP" Page linked to @getnearapp).
 // Picks a trending song from /ig_audio not used in the last 20 music posts, keeps the voice on top (song at 35% — owner Oct 5: 14 was inaudible).
-export async function publishReelWithMusic(videoFile, caption, { collaborators = [], audioVolume = 35 } = {}) {
+// Dec 4: Jacobo's token now also sees @truloader (Page "Ggg") → pick the account by username (default getnearapp), never "the first one".
+// videoUrl: an already-public copy (release link) — skips the tunnel and the re-encode.
+export async function publishReelWithMusic(videoFile, caption, { collaborators = [], audioVolume = 35, igUsername = 'getnearapp', videoUrl = null, token: tok = null } = {}) {
   caption = formatCaption(caption); // hashtags at the bottom after 5 dots (owner, Oct 8)
-  const token = process.env.FB_ACCESS_TOKEN?.trim(); // Oct 12: the pasted secret had trailing whitespace — URLs drop it, POST bodies don't ("Cannot parse access token")
+  const token = (tok || process.env.FB_ACCESS_TOKEN)?.trim(); // Oct 12: the pasted secret had trailing whitespace — URLs drop it, POST bodies don't ("Cannot parse access token")
   if (!token) throw new Error('FB_ACCESS_TOKEN not set');
   const api = `https://graph.facebook.com/${VERSION}`;
-  const pages = await (await fetch(`${api}/me/accounts?fields=instagram_business_account&access_token=${token}`)).json();
-  const igUser = (pages.data || []).map(p => p.instagram_business_account?.id).find(Boolean);
-  if (!igUser) throw new Error('No Instagram account linked to the token\'s Pages: ' + JSON.stringify(pages.error || pages).slice(0, 200));
+  const pages = await (await fetch(`${api}/me/accounts?fields=instagram_business_account{id,username}&access_token=${token}`)).json();
+  const igUser = (pages.data || []).map(p => p.instagram_business_account).find(a => a?.username === igUsername)?.id;
+  if (!igUser) throw new Error(`@${igUsername} is not linked to the token's Pages: ` + JSON.stringify(pages.error || (pages.data || []).map(p => p.instagram_business_account?.username)).slice(0, 200));
   const list = await (await fetch(`${api}/ig_audio?audio_type=music&user_id=${igUser}&access_token=${token}`)).json();
   const songs = list.audio || list.data || [];
   if (!songs.length) throw new Error('No trending audio: ' + JSON.stringify(list.error || list).slice(0, 200));
@@ -104,15 +106,14 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
   // Oct 5: the resumable upload of the full-quality file failed ("ProcessingFailedError"); send a compressed copy
   // (same settings as the public watch link) through a temporary public link instead, like the Instagram-Login path
   const small = path.join((await import('node:os')).tmpdir(), path.basename(videoFile, '.mp4') + '-ig.mp4'); // outside out/ so later steps don't pick it up
-  await run('ffmpeg', ['-loglevel', 'error', '-y', '-i', videoFile, '-c:v', 'libx264', '-preset', 'veryfast', '-b:v', '4500k', '-maxrate', '5500k',
+  if (!videoUrl) await run('ffmpeg', ['-loglevel', 'error', '-y', '-i', videoFile, '-c:v', 'libx264', '-preset', 'veryfast', '-b:v', '4500k', '-maxrate', '5500k',
     '-bufsize', '11M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', small]);
   let create, tunnel;
   try {
-    console.log('▶ Instagram: opening temporary public link');
-    tunnel = await serveFilePublicly(small);
-    console.log('▶ Instagram: creating Reel container (with music)');
+    if (!videoUrl) { console.log('▶ Instagram: opening temporary public link'); tunnel = await serveFilePublicly(small); }
+    console.log(`▶ Instagram @${igUsername}: creating Reel container (with music)`);
     create = await withCollabs(collaborators, extra => call(`${api}/${igUser}/media`, {
-      media_type: 'REELS', video_url: tunnel.url, caption, share_to_feed: 'true', audio_configuration: audio, access_token: token, ...extra,
+      media_type: 'REELS', video_url: videoUrl || tunnel.url, caption, share_to_feed: 'true', audio_configuration: audio, access_token: token, ...extra,
     }));
     console.log('▶ Instagram: waiting for processing');
     await waitReady(api, token, create.id);

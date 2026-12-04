@@ -72,11 +72,13 @@ jobs:
           cp "${D}reel.mp4" "/tmp/truloader-$N.mp4"
           gh release upload videos "/tmp/truloader-$N.mp4" --clobber
           echo "▶ https://github.com/${{ github.repository }}/releases/download/videos/truloader-$N.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Instagram @truloader (no music; public release link)
+      - name: Instagram @truloader (trending song; falls back to no music)
         env:
           TRULOADER_IG_TOKEN: ${{ secrets.TRULOADER_IG_TOKEN }}
+          TRULOADER_FB_TOKEN: ${{ secrets.TRULOADER_FB_TOKEN }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
         run: |
-          [ -n "$TRULOADER_IG_TOKEN" ] || exit 0
+          [ -n "$TRULOADER_IG_TOKEN$TRULOADER_FB_TOKEN" ] || exit 0
           D=$(ls -td out/truloader/*/ 2>/dev/null | head -1); [ -n "$D" ] && [ -f "${D}post.json" ] || exit 0
           [ "$(jq -r '.publish // false' "${D}post.json")" = "true" ] || exit 0
           N=$(basename "$D")
