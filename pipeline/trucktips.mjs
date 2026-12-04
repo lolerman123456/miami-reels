@@ -116,6 +116,43 @@ const BUILDERS = {
 // ---------- evergreen packs (owner, Nov 19: "write more evergreen packs so it's 4 a day") ----------
 // [kicker, title, sub, spoken?]. Spoken defaults to "kicker. title". funny packs post at most every 4 days, evening slot only.
 const PACKS = [
+  // Problem → fix packs (owner, Dec 4: "attack people's problems").
+  { key: 'notpaid', photos: ['truck driver phone', 'freight broker office', 'semi truck parked', 'loading dock trucks', 'truck driver cab'], title: ['BROKER WON’T PAY?', 'DO THIS'], tag: 'GETTING PAID', hook: 'Broker still hasn’t paid you? Do these five things, in this order.', ask: 'Longest a broker made you wait? 👇', tags: '#getpaid', items: [
+    ['STEP 1', 'Send the invoice again, in writing', 'Email the rate con, BOL and POD together. Ask for a pay date', 'Step one. Send the invoice again in writing, with the rate con, bill of lading and proof of delivery.'],
+    ['STEP 2', 'Call accounting, not dispatch', 'Get a name and a date. Write both down'],
+    ['STEP 3', 'File on their broker bond', 'Every broker has a $75,000 bond. Claim it through the surety on FMCSA', 'Step three. File a claim on their seventy five thousand dollar broker bond.'],
+    ['STEP 4', 'Report them', 'Payment review sites and load board ratings warn the next driver'],
+    ['NEXT TIME', 'Check days-to-pay before you book', 'The broker’s pay history tells you before you haul']] },
+  { key: 'lowball', photos: ['truck driver phone', 'semi truck highway', 'freight yard trucks', 'loading dock semi', 'semi truck sunset'], title: ['THEY OFFERED $1.50.', 'NOW WHAT?'], tag: 'LOWBALL RATES', hook: 'Broker offered you a dollar fifty a mile. Here’s exactly what to say.', ask: 'Lowest rate you got offered this week? 👇', items: [
+    ['SAY', '“What’s the all-in on this one?”', 'Make them say the number first, every time'],
+    ['KNOW', 'The lane average before you call', 'If the lane pays $2.40, you counter from $2.60', 'Know. The lane average before you call. If the lane pays two forty, counter from two sixty.'],
+    ['ASK', 'How long has it been posted?', 'Posted all day? They need you more than you need it'],
+    ['ADD', 'Deadhead, detention, tarps', 'Every extra is money. Put it in the rate con'],
+    ['WALK', 'Below your cost per mile? Pass', 'A bad load blocks a good one']] },
+  { key: 'parking', photos: ['truck stop parking night', 'semi truck night', 'truck stop', 'rest area trucks', 'semi truck parked'], title: ['CAN’T FIND PARKING', 'AT NIGHT?'], tag: 'TRUCK PARKING', hook: 'Hours running out and every lot is full? Five fixes drivers actually use.', ask: 'Worst place you ever had to park? 👇', tags: '#truckparking', items: [
+    ['FIX 1', 'Plan the stop before you roll', 'Pick a spot at hour 8, not hour 10:45'],
+    ['FIX 2', 'Reserve a spot', 'Paid reserved parking costs less than a ticket or a violation'],
+    ['FIX 3', 'Ask the receiver', 'Many let you stay overnight on site if you ask nicely'],
+    ['FIX 4', 'Stop before the city', 'Lots 50 miles out are full later than lots in town'],
+    ['FIX 5', 'Have a backup and a backup', 'Two exits back, two exits ahead']] },
+  { key: 'breakdown', photos: ['truck repair shop', 'semi truck tires', 'semi truck broken down', 'truck mechanic', 'semi truck highway'], title: ['TRUCK IN THE SHOP', 'AGAIN?'], tag: 'BREAKDOWNS', hook: 'Truck in the shop again? Five ways to stop bleeding money on repairs.', ask: 'Most expensive repair you ever had? 👇', items: [
+    ['FIX 1', 'Put money aside every mile', '10 to 15 cents a mile into a repair fund'],
+    ['FIX 2', 'Catch it on the pre-trip', 'Tires, air leaks and lights are cheap now, expensive later'],
+    ['FIX 3', 'Get a second quote', 'Shops near the highway charge more. Call one in town'],
+    ['FIX 4', 'Ask for the old parts back', 'It keeps the shop honest'],
+    ['FIX 5', 'Keep loads coming while it’s fixed', 'Line up your next load from the shop so you roll the minute it’s done']] },
+  { key: 'myths', photos: ['owner operator truck', 'semi truck highway', 'truck stop', 'freight yard', 'semi truck sunset'], title: ['TRUCKING MYTHS', 'THAT COST YOU MONEY'], tag: 'MYTH OR FACT', hook: 'Trucking myths that cost drivers real money. Number two is the worst.', ask: 'What myth did you believe? 👇', items: [
+    ['MYTH', '“Owner-operators make $300K”', 'That’s gross. After fuel, truck and insurance, the take-home is far less'],
+    ['MYTH', '“More miles = more money”', 'Cheap miles just wear out your truck. Rate per mile matters more'],
+    ['MYTH', '“Never deadhead”', 'Sometimes 100 empty miles to a $3 lane beats a cheap local load'],
+    ['FACT', 'Lanes pay differently by season', 'Produce season, holidays and winter move rates. Watch the trends'],
+    ['FACT', 'Brokers expect you to negotiate', 'The first number is never the best one']] },
+  { key: 'newauthority', photos: ['semi truck highway', 'truck driver phone', 'loading dock trucks', 'owner operator truck', 'freight yard'], title: ['NEW AUTHORITY,', 'NO LOADS?'], tag: 'NEW AUTHORITY', hook: 'New authority and nobody will give you a load? Here’s how drivers get past it.', ask: 'How long did your first load take? 👇', tags: '#newauthority', items: [
+    ['FIX 1', 'Look for brokers who take new MCs', 'Many will book authority under 90 days. Ask before anything else'],
+    ['FIX 2', 'Have your packet ready', 'W-9, insurance certificate and authority letter in one PDF'],
+    ['FIX 3', 'Call, don’t just email', 'A real voice gets the load more often'],
+    ['FIX 4', 'Take a fair load to build history', 'Your first few loads are about getting paid on time and a good rating'],
+    ['FIX 5', 'Never pay for loads', 'Anyone charging a fee to “get you loads” is the scam']] },
   { key: 'redflags', photos: ['truck driver phone', 'semi truck parked', 'loading dock trucks', 'truck stop night', 'semi trailer truck highway'], title: ['5 SIGNS A LOAD', 'IS A SCAM'], tag: 'BROKER RED FLAGS', hook: 'Five signs that load is a scam. Number three gets drivers every week.', ask: 'Tag a driver who needs this 👇', tags: '#doublebrokering', items: [
     ['#1', 'Their MC number is brand new', 'A few weeks old? Look up the authority date on FMCSA before you book', 'One. Their MC number is brand new. Check the authority date before you book.'],
     ['#2', 'The rate is way above the lane', 'If it pays a dollar more than everything else, ask why', 'Two. The rate is way above everything else on that lane.'],
