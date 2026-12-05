@@ -116,6 +116,35 @@ const BUILDERS = {
 // ---------- evergreen packs (owner, Nov 19: "write more evergreen packs so it's 4 a day") ----------
 // [kicker, title, sub, spoken?]. Spoken defaults to "kicker. title". funny packs post at most every 4 days, evening slot only.
 const PACKS = [
+  // Shock-value packs (owner, Dec 5: "you suck at trucking if you're not doing this", "every pro trucker does this").
+  { key: 'yousuck', photos: ['semi truck highway', 'truck driver phone', 'loading dock trucks', 'semi truck night', 'truck stop'], title: ['YOU SUCK AT TRUCKING', 'IF YOU DON’T DO THIS'], tag: 'REAL TRUCKERS ONLY', hook: 'You suck at trucking if you’re not doing these five things. Be honest, how many do you do?', ask: 'Be honest: how many do you do? 👇', items: [
+    ['#1', 'You don’t know your cost per mile', 'Then you don’t know if a load makes or loses money', 'One. You don’t know your cost per mile. Then you don’t know if you’re making money.'],
+    ['#2', 'You take the first rate they say', 'Pros counter every single time'],
+    ['#3', 'You skip the broker check', 'Thirty seconds on FMCSA saves you thousands'],
+    ['#4', 'You sit at docks for free', 'Detention goes in the rate con, before you roll'],
+    ['#5', 'You live on one load board', 'Pros see every board at once. That’s where the good loads are']] },
+  { key: 'pros', photos: ['semi truck sunset', 'truck driver cab', 'semi truck tires', 'truck stop night', 'semi truck highway'], title: ['EVERY PRO TRUCKER', 'DOES THIS'], tag: 'PRO MOVES', hook: 'Every pro trucker does these. If you don’t, you’re not a real trucker yet.', ask: 'What did we miss, pros? 👇', items: [
+    ['PROS', 'Book the reload before they deliver', 'Empty miles are where money dies'],
+    ['PROS', 'Know the lane average by heart', 'They can smell a lowball in one second'],
+    ['PROS', 'Keep 3 months of cash saved', 'One breakdown never sinks them'],
+    ['PROS', 'Get everything in writing', 'No rate con, no wheels turning'],
+    ['PROS', 'Walk away from bad freight', 'Saying no is how they get to the good loads']] },
+  { key: 'business3', photos: ['owner operator truck', 'semi truck fleet', 'truck driver phone', 'freight yard trucks', 'semi truck highway'], title: ['BUILD A TRUCKING BUSINESS', 'THAT ACTUALLY LASTS'], tag: '3 BUSINESS TIPS', hook: 'Most trucking companies die in year one. Here are three things the ones that survive do.', ask: 'What year are you in? 👇', items: [
+    ['TIP 1', 'Run the numbers before the truck', 'Cost per mile, insurance and a cash cushion first. The truck is last'],
+    ['TIP 2', 'Build broker relationships', 'Five brokers who know you beat a thousand loads on a board'],
+    ['TIP 3', 'Never depend on one customer', 'If one broker is 80% of your freight, you don’t own a business, you own a job']] },
+  { key: 'pov150', funny: true, photos: ['truck driver phone', 'semi truck parked', 'truck driver cab', 'semi truck highway', 'loading dock trucks'], title: ['POV: THE BROKER SAYS', '“$1.50, FINAL OFFER”'], tag: 'POV', hook: 'P O V. The broker says a dollar fifty a mile, final offer.', ask: 'Tag the driver who hangs up first 😂👇', items: [
+    ['BROKER', '“It’s a really easy load”', 'It is 900 miles into a snowstorm'],
+    ['BROKER', '“The shipper is super quick”', 'Average wait: six hours'],
+    ['BROKER', '“$1.50 is the best I can do”', 'Posts the same load at $2.40 an hour later'],
+    ['YOU', '*hangs up*', 'Finds a $2.80 load in two minutes'],
+    ['BROKER', '“Hey, you still available?”', 'Every. Single. Time.']] },
+  { key: 'povtypes', funny: true, photos: ['truck stop night', 'truck driver cab', 'semi truck highway', 'truck stop parking', 'loading dock trucks'], title: ['POV: IT’S YOUR', 'FIRST WEEK TRUCKING'], tag: 'POV', hook: 'P O V. It’s your first week as a trucker.', ask: 'What happened your first week? 👇', items: [
+    ['DAY 1', 'Takes 45 minutes to back into a spot', 'Whole truck stop is watching'],
+    ['DAY 2', 'Takes a $1.50 load', 'Feels like a millionaire'],
+    ['DAY 3', 'Finds out about cost per mile', 'Was not a millionaire'],
+    ['DAY 4', 'Waits 7 hours at a dock', 'Nobody pays detention'],
+    ['DAY 5', 'Says “I’m never doing this again”', 'Is still trucking 20 years later']] },
   // Problem → fix packs (owner, Dec 4: "attack people's problems").
   { key: 'notpaid', photos: ['truck driver phone', 'freight broker office', 'semi truck parked', 'loading dock trucks', 'truck driver cab'], title: ['BROKER GHOSTED YOU', 'WITH YOUR MONEY?'], tag: 'GETTING PAID', hook: 'Your broker took your load and vanished with your money. Here’s how you get every dollar back.', ask: 'Longest a broker made you wait? 👇', tags: '#getpaid', items: [
     ['STEP 1', 'Send the invoice again, in writing', 'Email the rate con, BOL and POD together. Ask for a pay date', 'Step one. Send the invoice again in writing, with the rate con, bill of lading and proof of delivery.'],
