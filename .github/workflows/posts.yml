@@ -98,7 +98,7 @@ jobs:
           sudo chmod +x /usr/local/bin/cloudflared
 
       - name: Video tools (clip slots; agency video inside news carousels)
-        if: contains(fromJSON('["clip","viral","news","brief","shareslop"]'), needs.gate.outputs.kind)
+        if: contains(fromJSON('["clip","viral","news","brief","shareslop","top5"]'), needs.gate.outputs.kind)
         run: |
           bash scripts/ffmpeg.sh
           pip install -q -U "yt-dlp[default]"
@@ -166,6 +166,15 @@ jobs:
             [ -n "$TOPIC" ] && SARGS+=(--topic "$TOPIC")
             [ "$EVENT" = "push" ] && [ "$(jq -r '.photo // false' requests/post.json)" = "true" ] && SARGS+=(--photo)
             node pipeline/shareslop.mjs "${SARGS[@]}"; exit $?
+          fi
+          if [ "$KIND" = "top5" ]; then
+            # "top 5 upcoming" Reel with real footage + trending song (pipeline/top5.mjs, owner Dec 5)
+            TARGS=(); [ "$PUBLISH" = "false" ] && TARGS+=(--dry-run); [ -n "$TOPIC" ] && TARGS+=(--topic "$TOPIC")
+            node pipeline/top5.mjs "${TARGS[@]}"; OK=$?
+            T=$(ls -td out/top5/*/ 2>/dev/null | head -1)
+            if [ -n "$T" ] && [ -f "${T}reel.mp4" ]; then cp "${T}reel.mp4" "/tmp/$(basename "$T").mp4"; gh release upload videos "/tmp/$(basename "$T").mp4" --clobber
+              echo "▶ https://github.com/${{ github.repository }}/releases/download/videos/$(basename "$T").mp4" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+            exit $OK
           fi
           if [ "$KIND" = "viral" ]; then
             # viral clip Reel with edits (pipeline/viralreel.mjs); nothing good → a hook + video post instead
