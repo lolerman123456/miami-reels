@@ -62,7 +62,10 @@ export async function makeTruckClip(dir, { url } = {}) {
       const hook = [l1, l2].filter(Boolean).join(' ');
       const caption = `${hook.charAt(0) + hook.slice(1).toLowerCase()} 😳\n\n🎥 Credit: ${v.agency} (YouTube)\n\nEvery load board in one feed, with a broker check on every load. Try TruLoader free for 3 days: truloader.com\n\n#trucking #truckdriver #truckerlife #semitruck`;
       return { id: `clip-${v.id}`, out, caption, source: v.url };
-    } catch (e) { console.log(`  ✖ ${v.id}: ${String(e.message).split('\n')[0]}`); fs.appendFileSync(SEEN, v.id + '\n'); }
+    } catch (e) { // a download blocked by YouTube (expired cookies) is not the video's fault: don't burn it
+      console.log(`  ✖ ${v.id}: ${String(e.message).split('\n')[0]}`);
+      if (/download|yt-dlp/i.test(String(e.message))) { console.log('  YouTube blocked the download — the YOUTUBE_COOKIES secret probably needs fresh cookies'); break; }
+      fs.appendFileSync(SEEN, v.id + '\n'); }
     finally { fs.rmSync(raw, { force: true }); }
   }
   return null;
