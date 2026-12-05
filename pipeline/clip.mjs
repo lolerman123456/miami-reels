@@ -347,7 +347,7 @@ function chipHTML(agency) {
 
 // YouTube answers some player clients with "the page needs to be reloaded" for signed-in sessions: try a few.
 // The JS challenge solver (yt-dlp-ejs + deno) unlocks the real formats; --remote-components is the fallback source for it
-async function download(url, raw) {
+export async function download(url, raw) {
   let lastErr;
   const ejs = ['--remote-components', 'ejs:github'];
   for (const client of ['default', 'web_safari', 'mweb', 'tv', 'web_embedded', 'ios']) {

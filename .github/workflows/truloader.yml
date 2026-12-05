@@ -29,6 +29,11 @@ jobs:
           cache: npm
       - name: Tools
         run: bash scripts/ffmpeg.sh
+      - name: yt-dlp (viral trucking clips)
+        run: |
+          pip install -q -U "yt-dlp[default]"
+          curl -fsSL https://deno.land/install.sh | sh -s -- -y > /dev/null 2>&1 || true
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
       - run: npm ci
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
@@ -50,12 +55,14 @@ jobs:
           TRULOADER_FB_PAGE_ID: ${{ secrets.TRULOADER_FB_PAGE_ID }}
           TRULOADER_IG_TOKEN: ${{ secrets.TRULOADER_IG_TOKEN }}
           CLOUDFLARED_BIN: /usr/local/bin/cloudflared
+          YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
           ARGS=()
           if [ "${{ github.event_name }}" = "push" ] && [ -f requests/truloader.json ]; then
             [ "$(jq -r 'if .publish == true then "y" else "n" end' requests/truloader.json)" = "y" ] || ARGS+=(--dry-run)
             EQ=$(jq -r '.equipment // ""' requests/truloader.json); [ -n "$EQ" ] && ARGS+=(--equipment "$EQ")
             CO=$(jq -r '.concept // ""' requests/truloader.json); [ -n "$CO" ] && ARGS+=(--concept "$CO")
+            UR=$(jq -r '.url // ""' requests/truloader.json); [ -n "$UR" ] && ARGS+=(--url "$UR")
             [ "$(jq -r '.auto // false' requests/truloader.json)" = "true" ] && ARGS+=(--auto)
           else
             [ "$(jq -r 'if .truloader.publish == true then "y" else "n" end' control.json)" = "y" ] || ARGS+=(--dry-run)
@@ -87,5 +94,5 @@ jobs:
         if: always()
         run: |
           git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"
-          git add posted.log 2>/dev/null || true
+          git add posted.log state/truck-clips-seen.txt 2>/dev/null || true
           if ! git diff --cached --quiet; then git add out/truloader/*/post.json 2>/dev/null || true; git commit -qm "TruLoader Reel post"; for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done; fi

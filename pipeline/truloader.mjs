@@ -185,6 +185,19 @@ async function main() {
     if (!concept) { console.log('nothing new for this slot (every concept posted recently) — skipping'); return null; }
     console.log(`slot concept: ${concept}`);
   }
+  // Owner, Dec 5: one viral trucking clip a day (the ~1pm slot), reposted with our hook, logo and a credit.
+  const nyHour = Number(new Date().toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false }));
+  const lastClip = Math.max(0, ...log.split('\n').filter(l => l.includes('\ttruloader:clip-')).map(l => Date.parse(l.split('\t')[0]) || 0));
+  if (concept === 'clip' || (args.includes('--auto') && nyHour >= 12 && nyHour <= 14 && Date.now() - lastClip > 20 * 36e5)) {
+    const tmpc = path.join(ROOT, 'out', 'truloader', `tmp-${Date.now()}`); fs.mkdirSync(tmpc, { recursive: true });
+    await download(`${BRAND}/logo-white.png`, path.join(tmpc, 'logo-white.png'));
+    const { makeTruckClip } = await import('./truckclip.mjs');
+    const c = await makeTruckClip(tmpc, { url: args.includes('--url') ? args[args.indexOf('--url') + 1] : undefined }).catch(e => { console.log(`clip failed: ${e.message}`); return null; });
+    if (c) return postIt({ id: c.id, out: c.out, caption: c.caption, concept: 'clip', tmp: tmpc, dryRun, data: {} });
+    fs.rmSync(tmpc, { recursive: true, force: true });
+    if (concept === 'clip') throw new Error('no usable trucking clip found');
+    console.log('no clip today — regular concept instead');
+  }
   if (concept === 'one') count = 1; else if (concept === 'lanes5') count = 5; else if (concept === 'lanes3') count = 3;
   const isLanes = ['lanes', 'lanes5', 'lanes3', 'one'].includes(concept);
   if (!isLanes && !CONCEPTS.includes(concept)) throw new Error(`unknown concept ${concept}`);
@@ -228,6 +241,12 @@ async function main() {
       '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', fast]);
     fs.renameSync(fast, out);
   }
+  return postIt({ id, out, caption, concept, dryRun, data });
+}
+
+async function postIt({ id, out, caption, concept, tmp, dryRun, data }) {
+  if (tmp) { const d = path.join(ROOT, 'out', 'truloader', id); fs.rmSync(d, { recursive: true, force: true }); fs.renameSync(tmp, d); out = path.join(d, 'reel.mp4'); }
+  const dir = path.dirname(out);
   const post = { id: `truloader-${id}`, concept, week: [data.weekStart, data.weekEnd], video: out, caption };
   writeJSON(path.join(dir, 'post.json'), post);
   console.log(`✔ ${out}\n\n${caption}\n`);
