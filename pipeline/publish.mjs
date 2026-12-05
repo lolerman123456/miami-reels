@@ -98,8 +98,15 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
   // Oct 27: a song titled "Fucking Shit, Holy Shit" landed on the Halloween raves Reel — skip explicit titles too
   const OFF = /worship|gospel|christ|jesus|hymn|praise|lullab|nursery|kids|bible|\d+ ?hz|frequenc|meditat|sleep|relax|healing|ambient|rain sounds|white noise|f+u+c+k|\bsh[i1]t|b[i1]tch|\bn[i1]gg|\bpuss|\bd[i1]ck|\bcock|\bcunt|\bhoe?s?\b|\bthot|\bass\b|\bslut|\bwhore|explicit/i;
   const usedTitles = new Set((fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8') : '').split('\n').filter(l => l.includes('\taudio:')).slice(-20).map(l => (l.split('\t')[2] || '').toLowerCase()));
-  const fresh = songs.slice(0, 20).filter(a => !used.has(String(a.audio_id)) && !OFF.test(`${a.title || ''} ${a.display_artist || a.artist || ''}`)
-    && !usedTitles.has(`${a.title || ''} — ${a.display_artist || a.artist || ''}`.toLowerCase()));
+  // Owner, Dec 5: "the music needs to be trending, not the garbage instrumentals". The /ig_audio list mixes real hits with
+  // library filler (instrumentals, slowed edits, deep house, foreign-film tracks): drop those, then prefer known hit artists.
+  const FILLER = /instrumental|slowed|sped ?up|reverb|lo-?fi|deep house|type beat|\bbeat\b|karaoke|cover\b|remix|version\)|\(from "|8d|nightcore|piano|acoustic|ambient|chill/i;
+  const HITS = /lil baby|drake|future|travis scott|kendrick|21 savage|metro boomin|gunna|lil uzi|post malone|morgan wallen|luke combs|zach bryan|jelly roll|bailey zimmerman|chris stapleton|kane brown|luke bryan|jason aldean|shaboozey|beyonc|sza|doja|cardi|megan thee|glorilla|sexyy red|rod wave|youngboy|nba|lil wayne|kanye|ye\b|j\. ?cole|eminem|50 cent|snoop|ice cube|pitbull|bad bunny|karol g|peso pluma|taylor swift|sabrina carpenter|chappell|billie eilish|olivia rodrigo|the weeknd|bruno mars|ariana|dua lipa|rihanna|usher|chris brown|tyla|tems|burna|wizkid|rema|central cee|benson boone|teddy swims|tommy richman|hozier|imagine dragons|linkin park|ac\/dc|queen|lynyrd|creedence|kenny chesney|alan jackson|george strait|toby keith|tim mcgraw|cody johnson|riley green|warren zeiders|oliver anthony|hardy\b|ernest|thomas rhett|dierks|eric church|miranda lambert|carrie underwood|lainey wilson|megan moroney|ella langley/i;
+  const ok = a => { const t = `${a.title || ''} ${a.display_artist || a.artist || ''}`; return !used.has(String(a.audio_id)) && !OFF.test(t) && !FILLER.test(t)
+    && !usedTitles.has(`${a.title || ''} — ${a.display_artist || a.artist || ''}`.toLowerCase()); };
+  const hits = songs.filter(a => ok(a) && HITS.test(a.display_artist || a.artist || ''));
+  const clean = songs.slice(0, 30).filter(ok);
+  const fresh = hits.length ? hits : clean;
   const song = fresh.length ? fresh[Math.floor(Math.random() * Math.min(fresh.length, 6))] : (songs.find(a => !OFF.test(`${a.title || ""} ${a.display_artist || a.artist || ""}`)) || songs[0]);
   console.log(`▶ Instagram: trending song "${song.title}" by ${song.display_artist || '?'} (${song.audio_id})`);
   const audio = JSON.stringify({ audio_id: String(song.audio_id), audio_volume: audioVolume, video_volume: 100 });
