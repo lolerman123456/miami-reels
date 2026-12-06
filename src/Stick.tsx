@@ -5,7 +5,8 @@ import React from 'react';
 import { AbsoluteFill, Audio, Sequence, staticFile, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
 export type StickLine = {
-  start: number; dur: number; bg: 'room' | 'club' | 'street' | 'beach' | 'car' | 'phone';
+  start: number; dur: number; bg: 'room' | 'club' | 'street' | 'beach' | 'car' | 'phone' | 'store' | 'rooftop';
+  mood?: 'neutral' | 'nervous' | 'shocked' | 'sad' | 'smug' | 'happy';
   pose: 'sit-phone' | 'stand' | 'walk' | 'shrug' | 'facepalm' | 'stare' | 'point' | 'dance';
   hud: { time: string; place: string };
   chunks: { start: number; text: string; hi?: string }[]; // word groups, start relative to line
@@ -42,7 +43,7 @@ const Limb: React.FC<{ x: number; y: number; ang: number; len: number; w?: numbe
 );
 const end = (x: number, y: number, ang: number, len: number) => [x + Math.cos((ang * Math.PI) / 180) * len, y + Math.sin((ang * Math.PI) / 180) * len];
 
-const Figure: React.FC<{ pose: StickLine['pose']; x: number; y: number; s?: number; t: number; dim?: boolean }> = ({ pose, x, y, s = 1, t, dim }) => {
+const Figure: React.FC<{ pose: StickLine['pose']; x: number; y: number; s?: number; t: number; dim?: boolean; mood?: StickLine['mood'] }> = ({ pose, x, y, s = 1, t, dim, mood = 'neutral' }) => {
   const P = POSES[pose]; const bob = Math.sin(t / 9) * (pose === 'dance' ? 14 : 3);
   const wig = pose === 'walk' || pose === 'dance' ? Math.sin(t / 5) * 18 : 0;
   const a = P.a.map((v, i) => v + (i % 2 === 0 ? (i < 4 ? wig : -wig) : 0));
@@ -59,7 +60,17 @@ const Figure: React.FC<{ pose: StickLine['pose']; x: number; y: number; s?: numb
       <Limb x={neck[0]} y={neck[1] + 20} ang={a[2]} len={95} /><Limb x={eR} y={eRy} ang={a[2] + a[3] - 90} len={85} />
       {P.phone && <rect x={(hL + hR) / 2 - 40} y={(hLy + hRy) / 2 - 70} width={80} height={140} rx={16} fill="#dfe8ff" transform={`rotate(-25 ${(hL + hR) / 2} ${(hLy + hRy) / 2})`} />}
       <circle cx={neck[0]} cy={neck[1] - 85} r={88} fill={FIG} />
-      <circle cx={neck[0] - 18} cy={neck[1] - 85} r={8} fill="#1b1f2e" /><circle cx={neck[0] + 18} cy={neck[1] - 85} r={8} fill="#1b1f2e" />
+      {(() => { const cx = neck[0], cy = neck[1] - 85, D = '#1b1f2e';
+        const eyeR = mood === 'shocked' ? 13 : 8, blink = (t % 70) < 3 ? 0.15 : 1;
+        const mouth: Record<string, string> = { neutral: `M${cx - 18} ${cy + 38} L${cx + 18} ${cy + 38}`, nervous: `M${cx - 22} ${cy + 40} q 7 -8 14 0 q 7 8 14 0 q 4 -5 8 0`,
+          shocked: '', sad: `M${cx - 20} ${cy + 46} Q ${cx} ${cy + 28} ${cx + 20} ${cy + 46}`, smug: `M${cx - 16} ${cy + 36} Q ${cx + 6} ${cy + 46} ${cx + 22} ${cy + 30}`, happy: `M${cx - 22} ${cy + 32} Q ${cx} ${cy + 56} ${cx + 22} ${cy + 32}` };
+        const brow = mood === 'sad' || mood === 'nervous' ? [8, -8] : mood === 'shocked' ? [-2, 2] : mood === 'smug' ? [-6, 4] : null;
+        return (<g>
+          <ellipse cx={cx - 20} cy={cy - 4} rx={eyeR} ry={eyeR * blink} fill={D} /><ellipse cx={cx + 20} cy={cy - 4} rx={eyeR} ry={eyeR * blink} fill={D} />
+          {brow && <><line x1={cx - 34} y1={cy - 28 + brow[0]} x2={cx - 8} y2={cy - 28 - brow[0]} stroke={D} strokeWidth={6} strokeLinecap="round" /><line x1={cx + 8} y1={cy - 28 - brow[1]} x2={cx + 34} y2={cy - 28 + brow[1]} stroke={D} strokeWidth={6} strokeLinecap="round" /></>}
+          {mood === 'shocked' ? <ellipse cx={cx} cy={cy + 40} rx={13} ry={17} fill={D} /> : <path d={mouth[mood] || mouth.neutral} stroke={D} strokeWidth={6} fill="none" strokeLinecap="round" />}
+          {mood === 'nervous' && <path d={`M${cx + 70} ${cy - 40} q 10 18 0 26 q -10 -8 0 -26`} fill="#7fc8ff" transform={`translate(0 ${(t % 40) * 1.5})`} />}
+        </g>); })()}
       {pose === 'facepalm' && <ellipse cx={neck[0] + 6} cy={neck[1] - 80} rx={40} ry={28} fill={FIG} stroke="#c9d0e4" strokeWidth={4} />}
     </g>
   );
@@ -74,6 +85,18 @@ const Background: React.FC<{ bg: StickLine['bg']; t: number }> = ({ bg, t }) => 
     <div style={{ position: 'absolute', bottom: 0, width: '100%', height: 520, background: '#232c55' }} /></AbsoluteFill>);
   if (bg === 'beach') return (<AbsoluteFill style={{ background: 'linear-gradient(#1d2b5e, #3b4f8f 60%, #c9b98a 60%)' }}>
     <div style={{ position: 'absolute', top: 260, right: 160, width: 160, height: 160, borderRadius: 80, background: '#f2e7c4', opacity: 0.85 }} /></AbsoluteFill>);
+  if (bg === 'store') return (<AbsoluteFill style={{ background: 'linear-gradient(#2c3b70, #24305e)' }}>
+    <div style={{ position: 'absolute', top: 240, left: 300, width: 480, height: 90, borderRadius: 14, background: '#3fae5a', color: 'white', fontFamily: FONT, fontSize: 58, textAlign: 'center', lineHeight: '90px' }}>MARKET</div>
+    {[0, 1].map((side) => <div key={side} style={{ position: 'absolute', top: 420, [side ? 'right' : 'left']: 0, width: 300, height: 760, background: '#1d2650' }}>
+      {[0, 1, 2, 3, 4].map((r) => <div key={r} style={{ position: 'absolute', top: 30 + r * 145, left: 20, right: 20, height: 18, background: '#3a4a86' }}>
+        {[0, 1, 2, 3, 4, 5].map((k) => <div key={k} style={{ position: 'absolute', bottom: 18, left: k * 44, width: 34, height: 60 + ((k * 13 + r * 7) % 40), borderRadius: 6, background: ['#ff8a5c', '#ffd25c', '#7ee08a', '#7fc8ff', '#e07ee0'][(k + r) % 5] }} />)}</div>)}</div>)}
+    <div style={{ position: 'absolute', bottom: 0, width: '100%', height: 520, background: 'repeating-linear-gradient(90deg, #39457a 0 120px, #333f72 120px 240px)' }} /></AbsoluteFill>);
+  if (bg === 'rooftop') return (<AbsoluteFill style={{ background: 'linear-gradient(#0f1533, #2b2a6b 70%)' }}>
+    {Array.from({ length: 10 }).map((_, i) => <div key={i} style={{ position: 'absolute', bottom: 560, left: i * 110 - 10, width: 96, height: 240 + ((i * 173) % 520), background: '#18204a' }}>
+      {Array.from({ length: 12 }).map((__, k) => <div key={k} style={{ position: 'absolute', left: 14 + (k % 3) * 26, top: 16 + Math.floor(k / 3) * 40, width: 14, height: 20, background: (i + k) % 4 ? '#ffe9a8' : 'transparent', opacity: 0.7 }} />)}</div>)}
+    {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} style={{ position: 'absolute', top: 360, left: 80 + i * 180, width: 14, height: 14, borderRadius: 7, background: '#ffd98a', boxShadow: '0 0 30px #ffd98a' }} />)}
+    <div style={{ position: 'absolute', bottom: 520, width: '100%', height: 70, borderTop: '10px solid #8a93c4', borderBottom: '10px solid #8a93c4', background: 'repeating-linear-gradient(90deg, transparent 0 60px, #8a93c4 60px 70px)' }} />
+    <div style={{ position: 'absolute', bottom: 0, width: '100%', height: 520, background: '#2a3060' }} /></AbsoluteFill>);
   if (bg === 'car') return (<AbsoluteFill style={{ background: DEEP }}><div style={{ position: 'absolute', top: 300, left: 60, right: 60, height: 520, borderRadius: 60, background: '#2a3566', border: '14px solid #121733' }} /></AbsoluteFill>);
   return (<AbsoluteFill style={{ background: `linear-gradient(${BLUE}, ${DEEP})` }}>
     <div style={{ position: 'absolute', top: 380, right: 0, width: 260, height: 520, background: '#1a2045' }} />
@@ -105,7 +128,7 @@ const Line: React.FC<{ l: StickLine }> = ({ l }) => {
       <Background bg={l.bg} t={t} />
       <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
         {Array.from({ length: l.others || 0 }).map((_, i) => <Figure key={i} pose={l.bg === 'club' ? 'dance' : 'walk'} x={150 + i * (780 / Math.max(1, (l.others || 1) - 1 || 1))} y={1230} s={0.55} t={t + i * 7} dim />)}
-        <Figure pose={l.pose} x={l.pose === 'sit-phone' ? 400 : 540} y={l.pose === 'sit-phone' ? 1080 : 1150} s={1.05} t={t} />
+        <Figure pose={l.pose} mood={l.mood} x={l.pose === 'sit-phone' ? 400 : 540} y={l.pose === 'sit-phone' ? 1080 : 1150} s={1.05} t={t} />
       </svg></AbsoluteFill>)}
     {l.bg !== 'phone' && <div style={{ position: 'absolute', left: 36, top: 150, color: 'white', fontFamily: 'Mono, monospace' }}>
       <div style={{ color: '#ff4d4d', fontSize: 34, letterSpacing: 3 }}>● {l.hud.place.toUpperCase()}</div>

@@ -12,18 +12,18 @@ const FPS = 30;
 const HOOKS = ['This is why you get no girls', 'Women don\'t like you because you look like this', 'This is why she left you on read',
   'This is why you go home alone every weekend', 'This is why nobody texts you back', 'You are the reason she said she has a boyfriend',
   'This is why you\'re single in Miami', 'Bro went to Brickell and came back with nothing'];
-const BG = ['room', 'club', 'street', 'beach', 'car', 'phone'], POSE = ['sit-phone', 'stand', 'walk', 'shrug', 'facepalm', 'stare', 'point', 'dance'];
+const BG = ['room', 'club', 'street', 'beach', 'car', 'phone', 'store', 'rooftop'], MOOD = ['neutral', 'nervous', 'shocked', 'sad', 'smug', 'happy'], POSE = ['sit-phone', 'stand', 'walk', 'shrug', 'facepalm', 'stare', 'point', 'dance'];
 
 const SYSTEM = `You write a 25–32 second stick-figure story Reel for @getnearapp, a Miami account. Format (copy this exactly): a stick-figure guy in Miami,
 told in second person ("you"), roasting the viewer for a relatable dating fail, scene by scene, with a time stamp per scene like a night log.
 Start with the HOOK line word for word (or very close). Then 6–8 short lines, each ONE short spoken sentence (4–11 words), punchy, funny, a little mean
 TO THE VIEWER ONLY. Real Miami places (Brickell, Wynwood, South Beach, Las Olas, a rooftop, a Heat game, LIV, a Publix line).
-The story: you see someone at a place, you make eye contact, you do nothing, the moment is gone — and you roast him for it.
+COHERENT (owner, Dec 6: "it must be coherent"): ONE night in order, times only go forward, 2–3 places max, each line happens where the previous one left off unless the line says you moved; the bg MUST match the place (Publix/grocery → store, rooftop bar → rooftop, club/LIV → club, Brickell/Wynwood sidewalk → street, beach → beach, your apartment → room, Uber → car); the pose and mood act out the sentence (freezing = stare + nervous, she smiles = stand + shocked, walking away = walk + sad). The story: you see someone at a place, you make eye contact, you do nothing, the moment is gone — and you roast him for it.
 NEAR (the app that shows you the people who were at the same place as you) appears ONCE, late (second-to-last or third-to-last line), as a "phone"
 line: a NEAR notification that makes what it does obvious without selling, e.g. {"app":"NEAR","from":"NEAR","text":"2 people from the rooftop tonight are on NEAR 👀"}
 while the spoken line roasts you ("And even your phone is trying to help you."). Never "download", never an ad tone. The viewer barely notices it was a plug.
 Never mock women, any group, looks/bodies or appearance-based insults beyond goofy ("you wore cargo shorts to LIV"); never sexual; no manipulation tips.
-Each line has: say (spoken), bg (${BG.join('|')}), pose (${POSE.join('|')}), time ("11:47 PM"), place (≤2 words), others (0–6 background figures),
+Each line has: say (spoken), mood (neutral|nervous|shocked|sad|smug|happy), bg (${BG.join('|')}), pose (${POSE.join('|')}), time ("11:47 PM"), place (≤2 words), others (0–6 background figures),
 chunks: the on-screen caption split into 1–3 word groups in order (all words of "say", in order), each with an optional "hi" = ONE word to color lime.
 A "phone" line also has phone: {"app":"Messages"|"NEAR","from":"…","text":"≤12 words","time":"11:52"}.
 End line: a punchline roast + the question that makes people comment ("be honest, how many times has this been you?").
@@ -54,7 +54,7 @@ export async function makeStick({ topic, dryRun } = {}) {
     const secs = probe(wav) + 0.15, dur = Math.round(secs * FPS);
     const words = l.chunks?.length ? l.chunks : [{ text: l.say }];
     const n = words.reduce((k, c) => k + c.text.split(' ').length, 0); let w = 0;
-    out.push({ start: at, dur, bg: BG.includes(l.bg) ? l.bg : 'room', pose: POSE.includes(l.pose) ? l.pose : 'stand', hud: { time: (l.time || '').replace(/\s*([AP]M)/i, ' $1').toUpperCase(), place: l.place || 'Miami' },
+    out.push({ start: at, dur, bg: BG.includes(l.bg) ? l.bg : 'room', pose: POSE.includes(l.pose) ? l.pose : 'stand', mood: MOOD.includes(l.mood) ? l.mood : 'neutral', hud: { time: (l.time || '').replace(/\s*([AP]M)/i, ' $1').toUpperCase(), place: l.place || 'Miami' },
       others: Math.min(6, Number(l.others) || 0), phone: l.bg === 'phone' ? l.phone : undefined,
       chunks: words.map(c => { const st = Math.round((w / n) * dur * 0.92); w += c.text.split(' ').length; return { start: st, text: c.text, hi: c.hi || undefined }; }) });
     at += dur;
@@ -68,6 +68,11 @@ export async function makeStick({ topic, dryRun } = {}) {
   writeJSON(path.join(dir, 'props.json'), props);
   const video = path.join(dir, 'reel.mp4');
   await run('npx', ['remotion', 'render', 'src/index.ts', 'Stick', video, `--props=${path.join(dir, 'props.json')}`, `--public-dir=${dir}`, '--codec=h264', '--crf=20', '--audio-bitrate=192k']);
+  // owner, Dec 6: "speed it up more" — 1.2x like the map Reels
+  const fast = path.join(dir, 'fast.mp4');
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', video, '-filter_complex', '[0:v]setpts=PTS/1.2,fps=30[v];[0:a]atempo=1.2[a]', '-map', '[v]', '-map', '[a]',
+    '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', fast]);
+  fs.renameSync(fast, video);
   const caption = formatCaption(`${s.caption || s.hook}\n\nbe honest, how many times has this been you? 👇\n\n#miami #miamilife #datinginmiami #brickell`);
   const post = { id, kind: 'stick', video, caption, script: s };
   writeJSON(path.join(dir, 'post.json'), post);
