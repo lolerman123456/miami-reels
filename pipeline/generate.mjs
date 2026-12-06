@@ -245,7 +245,7 @@ async function nearMention(episode, plan) {
   const outro = episode.scenes.find(s => s.kind === 'outro');
   if (!outro) return;
   try {
-    const r = await chat([{ role: 'system', content: 'You write ONE sentence for the outro of a South Florida Reel that mentions the NEAR app, which shows you the people who walked past you during the day — the sentence must make the whole concept clear (someone you saw but never talked to → NEAR shows you who they were), e.g. for a party Reel: "Saw someone at the party and never got their name? That is exactly what NEAR is for.". The sentence must genuinely connect the video topic to what NEAR does through a real parallel or link (for example, for a video about unclaimed money: "Most of what is yours in this city goes unnoticed, like money sitting in a state account or the people you cross paths with every day, and that second one is what NEAR is for."). It should read like a thoughtful aside, subtle, not an ad: no "download", no "if you see someone", no hype words, no emojis, numbers as words, 18–34 words, one complete sentence (not a run-on). If the topic is serious, sad or about crime, reply SKIP. Reply JSON {"line":"…"} or {"line":"SKIP"}.' },
+    const r = await chat([{ role: 'system', content: 'You write ONE sentence for the outro of a South Florida Reel that mentions the NEAR app, which shows you the people who walked past you during the day — the sentence must make the whole concept clear (someone you saw but never talked to → NEAR shows you who they were), e.g. for a party Reel: "Saw someone at the party and never got their name? That is exactly what NEAR is for.". The sentence must genuinely connect the video topic to what NEAR does through a real parallel or link (for example, for a video about unclaimed money: "Most of what is yours in this city goes unnoticed, like money sitting in a state account or the people you cross paths with every day, and that second one is what NEAR is for."). Owner, Dec 6: "bake NEAR more into each video" — make it a clear, confident pitch, not a whisper: name NEAR, say what it does, and end with a soft call to action like "get NEAR before you go out tonight" or "it is free on the App Store". No hype words, no emojis, numbers as words, 18–34 words, one complete sentence (not a run-on). If the topic is serious, sad or about crime, reply SKIP. Reply JSON {"line":"…"} or {"line":"SKIP"}.' },
       { role: 'user', content: `Title: ${episode.title}\nOutro so far: ${outro.text}` }], 'mini');
     const line = String(r.line || '').trim();
     if (!line || /^SKIP/i.test(line) || line.split(/\s+/).length > 38) return;
@@ -263,17 +263,18 @@ async function nearMention(episode, plan) {
   // ("if you're at the party, open your phone and see who's on NEAR") — one short aside tacked onto a middle item
   if (!/EVENTS|GUIDE/i.test(plan.format || '')) return;
   const items = episode.scenes.filter(s => s.kind === 'item');
-  const mid = items[Math.floor(items.length / 2)];
-  if (!mid) return;
+  // owner, Dec 6: NEAR in more of the video — an aside on two items (second and second-to-last), not just one
+  for (const mid of [...new Set([items[1], items[items.length - 2]].filter(Boolean))]) {
   try {
     const r = await chat([{ role: 'system', content: 'Write ONE very short spoken aside (8–16 words) for the middle of a South Florida events Reel, tacked onto this item, that subtly plants the NEAR app (it shows you the people who were at the same place as you). It must sound natural and specific to this item, like a friend tip, e.g. "If you go, open NEAR and see who else is in the room." or "Lock eyes with someone there? They might be on NEAR." No "download", no hype, no emojis, numbers as words. Reply JSON {"line": "…"}.' },
       { role: 'user', content: `Reel: ${episode.title}\nThis item: ${mid.text}` }], 'mini');
     const aside = String(r.line || '').trim();
-    if (!aside || aside.split(/\s+/).length > 18 || !/NEAR/.test(aside)) return;
+    if (!aside || aside.split(/\s+/).length > 18 || !/NEAR/.test(aside) || /NEAR/.test(mid.text)) continue;
     mid.text = `${mid.text.trim()} ${aside}`;
     if (mid.caption) mid.caption = `${mid.caption.trim()} ${aside}`;
-    console.log(`  NEAR aside (middle): ${aside}`);
+    console.log(`  NEAR aside: ${aside}`);
   } catch (e) { console.log(`  (NEAR aside skipped: ${e.message.slice(0, 80)})`); }
+  }
 }
 
 async function chat(messages, tier = 'write') {
