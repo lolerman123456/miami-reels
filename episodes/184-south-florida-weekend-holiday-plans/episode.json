@@ -1,0 +1,190 @@
+{
+  "title": "South Florida Weekend Holiday Plans",
+  "sources": [
+    "Local 10",
+    "South Florida Reporter",
+    "Sun Sentinel",
+    "WPBF",
+    "Jupiter Magazine"
+  ],
+  "collaborators": [],
+  "igCaption": "Free parades, warm weather, and boats covered in lights.\nDec. 5, Hollywood Broadwalk to Palm Beach waterfront, free viewing\n\nSources: Local 10, South Florida Reporter, Sun Sentinel, WPBF, Jupiter Magazine\n\n#SouthFlorida #WeekendPlans #HolidayEvents #BoatParade",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need weekend plans that start free and end with boats covered in lights?",
+      "overlay": [
+        "WEEKEND",
+        "HOLIDAY GUIDE"
+      ],
+      "emojis": [
+        "🎄",
+        "🚤",
+        "🌴",
+        "✨"
+      ],
+      "location": {
+        "name": "Hollywood Beach Broadwalk",
+        "lat": 26.0112,
+        "lon": -80.1165,
+        "h": 12
+      },
+      "shot": {
+        "type": "dive",
+        "range": 900,
+        "pitch": -32,
+        "heading": 155
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start on the Hollywood Beach Broadwalk. The 69th Annual Candy Cane Parade gets going there on Saturday, December 5. It is a free holiday parade along the waterfront.",
+      "caption": "Start on the Hollywood Beach Broadwalk. The 69th Annual Candy Cane Parade gets going there on Saturday, Dec. 5. It is a free holiday parade along the waterfront.",
+      "overlay": "HOLLYWOOD",
+      "badge": "69TH PARADE",
+      "sub": "Broadwalk holiday parade",
+      "emoji": "🍬",
+      "stats": [
+        {
+          "value": "69TH",
+          "label": "annual parade"
+        }
+      ],
+      "source": "Local 10",
+      "location": {
+        "name": "Hollywood Beach Broadwalk",
+        "lat": 26.0112,
+        "lon": -80.1165,
+        "h": 12
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 800,
+        "pitch": -30,
+        "heading": 95,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Saturday stays warm and sticky, with statewide highs reaching 85 degrees. South Florida can see isolated afternoon storms, and humidity may make it feel closer to the upper 80s and low 90s.",
+      "caption": "Saturday stays warm and sticky, with statewide highs reaching 85°. South Florida can see isolated afternoon storms, and humidity may make it feel closer to the upper 80s and low 90s.",
+      "overlay": "SOUTH FLORIDA",
+      "badge": "85° HIGH",
+      "sub": "Warm, humid Saturday",
+      "emoji": "🌦️",
+      "stats": [
+        {
+          "value": "85°F",
+          "label": "Saturday high"
+        }
+      ],
+      "source": "South Florida Reporter",
+      "location": {
+        "name": "Downtown Fort Lauderdale",
+        "lat": 26.1224,
+        "lon": -80.1373,
+        "h": 60
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -34,
+        "heading": 210,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Sunday looks easier for anything outside. Rain chances drop to 15 percent statewide, with partly sunny skies. South Florida expects bright sunshine and dry conditions, with afternoon highs again around 85 degrees. If you're out Sunday, open NEAR and see who else was there.",
+      "caption": "Sunday looks easier for anything outside. Rain chances drop to 15% statewide, with partly sunny skies. South Florida expects bright sunshine and dry conditions, with afternoon highs again around 85°. If you're out Sunday, open NEAR and see who else was there.",
+      "overlay": "SUNDAY",
+      "badge": "15% RAIN",
+      "sub": "Better outdoor window",
+      "emoji": "☀️",
+      "stats": [
+        {
+          "value": "15%",
+          "label": "rain chance"
+        },
+        {
+          "value": "85°F",
+          "label": "Sunday high"
+        }
+      ],
+      "source": "South Florida Reporter",
+      "location": {
+        "name": "Las Olas Boulevard",
+        "lat": 26.1195,
+        "lon": -80.1325,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 35,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "End with the 32nd Annual Palm Beach Holiday Boat Parade. WPBF says dozens of decorated vessels will be there, and the parade returns with fireworks, festive fleets, and prime waterfront viewing.",
+      "caption": "End with the 32nd Annual Palm Beach Holiday Boat Parade. WPBF says dozens of decorated vessels will be there, and the parade returns with fireworks, festive fleets, and prime waterfront viewing.",
+      "overlay": "PALM BEACH",
+      "badge": "32ND YEAR",
+      "sub": "Fireworks and boats",
+      "emoji": "🚤",
+      "stats": [
+        {
+          "value": "32ND",
+          "label": "annual parade"
+        }
+      ],
+      "source": "WPBF",
+      "location": {
+        "name": "Palm Beach Waterfront",
+        "lat": 26.7134,
+        "lon": -80.0491,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1200,
+        "pitch": -32,
+        "heading": 285,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Pick one and go. On a holiday weekend in South Florida, you pass a dozen familiar faces and never know their names, which is exactly the kind of gap NEAR fills.",
+      "overlay": "WHAT'S FIRST? 🎄",
+      "sub": "Tell us your plan",
+      "location": {
+        "name": "Palm Beach Waterfront",
+        "lat": 26.7134,
+        "lon": -80.0491,
+        "h": 20
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -35,
+        "heading": 310
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "184-south-florida-weekend-holiday-plans"
+}
