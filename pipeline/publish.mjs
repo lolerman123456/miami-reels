@@ -105,6 +105,8 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
   const ok = a => { const t = `${a.title || ''} ${a.display_artist || a.artist || ''}`; return !used.has(String(a.audio_id)) && !OFF.test(t) && !FILLER.test(t)
     && !usedTitles.has(`${a.title || ''} — ${a.display_artist || a.artist || ''}`.toLowerCase()); };
   const hits = songs.filter(a => ok(a) && HITS.test(a.display_artist || a.artist || ''));
+  console.log(`  Instagram offers ${songs.length} songs; hit artists: ${hits.length}. First 25: ${songs.slice(0, 25).map(a => `${a.title} — ${a.display_artist || a.artist || '?'}`).join(' | ')}`);
+  console.log(`  song fields: ${Object.keys(songs[0] || {}).join(', ')}`);
   const clean = songs.slice(0, 30).filter(ok);
   const fresh = hits.length ? hits : clean;
   const song = fresh.length ? fresh[Math.floor(Math.random() * Math.min(fresh.length, 6))] : (songs.find(a => !OFF.test(`${a.title || ""} ${a.display_artist || a.artist || ""}`)) || songs[0]);
