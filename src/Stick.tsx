@@ -12,6 +12,7 @@ export type StickLine = {
   chunks: { start: number; text: string; hi?: string }[]; // word groups, start relative to line
   phone?: { app: string; from: string; text: string; time: string };
   others?: number; // other stick figures in the scene (club, street)
+  her?: boolean; // the girl from the story is in this scene (ponytail figure on the right)
 };
 export type StickProps = { durationInFrames: number; lines: StickLine[]; narration: string | null; music?: string | null };
 
@@ -128,7 +129,8 @@ const Line: React.FC<{ l: StickLine }> = ({ l }) => {
       <Background bg={l.bg} t={t} />
       <svg width={1080} height={1920} style={{ position: 'absolute', inset: 0 }}>
         {Array.from({ length: l.others || 0 }).map((_, i) => <Figure key={i} pose={l.bg === 'club' ? 'dance' : 'walk'} x={150 + i * (780 / Math.max(1, (l.others || 1) - 1 || 1))} y={1230} s={0.55} t={t + i * 7} dim />)}
-        <Figure pose={l.pose} mood={l.mood} x={l.pose === 'sit-phone' ? 400 : 540} y={l.pose === 'sit-phone' ? 1080 : 1150} s={1.05} t={t} />
+        {l.her && <g><Figure pose="stand" mood="smug" x={850} y={1150} s={0.95} t={t + 13} /><circle cx={850 + 70} cy={1150 - 215} r={34} fill={FIG} /><path d={`M${850 - 85} ${1150 - 230} q -30 60 -10 120`} stroke={FIG} strokeWidth={26} fill="none" strokeLinecap="round" /></g>}
+        <Figure pose={l.pose} mood={l.mood} x={l.pose === 'sit-phone' ? 400 : l.her ? 330 : 540} y={l.pose === 'sit-phone' ? 1080 : 1150} s={1.05} t={t} />
       </svg></AbsoluteFill>)}
     {l.bg !== 'phone' && <div style={{ position: 'absolute', left: 36, top: 150, color: 'white', fontFamily: 'Mono, monospace' }}>
       <div style={{ color: '#ff4d4d', fontSize: 34, letterSpacing: 3 }}>● {l.hud.place.toUpperCase()}</div>
