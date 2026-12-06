@@ -98,7 +98,7 @@ jobs:
           sudo chmod +x /usr/local/bin/cloudflared
 
       - name: Video tools (clip slots; agency video inside news carousels)
-        if: contains(fromJSON('["clip","viral","news","brief","shareslop","top5"]'), needs.gate.outputs.kind)
+        if: contains(fromJSON('["clip","viral","news","brief","shareslop","top5","stick"]'), needs.gate.outputs.kind)
         run: |
           bash scripts/ffmpeg.sh
           pip install -q -U "yt-dlp[default]"
@@ -106,7 +106,7 @@ jobs:
           echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
 
       - name: Cache Remotion browser (viral Reels)
-        if: needs.gate.outputs.kind == 'viral'
+        if: needs.gate.outputs.kind == 'viral' || needs.gate.outputs.kind == 'stick'
         uses: actions/cache@v4
         with:
           path: node_modules/.remotion
@@ -166,6 +166,15 @@ jobs:
             [ -n "$TOPIC" ] && SARGS+=(--topic "$TOPIC")
             [ "$EVENT" = "push" ] && [ "$(jq -r '.photo // false' requests/post.json)" = "true" ] && SARGS+=(--photo)
             node pipeline/shareslop.mjs "${SARGS[@]}"; exit $?
+          fi
+          if [ "$KIND" = "stick" ]; then
+            # stick-figure roast story Reel (pipeline/stick.mjs + src/Stick.tsx, owner Dec 6)
+            KARGS=(); [ "$PUBLISH" = "false" ] && KARGS+=(--dry-run); [ -n "$TOPIC" ] && KARGS+=(--topic "$TOPIC")
+            node pipeline/stick.mjs "${KARGS[@]}"; OK=$?
+            T=$(ls -td out/stick/*/ 2>/dev/null | head -1)
+            if [ -n "$T" ] && [ -f "${T}reel.mp4" ]; then cp "${T}reel.mp4" "/tmp/$(basename "$T").mp4"; gh release upload videos "/tmp/$(basename "$T").mp4" --clobber
+              echo "▶ https://github.com/${{ github.repository }}/releases/download/videos/$(basename "$T").mp4" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+            exit $OK
           fi
           if [ "$KIND" = "top5" ]; then
             # "top 5 upcoming" Reel with real footage + trending song (pipeline/top5.mjs, owner Dec 5)

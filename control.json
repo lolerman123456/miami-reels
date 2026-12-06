@@ -11,10 +11,6 @@
     "top5": [
       12,
       18
-    ],
-    "shareslop": [
-      11,
-      19
     ]
   },
   "tiktokSlideshowsPerDay": 8,

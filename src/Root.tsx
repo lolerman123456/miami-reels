@@ -5,6 +5,7 @@ import { Chat, ChatProps } from './Chat';
 import { Ugc, UgcProps } from './Ugc';
 import { Lanes, LanesProps } from './Lanes';
 import { Cards, CardsProps } from './Cards';
+import { Stick, StickProps } from './Stick';
 
 const defaults: ReelProps = {
   fps: 30, width: 1080, height: 1920, durationInFrames: 300,
@@ -31,7 +32,19 @@ const cardsDefaults: CardsProps = {
   colors: { primary: '#0066FF', secondary: '#0B1220', accent: '#FDC902' }, cta: '', site: 'truloader.com', source: '', narration: null,
 };
 
+const stickDefaults: StickProps = { durationInFrames: 300, lines: [], narration: null };
+
 export const RemotionRoot: React.FC = () => (<>
+  <Composition
+    id="Stick"
+    component={Stick}
+    defaultProps={stickDefaults}
+    fps={30}
+    width={1080}
+    height={1920}
+    durationInFrames={300}
+    calculateMetadata={({ props }) => ({ durationInFrames: props.durationInFrames })}
+  />
   <Composition
     id="Cards"
     component={Cards}
