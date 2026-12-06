@@ -28,12 +28,12 @@ const useFonts = () => {
 // limb angles (deg) per pose: [armL, foreL, armR, foreR, legL, shinL, legR, shinR], torso lean
 const POSES: Record<StickLine['pose'], { a: number[]; lean: number; sit?: boolean; phone?: boolean }> = {
   'sit-phone': { a: [150, 60, 30, 120, 95, 0, 85, 0], lean: -8, sit: true, phone: true },
-  stand: { a: [100, 90, 80, 90, 95, 90, 85, 90], lean: 0 },
+  stand: { a: [115, 75, 65, 105, 110, 95, 70, 85], lean: 0 },
   walk: { a: [120, 100, 60, 80, 115, 95, 65, 85], lean: 4 },
-  shrug: { a: [160, 250, 20, 290, 95, 90, 85, 90], lean: 0 },
-  facepalm: { a: [130, 300, 80, 90, 95, 90, 85, 90], lean: 8 },
-  stare: { a: [100, 90, 80, 90, 95, 90, 85, 90], lean: -3 },
-  point: { a: [100, 90, 10, 0, 95, 90, 85, 90], lean: 0 },
+  shrug: { a: [160, 250, 20, 290, 110, 95, 70, 85], lean: 0 },
+  facepalm: { a: [130, 300, 70, 100, 110, 95, 70, 85], lean: 8 },
+  stare: { a: [110, 80, 70, 100, 108, 95, 72, 85], lean: -3 },
+  point: { a: [115, 75, 10, 0, 110, 95, 70, 85], lean: 0 },
   dance: { a: [210, 260, -30, -80, 110, 80, 70, 100], lean: 0 },
 };
 
@@ -110,7 +110,7 @@ const Line: React.FC<{ l: StickLine }> = ({ l }) => {
     {l.bg !== 'phone' && <div style={{ position: 'absolute', left: 36, top: 150, color: 'white', fontFamily: 'Mono, monospace' }}>
       <div style={{ color: '#ff4d4d', fontSize: 34, letterSpacing: 3 }}>● {l.hud.place.toUpperCase()}</div>
       <div style={{ fontSize: 130, fontWeight: 800, lineHeight: 1 }}>{l.hud.time}</div></div>}
-    {chunk && <div style={{ position: 'absolute', top: 1160, width: '100%', textAlign: 'center', transform: `scale(${0.7 + 0.3 * pop})` }}>
+    {chunk && <div style={{ position: 'absolute', top: 1500, width: '100%', textAlign: 'center', transform: `scale(${0.7 + 0.3 * pop})` }}>
       <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 110, color: 'white', textTransform: 'uppercase', WebkitTextStroke: '6px #0b0d1c', paintOrder: 'stroke', textShadow: '0 8px 0 #0b0d1c' }}>
         {chunk.text.split(' ').map((w, i) => <span key={i} style={{ color: chunk.hi && w.replace(/[^\w']/g, '').toLowerCase() === chunk.hi.toLowerCase() ? LIME : 'white' }}>{w} </span>)}
       </span></div>}

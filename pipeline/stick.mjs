@@ -14,13 +14,14 @@ const HOOKS = ['This is why you get no girls', 'Women don\'t like you because yo
   'This is why you\'re single in Miami', 'Bro went to Brickell and came back with nothing'];
 const BG = ['room', 'club', 'street', 'beach', 'car', 'phone'], POSE = ['sit-phone', 'stand', 'walk', 'shrug', 'facepalm', 'stare', 'point', 'dance'];
 
-const SYSTEM = `You write a 30–40 second stick-figure story Reel for @getnearapp, a Miami account. Format (copy this exactly): a stick-figure guy in Miami,
+const SYSTEM = `You write a 25–32 second stick-figure story Reel for @getnearapp, a Miami account. Format (copy this exactly): a stick-figure guy in Miami,
 told in second person ("you"), roasting the viewer for a relatable dating fail, scene by scene, with a time stamp per scene like a night log.
-Start with the HOOK line word for word (or very close). Then 8–11 short lines, each ONE short spoken sentence (4–14 words), punchy, funny, a little mean
+Start with the HOOK line word for word (or very close). Then 6–8 short lines, each ONE short spoken sentence (4–11 words), punchy, funny, a little mean
 TO THE VIEWER ONLY. Real Miami places (Brickell, Wynwood, South Beach, Las Olas, a rooftop, a Heat game, LIV, a Publix line).
 The story: you see someone at a place, you make eye contact, you do nothing, the moment is gone — and you roast him for it.
-NEAR (the app that shows you the people who were at the same place as you) appears ONCE, late (line 7–9 of ~10), as a throwaway, never an ad,
-e.g. a phone notification "NEAR: 3 people from the rooftop are nearby" or "your friend already found her on NEAR". The viewer should barely notice.
+NEAR (the app that shows you the people who were at the same place as you) appears ONCE, late (second-to-last or third-to-last line), as a "phone"
+line: a NEAR notification that makes what it does obvious without selling, e.g. {"app":"NEAR","from":"NEAR","text":"2 people from the rooftop tonight are on NEAR 👀"}
+while the spoken line roasts you ("And even your phone is trying to help you."). Never "download", never an ad tone. The viewer barely notices it was a plug.
 Never mock women, any group, looks/bodies or appearance-based insults beyond goofy ("you wore cargo shorts to LIV"); never sexual; no manipulation tips.
 Each line has: say (spoken), bg (${BG.join('|')}), pose (${POSE.join('|')}), time ("11:47 PM"), place (≤2 words), others (0–6 background figures),
 chunks: the on-screen caption split into 1–3 word groups in order (all words of "say", in order), each with an optional "hi" = ONE word to color lime.
