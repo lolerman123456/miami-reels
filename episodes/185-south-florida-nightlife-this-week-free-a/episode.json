@@ -1,0 +1,227 @@
+{
+  "title": "South Florida nightlife this week, free and cheap first",
+  "sources": [
+    "South Florida Reporter",
+    "Secret Miami",
+    "Miami New Times",
+    "The Miami Hurricane"
+  ],
+  "collaborators": [],
+  "igCaption": "Start with the free plans, then decide how late you want the night to get.\n\nSources: South Florida Reporter, Secret Miami, Miami New Times, The Miami Hurricane\n\n#MiamiEvents #MiamiNightlife #SouthFlorida #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Looking for South Florida nightlife this week without starting at bottle service prices? Start with the free and cheap stuff.",
+      "overlay": [
+        "FREE FIRST",
+        "THIS WEEK"
+      ],
+      "emojis": [
+        "🎶",
+        "🌴",
+        "🌙",
+        "💸"
+      ],
+      "location": {
+        "name": "Maurice A. Ferré Park",
+        "lat": 25.785006,
+        "lon": -80.186305,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Sunday is the easiest outdoor night. South Florida expects bright sunshine and dry conditions on December sixth. Rain odds drop to fifteen percent statewide, with highs around eighty-five and lows near seventy.",
+      "caption": "Sunday is the easiest outdoor night. South Florida expects bright sunshine and dry conditions on Dec. 6. Rain odds drop to 15% statewide, with highs around 85° and lows near 70°.",
+      "overlay": "SUNDAY OUT",
+      "badge": "15% RAIN",
+      "sub": "Dry night after storms",
+      "emoji": "☀️",
+      "stats": [
+        {
+          "value": "15%",
+          "label": "rain odds"
+        },
+        {
+          "value": "85°F",
+          "label": "high"
+        }
+      ],
+      "source": "South Florida Reporter",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.774172,
+        "lon": -80.19362,
+        "h": 80
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -34,
+        "heading": 140,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Complex Family Style takes over Maurice A. Ferré Park on Saturday, December fifth. Ty Dolla $ign and BB Trickz are on the bill, with food from Tacos Atarantados, La Camaronera, Miami Slice, Pari Pari and Caracas Bakery.",
+      "caption": "Complex Family Style takes over Maurice A. Ferré Park on Saturday, Dec. 5. Ty Dolla $ign and BB Trickz are on the bill, with food from Tacos Atarantados, La Camaronera, Miami Slice, Pari Pari and Caracas Bakery.",
+      "overlay": "COMPLEX",
+      "badge": "DEC 5",
+      "sub": "Food, music, merch",
+      "emoji": "🍽️",
+      "stats": [
+        {
+          "value": "DEC 5",
+          "label": "event date"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Maurice A. Ferré Park",
+        "lat": 25.785006,
+        "lon": -80.186305,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 850,
+        "pitch": -32,
+        "heading": 250,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Casa Spotify Miami opens on Biscayne Boulevard as Spotify’s first permanent U.S. hub and third worldwide. Spotify says its Casas have welcomed about 7,000 fans and 500 artists and creators a year. If you swing by Casa Spotify, check NEAR for who else showed up.",
+      "caption": "Casa Spotify Miami opens on Biscayne Boulevard as Spotify’s first permanent U.S. hub and third worldwide. Spotify says its Casas have welcomed about 7,000 fans and 500 artists and creators a year. If you swing by Casa Spotify, check NEAR for who else showed up.",
+      "overlay": "CASA SPOTIFY",
+      "badge": "1ST U.S. HUB",
+      "sub": "Back Dec. 6",
+      "emoji": "🎧",
+      "stats": [
+        {
+          "value": "7,000",
+          "label": "fans a year"
+        },
+        {
+          "value": "500",
+          "label": "creators a year"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Biscayne Boulevard",
+        "lat": 25.789097,
+        "lon": -80.188923,
+        "h": 60
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1400,
+        "pitch": -35,
+        "heading": 30,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Miami Art Week is the late-night layer. Miami New Times published its party guide on December fourth, and Time Out published its Art Basel and Miami Art Week bookings guide on November seventeenth.",
+      "caption": "Miami Art Week is the late-night layer. Miami New Times published its party guide on Dec. 4, and Time Out published its Art Basel and Miami Art Week bookings guide on Nov. 17.",
+      "overlay": "ART WEEK",
+      "badge": "DEC 4 GUIDE",
+      "sub": "Parties across Miami",
+      "emoji": "🖼️",
+      "stats": [
+        {
+          "value": "DEC 4",
+          "label": "party guide"
+        },
+        {
+          "value": "NOV 17",
+          "label": "booking guide"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Miami Beach Convention Center",
+        "lat": 25.795592,
+        "lon": -80.133949,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 310,
+        "degrees": 65,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "CLUBSOS also hit the week’s nightlife conversation. The Miami Hurricane wrote on December sixth that 5SOS takes the party to the next level with CLUBSOS.",
+      "caption": "CLUBSOS also hit the week’s nightlife conversation. The Miami Hurricane wrote on Dec. 6 that 5SOS takes the party to the next level with CLUBSOS.",
+      "overlay": "CLUBSOS",
+      "badge": "DEC 6",
+      "sub": "5SOS party coverage",
+      "emoji": "🎤",
+      "stats": [
+        {
+          "value": "DEC 6",
+          "label": "coverage date"
+        }
+      ],
+      "source": "The Miami Hurricane",
+      "location": {
+        "name": "University of Miami",
+        "lat": 25.72149,
+        "lon": -80.27934,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1200,
+        "pitch": -30,
+        "heading": 105,
+        "degrees": 55,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one would you actually go to this week? It’s the same feeling as spotting someone across the room all night and never getting their name—NEAR shows you who you crossed paths with after the fact.",
+      "overlay": "PICK ONE 🌙",
+      "sub": "Free, cheap, or late",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.774172,
+        "lon": -80.19362,
+        "h": 80
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -34,
+        "heading": 210
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "185-south-florida-nightlife-this-week-free-a"
+}
