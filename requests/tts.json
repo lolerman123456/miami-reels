@@ -1,4 +1,59 @@
-{"items":[
- {"name":"jason-damn1","text":"Damn... she bad.","voice":"onyx","instructions":"Very deep, low, gravelly male voice, slow, impressed, muttering to himself like a tough guy in a crime game. Long pause after Damn."},
- {"name":"jason-damn2","text":"Daaamn. She bad.","voice":"ash","instructions":"Deep raspy Southern male voice, low and slow, genuinely impressed, half whisper."}
-],"at":"2026-12-06T15:50:59Z"}
+{
+ "items": [
+  {
+   "name": "stk-1",
+   "text": "This is why you get no women.",
+   "voice": "ash",
+   "instructions": "Hype, energetic young Miami guy roasting his friend on TikTok. Loud, punchy, playful, big emphasis on key words, fast pace, real laughter in the voice. NOT monotone."
+  },
+  {
+   "name": "stk-2",
+   "text": "Saturday night. Wynwood. She is RIGHT there.",
+   "voice": "ash",
+   "instructions": "Hype, energetic young Miami guy roasting his friend on TikTok. Loud, punchy, playful, big emphasis on key words, fast pace, real laughter in the voice. NOT monotone."
+  },
+  {
+   "name": "stk-3",
+   "text": "She looks at you... and you look at your shoes.",
+   "voice": "ash",
+   "instructions": "Hype, energetic young Miami guy roasting his friend on TikTok. Loud, punchy, playful, big emphasis on key words, fast pace, real laughter in the voice. NOT monotone."
+  },
+  {
+   "name": "stk-4",
+   "text": "Your boys are going crazy. You? Frozen. Statue mode.",
+   "voice": "ash",
+   "instructions": "Hype, energetic young Miami guy roasting his friend on TikTok. Loud, punchy, playful, big emphasis on key words, fast pace, real laughter in the voice. NOT monotone."
+  },
+  {
+   "name": "stk-5",
+   "text": "She walks right past you... and she's gone. Gone!",
+   "voice": "ash",
+   "instructions": "Hype, energetic young Miami guy roasting his friend on TikTok. Loud, punchy, playful, big emphasis on key words, fast pace, real laughter in the voice. NOT monotone."
+  },
+  {
+   "name": "stk-6",
+   "text": "Now you're home. Staring at the ceiling. Replaying it.",
+   "voice": "ash",
+   "instructions": "Hype, energetic young Miami guy roasting his friend on TikTok. Loud, punchy, playful, big emphasis on key words, fast pace, real laughter in the voice. NOT monotone."
+  },
+  {
+   "name": "stk-7",
+   "text": "Meanwhile your boy opens NEAR... she was there too... he sends her a pin.",
+   "voice": "ash",
+   "instructions": "Hype, energetic young Miami guy roasting his friend on TikTok. Loud, punchy, playful, big emphasis on key words, fast pace, real laughter in the voice. NOT monotone."
+  },
+  {
+   "name": "stk-8",
+   "text": "Same girl. Same night. He just didn't fumble.",
+   "voice": "ash",
+   "instructions": "Hype, energetic young Miami guy roasting his friend on TikTok. Loud, punchy, playful, big emphasis on key words, fast pace, real laughter in the voice. NOT monotone."
+  },
+  {
+   "name": "stk-9",
+   "text": "Be honest. This is you, right?",
+   "voice": "ash",
+   "instructions": "Hype, energetic young Miami guy roasting his friend on TikTok. Loud, punchy, playful, big emphasis on key words, fast pace, real laughter in the voice. NOT monotone."
+  }
+ ],
+ "at": "2026-12-06T16:03:35.623756Z"
+}
