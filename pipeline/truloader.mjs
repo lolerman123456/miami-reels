@@ -188,7 +188,13 @@ async function main() {
   // Owner, Dec 5: one viral trucking clip a day (the ~1pm slot), reposted with our hook, logo and a credit.
   const nyHour = Number(new Date().toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false }));
   const lastClip = Math.max(0, ...log.split('\n').filter(l => l.includes('\ttruloader:clip-')).map(l => Date.parse(l.split('\t')[0]) || 0));
-  if (concept === 'clip' || (args.includes('--auto') && nyHour >= 12 && nyHour <= 14 && Date.now() - lastClip > 20 * 36e5)) {
+  if (concept === 'truckfilm') { // stickman trucker film (pipeline/truckfilm.mjs)
+    const tmpf = path.join(ROOT, 'out', 'truloader', `tmp-${Date.now()}`); fs.mkdirSync(tmpf, { recursive: true });
+    const { makeTruckFilm } = await import('./truckfilm.mjs');
+    const c = await makeTruckFilm(tmpf, log);
+    return postIt({ id: c.id, out: c.out, caption: c.caption, concept, tmp: tmpf, dryRun, data: {} });
+  }
+  if (concept === 'clip') {
     const tmpc = path.join(ROOT, 'out', 'truloader', `tmp-${Date.now()}`); fs.mkdirSync(tmpc, { recursive: true });
     await download(`${BRAND}/logo-white.png`, path.join(tmpc, 'logo-white.png'));
     const { makeTruckClip } = await import('./truckclip.mjs');
@@ -200,7 +206,7 @@ async function main() {
   }
   if (concept === 'one') count = 1; else if (concept === 'lanes5') count = 5; else if (concept === 'lanes3') count = 3;
   const isLanes = ['lanes', 'lanes5', 'lanes3', 'one'].includes(concept);
-  if (!isLanes && !CONCEPTS.includes(concept)) throw new Error(`unknown concept ${concept}`);
+  if (!isLanes && !CONCEPTS.includes(concept) && concept !== 'truckfilm') throw new Error(`unknown concept ${concept}`);
 
   step('Fetching this week’s lanes');
   const data = await getJSON(`${API}?${eq ? `equipment=${encodeURIComponent(eq)}&` : ''}t=${Date.now()}`); // t= skips a stale CDN copy

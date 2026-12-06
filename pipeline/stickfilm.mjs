@@ -78,7 +78,7 @@ export async function makeStickFilm({ dryRun } = {}) {
     }
   });
   const video = path.join(dir, 'reel.mp4');
-  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.25,fps=30[v];[0:a]atempo=1.25[a]`, '-map', '[v]', '-map', '[a]',
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.25,fps=30[v];[0:a]atempo=1.25,volume=1.8,alimiter=limit=0.95[a]`, '-map', '[v]', '-map', '[a]',
     '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', video]);
   const caption = formatCaption(`${s.caption || s.lines[0]}\n\nbe honest, how many times has this been you? 👇\n\n#miami #miamilife #datinginmiami #stickman`);
   const post = { id, kind: 'stickfilm', video, caption, script: s };
@@ -88,7 +88,7 @@ export async function makeStickFilm({ dryRun } = {}) {
   fs.appendFileSync(path.join(ROOT, 'state', 'stickfilm.log'), `${new Date().toISOString()}\t${s.place || ''}\t${s.lines[0]}\n`);
   if (dryRun) { console.log('(dry run) not posted'); return post; }
   const { publishReelWithMusic } = await import('./publish.mjs');
-  post.posted = await publishReelWithMusic(video, caption, { audioVolume: 22 });
+  post.posted = await publishReelWithMusic(video, caption, { audioVolume: 14 });
   writeJSON(path.join(dir, 'post.json'), post);
   return post;
 }

@@ -430,13 +430,11 @@ export async function buildConcept(name, { dir, lanes, brand }) {
 // then the evergreen pack posted longest ago (none repeats within 6 days).
 const ORDER = ['lanes', 'deadhead', 'states', 'fuel', 'one', 'lanes5', 'lanes3'];
 export function pickSlot(log, now = new Date()) {
+  // Owner, Dec 6: "do only maps for best loads" + stickman trucker films for everything relatable.
+  // ~9am and ~5pm: the map/lane data Reel posted longest ago; ~1pm and ~8pm: a stickman trucker film.
   const lines = log.split('\n').filter(l => l.includes('\ttruloader:'));
   const last = (k) => Math.max(0, ...lines.filter(l => l.split('\t')[1]?.startsWith(`truloader:${k}-`)).map(l => Date.parse(l.split('\t')[0]) || 0));
-  const days = (k) => (now - last(k)) / 864e5;
-  const data = ORDER.find(k => days(k) >= 6); if (data) return data;
   const nyHour = Number(now.toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false }));
-  const oldest = (keys) => keys.filter(k => days(k) >= 6).sort((a, b) => last(a) - last(b))[0];
-  if (nyHour >= 18 && Math.min(...FUNNY.map(days)) >= 4) { const f = oldest(FUNNY); if (f) return f; }
-  // Every pack posted within 6 days (16 packs at 4 posts/day) → post the one posted longest ago instead of skipping the slot.
-  return oldest(EVERGREEN) || [...EVERGREEN].sort((a, b) => last(a) - last(b))[0] || null;
+  if ((nyHour >= 12 && nyHour <= 14) || nyHour >= 19 || nyHour < 3) return 'truckfilm';
+  return [...ORDER].sort((a, b) => last(a) - last(b))[0];
 }

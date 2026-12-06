@@ -1,0 +1,54 @@
+// TruLoader stickman trucker films (owner, Dec 6: "use this for relatable truck videos and put truloader in between subtly ...
+// like you're trucking and get pulled over ... speed it up 1.3"). No OpenAI (credits are @getnearapp's): hand-written scripts in
+// stickman/truck/scripts.json (rotated, least recently used first), the free Kokoro voice, the film (stickman/truck/film.orig.js on the
+// stickman skill engine, MIT) re-timed to the voice, 2-word captions, 1.3x. Returns {id, out, caption} for truloader.mjs to post.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { ROOT, run } from './util.mjs';
+
+const dur = f => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString()) || 0;
+const esc = s => s.replace(/\\/g, '').replace(/'/g, '’').replace(/:/g, '\\:').replace(/%/g, '\\%');
+
+export function pickScript(log) {
+  const all = JSON.parse(fs.readFileSync(path.join(ROOT, 'stickman', 'truck', 'scripts.json'), 'utf8'));
+  const last = id => Math.max(0, ...log.split('\n').filter(l => l.includes(`\ttruloader:truckfilm-${id}`)).map(l => Date.parse(l.split('\t')[0]) || 0));
+  return all.sort((a, b) => last(a.id) - last(b.id))[0];
+}
+
+export async function makeTruckFilm(dir, log = '') {
+  const s = pickScript(log);
+  const film = path.join(dir, 'film');
+  fs.cpSync(path.join(ROOT, 'stickman', 'engine'), film, { recursive: true });
+  fs.rmSync(path.join(film, 'film.orig.js'), { force: true });
+  // free voice (Kokoro), one clip per line
+  process.env.KOKORO_VOICE ||= 'am_michael'; process.env.KOKORO_SPEED ||= '1.1';
+  const { makeNarration } = await import('./voice.mjs');
+  await makeNarration({ voice: { provider: 'kokoro' }, scenes: s.lines.map(text => ({ text })) }, dir);
+  const starts = []; let at = 0.5; const parts = [];
+  for (let i = 0; i < s.lines.length; i++) {
+    const wav = path.join(dir, `l${i}.wav`);
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(dir, 'voice', `${i}.wav`), '-af', 'aresample=48000,apad=pad_dur=0.18', '-ac', '2', wav]);
+    starts.push(+at.toFixed(3)); at += dur(wav); parts.push(wav);
+  }
+  fs.writeFileSync(path.join(dir, 'parts.txt'), parts.map(p => `file '${p}'`).join('\n'));
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'parts.txt'), '-af', 'loudnorm=I=-14:TP=-1.5', path.join(film, 'vo.wav')]);
+  const NEW = [0, ...starts, +at.toFixed(3), +(at + 0.5).toFixed(3)];
+  fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'truck', 'film.orig.js'), 'utf8').replace('NEWT=/*NEW*/ORIG', `NEWT=${JSON.stringify(NEW)}`));
+  const silent = path.join(dir, 'film.mp4');
+  await run('python3', [path.join(ROOT, 'stickman', 'scripts', 'build.py'), film, '--out', silent, '--crf', '20']);
+  const F = path.join(ROOT, 'assets', 'fonts', 'ArchivoBlack-Regular.ttf'); const dt = [];
+  s.lines.forEach((line, i) => {
+    const t0 = starts[i], t1 = (starts[i + 1] ?? at) - 0.08, w = line.replace(/["']/g, '').split(/\s+/).filter(Boolean);
+    for (let j = 0; j < w.length; j += 2) {
+      const C = w.slice(j, j + 2).join(' ').toUpperCase(), a = t0 + (t1 - t0) * j / w.length, b = t0 + (t1 - t0) * Math.min(w.length, j + 2) / w.length;
+      const hot = /TRULOADER|\$|\d/.test(C), size = C.length <= 11 ? 86 : C.length <= 15 ? 70 : 58;
+      dt.push(`drawtext=fontfile=${F}:text='${esc(C)}':fontsize=${size}:fontcolor=${hot ? '0xFDC902' : 'white'}:borderw=9:bordercolor=0x0B1220:x=(w-tw)/2:y=1420:enable='between(t,${a.toFixed(2)},${b.toFixed(2)})'`);
+    }
+  });
+  const out = path.join(dir, 'reel.mp4');
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.3,fps=30[v];[0:a]atempo=1.3,volume=1.6,alimiter=limit=0.95[a]`, '-map', '[v]', '-map', '[a]',
+    '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]);
+  const caption = `${s.caption}\n\nEvery load board in one feed, with a broker check on every load. Try TruLoader free for 3 days: truloader.com\n\n#trucking #truckdriver #truckerlife #truckers #cdl #owneroperator #semitruck #truckinglife #18wheeler #trucker`;
+  return { id: `truckfilm-${s.id}`, out, caption };
+}
