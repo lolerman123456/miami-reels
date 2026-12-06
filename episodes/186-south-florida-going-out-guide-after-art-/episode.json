@@ -1,0 +1,200 @@
+{
+  "title": "South Florida Going Out Guide After Art Week",
+  "sources": [
+    "Secret Miami",
+    "Miami New Times",
+    "Eater Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "After the crowds clear, South Florida still has plans.\nDec. 6 to Jan. 23, Miami Beach to Wynwood, free to $275\n\nSources: Secret Miami, Miami New Times, Eater Miami\n\n#MiamiEvents #MiamiBeach #Wynwood #SouthFlorida",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "What do you do in South Florida after the fair tents come down? Start with these new openings and night plans.",
+      "overlay": [
+        "AFTER THE",
+        "FAIRS"
+      ],
+      "emojis": [
+        "🌴",
+        "🎶",
+        "🍽️",
+        "🏮"
+      ],
+      "location": {
+        "name": "Lincoln Road",
+        "lat": 25.7907,
+        "lon": -80.1384,
+        "h": 12
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Lincoln Road gets Miami Beach’s first free lantern parade on Saturday, January 23. The theme is Into the Blue. Registration is for people carrying lanterns, and every lantern has to be self-powered with LED lights only.",
+      "caption": "Lincoln Road gets Miami Beach’s first free lantern parade on Saturday, January 23. The theme is Into the Blue. Registration is for people carrying lanterns, and every lantern has to be self-powered with LED lights only.",
+      "overlay": "LINCOLN ROAD",
+      "badge": "JAN 23",
+      "sub": "Free lantern parade",
+      "emoji": "🏮",
+      "stats": [
+        {
+          "value": "JAN 23",
+          "label": "parade date"
+        },
+        {
+          "value": "FREE",
+          "label": "admission"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Lincoln Road",
+        "lat": 25.7907,
+        "lon": -80.1384,
+        "h": 12
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 800,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Pura Vida opened its first fully kosher-certified location on Miami Beach’s 41st Street on November 19. The Miami-born brand started in 2012, and this menu uses fish, dairy, eggs, and plant-based dishes. The location is closed Saturdays and select Jewish holidays. If you stop by, open NEAR and see who else was there.",
+      "caption": "Pura Vida opened its first fully kosher-certified location on Miami Beach’s 41st Street on November 19. The Miami-born brand started in 2012, and this menu uses fish, dairy, eggs, and plant-based dishes. The location is closed Saturdays and select Jewish holidays. If you stop by, open NEAR and see who else was there.",
+      "overlay": "PURA VIDA",
+      "badge": "OPENED NOV 19",
+      "sub": "First kosher location",
+      "emoji": "🥗",
+      "stats": [
+        {
+          "value": "2012",
+          "label": "brand founded"
+        },
+        {
+          "value": "NOV 19",
+          "label": "opened"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Pura Vida Miami Beach 41st Street",
+        "lat": 25.8134,
+        "lon": -80.1238,
+        "h": 10
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 700,
+        "pitch": -30,
+        "heading": 84,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Gymshark opens its first public training facility in Wynwood on Sunday, January 10. The address is 2050 North Miami Avenue. Inside, it has nearly 20,000 square feet, five custom power racks, five sunken Olympic lifting platforms, and 20 pieces of glute-specific equipment. It also has coffee, a supplement station, and free on-site parking. If you're lifting there, check NEAR to see who else was in the room.",
+      "caption": "Gymshark opens its first public training facility in Wynwood on Sunday, January 10. The address is 2050 North Miami Avenue. Inside, it has nearly 20,000 square feet, five custom power racks, five sunken Olympic lifting platforms, and 20 pieces of glute-specific equipment. It also has coffee, a supplement station, and free on-site parking. If you're lifting there, check NEAR to see who else was in the room.",
+      "overlay": "GYMSHARK",
+      "badge": "20,000 SQ FT",
+      "sub": "Wynwood lifting club",
+      "emoji": "🏋️",
+      "stats": [
+        {
+          "value": "JAN 10",
+          "label": "opening date"
+        },
+        {
+          "value": "20,000 SQ FT",
+          "label": "gym size"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Gymshark Lifting Club Miami",
+        "lat": 25.7961,
+        "lon": -80.1949,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 750,
+        "pitch": -31,
+        "heading": 210,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Emelina in West Palm Beach opened in February with 16 seats. By May, it had earned a Michelin star. Esquire put it on a 43-restaurant list on November 30. The dinner is a 10-course tasting menu for $275.",
+      "caption": "Emelina in West Palm Beach opened in February with 16 seats. By May, it had earned a Michelin star. Esquire put it on a 43-restaurant list on November 30. The dinner is a 10-course tasting menu for $275.",
+      "overlay": "EMELINA",
+      "badge": "16 SEATS",
+      "sub": "Cuban tasting menu",
+      "emoji": "🍽️",
+      "stats": [
+        {
+          "value": "16",
+          "label": "seats"
+        },
+        {
+          "value": "43",
+          "label": "Esquire list"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Flamingo Park, West Palm Beach",
+        "lat": 26.7046,
+        "lon": -80.0594,
+        "h": 12
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 850,
+        "pitch": -32,
+        "heading": 18,
+        "degrees": 65,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Pick one and go this week. If you spot someone out after Art Week but never get their name, NEAR shows you who you crossed paths with, so get NEAR before you go out tonight.",
+      "overlay": "WHAT'S THE MOVE? 🌙",
+      "sub": "Tell us your pick",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.7743,
+        "lon": -80.1937,
+        "h": 80
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1700,
+        "pitch": -35,
+        "heading": 250
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "186-south-florida-going-out-guide-after-art-"
+}
