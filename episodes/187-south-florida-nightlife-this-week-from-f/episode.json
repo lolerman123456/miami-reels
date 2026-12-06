@@ -1,0 +1,236 @@
+{
+  "title": "South Florida nightlife this week, from free DJs to late-night rooms",
+  "sources": [
+    "Eventbrite",
+    "dice.fm",
+    "Resident Advisor",
+    "Secret Miami",
+    "South Florida Reporter"
+  ],
+  "collaborators": [
+    "clubspace"
+  ],
+  "igCaption": "Start in Miami, end late at @clubspace.\n\nSources: Eventbrite, dice.fm, Resident Advisor, Secret Miami, South Florida Reporter\n\n#Miami #MiamiNightlife #SouthFlorida #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Want a Miami nightlife week that starts with free music and ends after most people have gone home?",
+      "overlay": [
+        "MIAMI",
+        "THIS WEEK"
+      ],
+      "emojis": [
+        "🎧",
+        "🌴",
+        "🌙",
+        "📍"
+      ],
+      "location": {
+        "name": "Miami",
+        "lat": 25.77416667,
+        "lon": -80.19361111,
+        "h": 80
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start with the free lane. Eventbrite listed free DJ events in Miami on December second.",
+      "caption": "Start with the free lane. Eventbrite listed free DJ events in Miami on Dec. 2.",
+      "overlay": "MIAMI",
+      "badge": "FREE DJs",
+      "sub": "Listed Dec. 2",
+      "emoji": "🎧",
+      "stats": [
+        {
+          "value": "FREE",
+          "label": "DJ events"
+        },
+        {
+          "value": "DEC 2",
+          "label": "listing date"
+        }
+      ],
+      "source": "Eventbrite",
+      "location": {
+        "name": "Miami",
+        "lat": 25.77416667,
+        "lon": -80.19361111,
+        "h": 80
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1500,
+        "pitch": -32,
+        "heading": 40,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Miami Community Radio’s Mana takeover was listed for December second at Loft 10, with another listing at a secret Miami location. If you’re at Loft 10, check NEAR for who else showed up.",
+      "caption": "Miami Community Radio’s Mana takeover was listed for Dec. 2 at Loft 10, with another listing at a secret Miami location. If you’re at Loft 10, check NEAR for who else showed up.",
+      "overlay": "LOFT 10",
+      "badge": "DEC 2",
+      "sub": "Mana takeover",
+      "emoji": "📻",
+      "stats": [
+        {
+          "value": "DEC 2",
+          "label": "event date"
+        },
+        {
+          "value": "LOFT 10",
+          "label": "venue"
+        }
+      ],
+      "source": "dice.fm",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.77416667,
+        "lon": -80.19361111,
+        "h": 90
+      },
+      "shot": {
+        "type": "push",
+        "range": 900,
+        "pitch": -34,
+        "heading": 120
+      }
+    },
+    {
+      "kind": "item",
+      "text": "At Floyd, The Modern Love Affair was listed for December third. Ciao Melódie followed on December fourth. Obskür Presents: The System landed December fifth.",
+      "caption": "At Floyd, The Modern Love Affair was listed for Dec. 3. Ciao Melódie followed on Dec. 4. Obskür Presents: The System landed Dec. 5.",
+      "overlay": "FLOYD",
+      "badge": "3 NIGHTS",
+      "sub": "Dec. 3 to Dec. 5",
+      "emoji": "🪩",
+      "stats": [
+        {
+          "value": "3",
+          "label": "event nights"
+        },
+        {
+          "value": "DEC 3",
+          "label": "first date"
+        }
+      ],
+      "source": "dice.fm",
+      "location": {
+        "name": "Floyd Miami",
+        "lat": 25.7852,
+        "lon": -80.1936,
+        "h": 70
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 210,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Beltools was listed at Club Space Miami on December second. GOLFOS Open Air was listed for December sixth at 73 West Flagler Street. If you hit Club Space, NEAR shows who was on the floor.",
+      "caption": "Beltools was listed at Club Space Miami on Dec. 2. GOLFOS Open Air was listed for Dec. 6 at 73 West Flagler Street. If you hit Club Space, NEAR shows who was on the floor.",
+      "overlay": "CLUB SPACE",
+      "badge": "DEC 6",
+      "sub": "73 West Flagler",
+      "emoji": "🔊",
+      "stats": [
+        {
+          "value": "DEC 6",
+          "label": "GOLFOS date"
+        },
+        {
+          "value": "73 WEST FLAGLER STREET",
+          "label": "address"
+        }
+      ],
+      "source": "dice.fm",
+      "location": {
+        "name": "Club Space Miami",
+        "lat": 25.7852,
+        "lon": -80.1936,
+        "h": 80
+      },
+      "shot": {
+        "type": "arrive",
+        "range": 850,
+        "pitch": -35,
+        "heading": 300,
+        "degrees": 75,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Resident Advisor listed John Summit at LIV Nightclub Miami. South Florida also stays warm, with highs near 85°F and lows around 70°F.",
+      "caption": "Resident Advisor listed John Summit at LIV Nightclub Miami. South Florida also stays warm, with highs near 85°F and lows around 70°F.",
+      "overlay": "LIV",
+      "badge": "85° HIGH",
+      "sub": "Warm nights",
+      "emoji": "🌙",
+      "stats": [
+        {
+          "value": "85°F",
+          "label": "highs"
+        },
+        {
+          "value": "70°F",
+          "label": "lows"
+        }
+      ],
+      "source": "Resident Advisor",
+      "location": {
+        "name": "LIV Nightclub Miami",
+        "lat": 25.8178,
+        "lon": -80.122,
+        "h": 70
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 65,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one are you doing first, the free room or the late one? Which one are you doing first, the free room or the late one? NEAR shows you who you passed on the way there, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 🌙",
+      "sub": "Free first or late?",
+      "location": {
+        "name": "Miami",
+        "lat": 25.77416667,
+        "lon": -80.19361111,
+        "h": 120
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 180
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "187-south-florida-nightlife-this-week-from-f"
+}
