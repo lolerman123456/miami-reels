@@ -10,7 +10,7 @@ import { chatJSON } from './llm.mjs';
 import { formatCaption } from './caption.mjs';
 
 const BEATS = `9 lines, in this order (the animation is fixed, so each line MUST fit its beat):
-1. HOOK (roast the viewer, 4–8 words), e.g. "This is why you get no women." / "Women don't like you because of this." / "This is why she left you on read." / "This is why you go home alone every weekend."
+1. HOOK: pick ONE of these word for word (not the same as the past hooks): "This is why you get no women." / "Women don't like you because of this." / "This is why she left you on read." / "This is why you go home alone every weekend."
 2. Setting: day + Miami place + she is right there (e.g. "Saturday night. Wynwood. She is RIGHT there.")
 3. She looks at you, and you look away / at your shoes / at your phone.
 4. Your boys go crazy hyping you, and you freeze ("Statue mode.").
