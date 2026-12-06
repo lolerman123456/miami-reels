@@ -98,7 +98,7 @@ jobs:
           sudo chmod +x /usr/local/bin/cloudflared
 
       - name: Video tools (clip slots; agency video inside news carousels)
-        if: contains(fromJSON('["clip","viral","news","brief","shareslop","top5","stick"]'), needs.gate.outputs.kind)
+        if: contains(fromJSON('["clip","viral","news","brief","shareslop","top5","stick","stickfilm"]'), needs.gate.outputs.kind)
         run: |
           bash scripts/ffmpeg.sh
           pip install -q -U "yt-dlp[default]"
@@ -166,6 +166,16 @@ jobs:
             [ -n "$TOPIC" ] && SARGS+=(--topic "$TOPIC")
             [ "$EVENT" = "push" ] && [ "$(jq -r '.photo // false' requests/post.json)" = "true" ] && SARGS+=(--photo)
             node pipeline/shareslop.mjs "${SARGS[@]}"; exit $?
+          fi
+          if [ "$KIND" = "stickfilm" ]; then
+            # stickman roast film (pipeline/stickfilm.mjs + stickman/ engine, owner Dec 6: 2 a day)
+            python3 -m pip install -q playwright numpy scipy && python3 -m playwright install --with-deps chromium > /dev/null
+            SARGS=(); [ "$PUBLISH" = "false" ] && SARGS+=(--dry-run)
+            node pipeline/stickfilm.mjs "${SARGS[@]}"; OK=$?
+            T=$(ls -td out/stickfilm/*/ 2>/dev/null | head -1)
+            if [ -n "$T" ] && [ -f "${T}reel.mp4" ]; then cp "${T}reel.mp4" "/tmp/$(basename "$T").mp4"; gh release upload videos "/tmp/$(basename "$T").mp4" --clobber
+              echo "▶ https://github.com/${{ github.repository }}/releases/download/videos/$(basename "$T").mp4" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+            exit $OK
           fi
           if [ "$KIND" = "stick" ]; then
             # stick-figure roast story Reel (pipeline/stick.mjs + src/Stick.tsx, owner Dec 6)
@@ -249,7 +259,7 @@ jobs:
         run: |
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
-          for f in posts/*/post.json posted.log state/ai-images.txt state/clips-seen.txt state/shareslop-seen.txt; do [ -e "$f" ] && git add "$f"; done; true
+          for f in posts/*/post.json posted.log state/stickfilm.log state/ai-images.txt state/clips-seen.txt state/shareslop-seen.txt; do [ -e "$f" ] && git add "$f"; done; true
           git reset -q -- 'posts/*-preview/*' 2>/dev/null || true
           for f in posts/*-celeb-*-preview/post.json; do [ -e "$f" ] && git add "$f"; done; true # celeb previews wait for the owner's OK
           if ! git diff --cached --quiet; then
