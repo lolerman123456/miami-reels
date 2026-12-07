@@ -1,0 +1,197 @@
+{
+  "title": "South Florida Nightlife Guide, Dec. 7 to 11",
+  "sources": [
+    "Miami New Times",
+    "Eater Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Dec. 7 to 11 brings a 7 p.m. ballet, a free photo talk, and a 16-seat Cuban dinner.\nDavie, Coral Gables and West Palm Beach. Free to $275.\n\nSources: Miami New Times, Eater Miami\n\n#SouthFlorida #MiamiEvents #PalmBeach #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "This week in South Florida has a seven p.m. ballet, a free photo talk, and a 16-seat Cuban dinner.",
+      "overlay": [
+        "THIS WEEK",
+        "DEC. 7 TO 11"
+      ],
+      "emojis": [
+        "🎭",
+        "📸",
+        "🍽️",
+        "🌙"
+      ],
+      "location": {
+        "name": "Rose & Alfred Miniaci Performing Arts Center",
+        "lat": 26.0809,
+        "lon": -80.2425,
+        "h": 18
+      },
+      "shot": {
+        "type": "dive",
+        "range": 900,
+        "pitch": -32,
+        "heading": 205
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tuesday night in Davie, the Grand Kyiv Ballet brings The Nutcracker: Symphony of Lights to the Rose & Alfred Miniaci Performing Arts Center. It starts at 7 p.m. Tickets run $81 to $93.",
+      "caption": "Tuesday night in Davie, the Grand Kyiv Ballet brings The Nutcracker: Symphony of Lights to the Rose & Alfred Miniaci Performing Arts Center. It starts at 7 p.m. Tickets run $81 to $93.",
+      "overlay": "DAVIE",
+      "badge": "$81 TO $93",
+      "sub": "Grand Kyiv Ballet",
+      "emoji": "🩰",
+      "stats": [
+        {
+          "value": "$81",
+          "label": "starting ticket"
+        },
+        {
+          "value": "7 PM",
+          "label": "showtime"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Rose & Alfred Miniaci Performing Arts Center",
+        "lat": 26.0809,
+        "lon": -80.2425,
+        "h": 18
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 700,
+        "pitch": -32,
+        "heading": 120,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Thursday in Coral Gables, Leica Store Miami hosts photographer Raul Touzon on Miracle Mile. He is showing work from Day of the Dead in Oaxaca and Holy Week in Antigua. Admission is free with RSVP. If you stop by, check NEAR for who else was at Leica.",
+      "caption": "Thursday in Coral Gables, Leica Store Miami hosts photographer Raul Touzon on Miracle Mile. He is showing work from Day of the Dead in Oaxaca and Holy Week in Antigua. Admission is free with RSVP. If you stop by, check NEAR for who else was at Leica.",
+      "overlay": "CORAL GABLES",
+      "badge": "FREE RSVP",
+      "sub": "Raul Touzon talk",
+      "emoji": "📸",
+      "stats": [
+        {
+          "value": "7 PM",
+          "label": "talk time"
+        },
+        {
+          "value": "FREE",
+          "label": "with RSVP"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Leica Store Miami",
+        "lat": 25.7495,
+        "lon": -80.2606,
+        "h": 12
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 650,
+        "pitch": -30,
+        "heading": 64,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For dinner in West Palm Beach, Emelina is a 16-seat Cuban restaurant. Osmel González and Camila Salazar opened it in February. By May, it had a Michelin star. If you’re at Emelina, check NEAR and see who else got seated there.",
+      "caption": "For dinner in West Palm Beach, Emelina is a 16-seat Cuban restaurant. Osmel González and Camila Salazar opened it in February. By May, it had a Michelin star. If you’re at Emelina, check NEAR and see who else got seated there.",
+      "overlay": "WEST PALM",
+      "badge": "16 SEATS",
+      "sub": "Cuban tasting menu",
+      "emoji": "🍽️",
+      "stats": [
+        {
+          "value": "16",
+          "label": "seats"
+        },
+        {
+          "value": "MAY",
+          "label": "Michelin star"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Flamingo Park, West Palm Beach",
+        "lat": 26.7005,
+        "lon": -80.0619,
+        "h": 12
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -31,
+        "heading": 335,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Emelina’s 10-course tasting menu is $275. Esquire named it one of America’s best new restaurants on November 30. It was the only Florida restaurant on the 43-restaurant list.",
+      "caption": "Emelina’s 10-course tasting menu is $275. Esquire named it one of America’s best new restaurants on Nov. 30. It was the only Florida restaurant on the 43-restaurant list.",
+      "overlay": "EMELINA",
+      "badge": "$275",
+      "sub": "Only Florida pick",
+      "emoji": "⭐",
+      "stats": [
+        {
+          "value": "$275",
+          "label": "tasting menu"
+        },
+        {
+          "value": "43",
+          "label": "Esquire list"
+        }
+      ],
+      "source": "Eater Miami",
+      "location": {
+        "name": "Flamingo Park, West Palm Beach",
+        "lat": 26.7005,
+        "lon": -80.0619,
+        "h": 12
+      },
+      "shot": {
+        "type": "push",
+        "range": 600,
+        "pitch": -28,
+        "heading": 20
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one are you actually going to this week? Pick your spot, then let NEAR show you the people you passed tonight and never talked to, so you can get NEAR before you go out tonight.",
+      "overlay": "WHAT'S THE MOVE?",
+      "sub": "Drop your pick",
+      "location": {
+        "name": "Flamingo Park, West Palm Beach",
+        "lat": 26.7005,
+        "lon": -80.0619,
+        "h": 12
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1600,
+        "pitch": -34,
+        "heading": 290
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "190-south-florida-nightlife-guide-dec-7-to-1"
+}
