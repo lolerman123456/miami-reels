@@ -1,0 +1,255 @@
+{
+  "title": "South Florida Nightlife This Week",
+  "sources": [
+    "Eventbrite",
+    "South Florida Reporter",
+    "Time Out Worldwide",
+    "Miami New Times",
+    "DSCENE Magazine",
+    "Art Basel"
+  ],
+  "collaborators": [],
+  "igCaption": "Start with South Miami, then move to Fort Lauderdale and Miami Beach.\nDec. 6 to Dec. 12, South Florida.\n\nSources: Eventbrite, South Florida Reporter, Time Out Worldwide, Miami New Times, DSCENE Magazine, Art Basel\n\n#MiamiNightlife #SouthFlorida #MiamiEvents #FortLauderdale",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need a South Florida night out this week without starting with the biggest line?",
+      "overlay": [
+        "THIS WEEK",
+        "NIGHT OUT"
+      ],
+      "emojis": [
+        "🌴",
+        "🎧",
+        "🍸",
+        "🎟️"
+      ],
+      "location": {
+        "name": "South Miami",
+        "lat": 25.7076,
+        "lon": -80.2939,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 900,
+        "pitch": -32,
+        "heading": 145
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start in South Miami. Eventbrite has a December 12 page for events and activities there, so it is an easy first stop if you want something local before crossing the county line.",
+      "caption": "Start in South Miami. Eventbrite has a Dec. 12 page for events and activities there, so it is an easy first stop if you want something local before crossing the county line.",
+      "overlay": "SOUTH MIAMI",
+      "badge": "DEC 12",
+      "sub": "Local events search",
+      "emoji": "🎟️",
+      "stats": [
+        {
+          "value": "DEC 12",
+          "label": "event date"
+        }
+      ],
+      "source": "Eventbrite",
+      "location": {
+        "name": "South Miami",
+        "lat": 25.7076,
+        "lon": -80.2939,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 850,
+        "pitch": -32,
+        "heading": 70,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Fort Lauderdale gets the next search. Eventbrite has an EDM events page for Fort Lauderdale dated December 5, so you can check dance options there before you head south. If you end up at one, check NEAR to see who else went.",
+      "caption": "Fort Lauderdale gets the next search. Eventbrite has an EDM events page for Fort Lauderdale dated Dec. 5, so you can check dance options there before you head south. If you end up at one, check NEAR to see who else went.",
+      "overlay": "FT LAUDERDALE",
+      "badge": "EDM PAGE",
+      "sub": "Dance events search",
+      "emoji": "🎧",
+      "stats": [
+        {
+          "value": "DEC 5",
+          "label": "page date"
+        }
+      ],
+      "source": "Eventbrite",
+      "location": {
+        "name": "Downtown Fort Lauderdale",
+        "lat": 26.1224,
+        "lon": -80.1373,
+        "h": 80
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -35,
+        "heading": 210,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Miami Beach stays busy with Art Basel. The fair concludes Sunday, December 6, after strong sales and praise for its new showfloor.",
+      "caption": "Miami Beach stays busy with Art Basel. The fair concludes Sunday, Dec. 6, after strong sales and praise for its new showfloor.",
+      "overlay": "MIAMI BEACH",
+      "badge": "DEC 6",
+      "sub": "Art Basel wraps",
+      "emoji": "🖼️",
+      "stats": [
+        {
+          "value": "DEC 6",
+          "label": "final day"
+        }
+      ],
+      "source": "Art Basel",
+      "location": {
+        "name": "Miami Beach Convention Center",
+        "lat": 25.7988,
+        "lon": -80.1336,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -33,
+        "heading": 125,
+        "degrees": 65,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For a late Miami option, TUMBAO and Adidas had an Art Week party listed for Saturday, December 5, from 9 PM to 5 AM.",
+      "caption": "For a late Miami option, TUMBAO and Adidas had an Art Week party listed for Saturday, Dec. 5, from 9 PM to 5 AM.",
+      "overlay": "TUMBAO",
+      "badge": "9 PM TO 5 AM",
+      "sub": "Adidas Art Week party",
+      "emoji": "🌙",
+      "stats": [
+        {
+          "value": "9 PM",
+          "label": "start time"
+        },
+        {
+          "value": "5 AM",
+          "label": "end time"
+        }
+      ],
+      "source": "Eventbrite",
+      "location": {
+        "name": "Wynwood",
+        "lat": 25.8007,
+        "lon": -80.1998,
+        "h": 30
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 260,
+        "degrees": 75,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Miami New Times also lists the best Miami Art Week parties of 2026, so the city still has options after the fairs end. After the fairs, peek on NEAR and see who’s still out.",
+      "caption": "Miami New Times also lists the best Miami Art Week parties of 2026, so the city still has options after the fairs end. After the fairs, peek on NEAR and see who’s still out.",
+      "overlay": "MIAMI PARTIES",
+      "badge": "2026",
+      "sub": "Art Week party guide",
+      "emoji": "🎉",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "guide year"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Miami Beach",
+        "lat": 25.7907,
+        "lon": -80.13,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1100,
+        "pitch": -34,
+        "heading": 15,
+        "degrees": 55,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Sunday also looks clear. South Florida Reporter says South Florida gets bright sun, dry conditions, highs around 85°F, and overnight lows near 70°F.",
+      "caption": "Sunday also looks clear. South Florida Reporter says South Florida gets bright sun, dry conditions, highs around 85°F, and overnight lows near 70°F.",
+      "overlay": "WEATHER",
+      "badge": "85°F",
+      "sub": "Dry Sunday forecast",
+      "emoji": "☀️",
+      "stats": [
+        {
+          "value": "85°F",
+          "label": "Sunday high"
+        },
+        {
+          "value": "70°F",
+          "label": "overnight low"
+        }
+      ],
+      "source": "South Florida Reporter",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.7617,
+        "lon": -80.1918,
+        "h": 100
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1600,
+        "pitch": -35,
+        "heading": 30,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which stop would you pick first this week? Spotted someone on a South Florida night out and never caught their name? NEAR shows you who walked past you, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 🎟️",
+      "sub": "Drop the plan",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.7617,
+        "lon": -80.1918,
+        "h": 100
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2200,
+        "pitch": -32,
+        "heading": 300
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "188-south-florida-nightlife-this-week"
+}
