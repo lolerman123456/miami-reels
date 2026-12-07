@@ -57,6 +57,11 @@ export async function makeTruckFilm(dir, log = '') {
       dt.push(`drawtext=fontfile=${F}:text='${esc(C)}':fontsize=${size}:fontcolor=${hot ? '0xFDC902' : 'white'}:borderw=9:bordercolor=0x0B1220:x=(w-tw)/2:y=1420:enable='between(t,${a.toFixed(2)},${b.toFixed(2)})'`);
     }
   });
+  // Owner, Dec 7: "always add a hook at the top … so people know it's specifically truckers" — a POV banner on top for the whole video.
+  const top = (s.top || (/^POV/i.test(s.lines[0]) && s.lines[0].length <= 60 ? s.lines[0] : "POV: you're a trucker")).replace(/["]/g, '').toUpperCase();
+  const words = top.split(/\s+/), rows = []; for (const w of words) { const r = rows[rows.length - 1]; if (r && (r + ' ' + w).length <= 22) rows[rows.length - 1] = r + ' ' + w; else rows.push(w); }
+  rows.slice(0, 3).forEach((r, i) => dt.unshift(`drawtext=fontfile=${F}:text='${esc(r)}':fontsize=62:fontcolor=0x0B1220:box=1:boxcolor=white@0.95:boxborderw=18:x=(w-tw)/2:y=${150 + i * 96}`));
+  dt.unshift(`drawtext=fontfile=${F}:text='TRUCKERS ONLY':fontsize=44:fontcolor=0xFDC902:borderw=6:bordercolor=0x0B1220:x=(w-tw)/2:y=80`);
   const out = path.join(dir, 'reel.mp4');
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.3,fps=30[v];[0:a]atempo=1.3,volume=1.6,alimiter=limit=0.95[a]`, '-map', '[v]', '-map', '[a]',
     '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]);
