@@ -270,5 +270,49 @@
    "Be honest. Do you get nervous at the scale even when you're legal?"
   ],
   "caption": "Even when you're legal you still get nervous"
+ },
+ {
+  "id": "chainlaw",
+  "scene": "truckstop",
+  "added": "2026-12-07",
+  "look": {
+   "weather": "snow",
+   "truck": "#2F6FDB",
+   "sign": "I-80 TRUCK STOP"
+  },
+  "lines": [
+   "POV: chain law just went into effect and you're forty miles from the pass.",
+   "Snow coming down sideways. You crawl into the last truck stop before the climb.",
+   "And of course. Lot full. Everybody had the same idea.",
+   "You park on the ramp with your flashers on, praying.",
+   "Another driver taps the window. 'Pass is closed till morning, bro. We're all stuck.'",
+   "Stuck. With a load due in Salt Lake at six a.m.",
+   "So I call it in, and while I wait I find my reload on TruLoader, every board in one feed, broker checked.",
+   "Pass opens at dawn. Chains on, load moving, next one already booked.",
+   "Be honest. What's the longest you've ever been stuck waiting on a pass?"
+  ],
+  "caption": "Chain law, lot full, pass closed. Welcome to December."
+ },
+ {
+  "id": "fiveotwo",
+  "scene": "dock",
+  "added": "2026-12-07",
+  "look": {
+   "night": true,
+   "truck": "#1F8F5A",
+   "sign": "RECEIVING CLOSES 5PM"
+  },
+  "lines": [
+   "POV: the receiver closes at five and you pulled in at 5:02.",
+   "You fought traffic for two hours to make this appointment.",
+   "The clock on the wall says 5:02. You already know.",
+   "You back up to the door anyway. Maybe somebody's still here.",
+   "Guard walks out. 'We're closed, driver. Come back at seven tomorrow.'",
+   "Seven tomorrow. No parking here. No pay for the wait. Two minutes.",
+   "So I sit in the cab and book tomorrow afternoon's load on TruLoader, so the day isn't totally wasted.",
+   "Unloaded at seven, rolling by eight, next load already lined up.",
+   "Be honest. What's the closest you ever missed an appointment by?"
+  ],
+  "caption": "Missed the appointment by 2 minutes. Come back tomorrow, driver."
  }
 ]

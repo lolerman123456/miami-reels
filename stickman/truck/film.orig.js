@@ -2,7 +2,9 @@
 // next load on TruLoader. Beats (ORIG line starts): 0.5 hook · 3 driving · 6 lights · 9 pulled over · 12 cop at window ·
 // 15 the reason · 18 waiting / TruLoader · 22 let go, drive off · 25.5 ending question · 28 end.
 const SCENE=/*SCENE*/'pullover';            // pullover | dock | truckstop | weigh (pipeline/truckfilm.mjs)
-const DAY=SCENE==='dock'||SCENE==='weigh';
+const OPTS=/*OPTS*/{};                       // per-script look: {truck:'#hex', night:true|false, weather:'rain'|'snow', sign:'TEXT'}
+const DAY=OPTS.night!=null?!OPTS.night:SCENE==='dock'||SCENE==='weigh';
+const CAB=OPTS.truck||'#E4493F';
 const RY=930;                                  // road line (tires)
 const TX=900;                                  // truck front x while stopped
 const COP={skin:'#E9C7A2',cloth:'#1F2E56',hood:'#16223F',hand:'#E9C7A2',face:INK,leg:'#16223F',shoe:'#0f0d15',finger:INK};
@@ -23,8 +25,8 @@ function semi(x,X,t,driving){const y=RY;
   x.fillStyle='#d9d6e6';x.beginPath();x.roundRect(X-1820,y-470,1380,400,10);x.fill();x.fillStyle='#bdb8d0';x.fillRect(X-1820,y-90,1380,22);
   x.strokeStyle='rgba(60,50,90,.25)';x.lineWidth=4;for(let i=1;i<8;i++){x.beginPath();x.moveTo(X-1820+i*172,y-460);x.lineTo(X-1820+i*172,y-80);x.stroke()}
   // cab
-  x.fillStyle='#E4493F';x.beginPath();x.moveTo(X-430,y-60);x.lineTo(X-430,y-420);x.quadraticCurveTo(X-420,y-470,X-330,y-470);x.lineTo(X-160,y-470);x.lineTo(X-40,y-300);x.lineTo(X,y-280);x.lineTo(X,y-60);x.closePath();x.fill();
-  x.fillStyle='#b8352d';x.fillRect(X-430,y-120,430,40);x.fillStyle='#2b2140';x.fillRect(X-440,y-80,450,24);
+  x.fillStyle=CAB;x.beginPath();x.moveTo(X-430,y-60);x.lineTo(X-430,y-420);x.quadraticCurveTo(X-420,y-470,X-330,y-470);x.lineTo(X-160,y-470);x.lineTo(X-40,y-300);x.lineTo(X,y-280);x.lineTo(X,y-60);x.closePath();x.fill();
+  x.fillStyle='rgba(0,0,0,.22)';x.fillRect(X-430,y-120,430,40);x.fillStyle='#2b2140';x.fillRect(X-440,y-80,450,24);
   x.fillStyle='#c9c4dc';x.fillRect(X-12,y-260,18,170);                                     // grille
   x.fillStyle='#ffe9a8';x.beginPath();x.roundRect(X-26,y-150,26,30,6);x.fill();             // headlight
   if(driving||t>22){const g=x.createLinearGradient(X,0,X+700,0);g.addColorStop(0,'rgba(255,236,190,.45)');g.addColorStop(1,'rgba(255,236,190,0)');x.fillStyle=g;x.beginPath();x.moveTo(X,y-150);x.lineTo(X+760,y-230);x.lineTo(X+760,y+40);x.lineTo(X,y-110);x.closePath();x.fill()}
@@ -54,7 +56,7 @@ function lot(x){let g=x.createLinearGradient(0,790,0,1400);g.addColorStop(0,DAY?
 function building(x,t){const top=RY-860;
   if(SCENE==='dock'){x.fillStyle='#C9C2B0';x.fillRect(-2600,top,6200,RY-60-top);x.fillStyle='#B0A894';x.fillRect(-2600,top,6200,40);
     for(let i=-6;i<8;i++){const dx=i*520;x.fillStyle='#7d786c';x.fillRect(dx-170,RY-560,340,440);x.strokeStyle='rgba(40,40,40,.25)';x.lineWidth=5;for(let k=1;k<8;k++){x.beginPath();x.moveTo(dx-170,RY-560+k*55);x.lineTo(dx+170,RY-560+k*55);x.stroke()}x.fillStyle='#3a3a3a';x.fillRect(dx-190,RY-120,380,60)}
-    x.fillStyle='#1F3A6B';x.fillRect(TX-1400,top+70,900,130);x.fillStyle='#fff';x.font='900 92px Arial';x.textAlign='center';x.fillText('RECEIVING',TX-950,top+170);
+    x.fillStyle='#1F3A6B';x.fillRect(TX-1400,top+70,900,130);x.fillStyle='#fff';x.font=`900 ${Math.min(92,Math.round(1500/(OPTS.sign||'RECEIVING').length))}px Arial`;x.textAlign='center';x.fillText(OPTS.sign||'RECEIVING',TX-950,top+170);
     // the clock: hours fly by while you wait
     const cx=TX+500,cy=RY-650,h=kf(t,[[0,0],[12,0],[18,6],[30,6]]);x.fillStyle='#fff';x.beginPath();x.arc(cx,cy,120,0,7);x.fill();x.strokeStyle='#222';x.lineWidth=12;x.stroke();
     x.lineCap='round';x.lineWidth=12;x.beginPath();x.moveTo(cx,cy);const ah=(h/12+1/12*2)*Math.PI*2-Math.PI/2;x.lineTo(cx+Math.cos(ah)*60,cy+Math.sin(ah)*60);x.stroke();
@@ -62,7 +64,7 @@ function building(x,t){const top=RY-860;
     x.fillStyle='#E4493F';x.font='900 54px Arial';x.fillText(`+${Math.round(h)} HRS`,cx,cy+200);x.textAlign='left'}
   if(SCENE==='truckstop'){x.fillStyle='#2a2448';x.fillRect(-2600,top+200,6200,RY-260-top);
     for(let i=-5;i<7;i++){const bx=i*560;x.fillStyle=['#5a4a8a','#3a5c9a','#7a3a4a','#4a6a5a'][(i+20)%4];x.fillRect(bx-230,RY-520,300,300);x.fillStyle='#bdb8d0';x.fillRect(bx-900,RY-560,640,360);x.fillStyle='#14111F';x.beginPath();x.arc(bx-100,RY-200,48,0,7);x.arc(bx-700,RY-200,48,0,7);x.fill()}
-    x.fillStyle='#F0A030';x.fillRect(TX-1500,top+40,1000,150);x.fillStyle='#1c1830';x.font='900 96px Arial';x.textAlign='center';x.fillText('TRUCK STOP',TX-1000,top+150);
+    x.fillStyle='#F0A030';x.fillRect(TX-1500,top+40,1000,150);x.fillStyle='#1c1830';x.font=`900 ${Math.min(96,Math.round(1650/(OPTS.sign||'TRUCK STOP').length))}px Arial`;x.textAlign='center';x.fillText(OPTS.sign||'TRUCK STOP',TX-1000,top+150);
     const on=Math.floor(t*3)%2;x.fillStyle='#111';x.fillRect(TX+330,RY-760,340,200);x.fillStyle=on&&t>5?'#ff3b3b':'#5a1f2a';x.font='900 70px Arial';x.fillText('LOT',TX+500,RY-680);x.fillText('FULL',TX+500,RY-600);x.textAlign='left';
     x.fillStyle='#777';x.fillRect(TX+490,RY-560,20,500)}
   if(SCENE==='weigh'){x.fillStyle='#D8D2C2';x.fillRect(TX+150,RY-520,700,460);x.fillStyle='#8a2a2a';x.beginPath();x.moveTo(TX+110,RY-520);x.lineTo(TX+500,RY-700);x.lineTo(TX+890,RY-520);x.closePath();x.fill();
@@ -112,7 +114,7 @@ FILM={dur:28,cuts:[0,90,180,270,360,450,540,660,765,840],fadeIn:.3,fadeOut:.5,
   const a=layer('act',cam);if(SCENE==='pullover'&&t>6&&t<23.8)copCar(a,(t<9?lerp(TX-2700,TX-2250,ease(seg(t,6,9))):TX-2250),t,true);
   semi(a,X,t,driving&&SCENE==='pullover'||t>22);driver(a,X,t,driverPose(t),cam);
   if(t>9.3&&t<23.7)actor(a,'cop',SCENE==='pullover'?COP:OTHER[SCENE],cop(t),cam);
-  comp([['sky',cam.b[0]],['road',0],['act',0]]);reflect('act',RY+10,cam,.12,10)},
+  comp([['sky',cam.b[0]],['road',0],['act',0]]);if(OPTS.weather){ctx.save();const r=rng(3),sn=OPTS.weather==='snow';ctx.strokeStyle=sn?'rgba(255,255,255,.85)':'rgba(200,215,255,.45)';ctx.fillStyle='rgba(255,255,255,.9)';ctx.lineWidth=3;for(let i=0;i<(sn?140:220);i++){const x0=r()*W,v=sn?120+r()*80:1600+r()*600,y0=((r()*H)+t*v)%H,xx=sn?(x0+Math.sin(t*2+i)*30):(x0-((t*v*.15)%W));if(sn){ctx.beginPath();ctx.arc((xx+W)%W,y0,4+r()*4,0,7);ctx.fill()}else{ctx.beginPath();ctx.moveTo((xx+W)%W,y0);ctx.lineTo((xx+W)%W-12,y0+46);ctx.stroke()}}ctx.restore()}reflect('act',RY+10,cam,.12,10)},
  plants(){return {}}};
 
 // ---- auto timing (pipeline/truckfilm.mjs): re-timed to each new voiceover, same as stickman/engine/film.orig.js

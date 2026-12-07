@@ -15,6 +15,12 @@ export function pickScript(log) {
   const last = id => Math.max(0, ...log.split('\n').filter(l => l.includes(`\ttruloader:truckfilm-${id}\t`)).map(l => Date.parse(l.split('\t')[0]) || 0));
   // Owner, Dec 7: "scenarios have to be two different ones each day" — the scene used longest ago first (pulled over, dock,
   // truck stop, weigh station), then that scene's script used longest ago.
+  // Owner, Dec 7: "each day u gotta make new scenarios" — fresh scripts are added daily (stickman/truck/scripts.json, "added":
+  // date); one never posted goes first, newest first.
+  const unposted = all.filter(s => s.added && !last(s.id)).sort((a, b) => String(b.added).localeCompare(String(a.added)));
+  const lastScene = (all.map(s => [s.scene || 'pullover', last(s.id)]).sort((a, b) => b[1] - a[1])[0] || [])[0];
+  const fresh = unposted.find(s => (s.scene || 'pullover') !== lastScene) || unposted[0];
+  if (fresh) return fresh;
   const scenes = [...new Set(all.map(s => s.scene || 'pullover'))];
   const sceneLast = sc => Math.max(0, ...all.filter(s => (s.scene || 'pullover') === sc).map(s => last(s.id)));
   const scene = scenes.sort((a, b) => sceneLast(a) - sceneLast(b))[0];
@@ -39,7 +45,7 @@ export async function makeTruckFilm(dir, log = '') {
   fs.writeFileSync(path.join(dir, 'parts.txt'), parts.map(p => `file '${p}'`).join('\n'));
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'parts.txt'), '-af', 'loudnorm=I=-14:TP=-1.5', path.join(film, 'vo.wav')]);
   const NEW = [0, ...starts, +at.toFixed(3), +(at + 0.5).toFixed(3)];
-  fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'truck', 'film.orig.js'), 'utf8').replace('NEWT=/*NEW*/ORIG', `NEWT=${JSON.stringify(NEW)}`).replace("/*SCENE*/'pullover'", JSON.stringify(s.scene || 'pullover')));
+  fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'truck', 'film.orig.js'), 'utf8').replace('NEWT=/*NEW*/ORIG', `NEWT=${JSON.stringify(NEW)}`).replace("/*SCENE*/'pullover'", JSON.stringify(s.scene || 'pullover')).replace('/*OPTS*/{}', JSON.stringify(s.look || {})));
   const silent = path.join(dir, 'film.mp4');
   await run('python3', [path.join(ROOT, 'stickman', 'scripts', 'build.py'), film, '--out', silent, '--crf', '20']);
   const F = path.join(ROOT, 'assets', 'fonts', 'ArchivoBlack-Regular.ttf'); const dt = [];
