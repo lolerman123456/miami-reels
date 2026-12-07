@@ -14,7 +14,7 @@
   ],
   "caption": "one brake light. forty five minutes of my clock. 💀",
   "scene": "pullover",
-  "top": "POV: you're a trucker and the lights come on"
+  "top": "POV: trucker, lights on"
  },
  {
   "id": "logbook",
@@ -31,7 +31,7 @@
   ],
   "caption": "the ELD froze right before the stop. every time.",
   "scene": "pullover",
-  "top": "POV: you're a trucker getting pulled over"
+  "top": "POV: trucker gets pulled over"
  },
  {
   "id": "fourover",
@@ -48,7 +48,7 @@
   ],
   "caption": "79 in a 75. in a governed truck. 💀",
   "scene": "pullover",
-  "top": "POV: trucker gets pulled over for 4 over"
+  "top": "POV: trucker, 4 over"
  },
  {
   "id": "weighed",
@@ -65,7 +65,7 @@
   ],
   "caption": "\"it's light\" — every broker ever",
   "scene": "pullover",
-  "top": "POV: the broker said it was light"
+  "top": "POV: broker said it's light"
  },
  {
   "id": "rookie",
@@ -82,7 +82,7 @@
   ],
   "caption": "first week solo. the mirror turned into a nightclub.",
   "scene": "pullover",
-  "top": "POV: your first week as a trucker"
+  "top": "POV: rookie trucker week 1"
  },
  {
   "id": "tarp",
@@ -99,7 +99,7 @@
   ],
   "caption": "the tarp was waving at the whole interstate",
   "scene": "pullover",
-  "top": "POV: you're a trucker and your tarp came loose"
+  "top": "POV: trucker, tarp came loose"
  },
  {
   "id": "detention",
@@ -116,7 +116,7 @@
   ],
   "caption": "6 hours of unpaid detention and I'm the one getting a lecture",
   "scene": "pullover",
-  "top": "POV: trucker stuck 6 hours at the dock"
+  "top": "POV: trucker, 6 hrs at dock"
  },
  {
   "id": "inspection",
@@ -133,7 +133,7 @@
   ],
   "caption": "clean Level 1 at midnight. best feeling in trucking.",
   "scene": "pullover",
-  "top": "POV: trucker gets a random level 1"
+  "top": "POV: trucker, random level 1"
  },
  {
   "id": "dockfree",
@@ -150,7 +150,7 @@
    "Be honest. What's the longest a shipper ever made you wait?"
   ],
   "caption": "They said 30 minutes. It's been 6 hours.",
-  "top": "POV: trucker told 30 minutes at the dock"
+  "top": "POV: trucker, \"30 more min\""
  },
  {
   "id": "dockfree2",
@@ -167,7 +167,7 @@
    "Drop your worst dock story. I know you have one."
   ],
   "caption": "Forklift driver called out. Hang tight, driver.",
-  "top": "POV: trucker at the dock, nobody's working"
+  "top": "POV: trucker, dock's empty"
  },
  {
   "id": "lumper",
@@ -184,7 +184,7 @@
    "Be honest. Did your broker ever ghost you on a lumper?"
   ],
   "caption": "$300 lumper fee and the broker went silent",
-  "top": "POV: trucker hit with a $300 lumper fee"
+  "top": "POV: trucker, $300 lumper"
  },
  {
   "id": "nospot",
@@ -201,7 +201,7 @@
    "Be honest. Where's the worst place you ever had to park overnight?"
   ],
   "caption": "Lot full. 30 minutes left on the clock.",
-  "top": "POV: trucker at 10pm with no parking"
+  "top": "POV: trucker, no parking"
  },
  {
   "id": "nospot2",
@@ -218,7 +218,7 @@
    "Comment where you ended up parking last night."
   ],
   "caption": "You're not a real trucker until you've fought for a parking spot",
-  "top": "POV: trucker fighting for a parking spot"
+  "top": "POV: trucker vs parking"
  },
  {
   "id": "shower",
@@ -235,7 +235,7 @@
    "Be honest. What's your shower number record?"
   ],
   "caption": "Lot full. Shower wait: 2 hours.",
-  "top": "POV: trucker waiting 2 hours for a shower"
+  "top": "POV: trucker, shower #47"
  },
  {
   "id": "scaleopen",
@@ -252,7 +252,7 @@
    "Be honest. What's your heart rate when the scale says pull around back?"
   ],
   "caption": "Pull around back, driver.",
-  "top": "POV: trucker sees the scale is open"
+  "top": "POV: trucker, scale's open"
  },
  {
   "id": "overweight",
@@ -269,7 +269,7 @@
    "Be honest. How many times has a broker lied to you about weight?"
   ],
   "caption": "The broker swore it was a light load",
-  "top": "POV: trucker overweight on a 'light' load"
+  "top": "POV: trucker, overweight"
  },
  {
   "id": "bypass",
@@ -286,7 +286,7 @@
    "Be honest. Do you get nervous at the scale even when you're legal?"
   ],
   "caption": "Even when you're legal you still get nervous",
-  "top": "POV: trucker and the bypass light stays red"
+  "top": "POV: trucker, no bypass"
  },
  {
   "id": "chainlaw",
@@ -309,7 +309,7 @@
    "Be honest. What's the longest you've ever been stuck waiting on a pass?"
   ],
   "caption": "Chain law, lot full, pass closed. Welcome to December.",
-  "top": "POV: you're a trucker and the pass just closed"
+  "top": "POV: trucker, pass closed"
  },
  {
   "id": "fiveotwo",
@@ -332,6 +332,6 @@
    "Be honest. What's the closest you ever missed an appointment by?"
   ],
   "caption": "Missed the appointment by 2 minutes. Come back tomorrow, driver.",
-  "top": "POV: you're a trucker and you're 2 min late"
+  "top": "POV: trucker, 2 min late"
  }
 ]
