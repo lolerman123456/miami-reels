@@ -107,9 +107,26 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
   const hits = songs.filter(a => ok(a) && HITS.test(a.display_artist || a.artist || ''));
   console.log(`  Instagram offers ${songs.length} songs; hit artists: ${hits.length}. First 25: ${songs.slice(0, 25).map(a => `${a.title} — ${a.display_artist || a.artist || '?'}`).join(' | ')}`);
   console.log(`  song fields: ${Object.keys(songs[0] || {}).join(', ')}`);
-  const clean = songs.slice(0, 30).filter(ok);
+  // Owner, Dec 7: "check the top 100 and choose a song from there" — first look up today's iTunes US Top 100 songs in Instagram's
+  // library (search_query) and only accept a result by the same artist; then known hit artists; @truloader never gets library filler.
+  let chart = [];
+  try {
+    const feed = await (await fetch('https://itunes.apple.com/us/rss/topsongs/limit=100/json')).json();
+    chart = (feed.feed?.entry || []).map(e => ({ t: e['im:name'].label.replace(/\s*[\[(].*$/, '').trim(), a: e['im:artist'].label }))
+      .filter(c => !OFF.test(`${c.t} ${c.a}`) && !/christmas|santa|jingle|snow|holiday|navidad/i.test(c.t));
+  } catch (e) { console.log(`  top 100 chart unavailable: ${e.message}`); }
+  const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
+  let charted = null;
+  for (const c of chart.slice(0, 50).sort(() => Math.random() - 0.5).slice(0, 12)) {
+    const r = await (await fetch(`${api}/ig_audio?audio_type=music&user_id=${igUser}&search_query=${encodeURIComponent(`${c.t} ${c.a.split(/,|&| feat/i)[0]}`)}&access_token=${token}`)).json().catch(() => ({}));
+    const lead = norm(c.a.split(/,|&| feat/i)[0]).trim();
+    const m = (r.audio || r.data || []).find(a => ok(a) && norm(a.display_artist || a.artist).includes(lead) && norm(a.title).startsWith(norm(c.t).split(' ')[0]));
+    if (m) { charted = m; console.log(`  top 100 match: ${c.t} — ${c.a}`); break; }
+  }
+  const clean = igUsername === 'truloader' ? [] : songs.slice(0, 30).filter(ok);
   const fresh = hits.length ? hits : clean;
-  const song = fresh.length ? fresh[Math.floor(Math.random() * Math.min(fresh.length, 6))] : (songs.find(a => !OFF.test(`${a.title || ""} ${a.display_artist || a.artist || ""}`)) || songs[0]);
+  if (!charted && !fresh.length && igUsername === 'truloader') throw new Error('no Top 100 or hit-artist song available for @truloader (no library filler)');
+  const song = charted || (fresh.length ? fresh[Math.floor(Math.random() * Math.min(fresh.length, 6))] : (songs.find(a => !OFF.test(`${a.title || ""} ${a.display_artist || a.artist || ""}`)) || songs[0]));
   console.log(`▶ Instagram: trending song "${song.title}" by ${song.display_artist || '?'} (${song.audio_id})`);
   const audio = JSON.stringify({ audio_id: String(song.audio_id), audio_volume: audioVolume, video_volume: 100 });
   // Oct 5: the resumable upload of the full-quality file failed ("ProcessingFailedError"); send a compressed copy
