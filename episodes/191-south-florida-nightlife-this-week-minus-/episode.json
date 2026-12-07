@@ -1,0 +1,230 @@
+{
+  "title": "South Florida nightlife this week, minus the already-covered spots",
+  "sources": [
+    "Miami New Times",
+    "Bandsintown",
+    "Resident Advisor"
+  ],
+  "collaborators": [
+    "clubspace"
+  ],
+  "igCaption": "This week’s nightlife list keeps coming back to the same few places. @clubspace\n\nSources: Miami New Times, Bandsintown, Resident Advisor\n\n#Miami #MiamiNightlife #SouthFlorida #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "South Florida nightlife this week keeps landing on the same few spots.",
+      "overlay": [
+        "THIS WEEK",
+        "NIGHTLIFE"
+      ],
+      "emojis": [
+        "🌙",
+        "🎶",
+        "🎟️",
+        "📍"
+      ],
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.7847,
+        "lon": -80.1935,
+        "h": 80
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Club Space has several Miami listings in December. Bandsintown lists Jamie Jones, Max Dean, Enzo Siragusa, and Josh Baker for December 3, then Miluhska and Solomun for December 5.",
+      "caption": "Club Space has several Miami listings in December. Bandsintown lists Jamie Jones, Max Dean, Enzo Siragusa, and Josh Baker for Dec. 3, then Miluhska and Solomun for Dec. 5.",
+      "overlay": "CLUB SPACE",
+      "badge": "DEC 3 + 5",
+      "sub": "Downtown Miami club run",
+      "emoji": "🎧",
+      "stats": [
+        {
+          "value": "DEC 3",
+          "label": "first listings"
+        },
+        {
+          "value": "DEC 5",
+          "label": "next listings"
+        }
+      ],
+      "source": "Bandsintown",
+      "location": {
+        "name": "Club Space",
+        "lat": 25.7847,
+        "lon": -80.1935,
+        "h": 80
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1500,
+        "pitch": -34,
+        "heading": 140,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Bandsintown also lists Arapu and Maher Daniel at Club Space on December 6. That gives the club three listed nights in one week. If you’re at Space, open NEAR and see who else showed up.",
+      "caption": "Bandsintown also lists Arapu and Maher Daniel at Club Space on Dec. 6. That gives the club three listed nights in one week. If you’re at Space, open NEAR and see who else showed up.",
+      "overlay": "CLUB SPACE",
+      "badge": "DEC 6",
+      "sub": "Arapu and Maher Daniel",
+      "emoji": "🪩",
+      "stats": [
+        {
+          "value": "DEC 6",
+          "label": "listed date"
+        },
+        {
+          "value": "3 NIGHTS",
+          "label": "ticket stretch"
+        }
+      ],
+      "source": "Bandsintown",
+      "location": {
+        "name": "Club Space",
+        "lat": 25.7847,
+        "lon": -80.1935,
+        "h": 80
+      },
+      "shot": {
+        "type": "push",
+        "range": 1400,
+        "pitch": -35,
+        "heading": 210
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Resident Advisor lists Factory Basel at Factory Town in Miami. The listing went up October 2.",
+      "caption": "Resident Advisor lists Factory Basel at Factory Town in Miami. The listing went up Oct. 2.",
+      "overlay": "FACTORY TOWN",
+      "badge": "OCT 2 LIST",
+      "sub": "Factory Basel listing",
+      "emoji": "🏭",
+      "stats": [
+        {
+          "value": "OCT 2",
+          "label": "listing date"
+        }
+      ],
+      "source": "Resident Advisor",
+      "location": {
+        "name": "Factory Town",
+        "lat": 25.8329,
+        "lon": -80.2417,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 35,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "The cheapest ticket in the Miami New Times week list is $35. That price is for Secondhand Serenade at Revolution Live on December 9 at 7 p.m. If you’re at Revolution Live, open NEAR and see who else showed.",
+      "caption": "The cheapest ticket in the Miami New Times week list is $35. That price is for Secondhand Serenade at Revolution Live on Dec. 9 at 7 p.m. If you’re at Revolution Live, open NEAR and see who else showed.",
+      "overlay": "LOWEST PRICE",
+      "badge": "$35",
+      "sub": "Dec. 9 listing",
+      "emoji": "🎟️",
+      "stats": [
+        {
+          "value": "$35",
+          "label": "lowest ticket"
+        },
+        {
+          "value": "7 PM",
+          "label": "start time"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Revolution Live",
+        "lat": 26.1224,
+        "lon": -80.1432,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 285,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Friday has Miami City Ballet’s George Balanchine’s The Nutcracker at the Adrienne Arsht Center. It starts at 7 p.m. on December 11, with Tchaikovsky’s score played live by the Miami City Ballet Orchestra.",
+      "caption": "Friday has Miami City Ballet’s George Balanchine’s The Nutcracker at the Adrienne Arsht Center. It starts at 7 p.m. on Dec. 11, with Tchaikovsky’s score played live by the Miami City Ballet Orchestra.",
+      "overlay": "ARSHT CENTER",
+      "badge": "DEC 11",
+      "sub": "Live orchestra Friday",
+      "emoji": "🎻",
+      "stats": [
+        {
+          "value": "DEC 11",
+          "label": "show date"
+        },
+        {
+          "value": "7 PM",
+          "label": "start time"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Adrienne Arsht Center",
+        "lat": 25.7877,
+        "lon": -80.1898,
+        "h": 60
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -34,
+        "heading": 120,
+        "degrees": 75,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one would you pick this week? If you see someone out tonight and never get their name, NEAR shows you who walked past you, so get NEAR before you go out tonight.",
+      "overlay": "WHAT’S THE MOVE? 🎟️",
+      "sub": "Drop your pick",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.7847,
+        "lon": -80.1935,
+        "h": 90
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 205
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "191-south-florida-nightlife-this-week-minus-"
+}
