@@ -212,7 +212,7 @@ async function main() {
   const data = await getJSON(`${API}?${eq ? `equipment=${encodeURIComponent(eq)}&` : ''}t=${Date.now()}`); // t= skips a stale CDN copy
   const brand = await getJSON(`${BRAND}/brand.json`).catch(() => ({}));
   // Early in the week (Mondays) the API has no lanes yet: a scheduled lane slot posts top paying states instead of failing.
-  if (isLanes && args.includes('--auto') && (data.lanes || []).length < 3 && (data.topStates || []).length >= 3) { console.log(`only ${(data.lanes || []).length} lanes so far this week — posting top paying states instead`); concept = 'states'; isLanes = false; }
+  if (isLanes && args.includes('--auto') && (data.lanes || []).length < 3 && (data.topStates || []).length >= 3) { const alt = ['states', 'fuel'].find(c => !log.includes(`\ttruloader:${c}-${data.weekStart}`)) || 'fuel'; console.log(`only ${(data.lanes || []).length} lanes so far this week — posting ${alt} instead`); concept = alt; isLanes = false; }
   let id, props, caption, comp = 'Lanes';
   const tmp = path.join(ROOT, 'out', 'truloader', `tmp-${Date.now()}`);
   fs.mkdirSync(tmp, { recursive: true });
