@@ -205,12 +205,14 @@ async function main() {
     console.log('no clip today — regular concept instead');
   }
   if (concept === 'one') count = 1; else if (concept === 'lanes5') count = 5; else if (concept === 'lanes3') count = 3;
-  const isLanes = ['lanes', 'lanes5', 'lanes3', 'one'].includes(concept);
+  let isLanes = ['lanes', 'lanes5', 'lanes3', 'one'].includes(concept);
   if (!isLanes && !CONCEPTS.includes(concept) && concept !== 'truckfilm') throw new Error(`unknown concept ${concept}`);
 
   step('Fetching this week’s lanes');
   const data = await getJSON(`${API}?${eq ? `equipment=${encodeURIComponent(eq)}&` : ''}t=${Date.now()}`); // t= skips a stale CDN copy
   const brand = await getJSON(`${BRAND}/brand.json`).catch(() => ({}));
+  // Early in the week (Mondays) the API has no lanes yet: a scheduled lane slot posts top paying states instead of failing.
+  if (isLanes && args.includes('--auto') && (data.lanes || []).length < 3 && (data.topStates || []).length >= 3) { console.log(`only ${(data.lanes || []).length} lanes so far this week — posting top paying states instead`); concept = 'states'; isLanes = false; }
   let id, props, caption, comp = 'Lanes';
   const tmp = path.join(ROOT, 'out', 'truloader', `tmp-${Date.now()}`);
   fs.mkdirSync(tmp, { recursive: true });
