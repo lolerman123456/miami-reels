@@ -1,10 +1,274 @@
 [
- {"id":"brakelight","lines":["POV: you're two hours from delivery and everything's going perfect.","Middle of the night on I-20. Coffee's cold. Playlist hitting.","Then the whole mirror lights up. Red. Blue. Red. Blue.","You pull onto the shoulder already doing the math on your hours.","He walks up slow. 'Evening, driver. Know why I stopped you?'","Trailer brake light's out. That's it. Forty five minutes of your clock.","So you sit there and pull up TruLoader. Next load out of Dallas, two eighty five a mile, broker checks out.","Warning, not a ticket. You book it and roll out as the sun comes up.","Be honest. How many times has a light cost you a whole morning?"],"caption":"one brake light. forty five minutes of my clock. 💀"},
- {"id":"logbook","lines":["Every trucker knows this exact feeling.","You're making good time, ten hours in, rolling through Texas.","Then you see the lights in the mirror and your stomach drops.","Shoulder. Flashers. Hands where he can see them.","'License, registration and let me see your logs.'","Your ELD froze an hour ago. You're praying it saved.","While he's checking, you open TruLoader and line up tomorrow's load so the day isn't a total loss.","It saved. He hands it back. 'Drive safe.' You've never been more grateful for a Wi-Fi signal.","Drop a 🙏 if your ELD has ever done you like that."],"caption":"the ELD froze right before the stop. every time."},
- {"id":"fourover","lines":["Four over. That's all it was. Four.","Late night, empty highway, finally making up time.","And out of nowhere, the light show starts behind you.","You pull over thinking, there is no way.","He leans in. 'Seventy nine in a seventy five, driver.'","Seventy nine. In a seventy five. In a truck that can barely do eighty downhill.","So you wait it out and check TruLoader. Better rate back home than the load you were gonna take.","Warning. He waves you on. You leave doing seventy four point nine.","Be honest. What's the dumbest thing you've been pulled over for?"],"caption":"79 in a 75. in a governed truck. 💀"},
- {"id":"weighed","lines":["POV: the broker said it was light.","Twenty two pallets, 'nothing heavy', he said. Easy money.","Two miles past the scale, the lights come on.","You already know. You pull over and just stare at the wheel.","'You're running a little heavy on your drives, driver.'","Light, he said. Light. You're gonna be shifting tandems on the shoulder at midnight.","Next time you check the broker first. TruLoader shows who's honest about weight before you ever book.","Twenty minutes of sliding tandems later, you're back on the road.","Tag a driver who trusted 'it's light' and learned the hard way."],"caption":"\"it's light\" — every broker ever"},
- {"id":"rookie","lines":["My first week driving solo, I got pulled over. Here's what happened.","Two a.m., I-10, white knuckles on the wheel the whole time.","Then the mirror turns into a nightclub.","I pull over so slow the cop probably thought I was lost.","'You alright, driver? You've been riding the line for a mile.'","I wasn't tired. I was terrified. Of everything.","He let me rest, so I scrolled TruLoader and found my first load that actually paid what it should.","Warning, a coffee recommendation, and a 'you'll get used to it.' He was right.","Truckers, what happened your first week? Tell me in the comments."],"caption":"first week solo. the mirror turned into a nightclub."},
- {"id":"tarp","lines":["POV: you thought you tied that tarp down good.","Flatbed, steel coils, three in the morning, cruising.","Lights. Siren. Right behind you.","Shoulder. Hazards. You already see it flapping in the mirror.","'Driver, your tarp's waving at every car on the interstate.'","Forty minutes re-strapping in the wind while trucks blow past you.","Back in the cab you check TruLoader, find a dry van load home so you're not tarping again tomorrow.","He lets you go. The tarp doesn't move another inch.","Flatbedders, how many times has this been you?"],"caption":"the tarp was waving at the whole interstate"},
- {"id":"detention","lines":["The real reason I was speeding? Six hours of detention.","Shipper had me sitting at the dock since this morning. Unpaid.","So I'm finally rolling, trying to save the appointment, and the lights come on.","Shoulder. Hazards. Deep breath.","'In a hurry tonight, driver?' Sir. You have no idea.","Six hours at the dock and now I'm the one getting a lecture.","While I wait, I find a load on TruLoader with detention pay written right in the rate con. Never again.","Warning. I make the appointment with four minutes to spare.","Be honest. How long is the longest you've sat at a dock for free?"],"caption":"6 hours of unpaid detention and I'm the one getting a lecture"},
- {"id":"inspection","lines":["Nothing humbles you like a random Level One at midnight.","Clean truck, clean logs, minding your business.","Then those lights come on and your heart rate doubles.","You pull over and start mentally checking every bulb on the truck.","'Random inspection, driver. Pop the hood for me.'","Forty five minutes of him under your truck while you pretend to be calm.","You use the time. TruLoader, filter reefer, next load lined up before he's done.","Clean inspection. Sticker on the window. You feel like you just passed a final exam.","Drivers, when's the last time you got a clean inspection? Say it proud."],"caption":"clean Level 1 at midnight. best feeling in trucking."}
+ {
+  "id": "brakelight",
+  "lines": [
+   "POV: you're two hours from delivery and everything's going perfect.",
+   "Middle of the night on I-20. Coffee's cold. Playlist hitting.",
+   "Then the whole mirror lights up. Red. Blue. Red. Blue.",
+   "You pull onto the shoulder already doing the math on your hours.",
+   "He walks up slow. 'Evening, driver. Know why I stopped you?'",
+   "Trailer brake light's out. That's it. Forty five minutes of your clock.",
+   "So you sit there and pull up TruLoader. Next load out of Dallas, two eighty five a mile, broker checks out.",
+   "Warning, not a ticket. You book it and roll out as the sun comes up.",
+   "Be honest. How many times has a light cost you a whole morning?"
+  ],
+  "caption": "one brake light. forty five minutes of my clock. 💀",
+  "scene": "pullover"
+ },
+ {
+  "id": "logbook",
+  "lines": [
+   "Every trucker knows this exact feeling.",
+   "You're making good time, ten hours in, rolling through Texas.",
+   "Then you see the lights in the mirror and your stomach drops.",
+   "Shoulder. Flashers. Hands where he can see them.",
+   "'License, registration and let me see your logs.'",
+   "Your ELD froze an hour ago. You're praying it saved.",
+   "While he's checking, you open TruLoader and line up tomorrow's load so the day isn't a total loss.",
+   "It saved. He hands it back. 'Drive safe.' You've never been more grateful for a Wi-Fi signal.",
+   "Drop a 🙏 if your ELD has ever done you like that."
+  ],
+  "caption": "the ELD froze right before the stop. every time.",
+  "scene": "pullover"
+ },
+ {
+  "id": "fourover",
+  "lines": [
+   "Four over. That's all it was. Four.",
+   "Late night, empty highway, finally making up time.",
+   "And out of nowhere, the light show starts behind you.",
+   "You pull over thinking, there is no way.",
+   "He leans in. 'Seventy nine in a seventy five, driver.'",
+   "Seventy nine. In a seventy five. In a truck that can barely do eighty downhill.",
+   "So you wait it out and check TruLoader. Better rate back home than the load you were gonna take.",
+   "Warning. He waves you on. You leave doing seventy four point nine.",
+   "Be honest. What's the dumbest thing you've been pulled over for?"
+  ],
+  "caption": "79 in a 75. in a governed truck. 💀",
+  "scene": "pullover"
+ },
+ {
+  "id": "weighed",
+  "lines": [
+   "POV: the broker said it was light.",
+   "Twenty two pallets, 'nothing heavy', he said. Easy money.",
+   "Two miles past the scale, the lights come on.",
+   "You already know. You pull over and just stare at the wheel.",
+   "'You're running a little heavy on your drives, driver.'",
+   "Light, he said. Light. You're gonna be shifting tandems on the shoulder at midnight.",
+   "Next time you check the broker first. TruLoader shows who's honest about weight before you ever book.",
+   "Twenty minutes of sliding tandems later, you're back on the road.",
+   "Tag a driver who trusted 'it's light' and learned the hard way."
+  ],
+  "caption": "\"it's light\" — every broker ever",
+  "scene": "pullover"
+ },
+ {
+  "id": "rookie",
+  "lines": [
+   "My first week driving solo, I got pulled over. Here's what happened.",
+   "Two a.m., I-10, white knuckles on the wheel the whole time.",
+   "Then the mirror turns into a nightclub.",
+   "I pull over so slow the cop probably thought I was lost.",
+   "'You alright, driver? You've been riding the line for a mile.'",
+   "I wasn't tired. I was terrified. Of everything.",
+   "He let me rest, so I scrolled TruLoader and found my first load that actually paid what it should.",
+   "Warning, a coffee recommendation, and a 'you'll get used to it.' He was right.",
+   "Truckers, what happened your first week? Tell me in the comments."
+  ],
+  "caption": "first week solo. the mirror turned into a nightclub.",
+  "scene": "pullover"
+ },
+ {
+  "id": "tarp",
+  "lines": [
+   "POV: you thought you tied that tarp down good.",
+   "Flatbed, steel coils, three in the morning, cruising.",
+   "Lights. Siren. Right behind you.",
+   "Shoulder. Hazards. You already see it flapping in the mirror.",
+   "'Driver, your tarp's waving at every car on the interstate.'",
+   "Forty minutes re-strapping in the wind while trucks blow past you.",
+   "Back in the cab you check TruLoader, find a dry van load home so you're not tarping again tomorrow.",
+   "He lets you go. The tarp doesn't move another inch.",
+   "Flatbedders, how many times has this been you?"
+  ],
+  "caption": "the tarp was waving at the whole interstate",
+  "scene": "pullover"
+ },
+ {
+  "id": "detention",
+  "lines": [
+   "The real reason I was speeding? Six hours of detention.",
+   "Shipper had me sitting at the dock since this morning. Unpaid.",
+   "So I'm finally rolling, trying to save the appointment, and the lights come on.",
+   "Shoulder. Hazards. Deep breath.",
+   "'In a hurry tonight, driver?' Sir. You have no idea.",
+   "Six hours at the dock and now I'm the one getting a lecture.",
+   "While I wait, I find a load on TruLoader with detention pay written right in the rate con. Never again.",
+   "Warning. I make the appointment with four minutes to spare.",
+   "Be honest. How long is the longest you've sat at a dock for free?"
+  ],
+  "caption": "6 hours of unpaid detention and I'm the one getting a lecture",
+  "scene": "pullover"
+ },
+ {
+  "id": "inspection",
+  "lines": [
+   "Nothing humbles you like a random Level One at midnight.",
+   "Clean truck, clean logs, minding your business.",
+   "Then those lights come on and your heart rate doubles.",
+   "You pull over and start mentally checking every bulb on the truck.",
+   "'Random inspection, driver. Pop the hood for me.'",
+   "Forty five minutes of him under your truck while you pretend to be calm.",
+   "You use the time. TruLoader, filter reefer, next load lined up before he's done.",
+   "Clean inspection. Sticker on the window. You feel like you just passed a final exam.",
+   "Drivers, when's the last time you got a clean inspection? Say it proud."
+  ],
+  "caption": "clean Level 1 at midnight. best feeling in trucking.",
+  "scene": "pullover"
+ },
+ {
+  "id": "dockfree",
+  "scene": "dock",
+  "lines": [
+   "POV: the shipper says you'll be loaded in thirty minutes.",
+   "You back in at seven a.m. sharp. Right on your appointment.",
+   "Then you look at the clock on the wall. Nobody's moving.",
+   "You sit in the cab. Logbook ticking. Engine off.",
+   "Dock guy walks up. 'Your load's not ready, driver. Maybe after lunch.'",
+   "Lunch was four hours ago. And detention starts after two. Supposedly.",
+   "So I open TruLoader and line up my next load, from a broker that actually pays detention.",
+   "Six hours later they finally load me, and the next one's already booked.",
+   "Be honest. What's the longest a shipper ever made you wait?"
+  ],
+  "caption": "They said 30 minutes. It's been 6 hours."
+ },
+ {
+  "id": "dockfree2",
+  "scene": "dock",
+  "lines": [
+   "Every trucker knows the 'we're short staffed today' speech.",
+   "You roll into receiving early because you're a professional.",
+   "Clock on the wall says you're on time. Nobody else cares.",
+   "You park at door twelve and wait. And wait.",
+   "'Forklift driver called out, driver. Hang tight.'",
+   "Hang tight. With an eleven hour clock. Love that for me.",
+   "So I'm on TruLoader finding a reload near here, with the broker checked so I know they pay.",
+   "By the time they unload me, my next load is booked and ready.",
+   "Drop your worst dock story. I know you have one."
+  ],
+  "caption": "Forklift driver called out. Hang tight, driver."
+ },
+ {
+  "id": "lumper",
+  "scene": "dock",
+  "lines": [
+   "POV: they want a lumper fee and the broker won't answer.",
+   "You pull up to the warehouse feeling good about the rate.",
+   "Then the clock starts. And keeps going.",
+   "You sit at the door watching other trucks get unloaded first.",
+   "'Three hundred cash for the lumper, driver. Or you wait.'",
+   "Broker's not answering. Of course they're not.",
+   "Never again. Next load I find on TruLoader, with a broker check so I know who I'm dealing with.",
+   "Paid, unloaded, and gone before dark.",
+   "Be honest. Did your broker ever ghost you on a lumper?"
+  ],
+  "caption": "$300 lumper fee and the broker went silent"
+ },
+ {
+  "id": "nospot",
+  "scene": "truckstop",
+  "lines": [
+   "POV: it's ten p.m. and you still need a parking spot.",
+   "Thirty minutes left on your clock. You pull into the truck stop.",
+   "And there it is. Lot full. Again.",
+   "You crawl through the lot praying for one open spot.",
+   "Another driver walks up. 'Bro, I've been circling for forty minutes.'",
+   "Forty minutes. And I've got thirty left. Perfect.",
+   "So I check TruLoader and grab tomorrow's load with the pickup near a stop I know has room.",
+   "Somebody pulls out. I take that spot like it's the last one on earth.",
+   "Be honest. Where's the worst place you ever had to park overnight?"
+  ],
+  "caption": "Lot full. 30 minutes left on the clock."
+ },
+ {
+  "id": "nospot2",
+  "scene": "truckstop",
+  "lines": [
+   "You're not a real trucker until you've fought for a parking spot.",
+   "Long day. You roll into the truck stop running on fumes.",
+   "Sign says it all. Lot full.",
+   "You squeeze between two trailers hoping nobody notices.",
+   "Driver next to you knocks. 'You can't park there, man.'",
+   "Where else am I supposed to go? The ramp?",
+   "While I figure it out, I find a load on TruLoader that delivers near a stop with real parking.",
+   "Tomorrow I plan the stop first. Lesson learned.",
+   "Comment where you ended up parking last night."
+  ],
+  "caption": "You're not a real trucker until you've fought for a parking spot"
+ },
+ {
+  "id": "shower",
+  "scene": "truckstop",
+  "lines": [
+   "POV: you just want a shower and a parking spot. That's it.",
+   "Five hundred miles today. You finally see the truck stop sign.",
+   "Lot full. Shower wait is two hours.",
+   "You park in the back row on the curb and just sit there.",
+   "Old timer walks by. 'Welcome to trucking, rookie.'",
+   "Thanks. Very helpful. Truly.",
+   "So I'm on TruLoader planning tomorrow, every board in one feed, broker checked, done in two minutes.",
+   "Shower number forty-seven finally gets called. Mine.",
+   "Be honest. What's your shower number record?"
+  ],
+  "caption": "Lot full. Shower wait: 2 hours."
+ },
+ {
+  "id": "scaleopen",
+  "scene": "weigh",
+  "lines": [
+   "Nothing hits like seeing the weigh station is open.",
+   "You're cruising, clean logs, feeling good.",
+   "Then you see it. Weigh station. Open.",
+   "You roll across the scale holding your breath.",
+   "DOT officer walks up. 'Pull around back, driver.'",
+   "Pull around back. The four worst words in trucking.",
+   "While he checks my paperwork, I'm on TruLoader booking my next load with a broker that's actually checked.",
+   "Everything's clean. He waves me on. I breathe for the first time in an hour.",
+   "Be honest. What's your heart rate when the scale says pull around back?"
+  ],
+  "caption": "Pull around back, driver."
+ },
+ {
+  "id": "overweight",
+  "scene": "weigh",
+  "lines": [
+   "POV: the broker swore it was a light load.",
+   "Forty-two thousand, they said. Easy money.",
+   "Then the weigh station sign lights up. Open.",
+   "Light turns red on the scale. Uh oh.",
+   "Officer walks up. 'You're over on your drives, driver.'",
+   "Over. On a load the broker called light. Shocker.",
+   "Next time I'm booking on TruLoader, where I can see the broker check before I say yes.",
+   "Slide the tandems, scale again, and I'm legal.",
+   "Be honest. How many times has a broker lied to you about weight?"
+  ],
+  "caption": "The broker swore it was a light load"
+ },
+ {
+  "id": "bypass",
+  "scene": "weigh",
+  "lines": [
+   "You know that feeling when the bypass light doesn't turn green?",
+   "Running on time for once. Great load, good rate.",
+   "Then the station's open and the light says pull in.",
+   "You roll onto the scale like you're walking into the principal's office.",
+   "'Logbook and paperwork, driver.'",
+   "Everything's legit. But you still feel guilty somehow.",
+   "While he looks, I'm on TruLoader lining up my reload. Every board in one feed.",
+   "Green light. Back on the road with tomorrow already booked.",
+   "Be honest. Do you get nervous at the scale even when you're legal?"
+  ],
+  "caption": "Even when you're legal you still get nervous"
+ }
 ]
