@@ -101,7 +101,7 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
   // Owner, Dec 5: "the music needs to be trending, not the garbage instrumentals". The /ig_audio list mixes real hits with
   // library filler (instrumentals, slowed edits, deep house, foreign-film tracks): drop those, then prefer known hit artists.
   const FILLER = /instrumental|slowed|sped ?up|reverb|lo-?fi|deep house|type beat|\bbeat\b|karaoke|cover\b|remix|version\)|\(from "|8d|nightcore|piano|acoustic|ambient|chill/i;
-  const HITS = /lil baby|drake|future|travis scott|kendrick|21 savage|metro boomin|gunna|lil uzi|post malone|morgan wallen|luke combs|zach bryan|jelly roll|bailey zimmerman|chris stapleton|kane brown|luke bryan|jason aldean|shaboozey|beyonc|sza|doja|cardi|megan thee|glorilla|sexyy red|rod wave|youngboy|nba|lil wayne|kanye|ye\b|j\. ?cole|eminem|50 cent|snoop|ice cube|pitbull|bad bunny|karol g|peso pluma|taylor swift|sabrina carpenter|chappell|billie eilish|olivia rodrigo|the weeknd|bruno mars|ariana|dua lipa|rihanna|usher|chris brown|tyla|tems|burna|wizkid|rema|central cee|benson boone|teddy swims|tommy richman|hozier|imagine dragons|linkin park|ac\/dc|queen|lynyrd|creedence|kenny chesney|alan jackson|george strait|toby keith|tim mcgraw|cody johnson|riley green|warren zeiders|oliver anthony|hardy\b|ernest|thomas rhett|dierks|eric church|miranda lambert|carrie underwood|lainey wilson|megan moroney|ella langley/i;
+  const HITS = /don toliver|jung kook|bts|blackpink|rosé|bruno mars|lil baby|drake|future|travis scott|kendrick|21 savage|metro boomin|gunna|lil uzi|post malone|morgan wallen|luke combs|zach bryan|jelly roll|bailey zimmerman|chris stapleton|kane brown|luke bryan|jason aldean|shaboozey|beyonc|sza|doja|cardi|megan thee|glorilla|sexyy red|rod wave|youngboy|nba|lil wayne|kanye|ye\b|j\. ?cole|eminem|50 cent|snoop|ice cube|pitbull|bad bunny|karol g|peso pluma|taylor swift|sabrina carpenter|chappell|billie eilish|olivia rodrigo|the weeknd|bruno mars|ariana|dua lipa|rihanna|usher|chris brown|tyla|tems|burna|wizkid|rema|central cee|benson boone|teddy swims|tommy richman|hozier|imagine dragons|linkin park|ac\/dc|queen|lynyrd|creedence|kenny chesney|alan jackson|george strait|toby keith|tim mcgraw|cody johnson|riley green|warren zeiders|oliver anthony|hardy\b|ernest|thomas rhett|dierks|eric church|miranda lambert|carrie underwood|lainey wilson|megan moroney|ella langley/i;
   const ok = a => { const t = `${a.title || ''} ${a.display_artist || a.artist || ''}`; return !used.has(String(a.audio_id)) && !OFF.test(t) && !FILLER.test(t)
     && !usedTitles.has(`${a.title || ''} — ${a.display_artist || a.artist || ''}`.toLowerCase()); };
   const hits = songs.filter(a => ok(a) && HITS.test(a.display_artist || a.artist || ''));
@@ -123,6 +123,10 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
     const m = (r.audio || r.data || []).find(a => ok(a) && norm(a.display_artist || a.artist).includes(lead) && norm(a.title).startsWith(norm(c.t).split(' ')[0]));
     if (m) { charted = m; console.log(`  top 100 match: ${c.t} — ${c.a}`); break; }
   }
+  // Instagram's own trending list, by an artist who is on today's Top 100 (Dec 7: @truloader got Don Toliver / Jung Kook but no exact match)
+  if (!charted) { const arts = chart.map(c => norm(c.a.split(/,|&| feat/i)[0]).trim()).filter(a => a.length > 2);
+    const onChart = songs.filter(a => ok(a) && arts.some(x => norm(a.display_artist || a.artist).includes(x)));
+    if (onChart.length) { charted = onChart[Math.floor(Math.random() * Math.min(onChart.length, 4))]; console.log(`  chart artist in Instagram's list: ${charted.display_artist}`); } }
   const clean = igUsername === 'truloader' ? [] : songs.slice(0, 30).filter(ok);
   const fresh = hits.length ? hits : clean;
   if (!charted && !fresh.length && igUsername === 'truloader') throw new Error('no Top 100 or hit-artist song available for @truloader (no library filler)');
