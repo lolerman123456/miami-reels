@@ -1,0 +1,231 @@
+{
+  "title": "South Florida Nightlife This Week",
+  "sources": [
+    "Secret Miami",
+    "Miami New Times",
+    "Eater Miami",
+    "South Florida Reporter"
+  ],
+  "collaborators": [],
+  "igCaption": "Cheap plans first, late-night ideas last. Save this before the group chat starts. 🌙\n\nSources: Secret Miami, Miami New Times, Eater Miami, South Florida Reporter\n\n#SouthFlorida #MiamiEvents #MiamiNightlife #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need a South Florida night out this week? Start cheap, then work your way toward the late-night plans.",
+      "overlay": [
+        "NIGHT OUT",
+        "THIS WEEK"
+      ],
+      "emojis": [
+        "🌙",
+        "🎶",
+        "🍸",
+        "🎟️"
+      ],
+      "location": {
+        "name": "Maurice A. Ferré Park",
+        "lat": 25.785,
+        "lon": -80.1864,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start with the free concerts happening around Miami in December. The list fits a night out when you want music without stretching the budget.",
+      "caption": "Start with the free concerts happening around Miami in December. The list fits a night out when you want music without stretching the budget.",
+      "overlay": "FREE CONCERTS",
+      "badge": "FREE",
+      "sub": "December music plans",
+      "emoji": "🎶",
+      "stats": [
+        {
+          "value": "FREE",
+          "label": "concerts"
+        },
+        {
+          "value": "DECEMBER",
+          "label": "when"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.7743,
+        "lon": -80.1937,
+        "h": 80
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -35,
+        "heading": 140,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For a low-lift night, check the special movie screenings happening this December. Sit down, stay dry, and let the schedule handle itself. If you go, open NEAR and see who else caught the showing.",
+      "caption": "For a low-lift night, check the special movie screenings happening this December. Sit down, stay dry, and let the schedule handle itself. If you go, open NEAR and see who else caught the showing.",
+      "overlay": "MOVIE NIGHTS",
+      "badge": "DECEMBER",
+      "sub": "Special screenings",
+      "emoji": "🎬",
+      "stats": [
+        {
+          "value": "DECEMBER",
+          "label": "screenings"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.7743,
+        "lon": -80.1937,
+        "h": 80
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1400,
+        "pitch": -34,
+        "heading": 40,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Casa Spotify is on Biscayne Boulevard as Spotify’s first permanent U.S. hub. The space is built for live sets, listening sessions, podcast recordings, and industry panels.",
+      "caption": "Casa Spotify is on Biscayne Boulevard as Spotify’s first permanent U.S. hub. The space is built for live sets, listening sessions, podcast recordings, and industry panels.",
+      "overlay": "CASA SPOTIFY",
+      "badge": "1ST U.S. HUB",
+      "sub": "Biscayne Boulevard",
+      "emoji": "🎧",
+      "stats": [
+        {
+          "value": "1ST",
+          "label": "U.S. hub"
+        },
+        {
+          "value": "7,000",
+          "label": "fans a year"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Biscayne Boulevard",
+        "lat": 25.7743,
+        "lon": -80.1881,
+        "h": 50
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 210,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Complex Family Style returned to Maurice A. Ferré Park on December 5 with food, music, retail, and selected works from the Estate of Jean-Michel Basquiat. If you were there, open NEAR and see who else showed up.",
+      "caption": "Complex Family Style returned to Maurice A. Ferré Park on Dec. 5 with food, music, retail, and selected works from the Estate of Jean-Michel Basquiat. If you were there, open NEAR and see who else showed up.",
+      "overlay": "FAMILY STYLE",
+      "badge": "DEC 5",
+      "sub": "Food, music, retail",
+      "emoji": "🎟️",
+      "stats": [
+        {
+          "value": "DEC 5",
+          "label": "date"
+        },
+        {
+          "value": "1 DAY",
+          "label": "takeover"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Maurice A. Ferré Park",
+        "lat": 25.785,
+        "lon": -80.1864,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 300,
+        "degrees": 90,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For the late-night food move, Hollywood has options downtown and along the Broadwalk. The Mermaid Queen sits at 300 S Broadwalk, and an average dinner runs well under $50 per person.",
+      "caption": "For the late-night food move, Hollywood has options downtown and along the Broadwalk. The Mermaid Queen sits at 300 S Broadwalk, and an average dinner runs well under $50 per person.",
+      "overlay": "HOLLYWOOD",
+      "badge": "UNDER $50",
+      "sub": "Broadwalk dinner plan",
+      "emoji": "🌮",
+      "stats": [
+        {
+          "value": "300",
+          "label": "S Broadwalk"
+        },
+        {
+          "value": "<$50",
+          "label": "avg dinner"
+        }
+      ],
+      "source": "Eater Miami",
+      "location": {
+        "name": "The Mermaid Queen",
+        "lat": 26.0126,
+        "lon": -80.1168,
+        "h": 10
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 700,
+        "pitch": -30,
+        "heading": 20,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one are you doing this week? If you keep seeing someone out this week but never get their name, NEAR shows you who they were, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 🌙",
+      "sub": "Drop the plan",
+      "location": {
+        "name": "Hollywood Broadwalk",
+        "lat": 26.0115,
+        "lon": -80.1164,
+        "h": 10
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 60
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "189-south-florida-nightlife-this-week"
+}
