@@ -72,3 +72,6 @@
 2026-12-07 12 189-south-florida-nightlife-this-week
 2026-12-07 15 188-south-florida-nightlife-this-week
 2026-12-07 18 187-south-florida-nightlife-this-week-from-f
+2026-12-08 12 193-south-florida-nightlife-this-week-closes
+2026-12-08 15 192-south-florida-nightlife-this-week
+2026-12-08 18 191-south-florida-nightlife-this-week-minus-
