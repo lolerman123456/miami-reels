@@ -10,13 +10,17 @@
     "publish": "node pipeline/publish.mjs"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.1.2",
     "@remotion/cli": "4.0.527",
+    "@remotion/three": "^4.0.527",
+    "@types/three": "^0.169.0",
     "dotenv": "^16.4.5",
     "kokoro-js": "^1.2.1",
     "puppeteer": "^25.12.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "remotion": "4.0.527"
+    "remotion": "4.0.527",
+    "three": "^0.169.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

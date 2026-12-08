@@ -1,0 +1,58 @@
+name: Explainer Reel
+
+# Explainer / listicle Reels (pipeline/explainer.mjs + src/Explainer.tsx, owner Dec 8) for @getnearapp and TruLoader.
+# Commit requests/explainer.json {"script": "explainers/<id>.json", "publish": false, "at": "..."} — preview lands at
+# releases/download/videos/explainer-<id>.mp4
+on:
+  push:
+    branches: [main]
+    paths: ['requests/explainer.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  explainer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Tools
+        run: bash scripts/ffmpeg.sh
+      - run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - name: Cache voice model
+        uses: actions/cache@v4
+        with:
+          path: node_modules/@huggingface/transformers/.cache
+          key: kokoro-v1
+      - name: Cache Remotion browser
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ hashFiles('package-lock.json') }}
+      - name: cloudflared
+        run: sudo curl -sSL -o /usr/local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && sudo chmod +x /usr/local/bin/cloudflared
+      - name: Make
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          CLOUDFLARED_BIN: /usr/local/bin/cloudflared
+        run: |
+          S=$(jq -r '.script' requests/explainer.json)
+          ARGS=("$S"); [ "$(jq -r '.publish // false' requests/explainer.json)" = "true" ] && ARGS+=(--publish)
+          node pipeline/explainer.mjs "${ARGS[@]}"
+      - name: Preview link
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=$(ls -td out/explainer/*/ 2>/dev/null | head -1); [ -n "$D" ] && [ -f "${D}reel.mp4" ] || exit 0
+          N=$(basename "$D"); cp "${D}reel.mp4" "/tmp/$N.mp4"; gh release upload videos "/tmp/$N.mp4" --clobber
+          echo "▶ https://github.com/${{ github.repository }}/releases/download/videos/$N.mp4" | tee -a "$GITHUB_STEP_SUMMARY"

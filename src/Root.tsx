@@ -6,6 +6,7 @@ import { Ugc, UgcProps } from './Ugc';
 import { Lanes, LanesProps } from './Lanes';
 import { Cards, CardsProps } from './Cards';
 import { Stick, StickProps } from './Stick';
+import { Explainer, ExplainerProps } from './Explainer';
 
 const defaults: ReelProps = {
   fps: 30, width: 1080, height: 1920, durationInFrames: 300,
@@ -34,7 +35,20 @@ const cardsDefaults: CardsProps = {
 
 const stickDefaults: StickProps = { durationInFrames: 300, lines: [], narration: null };
 
+const explainerDefaults: ExplainerProps = { durationInFrames: 300, brand: 'near', kicker: '', handle: '@getnearapp', total: 5,
+  colors: { bg1: '#0B0820', bg2: '#3B1E6B', accent: '#2DB2AE', hot: '#F0507F', text: '#FFFFFF' }, scenes: [] };
+
 export const RemotionRoot: React.FC = () => (<>
+  <Composition
+    id="Explainer"
+    component={Explainer}
+    defaultProps={explainerDefaults}
+    fps={30}
+    width={1080}
+    height={1920}
+    durationInFrames={300}
+    calculateMetadata={({ props }) => ({ durationInFrames: props.durationInFrames })}
+  />
   <Composition
     id="Stick"
     component={Stick}

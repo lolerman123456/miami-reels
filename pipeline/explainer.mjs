@@ -1,0 +1,60 @@
+// Explainer / listicle Reels (owner, Dec 8: "not just stickman — map reels, stickman, explainers, infographics…", NEAR in every
+// @getnearapp video, TruLoader in every TruLoader video). Script = explainers/<id>.json; voice per scene (OpenAI for @getnearapp,
+// free Kokoro for TruLoader); src/Explainer.tsx (Remotion + three.js) draws it.
+// node pipeline/explainer.mjs explainers/<id>.json [--publish]
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { ROOT, run, writeJSON } from './util.mjs';
+
+const dur = f => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString()) || 0;
+const BRANDS = {
+  near: { handle: '@getnearapp', colors: { bg1: '#0B0820', bg2: '#3B1E6B', accent: '#2DB2AE', hot: '#F0507F', text: '#FFFFFF' } },
+  truloader: { handle: 'truloader.com', colors: { bg1: '#05080F', bg2: '#0B2A5C', accent: '#FDC902', hot: '#0066FF', text: '#FFFFFF' } },
+};
+
+async function openaiVoice(text, file, style) {
+  const res = await fetch('https://api.openai.com/v1/audio/speech', { method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: 'gpt-4o-mini-tts', voice: 'ash', input: text, instructions: style, response_format: 'mp3' }) });
+  if (!res.ok) throw new Error(`TTS ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+}
+
+export async function makeExplainer(file, { publish = false } = {}) {
+  const sc = JSON.parse(fs.readFileSync(path.resolve(ROOT, file), 'utf8'));
+  const brand = BRANDS[sc.brand]; if (!brand) throw new Error('brand must be near or truloader');
+  const id = `explainer-${sc.id}`, dir = path.join(ROOT, 'out', 'explainer', id);
+  fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'assets', 'fonts', 'ArchivoBlack-Regular.ttf'), path.join(dir, 'ArchivoBlack.ttf'));
+  const speed = sc.speed || 1.15;
+  if (sc.brand === 'truloader') { // free voice for TruLoader (no OpenAI)
+    process.env.KOKORO_VOICE ||= 'am_michael'; process.env.KOKORO_SPEED ||= '1.2';
+    const { makeNarration } = await import('./voice.mjs');
+    await makeNarration({ voice: { provider: 'kokoro' }, scenes: sc.scenes.map(s => ({ text: s.say })) }, dir);
+  }
+  for (const [i, s] of sc.scenes.entries()) {
+    const raw = sc.brand === 'truloader' ? path.join(dir, 'voice', `${i}.wav`) : path.join(dir, `raw${i}.mp3`);
+    if (sc.brand !== 'truloader') await openaiVoice(s.say, raw, sc.voiceStyle || 'Viral TikTok explainer: confident, punchy, fast, playful, big emphasis on key words. NOT monotone.');
+    const out = path.join(dir, `s${i}.mp3`);
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-af', `atempo=${speed},loudnorm=I=-14:TP=-1.5,apad=pad_dur=0.15`, '-ar', '48000', out]);
+    s.voice = `s${i}.mp3`; s.frames = Math.ceil(dur(out) * 30) + 4;
+  }
+  const scenes = sc.scenes.map(({ say, ...rest }) => rest);
+  const props = { durationInFrames: scenes.reduce((a, s) => a + s.frames, 0), brand: sc.brand, kicker: sc.kicker || '', handle: brand.handle,
+    total: scenes.filter(s => s.num).length, colors: { ...brand.colors, ...(sc.colors || {}) }, scenes, meter: sc.meter };
+  writeJSON(path.join(dir, 'props.json'), props);
+  const video = path.join(dir, 'reel.mp4');
+  await run('npx', ['remotion', 'render', 'src/index.ts', 'Explainer', video, `--props=${path.join(dir, 'props.json')}`, `--public-dir=${dir}`, '--codec=h264', '--crf=20', '--audio-bitrate=192k', '--gl=swangle', '--concurrency=4']);
+  console.log(`✔ ${video} (${(props.durationInFrames / 30).toFixed(1)} s)`);
+  const post = { id, video, caption: sc.caption, brand: sc.brand };
+  writeJSON(path.join(dir, 'post.json'), post);
+  if (!publish) return post;
+  if (sc.brand === 'near') {
+    const { publishReelWithMusic } = await import('./publish.mjs'); const { formatCaption } = await import('./caption.mjs');
+    post.posted = await publishReelWithMusic(video, formatCaption(sc.caption), { audioVolume: 14 });
+  }
+  writeJSON(path.join(dir, 'post.json'), post);
+  return post;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) makeExplainer(process.argv[2], { publish: process.argv.includes('--publish') }).catch(e => { console.error(e); process.exit(1); });
