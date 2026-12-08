@@ -1,0 +1,165 @@
+{
+  "title": "Free and Cheap South Florida Nightlife This Week",
+  "sources": [
+    "Miami New Times",
+    "Eater Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Start with the free room, then decide how much December you want.\nDec. 8-11, Davie, Coral Gables and Hollywood, free to $93\n\nSources: Miami New Times, Eater Miami\n\n#MiamiEvents #SouthFloridaEvents #MiamiNightlife #ThingsToDoMiami",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need a South Florida night out this week without starting with the expensive table?",
+      "overlay": [
+        "THIS WEEK",
+        "CHEAP FIRST"
+      ],
+      "emojis": [
+        "🌙",
+        "🎟️",
+        "📍",
+        "🍸"
+      ],
+      "location": {
+        "name": "Leica Store Miami",
+        "lat": 25.7496,
+        "lon": -80.2605,
+        "h": 12
+      },
+      "shot": {
+        "type": "dive",
+        "range": 900,
+        "pitch": -32,
+        "heading": 120
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start Thursday in Coral Gables at Leica Store Miami. Photographer Raul Touzon speaks at 7 p.m. on Miracle Mile, with images from Day of the Dead in Oaxaca and Holy Week in Antigua. Admission is free with RSVP.",
+      "caption": "Start Thursday in Coral Gables at Leica Store Miami. Photographer Raul Touzon speaks at 7 p.m. on Miracle Mile, with images from Day of the Dead in Oaxaca and Holy Week in Antigua. Admission is free with RSVP.",
+      "overlay": "LEICA MIAMI",
+      "badge": "FREE RSVP",
+      "sub": "Raul Touzon talk",
+      "emoji": "📷",
+      "stats": [
+        {
+          "value": "$0",
+          "label": "admission"
+        },
+        {
+          "value": "7 PM",
+          "label": "start time"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Leica Store Miami",
+        "lat": 25.7496,
+        "lon": -80.2605,
+        "h": 12
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 650,
+        "pitch": -30,
+        "heading": 145,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For dinner in Hollywood, Mermaid Queen sits on 300 S Broadwalk. Eater says the average dinner is well under $50 per person, with ceviche, fish tacos and a view of the Broadwalk. If you eat here, open NEAR after and see who else dined nearby.",
+      "caption": "For dinner in Hollywood, Mermaid Queen sits on 300 S Broadwalk. Eater says the average dinner is well under $50 per person, with ceviche, fish tacos and a view of the Broadwalk. If you eat here, open NEAR after and see who else dined nearby.",
+      "overlay": "MERMAID QUEEN",
+      "badge": "UNDER $50",
+      "sub": "Broadwalk dinner",
+      "emoji": "🌮",
+      "stats": [
+        {
+          "value": "well under $50",
+          "label": "per person"
+        },
+        {
+          "value": "300 S Broadwalk",
+          "label": "address"
+        }
+      ],
+      "source": "Eater Miami",
+      "location": {
+        "name": "The Mermaid Queen",
+        "lat": 26.0105,
+        "lon": -80.1163,
+        "h": 10
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 750,
+        "pitch": -28,
+        "heading": 35,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tuesday in Davie, the Rose & Alfred Miniaci Performing Arts Center has The Nutcracker: Symphony of Lights at 7 p.m. The production keeps Tchaikovsky’s score and uses glowing costumes. Tickets run $81 to $93.",
+      "caption": "Tuesday in Davie, the Rose & Alfred Miniaci Performing Arts Center has The Nutcracker: Symphony of Lights at 7 p.m. The production keeps Tchaikovsky’s score and uses glowing costumes. Tickets run $81 to $93.",
+      "overlay": "MINIACI PAC",
+      "badge": "$81-$93",
+      "sub": "Davie at 7 p.m.",
+      "emoji": "🩰",
+      "stats": [
+        {
+          "value": "$81",
+          "label": "low ticket"
+        },
+        {
+          "value": "$93",
+          "label": "high ticket"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Rose and Alfred Miniaci Performing Arts Center",
+        "lat": 26.0793,
+        "lon": -80.2427,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 255,
+        "degrees": 65,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Free first, then the pricier one if you want it. If you saw someone at the free spot and never caught their name, NEAR shows you who walked past you, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 🌙",
+      "sub": "Dec. 8 to 11",
+      "location": {
+        "name": "Downtown Fort Lauderdale",
+        "lat": 26.1224,
+        "lon": -80.1373,
+        "h": 80
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 205
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "194-free-and-cheap-south-florida-nightlife-t"
+}
