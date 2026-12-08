@@ -1,0 +1,197 @@
+{
+  "title": "South Florida Nightlife This Week",
+  "sources": [
+    "Miami New Times",
+    "Secret Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Concerts, rooftop movies and a boat parade are still ahead this week.\nDec. 7 to 12, South Beach, Fort Lauderdale and Las Olas, from $22\n\nSources: Miami New Times, Secret Miami\n\n#MiamiEvents #FortLauderdale #SouthFlorida #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Still making plans this week? South Florida has a rooftop movie, a full-band emo show, and around 100 lit-up boats.",
+      "overlay": [
+        "THIS WEEK",
+        "AT NIGHT"
+      ],
+      "emojis": [
+        "🎶",
+        "🎬",
+        "🚤",
+        "🌃"
+      ],
+      "location": {
+        "name": "Rooftop Cinema Club South Beach",
+        "lat": 25.7906,
+        "lon": -80.1407,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 900,
+        "pitch": -32,
+        "heading": 120
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start Monday on Lincoln Road. Rooftop Cinema Club is showing How to Lose a Guy in Ten Days at eight p.m. You sit in an Adirondack chair, use wireless headphones, and tickets cost twenty-two dollars.",
+      "caption": "Start Monday on Lincoln Road. Rooftop Cinema Club is showing How to Lose a Guy in 10 Days at 8 p.m. You sit in an Adirondack chair, use wireless headphones, and tickets cost $22.",
+      "overlay": "SOUTH BEACH",
+      "badge": "$22",
+      "sub": "Rooftop movie at 8 p.m.",
+      "emoji": "🎬",
+      "stats": [
+        {
+          "value": "$22",
+          "label": "tickets"
+        },
+        {
+          "value": "8 PM",
+          "label": "showtime"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Rooftop Cinema Club South Beach",
+        "lat": 25.7906,
+        "lon": -80.1407,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 700,
+        "pitch": -30,
+        "heading": 210,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "On Wednesday, Secondhand Serenade plays Revolution Live in Fort Lauderdale at seven p.m. John Vesely is bringing The Long Night Tour as a full band, ahead of a twenty twenty-seven album. Tickets run thirty-five to forty-two dollars. If you’re there, open NEAR and see who else was at Revolution.",
+      "caption": "On Wednesday, Secondhand Serenade plays Revolution Live in Fort Lauderdale at 7 p.m. John Vesely is bringing The Long Night Tour as a full band, ahead of a 2027 album. Tickets run $35 to $42. If you’re there, open NEAR and see who else was at Revolution.",
+      "overlay": "REVOLUTION LIVE",
+      "badge": "$35-$42",
+      "sub": "Secondhand Serenade",
+      "emoji": "🎸",
+      "stats": [
+        {
+          "value": "$35",
+          "label": "low ticket"
+        },
+        {
+          "value": "2027",
+          "label": "album ahead"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Revolution Live",
+        "lat": 26.1219,
+        "lon": -80.1465,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 650,
+        "pitch": -32,
+        "heading": 35,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Saturday is the Winterfest Boat Parade in Fort Lauderdale. It returns for its fifty-fifth year with about one hundred illuminated vessels on a twelve-mile route along the New River and Intracoastal. You can watch from Las Olas Intracoastal Promenade Park with tickets, or find free spots along public waterfront stretches. If you’re on the waterfront, open NEAR and see who’s there too.",
+      "caption": "Saturday is the Winterfest Boat Parade in Fort Lauderdale. It returns for its 55th year with about 100 illuminated vessels on a 12-mile route along the New River and Intracoastal. You can watch from Las Olas Intracoastal Promenade Park with tickets, or find free spots along public waterfront stretches. If you’re on the waterfront, open NEAR and see who’s there too.",
+      "overlay": "WINTERFEST",
+      "badge": "100 BOATS",
+      "sub": "New River to Intracoastal",
+      "emoji": "🚤",
+      "stats": [
+        {
+          "value": "100",
+          "label": "lit boats"
+        },
+        {
+          "value": "12 MI",
+          "label": "route"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Las Olas Intracoastal Promenade Park",
+        "lat": 26.1185,
+        "lon": -80.1068,
+        "h": 8
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 95,
+        "degrees": 90,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "The public viewing area is at Las Olas Intracoastal Promenade Park. Gates open at four p.m., and the parade is expected around six thirty. Get there by five thirty for the non-motorized pre-show.",
+      "caption": "The public viewing area is at Las Olas Intracoastal Promenade Park. Gates open at 4 p.m., and the parade is expected around 6:30. Get there by 5:30 for the non-motorized pre-show.",
+      "overlay": "LAS OLAS",
+      "badge": "4 PM GATES",
+      "sub": "Ticketed viewing area",
+      "emoji": "🌊",
+      "stats": [
+        {
+          "value": "4 PM",
+          "label": "gates open"
+        },
+        {
+          "value": "6:30 PM",
+          "label": "parade arrives"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Las Olas Intracoastal Promenade Park",
+        "lat": 26.1185,
+        "lon": -80.1068,
+        "h": 8
+      },
+      "shot": {
+        "type": "push",
+        "range": 600,
+        "pitch": -28,
+        "heading": 150
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Rooftop seats, live music, and a parade are all on the calendar. Rooftop seats, live music, and a parade are on the calendar, and if you spot someone there but never talk, NEAR shows you who they were, so get NEAR before you go out tonight. Pick one and make it a night.",
+      "overlay": "WHAT'S YOUR PICK? 🌃",
+      "sub": "Tell us where you’re going",
+      "location": {
+        "name": "Las Olas Intracoastal Promenade Park",
+        "lat": 26.1185,
+        "lon": -80.1068,
+        "h": 8
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 210
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "192-south-florida-nightlife-this-week"
+}
