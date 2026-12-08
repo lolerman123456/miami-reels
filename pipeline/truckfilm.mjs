@@ -33,7 +33,7 @@ export async function makeTruckFilm(dir, log = '') {
   fs.cpSync(path.join(ROOT, 'stickman', 'engine'), film, { recursive: true });
   fs.rmSync(path.join(film, 'film.orig.js'), { force: true });
   // free voice (Kokoro), one clip per line
-  process.env.KOKORO_VOICE ||= 'am_michael'; process.env.KOKORO_SPEED ||= '1.1';
+  process.env.KOKORO_VOICE ||= 'am_michael'; process.env.KOKORO_SPEED ||= '1.2'; // owner, Dec 8: speed up the speaking
   const { makeNarration } = await import('./voice.mjs');
   await makeNarration({ voice: { provider: 'kokoro' }, scenes: s.lines.map(text => ({ text })) }, dir);
   const starts = []; let at = 0.5; const parts = [];
@@ -45,7 +45,14 @@ export async function makeTruckFilm(dir, log = '') {
   fs.writeFileSync(path.join(dir, 'parts.txt'), parts.map(p => `file '${p}'`).join('\n'));
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'parts.txt'), '-af', 'loudnorm=I=-14:TP=-1.5', path.join(film, 'vo.wav')]);
   const NEW = [0, ...starts, +at.toFixed(3), +(at + 0.5).toFixed(3)];
-  fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'truck', 'film.orig.js'), 'utf8').replace('NEWT=/*NEW*/ORIG', `NEWT=${JSON.stringify(NEW)}`).replace("/*SCENE*/'pullover'", JSON.stringify(s.scene || 'pullover')).replace('/*OPTS*/{}', JSON.stringify(s.look || {})));
+  if (s.beats) { // owner, Dec 8: any trucker setting (gas station, diner, shop, rest area, cab…), a new cast every time, film.gen.js
+    const SK = ['#F6E0C6', '#E2B48A', '#C99068', '#A86F48', '#8A5A3B', '#6B4229', '#4A2E1E'], CL = ['#FF6B5E', '#F6B73C', '#2DB2AE', '#3A5C9A', '#4E9A3F', '#E4893C', '#2F6FDB', '#7A56A0', '#555B6E'];
+    const pk = a => a[Math.floor(Math.random() * a.length)];
+    const cast = (s.cast || ['man', 'man', 'woman']).map((g, i) => ({ gender: g, skin: pk(SK), hs: g === 'woman' ? pk(['long', 'bun', 'braids', 'afro']) : pk(['short', 'buzz', 'none', 'afro']), hair: pk(['#141010', '#2a1a14', '#4a2e1c', '#8a8a8a']), cloth: pk(CL), leg: pk(['#2C2A49', '#24324a', '#3a3a3a', '#5a4632']) }));
+    const spec = { brand: 'truloader', setting: s.setting, night: !!s.night, cast, beats: s.beats, rows: s.rows || ['Dallas, TX → Atlanta, GA|$2.85/mi', 'Dallas, TX → Memphis, TN|$2.40/mi', 'Dallas, TX → Houston, TX|$2.10/mi'] };
+    const TIMES = [0, ...starts.slice(1), +at.toFixed(3), +(at + 0.5).toFixed(3)];
+    fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'engine', 'film.gen.js'), 'utf8').replace(/\/\*SPEC\*\/\{[^\n]*?\};/, JSON.stringify(spec) + ';').replace(/\/\*TIMES\*\/\[[^\]]*\]/, JSON.stringify(TIMES)));
+  } else fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'truck', 'film.orig.js'), 'utf8').replace('NEWT=/*NEW*/ORIG', `NEWT=${JSON.stringify(NEW)}`).replace("/*SCENE*/'pullover'", JSON.stringify(s.scene || 'pullover')).replace('/*OPTS*/{}', JSON.stringify(s.look || {})));
   const silent = path.join(dir, 'film.mp4');
   await run('python3', [path.join(ROOT, 'stickman', 'scripts', 'build.py'), film, '--out', silent, '--crf', '20']);
   const F = path.join(ROOT, 'assets', 'fonts', 'ArchivoBlack-Regular.ttf'); const dt = [];
@@ -63,7 +70,7 @@ export async function makeTruckFilm(dir, log = '') {
   rows.slice(0, 2).forEach((r, i) => dt.unshift(`drawtext=fontfile=${F}:text='${esc(r)}':fontsize=76:fontcolor=0x0B1220:box=1:boxcolor=white@0.95:boxborderw=18:x=(w-tw)/2:y=${150 + i * 112}`));
   dt.unshift(`drawtext=fontfile=${F}:text='TRUCKERS ONLY':fontsize=44:fontcolor=0xFDC902:borderw=6:bordercolor=0x0B1220:x=(w-tw)/2:y=80`);
   const out = path.join(dir, 'reel.mp4');
-  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.3,fps=30[v];[0:a]atempo=1.3,volume=1.6,alimiter=limit=0.95[a]`, '-map', '[v]', '-map', '[a]',
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.4,fps=30[v];[0:a]atempo=1.4,volume=1.6,alimiter=limit=0.95[a]`, '-map', '[v]', '-map', '[a]',
     '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]);
   const caption = `${s.caption}\n\nEvery load board in one feed, with a broker check on every load. Try TruLoader free for 3 days: truloader.com\n\n#trucking #truckdriver #truckerlife #truckers #cdl #owneroperator #semitruck #truckinglife #18wheeler #trucker`;
   return { id: `truckfilm-${s.id}`, out, caption };

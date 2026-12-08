@@ -379,5 +379,131 @@
    "Be honest. Have you ever been double brokered? Tell me what happened."
   ],
   "caption": "Found out at the scale my load was double brokered"
+ },
+ {
+  "id": "dieselprice",
+  "setting": "gas",
+  "night": false,
+  "added": "2026-12-08T2",
+  "cast": [
+   "man",
+   "woman",
+   "man"
+  ],
+  "top": "POV: trucker, diesel at $4.29",
+  "lines": [
+   "POV: you pull into the truck stop and diesel jumped forty cents overnight.",
+   "Two hundred gallons to fill. You already feel it in your wallet.",
+   "Pump says four twenty-nine. Your rate con says one eighty a mile.",
+   "You just stand there doing the math out loud.",
+   "Driver at the next pump: 'Bro, I'm hauling for less than my fuel costs.'",
+   "Same, man. Every cheap load we take keeps rates in the basement.",
+   "So right there at the pump I pull up TruLoader, every board in one feed, and find a load that actually covers fuel.",
+   "Booked at two eighty-five. Filled up. Didn't even look at the receipt.",
+   "Be honest. What's the most you've ever paid to fill up?"
+  ],
+  "beats": [
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "mood": "shock"
+     }
+    }
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "mood": "awkward"
+     },
+     "1": {
+      "mood": "neutral"
+     },
+     "2": {
+      "mood": "neutral"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "mood": "cringe",
+      "act": "facepalm"
+     }
+    }
+   },
+   {
+    "cam": "two",
+    "acts": {
+     "0": {
+      "act": "talk",
+      "mood": "confused"
+     },
+     "1": {
+      "act": "shrug",
+      "mood": "confused"
+     }
+    }
+   },
+   {
+    "cam": "2",
+    "acts": {
+     "2": {
+      "act": "talk",
+      "mood": "angry",
+      "look": "hero"
+     }
+    }
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "act": "point",
+      "mood": "angry"
+     },
+     "2": {
+      "act": "crossarms",
+      "mood": "sad"
+     },
+     "1": {
+      "act": "walkaway"
+     }
+    }
+   },
+   {
+    "cam": "phone"
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "act": "dance",
+      "mood": "happy"
+     },
+     "2": {
+      "act": "laugh",
+      "mood": "laugh"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "laugh",
+      "mood": "laugh"
+     }
+    }
+   }
+  ],
+  "rows": [
+   "Dallas, TX → Atlanta, GA|$2.85/mi",
+   "Dallas, TX → Memphis, TN|$2.45/mi",
+   "Dallas, TX → Houston, TX|$2.20/mi"
+  ],
+  "caption": "Diesel jumped 40 cents overnight and the broker still offered $1.80"
  }
 ]
