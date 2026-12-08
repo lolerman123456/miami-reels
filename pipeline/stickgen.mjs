@@ -100,7 +100,8 @@ export async function makeStickGen({ dryRun } = {}) {
       dt.push(`drawtext=fontfile=${F}:text='${esc(C)}':fontsize=${size}:fontcolor=${hot ? '0xF0507F' : 'white'}:borderw=9:bordercolor=0x1c1a2b:x=(w-tw)/2:y=1500:enable='between(t,${a.toFixed(2)},${b.toFixed(2)})'`);
     }
   });
-  dt.unshift(`drawtext=fontfile=${F}:text='${esc(hook.replace(/\.$/, '').toUpperCase())}':fontsize=58:fontcolor=0x1c1a2b:box=1:boxcolor=white@0.95:boxborderw=16:x=(w-tw)/2:y=150`);
+  { const words = hook.replace(/\.$/, '').toUpperCase().split(' '), rows = []; for (const w of words) { const r = rows[rows.length - 1]; if (r && (r + ' ' + w).length <= 20) rows[rows.length - 1] = r + ' ' + w; else rows.push(w); }
+    rows.slice(0, 3).forEach((r, i) => dt.unshift(`drawtext=fontfile=${F}:text='${esc(r)}':fontsize=64:fontcolor=0x1c1a2b:box=1:boxcolor=white@0.95:boxborderw=16:x=(w-tw)/2:y=${140 + i * 96}`)); }
   const video = path.join(dir, 'reel.mp4');
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.25,fps=30[v];[0:a]atempo=1.25,volume=1.8,alimiter=limit=0.95[a]`, '-map', '[v]', '-map', '[a]',
     '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', video]);
