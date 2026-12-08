@@ -1,0 +1,97 @@
+{
+ "id": "near-loneliness-math",
+ "format": "doc",
+ "brand": "near",
+ "speed": 1.05,
+ "hold": 14,
+ "accent": "#F0507F",
+ "voiceStyle": "Calm, confident documentary narrator like a YouTube video essay (Fern, Atrium). Clear, measured, slightly dramatic pauses, warm. Not hyped, not monotone.",
+ "caption": "You probably walked past your next best friend today. The data on why we never meet them 👇\n\nSources: Reviews.org 2025, U.S. Surgeon General 2023\n\n#loneliness #psychology #socialskills #florida",
+ "scenes": [
+  {
+   "kind": "title",
+   "bg": "ink",
+   "kicker": "THE MATH NOBODY TALKS ABOUT",
+   "title": "You walk past your next best friend every day",
+   "hi": "best friend",
+   "say": "You probably walked past your next best friend today. And you didn't even look up."
+  },
+  {
+   "kind": "crowd",
+   "bg": "night",
+   "chapter": "THE PROBLEM",
+   "say": "Look around any line, any gym, any coffee shop. Every single head is down."
+  },
+  {
+   "kind": "stat",
+   "bg": "navy",
+   "chapter": "THE PROBLEM",
+   "value": 186,
+   "label": "times a day the average American checks their phone",
+   "source": "Reviews.org, 2025",
+   "say": "The average American checks their phone one hundred eighty six times a day.",
+   "cap": "The average American checks their phone 186 times a day."
+  },
+  {
+   "kind": "bars",
+   "bg": "paper",
+   "chapter": "WHY IT MATTERS",
+   "title": "Time with friends, per day",
+   "bars": [
+    {
+     "label": "2003",
+     "value": 60,
+     "display": "60 min"
+    },
+    {
+     "label": "2020",
+     "value": 20,
+     "display": "20 min"
+    }
+   ],
+   "source": "U.S. Surgeon General advisory, 2023",
+   "say": "And time with friends? In two thousand three, it was an hour a day. By twenty twenty, twenty minutes. A two thirds drop.",
+   "cap": "In 2003, it was an hour a day. By 2020, 20 minutes. A two-thirds drop."
+  },
+  {
+   "kind": "grid",
+   "bg": "wine",
+   "chapter": "WHY IT MATTERS",
+   "pct": 50,
+   "label": "of U.S. adults report feeling lonely",
+   "source": "U.S. Surgeon General advisory, 2023",
+   "say": "Today, about half of American adults say they feel lonely. Surrounded by people, and still alone.",
+   "cap": "Today, about half of American adults say they feel lonely. Surrounded by people, and still alone."
+  },
+  {
+   "kind": "text",
+   "bg": "forest",
+   "chapter": "THE REAL REASON",
+   "title": "It's not that nobody's out there. You just never see them.",
+   "hi": "never see them",
+   "say": "It's not that nobody's out there. You just never see them. The person you locked eyes with at the gym is gone the second you leave."
+  },
+  {
+   "kind": "app",
+   "bg": "blue",
+   "chapter": "THE FIX",
+   "title": "So we built a second chance",
+   "hi": "second chance",
+   "rows": [
+    "Was at the same gym|6:40 PM · Brickell",
+    "Someone nearby|Coffee shop",
+    "Someone nearby|Publix",
+    "Someone nearby|Riverwalk"
+   ],
+   "say": "That's why we built NEAR. It shows you the people who crossed your path today, at the café, the gym, the event, so you can actually say hi."
+  },
+  {
+   "kind": "outro",
+   "bg": "ink",
+   "title": "Look up. Then look them up.",
+   "hi": "look them up",
+   "cta": "Get NEAR · free",
+   "say": "Look up. And if you missed them, look them up. NEAR is free."
+  }
+ ]
+}

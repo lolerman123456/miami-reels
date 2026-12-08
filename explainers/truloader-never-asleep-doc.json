@@ -1,0 +1,97 @@
+{
+ "id": "truloader-never-asleep-doc",
+ "format": "doc",
+ "brand": "truloader",
+ "speed": 1.05,
+ "hold": 14,
+ "accent": "#FDC902",
+ "caption": "Why truckers fall asleep, and the method pros use to stop it. If your eyes get heavy, pull over. No load is worth it.\n\nSources: FMCSA Large Truck Crash Causation Study; NASA Ames nap study (1995)\nEvery load board in one feed, with a broker check on every load: truloader.com\n\n#trucking #truckdriver #truckerlife #cdl #owneroperator #semitruck #truckers #18wheeler",
+ "scenes": [
+  {
+   "kind": "title",
+   "bg": "night",
+   "kicker": "TRUCKERS ONLY",
+   "title": "Truckers use this method to never fall asleep on the road again",
+   "hi": "never fall asleep",
+   "say": "Truckers use this method to never fall asleep on the road again."
+  },
+  {
+   "kind": "stat",
+   "bg": "wine",
+   "chapter": "THE PROBLEM",
+   "value": 12,
+   "suffix": "%",
+   "label": "of truck drivers in serious crashes were fatigued",
+   "source": "FMCSA Large Truck Crash Causation Study",
+   "say": "In a federal study of serious truck crashes, twelve percent of the truck drivers were fatigued. That's not a weak driver problem. It's a body problem.",
+   "cap": "In a federal study of serious truck crashes, 12% of the truck drivers were fatigued. Not a weak driver problem. A body problem."
+  },
+  {
+   "kind": "clock",
+   "bg": "navy",
+   "chapter": "WHY IT HAPPENS",
+   "danger": [
+    [
+     2,
+     6
+    ],
+    [
+     14,
+     16
+    ]
+   ],
+   "label": "Your body's two crash windows",
+   "say": "Your body runs on a clock. Between two and six A.M., and again mid afternoon, it tries to shut down, no matter how tough you are.",
+   "cap": "Between 2 and 6 AM, and again mid-afternoon, your body tries to shut down."
+  },
+  {
+   "kind": "text",
+   "bg": "ink",
+   "chapter": "WHY IT HAPPENS",
+   "title": "Coffee, cold air and loud music only mask it.",
+   "hi": "only mask it",
+   "say": "Coffee, cold air, loud music. They don't fix tired. They just hide it, until your eyes close."
+  },
+  {
+   "kind": "stat",
+   "bg": "forest",
+   "chapter": "THE METHOD",
+   "value": 54,
+   "suffix": "%",
+   "label": "more alert after a 26-minute nap",
+   "source": "NASA Ames pilot nap study, 1995",
+   "say": "Here's what works. NASA had pilots take a twenty six minute nap. Their alertness went up fifty four percent.",
+   "cap": "NASA had pilots take a 26-minute nap. Their alertness went up 54%."
+  },
+  {
+   "kind": "text",
+   "bg": "paper",
+   "chapter": "THE METHOD",
+   "title": "The coffee nap: drink it, then sleep 15 minutes.",
+   "hi": "coffee nap",
+   "say": "Pros stack it. Drink a coffee, then sleep fifteen minutes. The caffeine kicks in right as you wake up.",
+   "cap": "Drink a coffee, then sleep 15 minutes. The caffeine kicks in right as you wake up."
+  },
+  {
+   "kind": "app",
+   "bg": "blue",
+   "chapter": "THE METHOD",
+   "title": "Plan loads around your sleep",
+   "hi": "your sleep",
+   "rows": [
+    "Dallas, TX → Atlanta, GA|$2.85/mi",
+    "Dallas, TX → Memphis, TN|$2.45/mi",
+    "Dallas, TX → Houston, TX|$2.20/mi"
+   ],
+   "say": "And stop letting loads wreck your sleep. TruLoader puts every load board in one feed, so you pick the loads that fit your clock."
+  },
+  {
+   "kind": "outro",
+   "bg": "night",
+   "title": "Heavy eyes? Pull over. No load is worth it.",
+   "hi": "Pull over",
+   "cta": "truloader.com",
+   "say": "And if your eyes get heavy, pull over. No load is worth your life."
+  }
+ ]
+}

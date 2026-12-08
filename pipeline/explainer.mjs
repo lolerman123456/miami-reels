@@ -1,4 +1,4 @@
-// Explainer / listicle Reels (owner, Dec 8: "not just stickman — map reels, stickman, explainers, infographics…", NEAR in every
+// Documentary infographic Reels (src/Doc.tsx). Was: Explainer / listicle Reels (owner, Dec 8: "not just stickman — map reels, stickman, explainers, infographics…", NEAR in every
 // @getnearapp video, TruLoader in every TruLoader video). Script = explainers/<id>.json; voice per scene (OpenAI for @getnearapp,
 // free Kokoro for TruLoader); src/Explainer.tsx (Remotion + three.js) draws it.
 // node pipeline/explainer.mjs explainers/<id>.json [--publish]
@@ -25,7 +25,7 @@ export async function makeExplainer(file, { publish = false } = {}) {
   const brand = BRANDS[sc.brand]; if (!brand) throw new Error('brand must be near or truloader');
   const id = `explainer-${sc.id}`, dir = path.join(ROOT, 'out', 'explainer', id);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  fs.copyFileSync(path.join(ROOT, 'assets', 'fonts', 'ArchivoBlack-Regular.ttf'), path.join(dir, 'ArchivoBlack.ttf'));
+  for (const [a, b] of [['fonts/ArchivoBlack-Regular.ttf', 'ArchivoBlack.ttf'], ['fonts/Playfair-800.woff2', 'Playfair-800.woff2'], ['fonts/Playfair-800i.woff2', 'Playfair-800i.woff2'], ['fonts/InterVariable.woff2', 'InterVariable.woff2'], ['sfx/whoosh.wav', 'whoosh.wav'], ['sfx/count.wav', 'count.wav']]) fs.copyFileSync(path.join(ROOT, 'assets', a), path.join(dir, b));
   const speed = sc.speed || 1.15;
   if (sc.brand === 'truloader') { // free voice for TruLoader (no OpenAI)
     process.env.KOKORO_VOICE ||= 'am_michael'; process.env.KOKORO_SPEED ||= '1.2';
@@ -37,14 +37,15 @@ export async function makeExplainer(file, { publish = false } = {}) {
     if (sc.brand !== 'truloader') await openaiVoice(s.say, raw, sc.voiceStyle || 'Viral TikTok explainer: confident, punchy, fast, playful, big emphasis on key words. NOT monotone.');
     const out = path.join(dir, `s${i}.mp3`);
     await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-af', `atempo=${speed},loudnorm=I=-14:TP=-1.5,apad=pad_dur=0.15`, '-ar', '48000', out]);
-    s.voice = `s${i}.mp3`; s.frames = Math.ceil(dur(out) * 30) + 4;
+    s.voice = `s${i}.mp3`; s.frames = Math.ceil(dur(out) * 30) + (sc.hold ?? 4);
   }
-  const scenes = sc.scenes.map(({ say, ...rest }) => rest);
-  const props = { durationInFrames: scenes.reduce((a, s) => a + s.frames, 0), brand: sc.brand, kicker: sc.kicker || '', handle: brand.handle,
+  const doc = sc.format === 'doc';
+  const scenes = doc ? sc.scenes : sc.scenes.map(({ say, ...rest }) => rest);
+  const props = doc ? { durationInFrames: scenes.reduce((a, s) => a + s.frames, 0), brand: sc.brand, accent: sc.accent || brand.colors.hot, accent2: brand.colors.accent, handle: brand.handle, scenes } : { durationInFrames: scenes.reduce((a, s) => a + s.frames, 0), brand: sc.brand, kicker: sc.kicker || '', handle: brand.handle,
     total: scenes.filter(s => s.num).length, colors: { ...brand.colors, ...(sc.colors || {}) }, scenes, meter: sc.meter };
   writeJSON(path.join(dir, 'props.json'), props);
   const video = path.join(dir, 'reel.mp4');
-  await run('npx', ['remotion', 'render', 'src/index.ts', 'Explainer', video, `--props=${path.join(dir, 'props.json')}`, `--public-dir=${dir}`, '--codec=h264', '--crf=20', '--audio-bitrate=192k', '--gl=swangle', '--concurrency=4']);
+  await run('npx', ['remotion', 'render', 'src/index.ts', doc ? 'Doc' : 'Explainer', video, `--props=${path.join(dir, 'props.json')}`, `--public-dir=${dir}`, '--codec=h264', '--crf=20', '--audio-bitrate=192k', '--gl=swangle', '--concurrency=4']);
   console.log(`✔ ${video} (${(props.durationInFrames / 30).toFixed(1)} s)`);
   const post = { id, video, caption: sc.caption, brand: sc.brand };
   writeJSON(path.join(dir, 'post.json'), post);

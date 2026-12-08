@@ -7,6 +7,7 @@ import { Lanes, LanesProps } from './Lanes';
 import { Cards, CardsProps } from './Cards';
 import { Stick, StickProps } from './Stick';
 import { Explainer, ExplainerProps } from './Explainer';
+import { Doc, DocProps } from './Doc';
 
 const defaults: ReelProps = {
   fps: 30, width: 1080, height: 1920, durationInFrames: 300,
@@ -38,7 +39,19 @@ const stickDefaults: StickProps = { durationInFrames: 300, lines: [], narration:
 const explainerDefaults: ExplainerProps = { durationInFrames: 300, brand: 'near', kicker: '', handle: '@getnearapp', total: 5,
   colors: { bg1: '#0B0820', bg2: '#3B1E6B', accent: '#2DB2AE', hot: '#F0507F', text: '#FFFFFF' }, scenes: [] };
 
+const docDefaults: DocProps = { durationInFrames: 300, brand: 'near', accent: '#F0507F', accent2: '#2DB2AE', handle: '@getnearapp', scenes: [] };
+
 export const RemotionRoot: React.FC = () => (<>
+  <Composition
+    id="Doc"
+    component={Doc}
+    defaultProps={docDefaults}
+    fps={30}
+    width={1080}
+    height={1920}
+    durationInFrames={300}
+    calculateMetadata={({ props }) => ({ durationInFrames: props.durationInFrames })}
+  />
   <Composition
     id="Explainer"
     component={Explainer}
