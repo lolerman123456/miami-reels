@@ -19,12 +19,12 @@ export function pickScript(log) {
   // date); one never posted goes first, newest first.
   const unposted = all.filter(s => s.added && !last(s.id)).sort((a, b) => String(b.added).localeCompare(String(a.added)));
   const lastScene = (all.map(s => [s.scene || 'pullover', last(s.id)]).sort((a, b) => b[1] - a[1])[0] || [])[0];
-  const fresh = unposted.find(s => (s.scene || 'pullover') !== lastScene) || unposted[0];
+  const fresh = unposted.find(s => (s.scene || s.setting || 'pullover') !== lastScene) || unposted[0];
   if (fresh) return fresh;
   const scenes = [...new Set(all.map(s => s.scene || 'pullover'))];
-  const sceneLast = sc => Math.max(0, ...all.filter(s => (s.scene || 'pullover') === sc).map(s => last(s.id)));
+  const sceneLast = sc => Math.max(0, ...all.filter(s => (s.scene || s.setting || 'pullover') === sc).map(s => last(s.id)));
   const scene = scenes.sort((a, b) => sceneLast(a) - sceneLast(b))[0];
-  return all.filter(s => (s.scene || 'pullover') === scene).sort((a, b) => last(a.id) - last(b.id))[0];
+  return all.filter(s => (s.scene || s.setting || 'pullover') === scene).sort((a, b) => last(a.id) - last(b.id))[0];
 }
 
 export async function makeTruckFilm(dir, log = '') {
@@ -52,7 +52,7 @@ export async function makeTruckFilm(dir, log = '') {
     const spec = { brand: 'truloader', setting: s.setting, night: !!s.night, cast, beats: s.beats, rows: s.rows || ['Dallas, TX → Atlanta, GA|$2.85/mi', 'Dallas, TX → Memphis, TN|$2.40/mi', 'Dallas, TX → Houston, TX|$2.10/mi'] };
     const TIMES = [0, ...starts.slice(1), +at.toFixed(3), +(at + 0.5).toFixed(3)];
     fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'engine', 'film.gen.js'), 'utf8').replace(/\/\*SPEC\*\/\{[^\n]*?\};/, JSON.stringify(spec) + ';').replace(/\/\*TIMES\*\/\[[^\]]*\]/, JSON.stringify(TIMES)));
-  } else fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'truck', 'film.orig.js'), 'utf8').replace('NEWT=/*NEW*/ORIG', `NEWT=${JSON.stringify(NEW)}`).replace("/*SCENE*/'pullover'", JSON.stringify(s.scene || 'pullover')).replace('/*OPTS*/{}', JSON.stringify(s.look || {})));
+  } else fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'truck', 'film.orig.js'), 'utf8').replace('NEWT=/*NEW*/ORIG', `NEWT=${JSON.stringify(NEW)}`).replace("/*SCENE*/'pullover'", JSON.stringify(s.scene || s.setting || 'pullover')).replace('/*OPTS*/{}', JSON.stringify(s.look || {})));
   const silent = path.join(dir, 'film.mp4');
   await run('python3', [path.join(ROOT, 'stickman', 'scripts', 'build.py'), film, '--out', silent, '--crf', '20']);
   const F = path.join(ROOT, 'assets', 'fonts', 'ArchivoBlack-Regular.ttf'); const dt = [];
