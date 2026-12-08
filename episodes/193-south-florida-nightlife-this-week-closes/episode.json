@@ -1,0 +1,186 @@
+{
+  "title": "South Florida Nightlife This Week, Closest to Free",
+  "sources": [
+    "Miami New Times",
+    "Time Out Worldwide",
+    "The Miami Guide",
+    "WSVN 7News",
+    "Seminole Hard Rock Hollywood Poker"
+  ],
+  "collaborators": [],
+  "igCaption": "Start with the free lists, then work your way up.\n\nSources: Miami New Times, Time Out Worldwide, The Miami Guide, WSVN 7News, Seminole Hard Rock Hollywood Poker\n\n#MiamiEvents #SouthFlorida #MiamiNightlife #ThisWeek",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Trying to go out this week without spending much? Start with the closest-to-free picks.",
+      "overlay": [
+        "THIS WEEK",
+        "CLOSE TO FREE"
+      ],
+      "emojis": [
+        "🎟️",
+        "🌙",
+        "🎶",
+        "📍"
+      ],
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.775,
+        "lon": -80.186,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start with the free concert listings for Miami in December. Miami New Times posted it on Wednesday, December second, and it rounds up free concerts in the city this month.",
+      "caption": "Start with the free concert listings for Miami in December. Miami New Times posted it on Wednesday, Dec. 2, and it rounds up free concerts in the city this month.",
+      "overlay": "FREE CONCERTS",
+      "badge": "DEC 2",
+      "sub": "December music list",
+      "emoji": "🎶",
+      "stats": [
+        {
+          "value": "DEC 2",
+          "label": "guide date"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.775,
+        "lon": -80.186,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 850,
+        "pitch": -32,
+        "heading": 80,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For the weekend layer, Time Out Worldwide put out its Miami weekend list on Monday, November thirtieth. Use it for a quick scan of what is happening right now. If you're scanning Miami's weekend list, NEAR shows who showed up too.",
+      "caption": "For the weekend layer, Time Out Worldwide put out its Miami weekend list on Monday, Nov. 30. Use it for a quick scan of what is happening right now. If you're scanning Miami's weekend list, NEAR shows who showed up too.",
+      "overlay": "WEEKEND LIST",
+      "badge": "NOV 30",
+      "sub": "Weekend planning",
+      "emoji": "🗓️",
+      "stats": [
+        {
+          "value": "NOV 30",
+          "label": "guide date"
+        }
+      ],
+      "source": "Time Out Worldwide",
+      "location": {
+        "name": "Wynwood",
+        "lat": 25.804,
+        "lon": -80.199,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "The broader December list came out Tuesday, December first. The Miami Guide uses it for Miami events across the month. If you go, check NEAR later to see who else was there.",
+      "caption": "The broader December list came out Tuesday, Dec. 1. The Miami Guide uses it for Miami events across the month. If you go, check NEAR later to see who else was there.",
+      "overlay": "DECEMBER EVENTS",
+      "badge": "DEC 1",
+      "sub": "Full month scan",
+      "emoji": "📌",
+      "stats": [
+        {
+          "value": "DEC 1",
+          "label": "guide date"
+        }
+      ],
+      "source": "The Miami Guide",
+      "location": {
+        "name": "LoanDepot Park",
+        "lat": 25.77805556,
+        "lon": -80.21972222,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 220,
+        "degrees": 50,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "If you want the ticketed concert room, composer Havasi returns to Hard Rock Live with a new holiday production. WSVN reported it on Tuesday, December eighth.",
+      "caption": "If you want the ticketed concert room, composer Havasi returns to Hard Rock Live with a new holiday production. WSVN reported it on Tuesday, Dec. 8.",
+      "overlay": "HARD ROCK LIVE",
+      "badge": "DEC 8",
+      "sub": "Holiday production",
+      "emoji": "🎹",
+      "stats": [
+        {
+          "value": "DEC 8",
+          "label": "reported"
+        }
+      ],
+      "source": "WSVN 7News",
+      "location": {
+        "name": "Hard Rock Live",
+        "lat": 26.0513,
+        "lon": -80.2114,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 300,
+        "degrees": 65,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Pick the one you want first this week. If you saw someone at the club or bar and never got their name, NEAR shows you who walked past you that night, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 🎟️",
+      "sub": "Drop your pick",
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.775,
+        "lon": -80.186,
+        "h": 20
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1700,
+        "pitch": -32,
+        "heading": 20
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "193-south-florida-nightlife-this-week-closes"
+}
