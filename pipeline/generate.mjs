@@ -149,15 +149,19 @@ export async function generateEpisode({ topic, hook, num: forcedNum } = {}) {
   const HOOK = hook ? `\nOWNER'S HOOK — the hook scene's "text" must be this line, word for word (finish a "starting with…" line with the first item's name). Only change a word if a fact in it is contradicted by the sources:\n"${hook}"\n` : '';
 
   // 1. plan
-  const news = await fetchNews('local', { hours: 72, max: 80 }).catch(() => []);
+  const local = await fetchNews('local', { hours: 72, max: 50 }).catch(() => []);
+  // owner, Dec 8: events for every niche across all of Florida, not only South Florida nightlife
+  const QS = ['Florida tech conference OR meetup OR hackathon December', 'Orlando events this weekend', 'Tampa events this weekend', 'Florida festival December 2026', 'Jacksonville OR Gainesville OR Tallahassee events this week', 'Florida food festival OR market OR car show', 'Miami tech week OR startup event'];
+  const extra = (await Promise.all(QS.sort(() => Math.random() - 0.5).slice(0, 4).map(q => searchNews(q, { days: 10, max: 8 }).catch(() => [])))).flat();
+  const news = [...local, ...extra].slice(0, 90);
   const plan = await chat([{ role: 'system', content: `You plan informational Instagram Reels for @getnearapp, a South Florida account.\n\n${FORMATS}\n\n` +
     // owner, Oct 29: "from now on we're strictly saying social parties or stuff or clubs in Miami or South Florida for the map Reels"
-    'Pick ONE topic people would send to a friend. STRICTLY SOCIAL (owner, Oct 29): parties, clubs, raves, day parties, boat and rooftop parties, concerts and festivals, nightlife guides, coming up or happening now in Miami / South Florida (with dates, prices, venues), from the headlines. Never news, crime, history, real estate, prices or infrastructure. EVERY event must still be ahead of today (dates on or after today); never a holiday or event that already happened (Nov 4: a Día de los Muertos Reel went out two days after it ended). ' +
+    'Pick ONE topic people would send to a friend. UPCOMING EVENTS FOR EVERY NICHE ACROSS ALL OF FLORIDA (owner, Dec 8: "don\'t do just clubs or parties, do tech events, events for all niches, Florida as a whole"): rotate between niches so back-to-back Reels differ — tech and startup meetups, AI/crypto conferences, hackathons, business and networking events, career fairs, art and design, food and wine festivals, markets, fitness/run clubs and races, sports games, gaming and anime cons, car shows, comedy, music and concerts, festivals, family and holiday events, college events, nightlife only sometimes — anywhere in Florida (Miami, Fort Lauderdale, West Palm, Orlando, Tampa, St. Pete, Jacksonville, Gainesville, Tallahassee…), with dates, prices, venues, from the headlines. Name the city. Never news, crime, history, real estate, prices or infrastructure. EVERY event must still be ahead of today (dates on or after today); never a holiday or event that already happened (Nov 4: a Día de los Muertos Reel went out two days after it ended). ' +
     'Don\'t repeat past videos. Return JSON: {"format":"…","angle":"one sentence","wikipedia":["up to 5 exact English Wikipedia article titles to pull facts from"],' +
     '"rent":["up to 12 South Florida city names or 5-digit ZIPs for Zillow rent data, only for rent/cost topics"],"news":[indexes of the relevant headlines],' +
     '"search":["up to 4 Google News searches for facts the other sources will not have: recent sales, events, crime data, case updates"]}' },
     { role: 'user', content: `Today: ${new Date().toDateString()}\n${topic ? `The account owner asked for: ${topic}\n` : ''}${HOOK}${AVOID}` +
-      `Past videos:\n${past.map(t => '- ' + t).join('\n') || '(none)'}\n\nRecent South Florida headlines:\n${news.map((n, i) => `${i}. ${n.source} — ${n.title}${n.summary ? ' — ' + n.summary : ''}`).join('\n')}` }], 'mini');
+      `Past videos:\n${past.map(t => '- ' + t).join('\n') || '(none)'}\n\nRecent Florida headlines and event listings:\n${news.map((n, i) => `${i}. ${n.source} — ${n.title}${n.summary ? ' — ' + n.summary : ''}`).join('\n')}` }], 'mini');
   console.log(`  plan: [${plan.format}] ${plan.angle}`);
 
   // 2. gather sources
@@ -261,12 +265,13 @@ async function nearMention(episode, plan) {
   } catch (e) { console.log(`  (NEAR mention skipped: ${e.message.slice(0, 80)})`); }
   // owner, Oct 4: also a very subtle one in the MIDDLE of event/party/nightlife Reels, so viewers catch the concept
   // ("if you're at the party, open your phone and see who's on NEAR") — one short aside tacked onto a middle item
-  if (!/EVENTS|GUIDE/i.test(plan.format || '')) return;
+  
   const items = episode.scenes.filter(s => s.kind === 'item');
   // owner, Dec 6: NEAR in more of the video — an aside on two items (second and second-to-last), not just one
-  for (const mid of [...new Set([items[1], items[items.length - 2]].filter(Boolean))]) {
+  // owner, Dec 8: "subtly say it a lot" — an aside on every other item
+  for (const mid of [...new Set(items.filter((_, i) => i % 2 === 1 || i === items.length - 2))]) {
   try {
-    const r = await chat([{ role: 'system', content: 'Write ONE very short spoken aside (8–16 words) for the middle of a South Florida events Reel, tacked onto this item, that subtly plants the NEAR app (it shows you the people who were at the same place as you). It must sound natural and specific to this item, like a friend tip, e.g. "If you go, open NEAR and see who else is in the room." or "Lock eyes with someone there? They might be on NEAR." No "download", no hype, no emojis, numbers as words. Reply JSON {"line": "…"}.' },
+    const r = await chat([{ role: 'system', content: 'Write ONE very short spoken aside (8–16 words) for the middle of a Florida events Reel, tacked onto this item, that subtly plants the NEAR app (it shows you the people who were at the same place as you). It must sound natural and specific to this item, like a friend tip, e.g. "If you go, open NEAR and see who else is in the room." or "Lock eyes with someone there? They might be on NEAR." No "download", no hype, no emojis, numbers as words. Reply JSON {"line": "…"}.' },
       { role: 'user', content: `Reel: ${episode.title}\nThis item: ${mid.text}` }], 'mini');
     const aside = String(r.line || '').trim();
     if (!aside || aside.split(/\s+/).length > 18 || !/NEAR/.test(aside) || /NEAR/.test(mid.text)) continue;
