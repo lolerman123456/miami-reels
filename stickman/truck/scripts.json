@@ -333,5 +333,51 @@
   ],
   "caption": "Missed the appointment by 2 minutes. Come back tomorrow, driver.",
   "top": "POV: trucker, 2 min late"
+ },
+ {
+  "id": "hosclock",
+  "scene": "pullover",
+  "added": "2026-12-08",
+  "look": {
+   "truck": "#7A3FC4",
+   "night": true,
+   "weather": "rain"
+  },
+  "top": "POV: trucker, 14 min left",
+  "lines": [
+   "POV: you've got fourteen minutes left on your clock and nowhere to park.",
+   "Rain coming down. Every exit says no truck parking.",
+   "Then the lights come on behind you. Perfect timing.",
+   "You pull onto the shoulder, watching the clock tick.",
+   "Trooper walks up. 'How long you been driving tonight, driver?'",
+   "Ten hours fifty-two minutes, sir. And counting. While I sit here.",
+   "So while he checks my log, I'm on TruLoader planning tomorrow around a stop that actually has spots.",
+   "He lets me go with a warning. Eight minutes left. I find a spot with one to spare.",
+   "Be honest. What's the closest you've ever cut it on your clock?"
+  ],
+  "caption": "14 minutes left on the clock and the lights come on"
+ },
+ {
+  "id": "doublebroke",
+  "scene": "weigh",
+  "added": "2026-12-08",
+  "look": {
+   "truck": "#D98A1C",
+   "night": false,
+   "sign": "OPEN"
+  },
+  "top": "POV: trucker, double brokered",
+  "lines": [
+   "POV: you find out at the scale your load was double brokered.",
+   "Good rate, quick pickup. Felt too good to be true.",
+   "Weigh station's open. No big deal, paperwork's clean. Right?",
+   "You roll onto the scale and the light says pull in.",
+   "Officer looks at the bills. 'This says a different carrier, driver. Who hired you?'",
+   "Who hired me? Some broker I never heard of, apparently.",
+   "Never again. Now I check every broker on TruLoader before I book, it's right there on the load.",
+   "Took three phone calls, but I got it sorted and got paid. Barely.",
+   "Be honest. Have you ever been double brokered? Tell me what happened."
+  ],
+  "caption": "Found out at the scale my load was double brokered"
  }
 ]
