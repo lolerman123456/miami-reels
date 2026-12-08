@@ -1,10 +1,100 @@
-{"id":"never-fall-asleep","brand":"truloader","kicker":"TRUCKERS ONLY","speed":1.15,
- "caption":"The method that keeps pro drivers awake on long hauls. And if your eyes get heavy, pull over. No load is worth it.\n\nEvery load board in one feed, with a broker check on every load: truloader.com\n\n#trucking #truckdriver #truckerlife #cdl #owneroperator #semitruck #truckers #18wheeler",
- "scenes":[
-  {"type":"hook","title":"Truckers use this method to NEVER fall asleep on the road again","sub":"save this one","say":"Truckers use this method to never fall asleep on the road again. Save this one."},
-  {"type":"chart","num":1,"title":"Know your DANGER hours","chart":{"label":"How alert your body is over 24 hours","points":[0.55,0.35,0.15,0.12,0.25,0.6,0.85,0.9,0.85,0.6,0.5,0.75,0.85,0.8,0.65,0.55],"danger":[[0.06,0.3],[0.55,0.67]],"xLabels":["12AM","6AM","12PM","6PM","12AM"]},"say":"Step one. Know your danger hours. Your body wants to shut down between two and six A.M., and again mid-afternoon. That's when wrecks happen."},
-  {"type":"item","num":2,"emoji":"⏱️","title":"Nap BEFORE you're tired","sub":"20 minutes. Not 60.","say":"Step two. Nap before you feel tired. Twenty minutes, not an hour. Go past thirty and you wake up groggier than before."},
-  {"type":"item","num":3,"emoji":"☕","title":"The COFFEE nap","sub":"Drink it, then sleep 15 min","say":"Step three. The coffee nap. Drink your coffee, then sleep fifteen minutes. The caffeine kicks in right as you wake up."},
-  {"type":"app","num":4,"title":"Stop chasing loads that wreck your SLEEP","rows":["Dallas, TX → Atlanta, GA|$2.85/mi","Dallas, TX → Memphis, TN|$2.45/mi","Dallas, TX → Houston, TX|$2.20/mi"],"say":"Step four. Stop chasing midnight loads. TruLoader puts every load board in one feed, so you pick loads that fit your sleep, not the other way around."},
-  {"type":"item","num":5,"emoji":"🛑","title":"Heavy eyes? PULL OVER.","sub":"Windows down doesn't fix tired","say":"Step five. Windows down and loud music don't fix tired. If your eyes get heavy, pull over. No load is worth it."},
-  {"type":"outro","title":"What keeps YOU awake on long hauls?","sub":"truloader.com","say":"What keeps you awake on long hauls? Drop it below."}]}
+{
+ "id": "never-fall-asleep",
+ "brand": "truloader",
+ "kicker": "TRUCKERS ONLY",
+ "speed": 1.3,
+ "caption": "The method that keeps pro drivers awake on long hauls. And if your eyes get heavy, pull over. No load is worth it.\n\nEvery load board in one feed, with a broker check on every load: truloader.com\n\n#trucking #truckdriver #truckerlife #cdl #owneroperator #semitruck #truckers #18wheeler",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Truckers use this method to NEVER fall asleep on the road again",
+   "sub": "save this one",
+   "say": "Truckers use this method to never fall asleep on the road again."
+  },
+  {
+   "type": "chart",
+   "num": 1,
+   "title": "Know your DANGER hours",
+   "chart": {
+    "label": "How alert your body is over 24 hours",
+    "points": [
+     0.55,
+     0.35,
+     0.15,
+     0.12,
+     0.25,
+     0.6,
+     0.85,
+     0.9,
+     0.85,
+     0.6,
+     0.5,
+     0.75,
+     0.85,
+     0.8,
+     0.65,
+     0.55
+    ],
+    "danger": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.55,
+      0.67
+     ]
+    ],
+    "xLabels": [
+     "12AM",
+     "6AM",
+     "12PM",
+     "6PM",
+     "12AM"
+    ]
+   },
+   "say": "One. Know your danger hours: two to six A.M., and mid-afternoon. That's when your body shuts down."
+  },
+  {
+   "type": "item",
+   "num": 2,
+   "emoji": "⏱️",
+   "title": "Nap BEFORE you're tired",
+   "sub": "20 minutes. Not 60.",
+   "say": "Two. Nap before you're tired. Twenty minutes, not an hour."
+  },
+  {
+   "type": "item",
+   "num": 3,
+   "emoji": "☕",
+   "title": "The COFFEE nap",
+   "sub": "Drink it, then sleep 15 min",
+   "say": "Three. The coffee nap. Drink it, sleep fifteen minutes, wake up as it kicks in."
+  },
+  {
+   "type": "app",
+   "num": 4,
+   "title": "Stop chasing loads that wreck your SLEEP",
+   "rows": [
+    "Dallas, TX → Atlanta, GA|$2.85/mi",
+    "Dallas, TX → Memphis, TN|$2.45/mi",
+    "Dallas, TX → Houston, TX|$2.20/mi"
+   ],
+   "say": "Four. Stop chasing midnight loads. TruLoader puts every board in one feed, so you pick loads that fit your sleep."
+  },
+  {
+   "type": "item",
+   "num": 5,
+   "emoji": "🛑",
+   "title": "Heavy eyes? PULL OVER.",
+   "sub": "Windows down doesn't fix tired",
+   "say": "Five. Heavy eyes? Pull over. No load is worth it."
+  },
+  {
+   "type": "outro",
+   "title": "What keeps YOU awake on long hauls?",
+   "sub": "truloader.com",
+   "say": "What keeps you awake on long hauls? Drop it below."
+  }
+ ]
+}
