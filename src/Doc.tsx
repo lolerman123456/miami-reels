@@ -38,7 +38,7 @@ const Highlight: React.FC<{ text: string; hi?: string; color: string; size: numb
 
 const Crowd: React.FC<{ accent: string; frames: number }> = ({ accent, frames }) => {
   const f = useCurrentFrame();
-  const people = useMemo(() => Array.from({ length: 70 }, (_, i) => ({ x: ((i * 7919) % 100) / 100 * 16 - 8, z: ((i * 104729) % 100) / 100 * 18 - 14, h: 0.9 + ((i * 31) % 10) / 30, look: i === 37 })), []);
+  const people = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: ((i * 7919) % 100) / 100 * 10 - 5, z: ((i * 104729) % 100) / 100 * 10 - 8, h: 0.9 + ((i * 31) % 10) / 30, look: i === 13 })), []);
   const turn = clampI(f, [frames * 0.55, frames * 0.7], [0, 1]);
   const a = f / 300;
   return <>
@@ -47,8 +47,8 @@ const Crowd: React.FC<{ accent: string; frames: number }> = ({ accent, frames })
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -4]}><planeGeometry args={[60, 60]} /><meshStandardMaterial color="#1a1a22" /></mesh>
     <group rotation={[0, a * 0.6 - 0.3, 0]}>
       {people.map((p, i) => <group key={i} position={[p.x, 0, p.z]} scale={p.h}>
-        <mesh position={[0, 0.75, 0]}><capsuleGeometry args={[0.28, 0.9, 6, 12]} /><meshStandardMaterial color={p.look ? accent : '#6c6c78'} /></mesh>
-        <mesh position={[0, 1.65, 0]} rotation={[p.look ? -0.3 * turn + 0.5 * (1 - turn) : 0.55, 0, 0]}><sphereGeometry args={[0.24, 16, 16]} /><meshStandardMaterial color={p.look ? accent : '#8a8a96'} /></mesh>
+        <mesh position={[0, 0.75, 0]}><capsuleGeometry args={[0.28, 0.9, 3, 6]} /><meshStandardMaterial color={p.look ? accent : '#6c6c78'} /></mesh>
+        <mesh position={[0, 1.65, 0]} rotation={[p.look ? -0.3 * turn + 0.5 * (1 - turn) : 0.55, 0, 0]}><sphereGeometry args={[0.24, 8, 8]} /><meshStandardMaterial color={p.look ? accent : '#8a8a96'} /></mesh>
         {!(p.look && turn > 0.5) && <mesh position={[0, 1.2, 0.3]} rotation={[-0.6, 0, 0]}><boxGeometry args={[0.18, 0.3, 0.02]} /><meshStandardMaterial color="#9fd3ff" emissive="#7fc4ff" emissiveIntensity={2.2} /></mesh>}
       </group>)}
     </group>
