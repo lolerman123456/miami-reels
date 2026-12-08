@@ -33,9 +33,13 @@ function drawPerson(x,ch,p){x.save();x.translate(p.x,p.y);x.scale(p.s,p.s);const
   if(p.showH&&p.showH[k]){const a=Math.atan2(r.h[1]-r.e[1],r.h[0]-r.e[0]);x.save();x.translate(r.h[0],r.h[1]);x.rotate(a);x.fillStyle=ch.hand;x.beginPath();x.roundRect(-4,-12,32,24,12);x.fill();x.restore()}
   p._h[k]=r.h;p._over[k]=r.over;p._e[k]=r.e}
  x.save();x.translate(p.headX||0,-HR-20+br+(p.headY||0));x.rotate(p.tilt||0);
- if(ch.hair){x.fillStyle=ch.hair;x.beginPath();x.moveTo(-HR-16,44);x.quadraticCurveTo(-HR-24,-HR-22,0,-HR-16);x.quadraticCurveTo(HR+24,-HR-22,HR+16,44);x.quadraticCurveTo(HR+8,66,HR-18,62);x.lineTo(-HR+18,62);x.quadraticCurveTo(-HR-8,66,-HR-16,44);x.fill()}
+ if(ch.hair&&ch.hs==='afro'){x.fillStyle=ch.hair;x.beginPath();x.arc(0,-18,HR+34,0,7);x.fill()}
+ if(ch.hair&&ch.hs==='bun'){x.fillStyle=ch.hair;x.beginPath();x.arc(0,-HR-30,40,0,7);x.fill()}
+ if(ch.hair&&ch.hs==='braids'){x.fillStyle=ch.hair;for(const sx of [-1,1]){x.beginPath();x.roundRect(sx*(HR-6)-14,-20,28,150,14);x.fill()}}
+ if(ch.hair&&(!ch.hs||ch.hs==='long')){x.fillStyle=ch.hair;x.beginPath();x.moveTo(-HR-16,44);x.quadraticCurveTo(-HR-24,-HR-22,0,-HR-16);x.quadraticCurveTo(HR+24,-HR-22,HR+16,44);x.quadraticCurveTo(HR+8,66,HR-18,62);x.lineTo(-HR+18,62);x.quadraticCurveTo(-HR-8,66,-HR-16,44);x.fill()}
  x.fillStyle=ch.skin;x.beginPath();x.arc(0,0,HR,0,7);x.fill();
- if(ch.hair){x.fillStyle=ch.hair;x.beginPath();x.moveTo(-HR-4,-6);x.quadraticCurveTo(-HR+4,-HR-10,10,-HR-6);x.quadraticCurveTo(HR+4,-HR+4,HR+4,-6);x.quadraticCurveTo(HR-16,-52,44,-58);x.quadraticCurveTo(-30,-44,-HR-4,-6);x.fill()}
+ if(ch.hair&&(ch.hs==='short'||ch.hs==='buzz')){x.fillStyle=ch.hair;x.beginPath();x.arc(0,0,HR+(ch.hs==='short'?6:2),Math.PI*1.05,Math.PI*1.95);x.quadraticCurveTo(0,-HR*(ch.hs==='short'?.55:.75),-HR*.95,-HR*.3);x.fill()}
+ if(ch.hair&&ch.hs!=='short'&&ch.hs!=='buzz'){x.fillStyle=ch.hair;x.beginPath();x.moveTo(-HR-4,-6);x.quadraticCurveTo(-HR+4,-HR-10,10,-HR-6);x.quadraticCurveTo(HR+4,-HR+4,HR+4,-6);x.quadraticCurveTo(HR-16,-52,44,-58);x.quadraticCurveTo(-30,-44,-HR-4,-6);x.fill()}
  if(!p.noFace){const lk=p.look||0,ly=p.lookY||0,fx=lk*46,fy=ly*18+6;x.strokeStyle=ch.face;x.fillStyle=ch.face;x.lineCap='round';const bl=p.blink||0;
   for(let i=0;i<2;i++){const e=(i?30:-30)+fx*(i?1.1:.9);x.lineWidth=8;
    if(p.laugh){x.beginPath();x.arc(e,fy+6,13,Math.PI*1.1,Math.PI*1.9);x.stroke()}
