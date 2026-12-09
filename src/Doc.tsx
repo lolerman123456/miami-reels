@@ -80,7 +80,8 @@ const Captions: React.FC<{ text: string; frames: number; accent: string; dark: b
 
 const Scene: React.FC<{ s: DocScene; p: DocProps }> = ({ s, p }) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(); const bg = BGS[s.bg || 'ink'], ink = bg[2], dark = s.bg === 'paper';
-  const enter = clampI(f, [0, 9], [0, 1], Easing.out(Easing.cubic)); const push = 1 + clampI(f, [0, s.frames], [0, 0.05]);
+  const enter = clampI(f, [0, 6], [0, 1], Easing.out(Easing.cubic)); const half = Math.round(s.frames * 0.5);
+  const push = (f >= half && s.frames > 60 && s.kind !== 'app' ? 1.1 : 1) + clampI(f, [0, s.frames], [0, 0.06]); // mid-scene punch-in cut (owner: more cuts)
   const A = p.accent;
   return <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 38%, ${bg[0]}, ${bg[1]} 78%)`, transform: `scale(${(1.14 - 0.14 * enter) * push})`, filter: `blur(${(1 - enter) * 14}px)` }}>
     {s.kind === 'crowd' && <AbsoluteFill><ThreeCanvas width={1080} height={1920} camera={{ position: [0, 5.2 - f * 0.004, 9], fov: 52, rotation: [-0.42, 0, 0] }}><Crowd accent={A} frames={s.frames} /></ThreeCanvas>
@@ -133,6 +134,7 @@ const Scene: React.FC<{ s: DocScene; p: DocProps }> = ({ s, p }) => {
     <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%)', pointerEvents: 'none' }} />
     {s.voice && <Audio src={staticFile(s.voice)} />}
     <Audio src={staticFile('whoosh.wav')} volume={0.25} />
+    {s.frames > 60 && <AbsoluteFill style={{ background: '#fff', opacity: clampI(f, [half, half + 3], [0.35, 0]), pointerEvents: 'none' }} />}
     {s.kind === 'stat' && <Sequence from={6} durationInFrames={20}><Audio src={staticFile('count.wav')} volume={0.2} /></Sequence>}
   </AbsoluteFill>;
 };

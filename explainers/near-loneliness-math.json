@@ -2,10 +2,10 @@
  "id": "near-loneliness-math",
  "format": "doc",
  "brand": "near",
- "speed": 1.05,
- "hold": 14,
+ "speed": 1.32,
+ "hold": 3,
  "accent": "#F0507F",
- "voiceStyle": "Calm, confident documentary narrator like a YouTube video essay (Fern, Atrium). Clear, measured, slightly dramatic pauses, warm. Not hyped, not monotone.",
+ "voiceStyle": "Fast, punchy video-essay narrator for TikTok. Confident, energetic, quick pace, emphasis on numbers. Not slow, not monotone.",
  "caption": "You probably walked past your next best friend today. The data on why we never meet them 👇\n\nSources: Reviews.org 2025, U.S. Surgeon General 2023\n\n#loneliness #psychology #socialskills #florida",
  "scenes": [
   {
