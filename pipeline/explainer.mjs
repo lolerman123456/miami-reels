@@ -25,7 +25,7 @@ export async function makeExplainer(file, { publish = false } = {}) {
   const brand = BRANDS[sc.brand]; if (!brand) throw new Error('brand must be near or truloader');
   const id = `explainer-${sc.id}`, dir = path.join(ROOT, 'out', 'explainer', id);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  for (const [a, b] of [['fonts/ArchivoBlack-Regular.ttf', 'ArchivoBlack.ttf'], ['fonts/Playfair-800.woff2', 'Playfair-800.woff2'], ['fonts/Playfair-800i.woff2', 'Playfair-800i.woff2'], ['fonts/InterVariable.woff2', 'InterVariable.woff2'], ['sfx/whoosh.wav', 'whoosh.wav'], ['sfx/count.wav', 'count.wav']]) fs.copyFileSync(path.join(ROOT, 'assets', a), path.join(dir, b));
+  for (const [a, b] of [['fonts/ArchivoBlack-Regular.ttf', 'ArchivoBlack.ttf'], ['fonts/Playfair-800.woff2', 'Playfair-800.woff2'], ['fonts/Playfair-800i.woff2', 'Playfair-800i.woff2'], ['fonts/InterVariable.woff2', 'InterVariable.woff2'], ['sfx/whoosh.wav', 'whoosh.wav'], ['sfx/count.wav', 'count.wav'], ['sfx/key.wav', 'click.wav'], ['sfx/pop.wav', 'pop.wav'], ['sfx/tick.wav', 'tick.wav'], ['sfx/swoosh.wav', 'swoosh.wav']]) fs.copyFileSync(path.join(ROOT, 'assets', a), path.join(dir, b));
   const speed = sc.speed || 1.15;
   if (sc.brand === 'truloader') { // free voice for TruLoader (no OpenAI)
     process.env.KOKORO_VOICE ||= 'am_michael'; process.env.KOKORO_SPEED ||= '1.2';
