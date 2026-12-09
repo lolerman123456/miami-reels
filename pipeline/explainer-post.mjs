@@ -15,7 +15,7 @@ if (sc.brand === 'near') {
   console.log('✔ @getnearapp', ig); log(`explainer:${sc.id}\t${ig?.permalink || ig?.url || JSON.stringify(ig).slice(0, 120)}`);
 } else {
   const { postPageReel } = await import('./truloader.mjs');
-  const fb = await postPageReel(file, sc.caption); console.log('✔ Facebook', fb.url); log(`truloader:explainer-${sc.id}\t${fb.url}`);
+  if (!process.env.SKIP_FB) { const fb = await postPageReel(file, sc.caption); console.log('✔ Facebook', fb.url); log(`truloader:explainer-${sc.id}\t${fb.url}`); }
   const ig = await publishReelWithMusic(file, sc.caption, { igUsername: 'truloader', videoUrl: url, token: process.env.TRULOADER_FB_TOKEN, audioVolume: 18, song: song || null });
   console.log('✔ @truloader', ig); log(`truloader-ig:explainer-${sc.id}\t${ig?.permalink || ig?.url || ''}`);
 }
