@@ -45,9 +45,18 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          TRULOADER_FB_TOKEN: ${{ secrets.TRULOADER_FB_TOKEN }}
+          TRULOADER_FB_PAGE_ID: ${{ secrets.TRULOADER_FB_PAGE_ID }}
+          TRULOADER_IG_TOKEN: ${{ secrets.TRULOADER_IG_TOKEN }}
           CLOUDFLARED_BIN: /usr/local/bin/cloudflared
         run: |
           S=$(jq -r '.script' requests/explainer.json)
+          if [ "$(jq -r '.postRendered // false' requests/explainer.json)" = "true" ]; then
+            node pipeline/explainer-post.mjs "$S" "$(jq -r '.song // ""' requests/explainer.json)"; OK=$?
+            git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"; git add posted.log
+            git commit -qm "Explainer posted" && for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done
+            exit $OK
+          fi
           ARGS=("$S"); [ "$(jq -r '.publish // false' requests/explainer.json)" = "true" ] && ARGS+=(--publish)
           node pipeline/explainer.mjs "${ARGS[@]}"
       - name: Preview link

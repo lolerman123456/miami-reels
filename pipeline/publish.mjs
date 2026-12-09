@@ -79,7 +79,7 @@ async function publishReelOnce(videoFile, caption, { collaborators = [], resumab
 // Picks a trending song from /ig_audio not used in the last 20 music posts, keeps the voice on top (song at 35% — owner Oct 5: 14 was inaudible).
 // Dec 4: Jacobo's token now also sees @truloader (Page "Ggg") → pick the account by username (default getnearapp), never "the first one".
 // videoUrl: an already-public copy (release link) — skips the tunnel and the re-encode.
-export async function publishReelWithMusic(videoFile, caption, { collaborators = [], audioVolume = 35, igUsername = 'getnearapp', videoUrl = null, token: tok = null } = {}) {
+export async function publishReelWithMusic(videoFile, caption, { collaborators = [], audioVolume = 35, igUsername = 'getnearapp', videoUrl = null, token: tok = null, song: wanted = null } = {}) {
   caption = formatCaption(caption); // hashtags at the bottom after 5 dots (owner, Oct 8)
   const token = (tok || process.env.FB_ACCESS_TOKEN)?.trim(); // Oct 12: the pasted secret had trailing whitespace — URLs drop it, POST bodies don't ("Cannot parse access token")
   if (!token) throw new Error('FB_ACCESS_TOKEN not set');
@@ -119,7 +119,15 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
   } catch (e) { console.log(`  top 100 chart unavailable: ${e.message}`); }
   const norm = x => String(x || '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
   let charted = null;
-  for (const c of chart.slice(0, 50).sort(() => Math.random() - 0.5).slice(0, 12)) {
+  if (wanted) { // the owner asked for a specific song (Dec 9: "use Janice STFU")
+    const r = await (await fetch(`${api}/ig_audio?audio_type=music&user_id=${igUser}&search_query=${encodeURIComponent(wanted)}&access_token=${token}`)).json().catch(() => ({}));
+    const key = norm(wanted).split(' ').filter(w => w.length > 2);
+    const all = (r.audio || r.data || []);
+    console.log(`  search "${wanted}": ${all.slice(0, 8).map(a => `${a.title} — ${a.display_artist || a.artist}`).join(' | ')}`);
+    charted = all.find(a => key.every(k => norm(`${a.title} ${a.display_artist || a.artist}`).includes(k))) || all.find(a => key.some(k => norm(a.title).includes(k))) || null;
+    if (!charted) throw new Error(`song "${wanted}" not found in Instagram's library`);
+  }
+  for (const c of (charted ? [] : chart.slice(0, 50)).sort(() => Math.random() - 0.5).slice(0, 12)) {
     const r = await (await fetch(`${api}/ig_audio?audio_type=music&user_id=${igUser}&search_query=${encodeURIComponent(`${c.t} ${c.a.split(/,|&| feat/i)[0]}`)}&access_token=${token}`)).json().catch(() => ({}));
     const lead = norm(c.a.split(/,|&| feat/i)[0]).trim();
     const m = (r.audio || r.data || []).find(a => ok(a) && norm(a.display_artist || a.artist).includes(lead) && norm(a.title).startsWith(norm(c.t).split(' ')[0]));
