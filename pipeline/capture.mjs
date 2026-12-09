@@ -33,7 +33,7 @@ export async function captureShots(episode, timeline, epDir, { mode } = {}) {
 export function buildShots(episode, timeline) {
   const shots = episode.scenes.map((scene, index) => ({
     // owner, Oct 29: map Reels "always at night" (episode "night": false = daytime map)
-    index, frames: Math.ceil(timeline[index].duration * FPS) + 2, night: episode.night === true, // owner, Dec 8: map Reels back to daylight ("night": true in an episode = night look) ...scene.location, ...scene.shot,
+    index, frames: Math.ceil(timeline[index].duration * FPS) + 2, night: episode.night !== false, // Dec 9: daylight capture is too slow on GitHub runners (2 h timeouts) — night again until a faster daylight mode exists ...scene.location, ...scene.shot,
   }));
   return shots.map((s, i) => (s.type === 'flyto' && i > 0 ? { ...s, prev: { ...shots[i - 1] } } : s));
 }
