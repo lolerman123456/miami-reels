@@ -1,0 +1,194 @@
+{
+  "title": "Florida holiday plans this week, free stuff first",
+  "sources": [
+    "Secret Miami",
+    "Miami New Times",
+    "City of Orlando",
+    "Mommy Poppins",
+    "Orlando Magazine"
+  ],
+  "collaborators": [],
+  "igCaption": "Florida plans this week, starting with the free stuff.\nDec. 12, Smorgasburg Fort Lauderdale, free food and drinks for the winner\n\nSources: Secret Miami, Miami New Times, City of Orlando, Mommy Poppins, Orlando Magazine\n\n#FloridaEvents #MiamiEvents #FortLauderdale #Orlando",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this week? Start with the free stuff, then there is a Grand Theft Auto lookalike contest.",
+      "overlay": [
+        "FLORIDA PLANS",
+        "FREE FIRST"
+      ],
+      "emojis": [
+        "🎄",
+        "🕎",
+        "🏃",
+        "🎮"
+      ],
+      "location": {
+        "name": "Fort Lauderdale, Florida",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 80
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1500,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Smorgasburg Fort Lauderdale has the free-to-watch contest on Saturday, December 12. The Jason and Lucia lookalike competition runs during a noon to 8 p.m. event at 536 NE 2nd Street, with over 25 food vendors and a Cars & Coffee car show.",
+      "caption": "Smorgasburg Fort Lauderdale has the free-to-watch contest on Saturday, Dec. 12. The Jason and Lucia lookalike competition runs during a noon to 8 p.m. event at 536 NE 2nd St, with over 25 food vendors and a Cars & Coffee car show.",
+      "overlay": "SMORGASBURG",
+      "badge": "DEC. 12",
+      "sub": "Jason and Lucia contest",
+      "emoji": "🎮",
+      "stats": [
+        {
+          "value": "25+",
+          "label": "food vendors"
+        },
+        {
+          "value": "12-8 PM",
+          "label": "event time"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Smorgasburg Fort Lauderdale",
+        "lat": 26.1243,
+        "lon": -80.1382,
+        "h": 35
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 800,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "The contest is based on Grand Theft Auto VI characters Jason Duval and Lucia Caminos. Spots are limited, registration is required, and entrants must be 18 or older. The winner gets a Smorgasburg Food Passport Experience, free drinks, an exclusive game T-shirt, and extra surprises. If you enter, check NEAR afterward to see who else showed.",
+      "caption": "The contest is based on GTA VI characters Jason Duval and Lucia Caminos. Spots are limited, registration is required, and entrants must be 18 or older. The winner gets a Smorgasburg Food Passport Experience, free drinks, an exclusive game T-shirt, and extra surprises. If you enter, check NEAR afterward to see who else showed.",
+      "overlay": "FORT LAUDERDALE",
+      "badge": "18+ TO ENTER",
+      "sub": "Register ahead of time",
+      "emoji": "🏆",
+      "stats": [
+        {
+          "value": "18+",
+          "label": "entry age"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Fort Lauderdale, Florida",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 80
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1200,
+        "pitch": -35,
+        "heading": 35,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For a food stop, Call Your Mother opened its first Florida location on Miracle Mile in Coral Gables on Wednesday, December 9. Andrew Dana and Daniela Moreira founded the D.C. deli in 2018. The Sun City comes on an everything bagel with eggs, cheeses, spicy honey, bacon, pastrami, or Impossible sausage. If you're grabbing a Sun City, check NEAR for who else is here.",
+      "caption": "For a food stop, Call Your Mother opened its first Florida location on Miracle Mile in Coral Gables on Wednesday, Dec. 9. Andrew Dana and Daniela Moreira founded the D.C. deli in 2018. The Sun City comes on an everything bagel with eggs, cheeses, spicy honey, bacon, pastrami, or Impossible sausage. If you're grabbing a Sun City, check NEAR for who else is here.",
+      "overlay": "CORAL GABLES",
+      "badge": "OPEN DEC. 9",
+      "sub": "First Florida shop",
+      "emoji": "🥯",
+      "stats": [
+        {
+          "value": "2018",
+          "label": "founded"
+        },
+        {
+          "value": "DEC. 9",
+          "label": "opened here"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Miracle Mile, Coral Gables",
+        "lat": 25.7495,
+        "lon": -80.2589,
+        "h": 30
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 700,
+        "pitch": -30,
+        "heading": 260,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Orlando has OUC Half Marathon Weekend at Lake Eola Park. Mommy Poppins also lists Orlando Renaissance Festival and Santa on the Fairway among this weekend’s family picks. If you’re at Lake Eola, check NEAR for who else showed up.",
+      "caption": "Orlando has OUC Half Marathon Weekend at Lake Eola Park. Mommy Poppins also lists Orlando Renaissance Festival and Santa on the Fairway among this weekend’s family picks. If you’re at Lake Eola, check NEAR for who else showed up.",
+      "overlay": "LAKE EOLA",
+      "badge": "DEC. 5",
+      "sub": "Orlando weekend plans",
+      "emoji": "🏃",
+      "stats": [
+        {
+          "value": "DEC. 5",
+          "label": "city listing"
+        }
+      ],
+      "source": "City of Orlando",
+      "location": {
+        "name": "Lake Eola Park",
+        "lat": 28.54361111,
+        "lon": -81.37277778,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 115,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one would you do this week? If you spot someone at a holiday event and never get their name, NEAR shows you who they were, so get NEAR before you go out tonight.",
+      "overlay": "WHAT'S YOUR PICK? 🎄",
+      "sub": "Tell us what to cover next",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 90
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -35,
+        "heading": 310
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "195-florida-holiday-plans-this-week-free-stu"
+}
