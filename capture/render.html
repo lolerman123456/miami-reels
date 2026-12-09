@@ -58,7 +58,7 @@ async function main() {
     cullRequestsWhileMoving: false, foveatedScreenSpaceError: false, dynamicScreenSpaceError: false,
     preloadWhenHidden: true, cacheBytes: 1536 * 1024 * 1024, maximumCacheOverflowBytes: 1024 * 1024 * 1024,
   });
-  tileset.maximumScreenSpaceError = job.sse ?? 8;
+  tileset.maximumScreenSpaceError = job.sse ?? (job.shots.some(s => s.night) ? 8 : 12); // daylight: a bit less detail so tiles finish loading (Dec 9)
   scene.primitives.add(tileset);
 
   // Night look (owner, Oct 29: "make the map dark like at night with lit up skyscrapers"): the Google tiles only have
@@ -113,7 +113,7 @@ void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
     // parallel jobs render a slice [from, to) of a shot; t still spans the whole shot so slices join seamlessly
     const start = Math.max(shot.from ?? 0, shot.skip || 0), end = shot.to ?? shot.frames;
     // warm-up pass: visit the slice's path first so its tiles are downloaded and cached before the real frames
-    for (let f = start; f < end; f += 3) { place(shot, f); await renderUntilLoaded(scene, tileset, f === start ? 45000 : 20000); }
+    for (let f = start; f < end; f += 3) { place(shot, f); await renderUntilLoaded(scene, tileset, f === start ? 45000 : (night ? 20000 : 6000)); }
     for (let f = start; f < end; f++) {
       place(shot, f);
       // owner's rule: the map must never visibly load mid-video, so every frame waits until all its tiles are in
