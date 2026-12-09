@@ -1,0 +1,221 @@
+{
+  "title": "Florida holiday markets and lights this week",
+  "sources": [
+    "Eventbrite",
+    "Action News Jax",
+    "The Florida Times-Union",
+    "WCTV",
+    "WFTV",
+    "Visit Orlando"
+  ],
+  "collaborators": [],
+  "igCaption": "Free family markets first, then lights and shopping around Florida this week 🎄\n\nSources: Eventbrite, Action News Jax, The Florida Times-Union, WCTV, WFTV, Visit Orlando\n\n#FloridaEvents #HolidayMarkets #FloridaChristmas #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Florida holiday lights and markets are on the calendar this week, starting with the free family events.",
+      "overlay": [
+        "HOLIDAY",
+        "GUIDE"
+      ],
+      "emojis": [
+        "🎄",
+        "✨",
+        "🛍️",
+        "👨‍👩‍👧‍👦"
+      ],
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 25
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "First stop, the Christmas Bazaar at Tradition Square is Saturday, December twelfth, from one p.m. to seven p.m. It is a free family holiday event with crafts, browsing, and a kid-friendly crowd.",
+      "caption": "First stop, the Christmas Bazaar at Tradition Square is Saturday, Dec. 12, from 1 PM to 7 PM. It is a free family holiday event with crafts, browsing, and a kid-friendly crowd.",
+      "overlay": "TRADITION SQ",
+      "badge": "FREE EVENT",
+      "sub": "Dec. 12, 1 PM to 7 PM",
+      "emoji": "🎁",
+      "stats": [
+        {
+          "value": "DEC 12",
+          "label": "event date"
+        },
+        {
+          "value": "1 PM",
+          "label": "start time"
+        }
+      ],
+      "source": "Eventbrite",
+      "location": {
+        "name": "Tradition Square",
+        "lat": 27.267,
+        "lon": -80.432,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Jacksonville, Deck The Chairs is in week three. Action News Jax says student performers and holiday markets headline the week. If you’re there, open NEAR and see who else is at Deck The Chairs.",
+      "caption": "In Jacksonville, Deck The Chairs is in week 3. Action News Jax says student performers and holiday markets headline the week. If you’re there, open NEAR and see who else is at Deck The Chairs.",
+      "overlay": "JAX BEACH",
+      "badge": "WEEK 3",
+      "sub": "Student performers",
+      "emoji": "🪑",
+      "stats": [
+        {
+          "value": "WEEK 3",
+          "label": "Deck The Chairs"
+        }
+      ],
+      "source": "Action News Jax",
+      "location": {
+        "name": "Jacksonville, Florida",
+        "lat": 30.32611111,
+        "lon": -81.65805556,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -34,
+        "heading": 60,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Also in Jacksonville, Vintage Market Days returns with more than 120 vendors. The Florida Times-Union framed it as holiday shopping, so this is a gift and home decor stop.",
+      "caption": "Also in Jacksonville, Vintage Market Days returns with 120+ vendors. The Florida Times-Union framed it as holiday shopping, so this is a gift and home decor stop.",
+      "overlay": "JACKSONVILLE",
+      "badge": "120+ VENDORS",
+      "sub": "Holiday shopping stop",
+      "emoji": "🛍️",
+      "stats": [
+        {
+          "value": "120+",
+          "label": "vendors"
+        }
+      ],
+      "source": "The Florida Times-Union",
+      "location": {
+        "name": "Jacksonville, Florida",
+        "lat": 30.32611111,
+        "lon": -81.65805556,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 900,
+        "pitch": -30,
+        "heading": 25,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tallahassee has a winter festival bringing family fun, and WCTV says traffic detours come with it. With those detours, check NEAR after—you’ll see who else made it.",
+      "caption": "Tallahassee has a winter festival bringing family fun, and WCTV says traffic detours come with it. With those detours, check NEAR after—you’ll see who else made it.",
+      "overlay": "TALLAHASSEE",
+      "badge": "DEC. 4 NEWS",
+      "sub": "Winter festival detours",
+      "emoji": "🚧",
+      "stats": [
+        {
+          "value": "DEC 4",
+          "label": "report date"
+        }
+      ],
+      "source": "WCTV",
+      "location": {
+        "name": "Tallahassee, Florida",
+        "lat": 30.44194444,
+        "lon": -84.28194444,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -33,
+        "heading": 305,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Central Florida has lights, festivals, and family celebrations on the calendar. WFTV listed those events for 2026, and Visit Orlando put December events in its monthly must-do guide.",
+      "caption": "Central Florida has lights, festivals, and family celebrations on the calendar. WFTV listed those events for 2026, and Visit Orlando put December events in its monthly must-do guide.",
+      "overlay": "ORLANDO",
+      "badge": "DEC. EVENTS",
+      "sub": "Lights and festivals",
+      "emoji": "✨",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "holiday guide"
+        }
+      ],
+      "source": "WFTV, Visit Orlando",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1600,
+        "pitch": -35,
+        "heading": 115,
+        "degrees": 75,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Next stop is your city. At the holiday markets, you pass people all night without ever meeting them, and NEAR shows you who they were after the fact, so get NEAR before you go out tonight.",
+      "overlay": "WHERE NEXT? 🎄",
+      "sub": "Drop the city",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 25
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2200,
+        "pitch": -32,
+        "heading": 180
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "196-florida-holiday-markets-and-lights-this-"
+}
