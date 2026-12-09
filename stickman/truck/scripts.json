@@ -505,5 +505,238 @@
    "Dallas, TX → Houston, TX|$2.20/mi"
   ],
   "caption": "Diesel jumped 40 cents overnight and the broker still offered $1.80"
+ },
+ {
+  "id": "dinerdispatch",
+  "setting": "diner",
+  "night": true,
+  "added": "2026-12-09",
+  "cast": [
+   "woman",
+   "man",
+   "man"
+  ],
+  "top": "POV: trucker, dispatch calls",
+  "look": {},
+  "lines": [
+   "POV: you finally sit down to eat and dispatch calls.",
+   "First hot meal in three days. Truck stop diner, eggs and coffee.",
+   "Phone lights up. Dispatch. Of course.",
+   "You stare at your plate like it's saying goodbye.",
+   "Driver at the counter laughs. 'They always call when the food hits the table.'",
+   "Dispatch wants you rolling in ten minutes for a load paying a dollar sixty.",
+   "So right there at the table I open TruLoader, every board in one feed, and find one paying two eighty.",
+   "Finished my eggs. Told dispatch no thanks. Booked my own.",
+   "Be honest. How many meals has dispatch ruined for you?"
+  ],
+  "beats": [
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "mood": "happy"
+     }
+    }
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "mood": "happy"
+     },
+     "1": {
+      "mood": "neutral"
+     },
+     "2": {
+      "mood": "neutral"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "phone",
+      "mood": "shock",
+      "look": "down"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "mood": "sad",
+      "look": "down"
+     }
+    }
+   },
+   {
+    "cam": "1",
+    "acts": {
+     "1": {
+      "act": "laugh",
+      "mood": "laugh",
+      "look": "hero"
+     }
+    }
+   },
+   {
+    "cam": "two",
+    "acts": {
+     "0": {
+      "act": "facepalm",
+      "mood": "angry"
+     },
+     "1": {
+      "act": "shrug",
+      "mood": "confused"
+     }
+    }
+   },
+   {
+    "cam": "phone"
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "act": "dance",
+      "mood": "happy"
+     },
+     "1": {
+      "act": "laugh",
+      "mood": "laugh"
+     },
+     "2": {
+      "act": "laugh",
+      "mood": "laugh"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "laugh",
+      "mood": "laugh"
+     }
+    }
+   }
+  ],
+  "rows": [
+   "Amarillo, TX → Denver, CO|$2.80/mi",
+   "Amarillo, TX → OKC, OK|$2.35/mi",
+   "Amarillo, TX → Dallas, TX|$2.10/mi"
+  ],
+  "caption": "First hot meal in 3 days and dispatch calls with a $1.60 load"
+ },
+ {
+  "id": "shopbill",
+  "setting": "shop",
+  "night": false,
+  "added": "2026-12-09",
+  "cast": [
+   "man",
+   "woman"
+  ],
+  "top": "POV: trucker, $4,800 repair",
+  "look": {},
+  "lines": [
+   "POV: you limp into the shop and the mechanic starts typing on a calculator.",
+   "Check engine light for two hundred miles. You prayed the whole way.",
+   "Mechanic walks out holding a clipboard. Never a good sign.",
+   "You stand there trying to read her face.",
+   "'Turbo's shot, driver. Four thousand eight hundred, and two days for parts.'",
+   "Two days down. No miles, no money, and the truck payment's due Friday.",
+   "So while I wait, I line up my next two loads on TruLoader, broker checked, so the week isn't dead.",
+   "Back on the road Thursday with two loads already booked.",
+   "Be honest. What's the worst repair bill you ever got?"
+  ],
+  "beats": [
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "mood": "awkward"
+     }
+    }
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "mood": "sad"
+     }
+    }
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "1": {
+      "act": "arrive",
+      "mood": "neutral"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "mood": "confused",
+      "look": "hero"
+     }
+    }
+   },
+   {
+    "cam": "1",
+    "acts": {
+     "1": {
+      "act": "talk",
+      "mood": "sad",
+      "look": "hero"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "facepalm",
+      "mood": "sad"
+     }
+    }
+   },
+   {
+    "cam": "phone"
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "act": "dance",
+      "mood": "happy"
+     },
+     "1": {
+      "act": "laugh",
+      "mood": "happy"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "mood": "smug"
+     }
+    }
+   }
+  ],
+  "rows": [
+   "Gary, IN → Columbus, OH|$2.75/mi",
+   "Gary, IN → Detroit, MI|$2.40/mi",
+   "Gary, IN → Chicago, IL|$2.05/mi"
+  ],
+  "caption": "$4,800 for a turbo and 2 days down. Trucking."
  }
 ]
