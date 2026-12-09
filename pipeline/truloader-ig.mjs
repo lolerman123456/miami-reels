@@ -12,7 +12,7 @@ fs.writeFileSync(file, Buffer.from(await r.arrayBuffer()));
 const fbToken = process.env.TRULOADER_FB_TOKEN || process.env.FB_ACCESS_TOKEN;
 if (fbToken) {
   try {
-    const ig = await publishReelWithMusic(file, caption, { igUsername: 'truloader', videoUrl: url, token: fbToken, audioVolume: 18 }) // owner, Dec 8: a faint trending sound under the voice;
+    const ig = await publishReelWithMusic(file, caption, { igUsername: 'truloader', videoUrl: url, token: fbToken, audioVolume: 12 }) // owner, Dec 8: a faint trending sound under the voice;
     console.log('✔ Instagram (music)', ig);
     process.exit(0);
   } catch (e) { console.log('▶ music post failed, posting without music:', e.message.slice(0, 300)); }
