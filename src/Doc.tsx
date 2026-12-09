@@ -4,13 +4,13 @@
 // a punch-in transition with a whoosh, a slow camera push, film grain, a chapter label (PROBLEM / WHY / FIX), a progress bar and
 // voice captions. pipeline/doc.mjs writes the props and the voice.
 import React, { useMemo } from 'react';
-import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 
 type Bg = 'ink' | 'navy' | 'wine' | 'forest' | 'paper' | 'blue' | 'night';
-export type DocScene = { kind: 'title' | 'stat' | 'bars' | 'grid' | 'clock' | 'crowd' | 'text' | 'chart' | 'app' | 'outro'; frames: number; bg?: Bg;
+export type DocScene = { kind: 'stick' | 'title' | 'stat' | 'bars' | 'grid' | 'clock' | 'crowd' | 'text' | 'chart' | 'app' | 'outro'; frames: number; bg?: Bg;
   chapter?: string; voice?: string; say?: string; kicker?: string; title?: string; hi?: string; value?: number; prefix?: string; suffix?: string; label?: string; source?: string;
-  bars?: { label: string; value: number; display: string }[]; pct?: number; danger?: [number, number][]; points?: number[]; xLabels?: string[]; rows?: string[]; cta?: string };
+  bars?: { label: string; value: number; display: string }[]; pct?: number; danger?: [number, number][]; points?: number[]; xLabels?: string[]; rows?: string[]; cta?: string; clip?: string; idx?: number };
 export type DocProps = { durationInFrames: number; brand: 'near' | 'truloader'; accent: string; accent2: string; handle: string; scenes: DocScene[] };
 
 const SERIF = 'PF, Georgia, serif', SANS = 'InterX, Arial, sans-serif';
@@ -81,12 +81,10 @@ const Captions: React.FC<{ text: string; frames: number; accent: string; dark: b
 const Scene: React.FC<{ s: DocScene; p: DocProps }> = ({ s, p }) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(); const bg = BGS[s.bg || 'ink'], ink = bg[2], dark = s.bg === 'paper';
   const enter = clampI(f, [0, 6], [0, 1], Easing.out(Easing.cubic)); const half = Math.round(s.frames * 0.5);
-  // owner, Dec 9: a cut + sound effect every 2-3 s — punch-in zoom steps that alternate, each with a flash and a click/pop/tick
-  const CUT = 72, cuts = Array.from({ length: Math.max(0, Math.floor((s.frames - 20) / CUT)) }, (_, i) => (i + 1) * CUT);
-  const nCut = cuts.filter(c => f >= c).length, lastCut = cuts.filter(c => f >= c).pop() ?? -99;
-  const push = (s.kind === 'app' ? 1 : [1, 1.1, 1.03, 1.14, 1.06][nCut % 5]) + clampI(f, [0, s.frames], [0, 0.06]);
+const push = 1 + clampI(f, [0, s.frames], [0, 0.06]);
   const A = p.accent;
   return <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 38%, ${bg[0]}, ${bg[1]} 78%)`, transform: `scale(${(1.14 - 0.14 * enter) * push})`, filter: `blur(${(1 - enter) * 14}px)` }}>
+    {s.kind === 'stick' && s.clip && <AbsoluteFill><OffthreadVideo src={staticFile(s.clip)} muted style={{ width: 1080, height: 1920 }} /></AbsoluteFill>}
     {s.kind === 'crowd' && <AbsoluteFill><ThreeCanvas width={1080} height={1920} camera={{ position: [0, 5.2 - f * 0.004, 9], fov: 52, rotation: [-0.42, 0, 0] }}><Crowd accent={A} frames={s.frames} /></ThreeCanvas>
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(0,0,0,.8) 100%)' }} /></AbsoluteFill>}
     {s.chapter && <div style={{ position: 'absolute', top: 150, left: 80, fontFamily: SANS, fontWeight: 800, letterSpacing: 6, fontSize: 30, color: A, opacity: clampI(f, [4, 12], [0, 1]) }}>{s.chapter}</div>}
@@ -136,9 +134,8 @@ const Scene: React.FC<{ s: DocScene; p: DocProps }> = ({ s, p }) => {
     {s.say && s.kind !== 'title' && s.kind !== 'outro' && <Captions text={(s as any).cap || s.say} frames={s.frames} accent={A} dark={dark} />}
     <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%)', pointerEvents: 'none' }} />
     {s.voice && <Audio src={staticFile(s.voice)} />}
-    <Audio src={staticFile('whoosh.wav')} volume={0.25} />
-    <AbsoluteFill style={{ background: '#fff', opacity: clampI(f, [lastCut, lastCut + 3], [0.3, 0]), pointerEvents: 'none' }} />
-    {cuts.map((c, i) => <Sequence key={c} from={c} durationInFrames={15}><Audio src={staticFile(['click.wav', 'pop.wav', 'tick.wav', 'swoosh.wav'][i % 4])} volume={0.35} /></Sequence>)}
+    <Audio src={staticFile(['whoosh.wav', 'click.wav', 'swoosh.wav', 'pop.wav'][(s.idx || 0) % 4])} volume={0.3} />
+    <AbsoluteFill style={{ background: '#fff', opacity: clampI(f, [0, 4], [0.55, 0]), pointerEvents: 'none' }} />
     {s.kind === 'stat' && <Sequence from={6} durationInFrames={20}><Audio src={staticFile('count.wav')} volume={0.2} /></Sequence>}
   </AbsoluteFill>;
 };
@@ -147,7 +144,7 @@ export const Doc: React.FC<DocProps> = (p) => {
   const f = useCurrentFrame(); let at = 0;
   return <AbsoluteFill style={{ background: '#000' }}>
     <style>{`@font-face{font-family:PF;font-weight:800;src:url(${staticFile('Playfair-800.woff2')})}@font-face{font-family:PF;font-style:italic;font-weight:800;src:url(${staticFile('Playfair-800i.woff2')})}@font-face{font-family:InterX;font-weight:100 900;src:url(${staticFile('InterVariable.woff2')})}`}</style>
-    {p.scenes.map((s, i) => { const from = at; at += s.frames; return <Sequence key={i} from={from} durationInFrames={s.frames}><Scene s={s} p={p} /></Sequence>; })}
+    {p.scenes.map((s, i) => { const from = at; at += s.frames; return <Sequence key={i} from={from} durationInFrames={s.frames}><Scene s={{ ...s, idx: i }} p={p} /></Sequence>; })}
     <div style={{ position: 'absolute', top: 0, left: 0, height: 10, width: `${(f / p.durationInFrames) * 100}%`, background: p.accent }} />
     <div style={{ position: 'absolute', bottom: 100, left: 0, right: 0, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 30, color: 'rgba(255,255,255,.7)' }}>{p.handle}</div>
     <Grain />

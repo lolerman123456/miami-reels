@@ -39,6 +39,8 @@ export async function makeExplainer(file, { publish = false } = {}) {
     await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-af', `atempo=${speed},loudnorm=I=-14:TP=-1.5,apad=pad_dur=0.15`, '-ar', '48000', out]);
     s.voice = `s${i}.mp3`; s.frames = Math.ceil(dur(out) * 30) + (sc.hold ?? 4);
   }
+  // owner, Dec 9: short stickman scenes inside the infographic (stickman/engine/film.gen.js), silent, as long as the scene
+  for (const [i, s] of sc.scenes.entries()) if (s.kind === 'stick' && s.stick) await stickClip(s, i, dir, sc.brand);
   const doc = sc.format === 'doc';
   const scenes = doc ? sc.scenes : sc.scenes.map(({ say, ...rest }) => rest);
   const props = doc ? { durationInFrames: scenes.reduce((a, s) => a + s.frames, 0), brand: sc.brand, accent: sc.accent || brand.colors.hot, accent2: brand.colors.accent, handle: brand.handle, scenes } : { durationInFrames: scenes.reduce((a, s) => a + s.frames, 0), brand: sc.brand, kicker: sc.kicker || '', handle: brand.handle,
@@ -59,3 +61,20 @@ export async function makeExplainer(file, { publish = false } = {}) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) makeExplainer(process.argv[2], { publish: process.argv.includes('--publish') }).catch(e => { console.error(e); process.exit(1); });
+
+async function stickClip(s, i, dir, brand) {
+  const film = path.join(dir, `stick${i}`); fs.cpSync(path.join(ROOT, 'stickman', 'engine'), film, { recursive: true });
+  const SK = ['#F6E0C6', '#E2B48A', '#C99068', '#A86F48', '#8A5A3B', '#6B4229', '#4A2E1E'], CL = ['#FF6B5E', '#F6B73C', '#2DB2AE', '#3A5C9A', '#4E9A3F', '#E4893C', '#2F6FDB', '#7A56A0'];
+  const pk = a => a[Math.floor(Math.random() * a.length)];
+  const cast = (s.stick.cast || ['man']).map(g => ({ gender: g, skin: pk(SK), hs: g === 'woman' ? pk(['long', 'bun', 'braids', 'afro']) : pk(['short', 'buzz', 'none', 'afro']), hair: pk(['#141010', '#2a1a14', '#4a2e1c']), cloth: pk(CL), leg: pk(['#2C2A49', '#24324a', '#3a3a3a']) }));
+  const beats = s.stick.beats.slice(0, 9); while (beats.length < 9) beats.push(beats[beats.length - 1]);
+  const d = s.frames / 30, n = s.stick.beats.length, TIMES = [];
+  const real = d - (9 - n) / 30; for (let k = 0; k < 9; k++) TIMES.push(+(k < n ? (k * real) / n : d - (9 - k) / 30).toFixed(3));
+  TIMES.push(+d.toFixed(3), +(d + 0.02).toFixed(3));
+  const spec = { brand: brand === 'truloader' ? 'truloader' : 'near', setting: s.stick.setting, night: !!s.stick.night, cast, beats, rows: [] };
+  fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(film, 'film.gen.js'), 'utf8').replace(/\/\*SPEC\*\/\{[^\n]*?\};/, JSON.stringify(spec) + ';').replace(/\/\*TIMES\*\/\[[^\]]*\]/, JSON.stringify(TIMES)).replace('fadeIn:.25,fadeOut:.5', 'fadeIn:0,fadeOut:0'));
+  for (const f of ['film.gen.js', 'film.orig.js']) fs.rmSync(path.join(film, f), { force: true });
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', String(d + 0.1), path.join(film, 'vo.wav')]);
+  await run('python3', [path.join(ROOT, 'stickman', 'scripts', 'build.py'), film, '--out', 'clip.mp4', '--crf', '20']);
+  fs.copyFileSync(path.join(film, 'clip.mp4'), path.join(dir, `stick${i}.mp4`)); s.clip = `stick${i}.mp4`;
+}

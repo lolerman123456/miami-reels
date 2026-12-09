@@ -24,6 +24,8 @@ jobs:
           cache: npm
       - name: Tools
         run: bash scripts/ffmpeg.sh
+      - name: Stickman scene tools
+        run: python3 -m pip install -q playwright numpy scipy && python3 -m playwright install --with-deps chromium > /dev/null
       - run: npm ci
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
