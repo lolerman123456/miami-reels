@@ -106,7 +106,7 @@ void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
     const c = p.c != null && shot.prevCenter ? Cesium.Cartesian3.lerp(shot.prevCenter, shot.center, p.c, scratch) : shot.center;
     viewer.camera.lookAt(c, new Cesium.HeadingPitchRange(p.h, p.p, p.r));
     // fog hides whole tiles when the camera is high up (long fly-tos): the frame went plain blue. Keep it for low shots only.
-    scene.fog.enabled = !night && viewer.camera.positionCartographic.height < 2500; // night: fog fades tiles to black
+    scene.fog.enabled = false; // Dec 9: daylight Reels timed out (fog kept tiles 'loading' → every frame waited 30 s); night never used fog either
   };
 
   for (const shot of job.shots) {
@@ -117,7 +117,7 @@ void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
     for (let f = start; f < end; f++) {
       place(shot, f);
       // owner's rule: the map must never visibly load mid-video, so every frame waits until all its tiles are in
-      if (!await renderUntilLoaded(scene, tileset, f === start ? 60000 : (job.frameTimeout ?? 30000))) console.warn(`frame ${f} of shot ${shot.index}: tiles still loading after timeout`);
+      if (!await renderUntilLoaded(scene, tileset, f === start ? 60000 : (job.frameTimeout ?? (night ? 30000 : 9000)))) console.warn(`frame ${f} of shot ${shot.index}: tiles still loading after timeout`);
       // first frame of a slice: let lighting/atmosphere settle (otherwise it comes out darker = a visible blink)
       if (f === start) for (let w = 0; w < 12; w++) { scene.render(); await sleep(60); }
       const blob = await new Promise(r => scene.canvas.toBlob(r, 'image/jpeg', 0.93));
