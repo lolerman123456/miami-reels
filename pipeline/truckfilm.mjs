@@ -64,10 +64,10 @@ export async function makeTruckFilm(dir, log = '') {
       dt.push(`drawtext=fontfile=${F}:text='${esc(C)}':fontsize=${size}:fontcolor=${hot ? '0xFDC902' : 'white'}:borderw=9:bordercolor=0x0B1220:x=(w-tw)/2:y=1420:enable='between(t,${a.toFixed(2)},${b.toFixed(2)})'`);
     }
   });
-  // Owner, Dec 7: "always add a hook at the top … so people know it's specifically truckers" — a POV banner on top for the whole video.
+  // Owner, Dec 7: hook banner on top for the whole video. Dec 9: not always POV: rotate viral hook styles ("Truckers will understand", "Rate this 1-10", "Week 1 vs year 10"...).
   const top = (s.top || (/^POV/i.test(s.lines[0]) && s.lines[0].length <= 30 ? s.lines[0] : "POV: you're a trucker")).replace(/["]/g, '').toUpperCase();
   const words = top.split(/\s+/), rows = top.includes(', ') && top.split(', ').every(x => x.length <= 18) ? top.split(', ').map((x, i, a) => i < a.length - 1 ? x + ',' : x) : []; if (!rows.length) for (const w of words) { const r = rows[rows.length - 1]; if (r && (r + ' ' + w).length <= 18) rows[rows.length - 1] = r + ' ' + w; else rows.push(w); }
-  rows.slice(0, 2).forEach((r, i) => dt.unshift(`drawtext=fontfile=${F}:text='${esc(r)}':fontsize=76:fontcolor=0x0B1220:box=1:boxcolor=white@0.95:boxborderw=18:x=(w-tw)/2:y=${150 + i * 112}`));
+  rows.slice(0, 3).forEach((r, i) => dt.unshift(`drawtext=fontfile=${F}:text='${esc(r)}':fontsize=76:fontcolor=0x0B1220:box=1:boxcolor=white@0.95:boxborderw=18:x=(w-tw)/2:y=${150 + i * 112}`));
   dt.unshift(`drawtext=fontfile=${F}:text='TRUCKERS ONLY':fontsize=44:fontcolor=0xFDC902:borderw=6:bordercolor=0x0B1220:x=(w-tw)/2:y=80`);
   const out = path.join(dir, 'reel.mp4');
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.4,fps=30[v];[0:a]atempo=1.4,volume=1.6,alimiter=limit=0.95[a]`, '-map', '[v]', '-map', '[a]',

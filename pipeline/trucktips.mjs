@@ -435,6 +435,6 @@ export function pickSlot(log, now = new Date()) {
   const lines = log.split('\n').filter(l => l.includes('\ttruloader:'));
   const last = (k) => Math.max(0, ...lines.filter(l => l.split('\t')[1]?.startsWith(`truloader:${k}-`)).map(l => Date.parse(l.split('\t')[0]) || 0));
   const nyHour = Number(now.toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hour12: false }));
-  if ((nyHour >= 12 && nyHour <= 14) || nyHour >= 19 || nyHour < 3) return 'truckfilm';
+  if ((nyHour >= 12 && nyHour <= 17) || nyHour >= 19 || nyHour < 3) return 'truckfilm';
   return [...ORDER].sort((a, b) => last(a) - last(b))[0];
 }
