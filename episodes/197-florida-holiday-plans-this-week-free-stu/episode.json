@@ -1,0 +1,194 @@
+{
+  "title": "Florida holiday plans this week, free stuff first",
+  "sources": [
+    "City of Gainesville",
+    "Polk County Government",
+    "Creative Loafing Tampa",
+    "St Pete Catalyst",
+    "deeparrival.com"
+  ],
+  "collaborators": [],
+  "igCaption": "Holiday plans across Florida this week 🎄\n\nSources: City of Gainesville, Polk County Government, Creative Loafing Tampa, St Pete Catalyst, deeparrival.com\n\n#FloridaEvents #ThingsToDoFlorida #HolidayEvents #ThisWeekInFlorida",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this week? Start with city and county events, then move to the light shows.",
+      "overlay": [
+        "HOLIDAY PLANS",
+        "CITY AND COUNTY EVENTS"
+      ],
+      "emojis": [
+        "🎄",
+        "🛍️",
+        "✨",
+        "🎟️"
+      ],
+      "location": {
+        "name": "Downtown Gainesville",
+        "lat": 29.6516,
+        "lon": -82.3248,
+        "h": 18
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1500,
+        "pitch": -32,
+        "heading": 210
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Gainesville has a Downtown Winter Market on the city calendar. The listing came out November 14, and it puts holiday shopping downtown. Start here if you want a simple first stop.",
+      "caption": "Gainesville has a Downtown Winter Market on the city calendar. The listing came out Nov. 14, and it puts holiday shopping downtown. Start here if you want a simple first stop.",
+      "overlay": "GAINESVILLE",
+      "badge": "NOV 14",
+      "sub": "Downtown Winter Market",
+      "emoji": "🛍️",
+      "stats": [
+        {
+          "value": "NOV 14",
+          "label": "city listing"
+        }
+      ],
+      "source": "City of Gainesville",
+      "location": {
+        "name": "Downtown Gainesville",
+        "lat": 29.6516,
+        "lon": -82.3248,
+        "h": 18
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 800,
+        "pitch": -32,
+        "heading": 130,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Polk County posted a 2026 holiday guide for families on December 3. It gives you one place to check for family plans across Central Florida. If you go, check NEAR later to see who else was there.",
+      "caption": "Polk County posted a 2026 holiday guide for families on Dec. 3. It gives you one place to check for family plans across Central Florida. If you go, check NEAR later to see who else was there.",
+      "overlay": "POLK COUNTY",
+      "badge": "DEC 3",
+      "sub": "Family holiday guide",
+      "emoji": "👨‍👩‍👧",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "holiday guide"
+        },
+        {
+          "value": "DEC 3",
+          "label": "posted"
+        }
+      ],
+      "source": "Polk County Government",
+      "location": {
+        "name": "Polk County, Florida",
+        "lat": 27.8617,
+        "lon": -81.6912,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 2200,
+        "pitch": -34,
+        "heading": 85,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "St. Pete gets Enchant at Tropicana Field. The event returned November 20, and Creative Loafing listed it among Tampa Bay things to do from December 3 through 10. If you go, open NEAR afterward and see who else was at Tropicana.",
+      "caption": "St. Pete gets Enchant at Tropicana Field. The event returned Nov. 20, and Creative Loafing listed it among Tampa Bay things to do from Dec. 3 through 10. If you go, open NEAR afterward and see who else was at Tropicana.",
+      "overlay": "ST PETE",
+      "badge": "NOV 20",
+      "sub": "Enchant at Tropicana Field",
+      "emoji": "✨",
+      "stats": [
+        {
+          "value": "NOV 20",
+          "label": "returned"
+        },
+        {
+          "value": "DEC 3-10",
+          "label": "this week"
+        }
+      ],
+      "source": "Creative Loafing Tampa",
+      "location": {
+        "name": "Tropicana Field",
+        "lat": 27.7682,
+        "lon": -82.6534,
+        "h": 45
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1400,
+        "pitch": -32,
+        "heading": 250,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For an indoor St. Pete plan, UNPROMPTED has a live comedy game show with a Christmas Musical Special. St. Pete Catalyst posted it December 3. If you go, open NEAR and see who else is at UNPROMPTED.",
+      "caption": "For an indoor St. Pete plan, UNPROMPTED has a live comedy game show with a Christmas Musical Special. St. Pete Catalyst posted it Dec. 3. If you go, open NEAR and see who else is at UNPROMPTED.",
+      "overlay": "ST PETE",
+      "badge": "DEC 3",
+      "sub": "Comedy game show",
+      "emoji": "🎭",
+      "stats": [
+        {
+          "value": "DEC 3",
+          "label": "posted"
+        }
+      ],
+      "source": "St Pete Catalyst",
+      "location": {
+        "name": "Downtown St. Petersburg",
+        "lat": 27.7712,
+        "lon": -82.6387,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 35,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "If you want one easy plan, pick the market, then pick the lights. Pick the market, then the lights, and if you saw someone there but never met them, NEAR shows you who they were; get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 🎄",
+      "sub": "Tell us your plan",
+      "location": {
+        "name": "Tropicana Field",
+        "lat": 27.7682,
+        "lon": -82.6534,
+        "h": 45
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -35,
+        "heading": 300
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "197-florida-holiday-plans-this-week-free-stu"
+}
