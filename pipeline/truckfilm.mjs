@@ -33,7 +33,7 @@ export async function makeTruckFilm(dir, log = '') {
   fs.cpSync(path.join(ROOT, 'stickman', 'engine'), film, { recursive: true });
   fs.rmSync(path.join(film, 'film.orig.js'), { force: true });
   // free voice (Kokoro), one clip per line
-  process.env.KOKORO_VOICE ||= 'am_michael'; process.env.KOKORO_SPEED ||= '1.2'; // owner, Dec 8: speed up the speaking
+  process.env.KOKORO_VOICE ||= 'am_michael'; process.env.KOKORO_SPEED ||= '1.1'; // owner, Dec 8: speed up; Dec 10: too fast, questions didn't sound like questions
   const { makeNarration } = await import('./voice.mjs');
   await makeNarration({ voice: { provider: 'kokoro' }, scenes: s.lines.map(text => ({ text })) }, dir);
   const starts = []; let at = 0.5; const parts = [];
@@ -70,7 +70,7 @@ export async function makeTruckFilm(dir, log = '') {
   rows.slice(0, 3).forEach((r, i) => dt.unshift(`drawtext=fontfile=${F}:text='${esc(r)}':fontsize=76:fontcolor=0x0B1220:box=1:boxcolor=white@0.95:boxborderw=18:x=(w-tw)/2:y=${150 + i * 112}`));
   dt.unshift(`drawtext=fontfile=${F}:text='TRUCKERS ONLY':fontsize=44:fontcolor=0xFDC902:borderw=6:bordercolor=0x0B1220:x=(w-tw)/2:y=80`);
   const out = path.join(dir, 'reel.mp4');
-  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.4,fps=30[v];[0:a]atempo=1.4,volume=1.6,alimiter=limit=0.95[a]`, '-map', '[v]', '-map', '[a]',
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', silent, '-filter_complex', `[0:v]${dt.join(',')},setpts=PTS/1.25,fps=30[v];[0:a]atempo=1.25,volume=1.6,alimiter=limit=0.95[a]`, '-map', '[v]', '-map', '[a]',
     '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out]);
   const caption = `${s.caption}\n\nEvery load board in one feed, with a broker check on every load. Try TruLoader free for 3 days: truloader.com\n\n#trucking #truckdriver #truckerlife #truckers #cdl #owneroperator #semitruck #truckinglife #18wheeler #trucker`;
   return { id: `truckfilm-${s.id}`, out, caption };
