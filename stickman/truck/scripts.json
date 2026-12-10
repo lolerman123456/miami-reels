@@ -407,7 +407,8 @@
         "cam": "hero",
         "acts": {
           "0": {
-            "mood": "shock"
+            "mood": "shock",
+            "item": "nozzle"
           }
         }
       },
@@ -415,7 +416,8 @@
         "cam": "wide",
         "acts": {
           "0": {
-            "mood": "awkward"
+            "mood": "awkward",
+            "item": "nozzle"
           },
           "1": {
             "mood": "neutral"
@@ -430,7 +432,8 @@
         "acts": {
           "0": {
             "mood": "cringe",
-            "act": "facepalm"
+            "act": "facepalm",
+            "item": "nozzle"
           }
         }
       },
@@ -439,7 +442,8 @@
         "acts": {
           "0": {
             "act": "talk",
-            "mood": "confused"
+            "mood": "confused",
+            "item": "nozzle"
           },
           "1": {
             "act": "shrug",
@@ -481,7 +485,8 @@
         "acts": {
           "0": {
             "act": "dance",
-            "mood": "happy"
+            "mood": "happy",
+            "item": "receipt"
           },
           "2": {
             "act": "laugh",
@@ -534,7 +539,8 @@
         "cam": "hero",
         "acts": {
           "0": {
-            "mood": "happy"
+            "mood": "happy",
+            "item": "coffee"
           }
         }
       },
@@ -542,7 +548,8 @@
         "cam": "wide",
         "acts": {
           "0": {
-            "mood": "happy"
+            "mood": "happy",
+            "item": "coffee"
           },
           "1": {
             "mood": "neutral"
@@ -558,7 +565,8 @@
           "0": {
             "act": "phone",
             "mood": "shock",
-            "look": "down"
+            "look": "down",
+            "item": "coffee"
           }
         }
       },
@@ -667,6 +675,9 @@
         "acts": {
           "0": {
             "mood": "sad"
+          },
+          "1": {
+            "item": "wrench"
           }
         }
       },
@@ -675,7 +686,8 @@
         "acts": {
           "1": {
             "act": "arrive",
-            "mood": "neutral"
+            "mood": "neutral",
+            "item": "wrench"
           }
         }
       },
@@ -684,13 +696,20 @@
         "acts": {
           "0": {
             "mood": "confused",
-            "look": "hero"
+            "look": "hero",
+            "item": "receipt"
+          },
+          "1": {
+            "item": "wrench"
           }
         }
       },
       {
         "cam": "1",
         "acts": {
+          "0": {
+            "item": "receipt"
+          },
           "1": {
             "act": "talk",
             "mood": "sad",
@@ -778,7 +797,8 @@
             "mood": "neutral"
           },
           "1": {
-            "mood": "neutral"
+            "mood": "neutral",
+            "item": "clipboard"
           },
           "2": {
             "mood": "neutral"
@@ -791,7 +811,8 @@
           "1": {
             "act": "talk",
             "mood": "smug",
-            "look": "hero"
+            "look": "hero",
+            "item": "clipboard"
           }
         }
       },
@@ -800,7 +821,8 @@
         "acts": {
           "0": {
             "act": "phone",
-            "mood": "confused"
+            "mood": "confused",
+            "item": "paper"
           }
         }
       },
@@ -809,7 +831,8 @@
         "acts": {
           "0": {
             "act": "phone",
-            "mood": "angry"
+            "mood": "angry",
+            "item": "paper"
           }
         }
       },
@@ -822,7 +845,8 @@
           },
           "1": {
             "act": "shrug",
-            "mood": "smug"
+            "mood": "smug",
+            "item": "clipboard"
           }
         }
       },
@@ -835,6 +859,9 @@
           "0": {
             "act": "facepalm",
             "mood": "cringe"
+          },
+          "1": {
+            "item": "clipboard"
           },
           "2": {
             "act": "laugh",
@@ -901,7 +928,8 @@
         "acts": {
           "0": {
             "act": "talk",
-            "mood": "awkward"
+            "mood": "awkward",
+            "item": "can"
           }
         }
       },
@@ -910,7 +938,8 @@
         "acts": {
           "0": {
             "act": "dance",
-            "mood": "cringe"
+            "mood": "cringe",
+            "item": "can"
           }
         }
       },
@@ -989,7 +1018,8 @@
             "mood": "happy"
           },
           "1": {
-            "mood": "smug"
+            "mood": "smug",
+            "item": "coffee"
           }
         }
       },
@@ -999,6 +1029,9 @@
           "0": {
             "act": "wave",
             "mood": "happy"
+          },
+          "1": {
+            "item": "coffee"
           }
         }
       },
@@ -1010,7 +1043,8 @@
             "mood": "confused"
           },
           "1": {
-            "mood": "neutral"
+            "mood": "neutral",
+            "item": "coffee"
           }
         }
       },
@@ -1029,7 +1063,8 @@
         "acts": {
           "0": {
             "act": "shrug",
-            "mood": "awkward"
+            "mood": "awkward",
+            "item": "paper"
           }
         }
       },

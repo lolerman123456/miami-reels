@@ -23,6 +23,7 @@ function pose(i,t){const b=beatAt(t),u=uOf(t),bt=SPEC.beats[b]||{},a=(bt.acts||{
   Object.assign(p,MOOD[a.mood||'neutral']||{});
   const look=a.look||'hero';if(look==='away')p.look=-p.face*.8;else if(look==='down')p.lookY=1;else if(look==='hero'&&i>0)p.look=(POS[0]-x)/Math.abs(POS[0]-x||1)*p.face*.6;else p.look=.4;
   const act=a.act||'idle',w=Math.sin(t*9);
+  if(a.item){p.item=a.item;if(act==='idle'||act==='crossarms'){p.hands={...(p.hands||{}),r:[80,70]};p.showH={...(p.showH||{}),r:true};if(p.tuck)p.tuck.r=false}}
   if(act==='talk'){p.open=talk(t,TIMES[b],TIMES[b+1]);p.hands={r:[110,80+w*18]};p.showH={r:true}}
   if(act==='laugh'){p.laugh=true;p.mouth=.9;p.headY=-Math.abs(Math.sin(t*10))*8}
   if(act==='phone'){p.hands={r:[46,70],l:[-6,80]};p.showH={r:true,l:true};p.lookY=1;p.phone=true}
@@ -110,9 +111,24 @@ FILM={dur:TIMES[10],cuts,fadeIn:.25,fadeOut:.5,
  draw(t,cam,s){const b=s;if((SPEC.beats[b]||{}).cam==='phone'){const x=layer('ins',null);phoneInsert(x,t);comp([['ins']]);return}
   let x=layer('set',cam);setting(x,t);const a=layer('act',cam);
   const ps=SPEC.cast.map((c,i)=>pose(i,t));ps.forEach((p,i)=>{if(p&&i>0)softShadow(a,p.x,G+4,110*p.s,12*p.s)});
-  ps.forEach((p,i)=>{if(!p||i===0)return;actor(a,'c'+i,CH[i],p,cam);if(p.phone&&p._h)drawPhone(a,p)});
-  const h=ps[0];if(h){softShadow(a,h.x,G+4,110*h.s,12*h.s);actor(a,'hero',CH[0],h,cam);if(h.phone&&h._h)drawPhone(a,h)}
+  ps.forEach((p,i)=>{if(!p||i===0)return;actor(a,'c'+i,CH[i],p,cam);if(p.phone&&p._h)drawPhone(a,p);if(p.item&&p._h&&p._h.r)drawItem(a,p)});
+  const h=ps[0];if(h){softShadow(a,h.x,G+4,110*h.s,12*h.s);actor(a,'hero',CH[0],h,cam);if(h.phone&&h._h)drawPhone(a,h);if(h.item&&h._h&&h._h.r)drawItem(a,h)}
   if(SPEC.setting==='cab'){a.fillStyle='#24203a';a.fillRect(-600,G-230,2300,1400);a.fillStyle='#3a3456';a.fillRect(-600,G-240,2300,30);a.strokeStyle='#0f0d18';a.lineWidth=34;a.beginPath();a.ellipse(560,G-250,230,80,0,Math.PI,0);a.stroke();a.fillStyle='#FDC902';a.fillRect(820,G-180,90,40)}
   comp([['set',cam.b[0]],['act',0]])},
  plants(){return {}}};
 function drawPhone(x,p){const hx=p.x+p._h.r[0]*p.s,hy=p.y+p._h.r[1]*p.s;x.fillStyle='#111';x.beginPath();x.roundRect(hx-18,hy-60,40,72,8);x.fill();x.fillStyle='#F0507F';x.fillRect(hx-12,hy-52,28,52)}
+
+// Dec 10 (owner: "a clipboard which showed no clipboard"): props in hand — beat acts {"item": "clipboard"|"coffee"|"cup"|"nozzle"|"wrench"|"receipt"|"can"|"keys"|"cash"|"bag"|"paper"}
+function drawItem(x,p){const k=p.s,hx=p.x+p._h.r[0]*k,hy=p.y+p._h.r[1]*k,f=p.face||1;x.save();x.translate(hx,hy);x.scale(k*f*1.4,k*1.4);x.lineJoin='round';x.lineCap='round';
+const R=(c,a,b,w,h,r=6)=>{x.fillStyle=c;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()},L=(c,w,pts)=>{x.strokeStyle=c;x.lineWidth=w;x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke()};
+switch(p.item){
+case 'clipboard':R('#8A5A2B',-6,-90,70,96,8);R('#FFFFFF',0,-80,58,80,3);R('#9AA3AD',18,-98,22,14,4);for(let i=0;i<4;i++)L('#7C8794',4,[[8,-62+i*16],[48,-62+i*16]]);break;
+case 'paper':case 'receipt':R('#FFFFFF',-4,-80,48,86,3);for(let i=0;i<5;i++)L('#9AA3AD',4,[[4,-66+i*14],[36,-66+i*14]]);if(p.item==='receipt')L('#E2483D',5,[[4,-4],[36,-4]]);break;
+case 'coffee':case 'cup':R('#FFFFFF',-8,-56,44,60,6);R('#6B4229',-8,-40,44,16,0);R('#2B2B2B',-12,-62,52,10,4);break;
+case 'can':R('#1FA35C',-4,-60,34,66,8);R('#C9D1D9',-4,-64,34,8,4);R('#F6E14B',0,-36,26,14,3);break;
+case 'nozzle':R('#2B2B2B',-10,-30,30,46,8);L('#2B2B2B',10,[[8,-24],[56,-44],[70,-40]]);L('#111',8,[[-2,14],[-40,60],[-60,140]]);R('#F6B73C',-6,-14,22,10,3);break;
+case 'wrench':L('#9AA3AD',12,[[0,0],[70,-70]]);x.strokeStyle='#9AA3AD';x.lineWidth=12;x.beginPath();x.arc(80,-80,16,.6,5.6);x.stroke();break;
+case 'keys':x.strokeStyle='#C9A227';x.lineWidth=6;x.beginPath();x.arc(10,-10,14,0,7);x.stroke();L('#C9A227',8,[[18,-2],[50,24]]);L('#C9A227',6,[[40,16],[46,8]]);break;
+case 'cash':R('#4E9A3F',-6,-40,72,40,4);R('#7FC36A',2,-32,56,24,3);x.fillStyle='#2F6B24';x.font='bold 22px sans-serif';x.fillText('$',22,-12);break;
+case 'bag':R('#C99068',-20,-10,60,70,6);L('#8A5A3B',6,[[-6,-10],[0,-30],[20,-30],[26,-10]]);break;}
+x.restore()}
