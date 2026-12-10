@@ -39,7 +39,7 @@ export async function makeTruckFilm(dir, log = '') {
   const starts = []; let at = 0.5; const parts = [];
   for (let i = 0; i < s.lines.length; i++) {
     const wav = path.join(dir, `l${i}.wav`);
-    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(dir, 'voice', `${i}.wav`), '-af', 'aresample=48000,apad=pad_dur=0.18', '-ac', '2', wav]);
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(dir, 'voice', `${i}.wav`), '-af', `aresample=48000,apad=pad_dur=${/\?\s*$/.test(s.lines[i]) ? 0.7 : 0.18}`, '-ac', '2', wav]);
     starts.push(+at.toFixed(3)); at += dur(wav); parts.push(wav);
   }
   fs.writeFileSync(path.join(dir, 'parts.txt'), parts.map(p => `file '${p}'`).join('\n'));
