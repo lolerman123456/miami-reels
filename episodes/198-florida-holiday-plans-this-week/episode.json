@@ -1,0 +1,228 @@
+{
+  "title": "Florida holiday plans this week",
+  "sources": [
+    "Secret Miami",
+    "Miami New Times",
+    "Eater Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Free waterfront plans, new Miami restaurants, and one late-night countdown. 🎄\n\nSources: Secret Miami, Miami New Times, Eater Miami\n\n#MiamiEvents #FloridaEvents #HolidayPlans #SouthFlorida",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this week? Start with free waterfront music, then move to tasting menus and a midnight countdown.",
+      "overlay": [
+        "HOLIDAY",
+        "PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🎶",
+        "🍽️",
+        "🎆"
+      ],
+      "location": {
+        "name": "Miami",
+        "lat": 25.77416667,
+        "lon": -80.19361111,
+        "h": 120
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Countdown Miami returns to Bayfront Park on Thursday, December 31. Entry is free, all ages can go, and doors open at 5 p.m. The city puts the party right on Biscayne Bay.",
+      "caption": "Countdown Miami returns to Bayfront Park on Thursday, Dec. 31. Entry is free, all ages can go, and doors open at 5 p.m. The city puts the party right on Biscayne Bay.",
+      "overlay": "BAYFRONT PARK",
+      "badge": "FREE ENTRY",
+      "sub": "Doors open at 5 PM",
+      "emoji": "🎆",
+      "stats": [
+        {
+          "value": "5 PM",
+          "label": "doors open"
+        },
+        {
+          "value": "FREE",
+          "label": "entry"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.7753,
+        "lon": -80.1861,
+        "h": 35
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 900,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For dinner, Karyu in the Miami Design District opened in February 2026. Beli ranked it number three among new restaurants in the world, based entirely on user rankings. If you go, open NEAR and see who else was at Karyu.",
+      "caption": "For dinner, Karyu in the Miami Design District opened in February 2026. Beli ranked it No. 3 among new restaurants in the world, based entirely on user rankings. If you go, open NEAR and see who else was at Karyu.",
+      "overlay": "KARYU",
+      "badge": "NO. 3 WORLD",
+      "sub": "Design District dining",
+      "emoji": "🍣",
+      "stats": [
+        {
+          "value": "NO. 3",
+          "label": "world ranking"
+        },
+        {
+          "value": "2026",
+          "label": "opened"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Miami Design District",
+        "lat": 25.8131,
+        "lon": -80.1936,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 40,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Karyu has 12 seats. Chef Haruka Katayanagi brought the Tokyo Michelin-starred Oniku Karyu name to Miami, and head chef Hiroshi Morito runs the kitchen here.",
+      "caption": "Karyu has 12 seats. Chef Haruka Katayanagi brought the Tokyo Michelin-starred Oniku Karyu name to Miami, and head chef Hiroshi Morito runs the kitchen here.",
+      "overlay": "KARYU",
+      "badge": "12 SEATS",
+      "sub": "Tokyo team in Miami",
+      "emoji": "🥢",
+      "stats": [
+        {
+          "value": "12",
+          "label": "seats"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Miami Design District",
+        "lat": 25.8131,
+        "lon": -80.1936,
+        "h": 35
+      },
+      "shot": {
+        "type": "push",
+        "range": 650,
+        "pitch": -30,
+        "heading": 110
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Up in West Palm Beach, Emelina is a 16-seat Cuban omakase from restaurateur Alvaro Perez-Miranda and chefs Osmel González and Camila Salazar. The tasting menu runs 10 courses for $275. If you make it to Emelina, check NEAR for who else was there.",
+      "caption": "Up in West Palm Beach, Emelina is a 16-seat Cuban omakase from restaurateur Alvaro Perez-Miranda and chefs Osmel González and Camila Salazar. The tasting menu runs 10 courses for $275. If you make it to Emelina, check NEAR for who else was there.",
+      "overlay": "EMELINA",
+      "badge": "$275 MENU",
+      "sub": "West Palm Beach",
+      "emoji": "🍽️",
+      "stats": [
+        {
+          "value": "16",
+          "label": "seats"
+        },
+        {
+          "value": "$275",
+          "label": "tasting menu"
+        }
+      ],
+      "source": "Eater Miami",
+      "location": {
+        "name": "West Palm Beach",
+        "lat": 26.7153,
+        "lon": -80.0534,
+        "h": 40
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 260,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For nightlife, Bayfront has Afrojack, Sean Paul, Mario, Oscar D’León and Wilfrido Vargas on the bill. At midnight, the Big Orange countdown happens over downtown and Biscayne Bay, followed by fireworks.",
+      "caption": "For nightlife, Bayfront has Afrojack, Sean Paul, Mario, Oscar D’León and Wilfrido Vargas on the bill. At midnight, the Big Orange countdown happens over downtown and Biscayne Bay, followed by fireworks.",
+      "overlay": "COUNTDOWN",
+      "badge": "MIDNIGHT",
+      "sub": "Big Orange and fireworks",
+      "emoji": "🎤",
+      "stats": [
+        {
+          "value": "5",
+          "label": "named acts"
+        },
+        {
+          "value": "MIDNIGHT",
+          "label": "countdown"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.7753,
+        "lon": -80.1861,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1000,
+        "pitch": -34,
+        "heading": 185,
+        "degrees": 90,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "That leaves you with Bayfront music, Karyu, or Emelina this week. If you spotted someone around Bayfront, Karyu, or Emelina and never spoke, NEAR shows you who they were, so get NEAR before you go out tonight.",
+      "overlay": "THREE OPTIONS",
+      "sub": "Pick one for the holiday week",
+      "location": {
+        "name": "Miami",
+        "lat": 25.77416667,
+        "lon": -80.19361111,
+        "h": 120
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 210
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "198-florida-holiday-plans-this-week"
+}
