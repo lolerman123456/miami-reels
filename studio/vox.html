@@ -1,0 +1,93 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Vox / Johnny Harris style map infographic, vertical 1080x1920 (finn-vox-maps skill, owner Dec 10: free tools only).
+     Real Esri satellite tiles on a tilted three.js plane, tilt-shift blur, glowing amber routes, upright pins, ivory
+     archival photo frames, word-by-word kinetic text with inverted highlight boxes, a giant climax number.
+     SPEC = {duration, maps:{id:{img,meta}}, words:[{w,start,end}], shots:[{mode:'map'|'photo'|'stat'|'text', t0,t1, map, from, to, ...}]} -->
+<style>html,body{margin:0;background:#000;overflow:hidden}#gl{position:absolute;left:-99999px}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+const W = 1080, H = 1920, out = document.getElementById('out'), X = out.getContext('2d');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.domElement.id = 'gl'; document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#0b1016'); const camera = new THREE.PerspectiveCamera(38, W / H, .05, 500);
+let SPEC, MAPS = {}, PHOTOS = {}, cur = null;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, seg = (u, a, b) => clamp((u - a) / (b - a));
+const tileXY = (lon, lat, z) => { const n = 2 ** z; return [(lon + 180) / 360 * n, (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n]; };
+function world(m, lon, lat) { const [x, y] = tileXY(lon, lat, m.meta.z); const px = (x - m.meta.x0) * 256, py = (y - m.meta.y0) * 256; return new THREE.Vector3(px / 100 - m.meta.w / 200, 0, py / 100 - m.meta.h / 200); }
+async function loadMap(id, d) { const tex = await new THREE.TextureLoader().loadAsync(d.img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 16; tex.minFilter = THREE.LinearMipmapLinearFilter;
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(d.meta.w / 100, d.meta.h / 100), new THREE.MeshBasicMaterial({ map: tex })); pl.rotation.x = -Math.PI / 2; pl.visible = false; scene.add(pl); MAPS[id] = { mesh: pl, meta: d.meta }; }
+function camAt(m, v) { const t = world(m, v.lon, v.lat), p = (v.pitch ?? 50) * Math.PI / 180, d = v.d ?? 8, hd = (v.heading ?? 0) * Math.PI / 180;
+  camera.position.set(t.x + Math.sin(hd) * d * Math.cos(p), d * Math.sin(p), t.z + Math.cos(hd) * d * Math.cos(p)); camera.lookAt(t); camera.updateMatrixWorld(); }
+function proj(m, lon, lat) { const v = world(m, lon, lat).project(camera); return [(v.x * .5 + .5) * W, (-v.y * .5 + .5) * H, v.z < 1]; }
+const IVORY = '#f4f1ea', CRIMSON = '#b3261e', AMBER = '#f97316';
+function strip(text, x, y, { size = 64, bg = '#111', fg = '#fff', rot = -2, font = '900' } = {}) { X.save(); X.translate(x, y); X.rotate(rot * Math.PI / 180); X.font = `${font} ${size}px Montserrat`; while (X.measureText(text).width > 900 && size > 24) { size -= 2; X.font = `${font} ${size}px Montserrat`; } const w = X.measureText(text).width + size * .7;
+  X.fillStyle = bg; X.fillRect(-w / 2, -size * .7, w, size * 1.35); X.fillStyle = fg; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(text, 0, 4); X.restore(); }
+function pin(x, y, label, k) { if (k <= 0) return; const s = ease(clamp(k * 1.4)); X.save(); X.translate(x, y); X.scale(s, s);
+  X.fillStyle = '#fff'; X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 16; X.beginPath(); X.arc(0, 0, 16, 0, 7); X.fill(); X.shadowBlur = 0; X.fillStyle = CRIMSON; X.beginPath(); X.arc(0, 0, 9, 0, 7); X.fill();
+  if (label) { X.font = '900 44px Montserrat'; const w = X.measureText(label).width + 36; X.fillStyle = '#111'; X.fillRect(-w / 2, -94, w, 62); X.fillStyle = '#fff'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(label, 0, -61); X.fillStyle = '#111'; X.fillRect(-2, -32, 4, 16); }
+  X.restore(); }
+function route(m, pts, k, { color = AMBER, w = 7 } = {}) { const P = pts.map(([lo, la]) => proj(m, lo, la)); let L = 0; const seglen = []; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); seglen.push(d); L += d; }
+  let left = L * clamp(k); X.save(); X.lineCap = 'round'; X.lineJoin = 'round'; for (const pass of [[w * 4, color, .25, 24], [w, '#fffbeb', 1, 10]]) { X.lineWidth = pass[0]; X.strokeStyle = pass[1]; X.globalAlpha = pass[2]; X.shadowColor = color; X.shadowBlur = pass[3];
+    X.beginPath(); X.moveTo(P[0][0], P[0][1]); let r = left; for (let i = 1; i < P.length && r > 0; i++) { const f = Math.min(1, r / seglen[i - 1]); X.lineTo(lerp(P[i - 1][0], P[i][0], f), lerp(P[i - 1][1], P[i][1], f)); r -= seglen[i - 1]; } X.stroke(); } X.restore();
+  // moving head dot
+  let r = left; for (let i = 1; i < P.length; i++) { if (r <= seglen[i - 1]) { const f = r / seglen[i - 1]; X.fillStyle = '#fff'; X.beginPath(); X.arc(lerp(P[i - 1][0], P[i][0], f), lerp(P[i - 1][1], P[i][1], f), 12, 0, 7); X.fill(); break; } r -= seglen[i - 1]; } }
+let TS = null; function tiltShift(src) { // tilt-shift: blurred top/bottom fading into a sharp middle band
+  if (!TS) { TS = document.createElement('canvas'); TS.width = W; TS.height = H; }
+  const g = TS.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.filter = 'blur(8px)'; g.drawImage(src, 0, 0); g.filter = 'none';
+  const m = g.createLinearGradient(0, 0, 0, H); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(.2, 'rgba(0,0,0,0)'); m.addColorStop(.74, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)');
+  g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; X.drawImage(TS, 0, 0); }
+function wash(color, a) { X.fillStyle = color; X.globalAlpha = a; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }
+function vignette() { const g = X.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); X.fillStyle = g; X.fillRect(0, 0, W, H); }
+let grainC = null; function grain(t) { if (!grainC) { grainC = []; for (let k = 0; k < 4; k++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d'), d = g.createImageData(540, 960); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 18; } g.putImageData(d, 0, 0); grainC.push(c); } }
+  X.drawImage(grainC[Math.floor(t * 24) % 4], 0, 0, W, H); }
+function wordsIn(s, t) { return (SPEC.words || []).filter(w => w.start >= s.t0 - .05 && w.start < s.t1 - .05); }
+function kinetic(s, t, { x = 80, y = 1180, size = 76, maxW = 920, color = '#fff' } = {}) { const ws = wordsIn(s, t); const hi = new Set((s.hi || []).map(h => h.toLowerCase().replace(/[^a-z0-9%$]/g, '')));
+  X.font = `800 ${size}px Montserrat`; X.textBaseline = 'alphabetic'; let cx = x, cy = y; const lh = size * 1.28;
+  for (const w of ws) { const txt = w.w; const wd = X.measureText(txt + ' ').width; if (cx + wd - x > maxW) { cx = x; cy += lh; }
+    const on = t >= w.start - .03; if (on) { const k = clamp((t - w.start + .03) / .12); const key = txt.toLowerCase().replace(/[^a-z0-9%$]/g, '');
+      X.globalAlpha = k; if (hi.has(key)) { const tw = X.measureText(txt).width; X.fillStyle = IVORY; X.fillRect(cx - 10, cy - size * .88, tw + 20, size * 1.12); X.fillStyle = CRIMSON; }
+      else { X.fillStyle = color; X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 12; } X.fillText(txt, cx, cy - (1 - k) * 18); X.shadowBlur = 0; X.globalAlpha = 1; }
+    cx += wd; } }
+function photo(s, u, t) { const img = PHOTOS[s.photo]; if (!img) return; const fw = 900, fh = s.tall ? 1000 : 680, fx = (W - fw) / 2, fy = s.y ?? 300;
+  X.save(); X.translate(0, (1 - ease(seg(u, 0, .12))) * 60); X.globalAlpha = ease(seg(u, 0, .1)); X.fillStyle = IVORY; X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 40; X.fillRect(fx - 12, fy - 12, fw + 24, fh + 24); X.shadowBlur = 0;
+  X.beginPath(); X.rect(fx, fy, fw, fh); X.clip(); const sc = lerp(1.02, 1.11, u), iw = img.width, ih = img.height, r = Math.max(fw / iw, fh / ih) * sc; X.filter = s.bw ? 'grayscale(1) contrast(1.15) sepia(.25)' : 'none';
+  X.drawImage(img, fx + fw / 2 - iw * r / 2, fy + fh / 2 - ih * r / 2, iw * r, ih * r); X.filter = 'none'; X.restore();
+  if (s.credit) { X.font = '600 26px Montserrat'; X.fillStyle = 'rgba(255,255,255,.75)'; X.textAlign = 'left'; X.fillText(s.credit, fx, fy + fh + 50); }
+  if (s.caption) strip(s.caption.toUpperCase(), fx + 30 + X.measureText(s.caption).width * .6, fy + fh - 40, { size: 40, rot: 0 }); }
+function draw(t) {
+  const i = SPEC.shots.findIndex((s, k) => t < s.t1 || k === SPEC.shots.length - 1), s = SPEC.shots[i], u = clamp((t - s.t0) / (s.t1 - s.t0)), m = MAPS[s.map];
+  Object.values(MAPS).forEach(q => q.mesh.visible = false); m.mesh.visible = true;
+  const e = ease(u), from = s.from, to = s.to || s.from; camAt(m, { lon: lerp(from.lon, to.lon, e), lat: lerp(from.lat, to.lat, e), d: lerp(from.d, to.d, e), pitch: lerp(from.pitch ?? 50, to.pitch ?? 50, e), heading: lerp(from.heading ?? 0, to.heading ?? 0, e) });
+  renderer.render(scene, camera); const src = renderer.domElement;
+  X.filter = s.mode === 'map' ? 'saturate(1.05) contrast(1.05)' : s.mode === 'stat' ? 'grayscale(.7) contrast(1.2) brightness(.8)' : 'grayscale(.92) contrast(1.28) brightness(.74)';
+  X.drawImage(src, 0, 0); X.filter = 'none'; tiltShift(out);
+  if (s.mode === 'stat') wash('rgba(145,42,36,1)', .78); if (s.mode === 'photo') wash('rgba(14,19,26,1)', .7); if (s.mode === 'text') wash('rgba(14,19,26,1)', .62);
+  // overlays
+  (s.routes || []).forEach(r => route(m, r.pts, seg(t, r.at ?? s.t0, r.end ?? s.t1), r));
+  (s.pins || []).forEach(p => { const [x, y, ok] = proj(m, p.lon, p.lat); if (ok) pin(x, y, p.label, (t - (p.at ?? s.t0)) / .35); });
+  if (s.title) { const k = ease(seg(u, 0, .15)); X.globalAlpha = k; strip(s.title, W / 2, 210 - (1 - k) * 30, { size: 66 }); X.globalAlpha = 1; }
+  if (s.mode === 'photo') { photo(s, u, t); kinetic(s, t, { y: (s.y ?? 300) + (s.tall ? 1000 : 680) + 190, size: 66 }); }
+  if (s.mode === 'text') kinetic(s, t, { y: 760, size: 84 });
+  if (s.mode === 'map' && s.say !== false) kinetic(s, t, { y: 1460, size: 64 });
+  if (s.mode === 'stat') { const k = ease(seg(u, 0, .25)); const pre = s.big.match(/^([^\d]*)([\d,.]+)(.*)$/); let txt = s.big; if (pre && !s.noCount) { const n = parseFloat(pre[2].replace(/,/g, '')); const v = n * k; txt = pre[1] + (Number.isInteger(n) ? Math.round(v).toLocaleString('en-US') : v.toFixed(1)) + pre[3]; }
+    const [cx, cy] = [W / 2, 820]; X.strokeStyle = 'rgba(255,255,255,.5)'; X.setLineDash([18, 14]); X.lineWidth = 4; X.beginPath(); X.arc(cx, cy, 380 + Math.sin(t * 4) * 18, 0, 7); X.stroke(); X.setLineDash([]);
+    let fs = s.size || 230; X.font = `900 ${fs}px Montserrat`; while (X.measureText(txt.replace(/\d/g, '8')).width > 960 && fs > 60) { fs -= 6; X.font = `900 ${fs}px Montserrat`; } X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#fff'; X.shadowColor = 'rgba(0,0,0,.5)'; X.shadowBlur = 30; X.globalAlpha = k; X.fillText(txt, cx, cy); X.shadowBlur = 0;
+    if (s.sub) { X.font = '800 64px Montserrat'; X.fillText(s.sub, cx, cy + 190); } X.globalAlpha = 1;
+    (s.tags || []).forEach((tg, j) => { const kk = seg(u, .3 + j * .12, .42 + j * .12); if (kk > 0) { X.globalAlpha = kk; strip(tg, W / 2, 1300 + j * 120, { size: 46, bg: IVORY, fg: CRIMSON, rot: j % 2 ? 1.5 : -1.5 }); X.globalAlpha = 1; } }); X.textAlign = 'left'; }
+  vignette(); grain(t);
+  if (s.source) { X.font = '600 28px Montserrat'; X.fillStyle = 'rgba(255,255,255,.7)'; X.textAlign = 'right'; X.fillText(s.source, W - 50, H - 90); X.textAlign = 'left'; }
+  if (SPEC.brand) { X.font = '800 34px Montserrat'; X.fillStyle = 'rgba(255,255,255,.85)'; X.textAlign = 'left'; X.fillText(SPEC.brand, 50, H - 90); }
+  // white flash on each cut
+  const into = t - s.t0; if (i > 0 && into < .1) { X.fillStyle = '#fff'; X.globalAlpha = (1 - into / .1) * .35; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }
+}
+window.boot = async spec => { SPEC = spec; for (const [w, f] of [['900', 'Montserrat-900'], ['800', 'Montserrat-800']]) { const ff = new FontFace('Montserrat', `url(/studio/fonts/${f}.woff2)`, { weight: w }); await ff.load(); document.fonts.add(ff); }
+  const ff6 = new FontFace('Montserrat', 'url(/studio/fonts/Montserrat-800.woff2)', { weight: '600' }); await ff6.load(); document.fonts.add(ff6);
+  for (const [id, d] of Object.entries(spec.maps)) await loadMap(id, d);
+  for (const s of spec.shots) if (s.photo && !PHOTOS[s.photo]) { const im = new Image(); im.src = s.photo; await im.decode(); PHOTOS[s.photo] = im; }
+  window.READY = true; };
+window.draw = draw;
+</script></body></html>

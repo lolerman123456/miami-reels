@@ -1,0 +1,21 @@
+{
+  "id": "zack-near-tall-men",
+  "format": "studio",
+  "style": "zack",
+  "brand": "near",
+  "caption": "Science says he's lying about his height 📏😭 tag the 5'8\" friend #dating #relationships #psychology #funny",
+  "scenes": [
+    { "say": "In more than nine out of ten couples, the man is taller. Scientists actually checked.", "set": "stat", "p": { "tag": "9 IN 10", "hi": 11 } },
+    { "say": "Picture a party. Two guys. Same shirt, same jokes. One is just taller.", "set": "party" },
+    { "say": "Guess who she walks over to first.", "set": "party", "p": { "wave": true } },
+    { "say": "One study asked women their perfect height gap. The answer? About eight inches.", "set": "gap", "p": { "tag": "8 INCHES" } },
+    { "say": "So the guy who's five foot eight opens a dating app.", "set": "profile", "p": { "real": "5'8\"", "fake": "5'10\"" } },
+    { "say": "And five eight becomes five ten.", "set": "profile", "p": { "real": "5'8\"", "fake": "5'10\"" } },
+    { "say": "He's not alone. On one big dating site, men listed themselves about two inches taller than the average man really is.", "set": "lineup" },
+    { "say": "You see, researchers think height reads as strong and safe to a very old part of the brain.", "set": "brain" },
+    { "say": "But here's the problem. The date happens, and she walks in wearing heels.", "set": "heels" },
+    { "say": "Now he's the shortest person at the table.", "set": "table" },
+    { "say": "Then something weird happens. She laughs at his jokes for three hours straight.", "set": "laugh" },
+    { "say": "And by the end of the night, she never even checked his height.", "set": "laugh" }
+  ]
+}

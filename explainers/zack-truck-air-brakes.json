@@ -1,0 +1,22 @@
+{
+  "id": "zack-truck-air-brakes",
+  "format": "studio",
+  "style": "zack",
+  "brand": "truloader",
+  "caption": "The scariest sound in trucking is the one keeping you alive 🚛💨 #trucking #truckdriver #airbrakes #cdl",
+  "scenes": [
+    { "say": "If a semi truck loses all of its air, the brakes don't fail. They slam on.", "set": "highway" },
+    { "say": "Every big rig carries tanks of air, pumped full by the engine.", "set": "truckCut" },
+    { "say": "And inside the brake can on each wheel, there's a giant spring.", "set": "brakeCan", "p": { "state": "free", "tags": [["SPRING", 0, 2.2]] } },
+    { "say": "That spring wants to push the brakes shut. All the time.", "set": "brakeCan", "p": { "state": "free" } },
+    { "say": "So the air pushes back, squeezing the spring and letting the wheels roll.", "set": "brakeCan", "p": { "state": "filling", "tags": [["AIR", -0.2, -2.2]] } },
+    { "say": "But one day, on the highway, an air line snaps.", "set": "burst" },
+    { "say": "The pressure drops. A buzzer screams in the cab.", "set": "gauge" },
+    { "say": "With no air left, nothing holds the spring back.", "set": "brakeCan", "p": { "state": "burst" } },
+    { "say": "The brakes clamp down, and the truck stops itself.", "set": "stopped" },
+    { "say": "You see, the brakes are built to fail on, not off. Like a door that locks itself when the power goes out.", "set": "brakeCan", "p": { "state": "free" } },
+    { "say": "That's why a parked truck hisses for a minute before it can move. It's filling the air back up.", "set": "hiss" },
+    { "say": "And trains use the same trick, invented by George Westinghouse back in the eighteen seventies.", "set": "train" },
+    { "say": "So that loud hiss you hear at every truck stop? It's the sound of the brakes letting go.", "set": "hiss" }
+  ]
+}

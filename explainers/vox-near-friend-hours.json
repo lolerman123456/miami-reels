@@ -1,0 +1,233 @@
+{
+  "id": "vox-near-friend-hours",
+  "format": "studio",
+  "style": "vox",
+  "brand": "near",
+  "caption": "A psychologist found how many hours it takes to make a friend 🤝 save this #psychology #friendship #loneliness #makingfriends",
+  "maps": {
+    "us": {
+      "bbox": [
+        -140,
+        12,
+        -52,
+        66
+      ],
+      "z": 5
+    },
+    "ks": {
+      "bbox": [
+        -101,
+        34,
+        -88,
+        43
+      ],
+      "z": 7
+    }
+  },
+  "scenes": [
+    {
+      "say": "A psychologist in Kansas wanted to answer one simple question.",
+      "mode": "map",
+      "map": "ks",
+      "from": {
+        "lon": -95.24,
+        "lat": 38.97,
+        "d": 1.4,
+        "pitch": 62
+      },
+      "to": {
+        "lon": -95.24,
+        "lat": 38.97,
+        "d": 3,
+        "pitch": 55
+      },
+      "title": "KANSAS",
+      "pins": [
+        {
+          "lon": -95.24,
+          "lat": 38.97,
+          "label": "LAWRENCE, KANSAS"
+        }
+      ]
+    },
+    {
+      "say": "How many hours does it actually take to make a friend?",
+      "mode": "text",
+      "map": "ks",
+      "from": {
+        "lon": -95.3,
+        "lat": 39,
+        "d": 3,
+        "pitch": 50
+      },
+      "to": {
+        "lon": -95.1,
+        "lat": 39,
+        "d": 2.6,
+        "pitch": 52
+      },
+      "hi": [
+        "hours",
+        "friend?"
+      ]
+    },
+    {
+      "say": "Jeffrey Hall, at the University of Kansas, studied adults who had just moved to a new city.",
+      "mode": "photo",
+      "map": "ks",
+      "from": {
+        "lon": -95.24,
+        "lat": 38.96,
+        "d": 2.5,
+        "pitch": 50
+      },
+      "to": {
+        "lon": -95.2,
+        "lat": 38.96,
+        "d": 2.2,
+        "pitch": 52
+      },
+      "photo": {
+        "query": "University of Kansas Fraser Hall Lawrence"
+      },
+      "hi": [
+        "moved"
+      ]
+    },
+    {
+      "say": "It took about fifty hours together to go from stranger to casual friend.",
+      "mode": "stat",
+      "map": "us",
+      "from": {
+        "lon": -96,
+        "lat": 38,
+        "d": 20,
+        "pitch": 56
+      },
+      "to": {
+        "lon": -96,
+        "lat": 38,
+        "d": 17,
+        "pitch": 58
+      },
+      "big": "50 HOURS",
+      "sub": "stranger → casual friend",
+      "size": 190
+    },
+    {
+      "say": "Around ninety hours to become a real friend.",
+      "mode": "stat",
+      "map": "us",
+      "from": {
+        "lon": -90,
+        "lat": 38,
+        "d": 18,
+        "pitch": 56
+      },
+      "to": {
+        "lon": -90,
+        "lat": 38,
+        "d": 15,
+        "pitch": 58
+      },
+      "big": "90 HOURS",
+      "sub": "→ friend",
+      "size": 190
+    },
+    {
+      "say": "And more than two hundred hours to become a close friend.",
+      "mode": "stat",
+      "map": "us",
+      "from": {
+        "lon": -84,
+        "lat": 38,
+        "d": 18,
+        "pitch": 56
+      },
+      "to": {
+        "lon": -84,
+        "lat": 38,
+        "d": 15,
+        "pitch": 58
+      },
+      "big": "200+ HOURS",
+      "sub": "→ close friend",
+      "size": 170,
+      "noCount": false,
+      "tags": [
+        "HALL, 2018",
+        "JOURNAL OF SOCIAL AND PERSONAL RELATIONSHIPS"
+      ]
+    },
+    {
+      "say": "Meanwhile, the US Surgeon General says about half of American adults report feeling lonely.",
+      "mode": "map",
+      "map": "us",
+      "from": {
+        "lon": -80,
+        "lat": 38,
+        "d": 12,
+        "pitch": 56
+      },
+      "to": {
+        "lon": -96,
+        "lat": 38.5,
+        "d": 26,
+        "pitch": 58
+      },
+      "pins": [
+        {
+          "lon": -77.03,
+          "lat": 38.89,
+          "label": "U.S. SURGEON GENERAL"
+        }
+      ],
+      "hi": [
+        "half",
+        "lonely."
+      ]
+    },
+    {
+      "say": "That’s one in two people around you.",
+      "mode": "stat",
+      "map": "us",
+      "from": {
+        "lon": -96,
+        "lat": 38,
+        "d": 22,
+        "pitch": 58
+      },
+      "to": {
+        "lon": -96,
+        "lat": 38,
+        "d": 19,
+        "pitch": 60
+      },
+      "big": "1 IN 2",
+      "sub": "U.S. adults report loneliness",
+      "noCount": true,
+      "source": "U.S. Surgeon General advisory, 2023"
+    },
+    {
+      "say": "So making friends isn’t about a better personality. It’s about hours. And every friendship starts with hour one.",
+      "mode": "text",
+      "map": "us",
+      "from": {
+        "lon": -95,
+        "lat": 38,
+        "d": 10,
+        "pitch": 50
+      },
+      "to": {
+        "lon": -93,
+        "lat": 38,
+        "d": 9,
+        "pitch": 52
+      },
+      "hi": [
+        "hours.",
+        "one."
+      ]
+    }
+  ]
+}

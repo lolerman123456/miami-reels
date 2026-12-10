@@ -1,0 +1,671 @@
+{
+  "id": "vox-truck-62-days",
+  "format": "studio",
+  "style": "vox",
+  "brand": "truloader",
+  "caption": "62 days to cross America. Today a trucker does it in 5 🇺🇸🚛 #trucking #truckdriver #history #interstate",
+  "maps": {
+    "us": {
+      "bbox": [
+        -140,
+        12,
+        -52,
+        66
+      ],
+      "z": 5
+    },
+    "east": {
+      "bbox": [
+        -84,
+        34,
+        -68,
+        44
+      ],
+      "z": 7
+    }
+  },
+  "scenes": [
+    {
+      "say": "In nineteen nineteen, the US Army tried to drive across America.",
+      "mode": "map",
+      "map": "east",
+      "from": {
+        "lon": -77.03,
+        "lat": 38.89,
+        "d": 1.6,
+        "pitch": 62
+      },
+      "to": {
+        "lon": -77.03,
+        "lat": 38.89,
+        "d": 3.2,
+        "pitch": 55
+      },
+      "title": "1919",
+      "pins": [
+        {
+          "lon": -77.03,
+          "lat": 38.89,
+          "label": "WASHINGTON, D.C."
+        }
+      ]
+    },
+    {
+      "say": "Eighty one trucks and cars left Washington, headed for San Francisco.",
+      "mode": "map",
+      "map": "us",
+      "from": {
+        "lon": -82,
+        "lat": 39,
+        "d": 14,
+        "pitch": 58
+      },
+      "to": {
+        "lon": -99,
+        "lat": 39.5,
+        "d": 26,
+        "pitch": 56
+      },
+      "pins": [
+        {
+          "lon": -77.03,
+          "lat": 38.89,
+          "label": "D.C."
+        },
+        {
+          "lon": -122.42,
+          "lat": 37.77,
+          "label": "SAN FRANCISCO"
+        }
+      ],
+      "routes": [
+        {
+          "pts": [
+            [
+              -77.03,
+              38.89
+            ],
+            [
+              -77.23,
+              39.83
+            ],
+            [
+              -80,
+              40.44
+            ],
+            [
+              -84,
+              41
+            ],
+            [
+              -87.6,
+              41.5
+            ],
+            [
+              -91.5,
+              41.8
+            ],
+            [
+              -95.93,
+              41.26
+            ],
+            [
+              -100.8,
+              41.1
+            ],
+            [
+              -104.8,
+              41.14
+            ],
+            [
+              -108.5,
+              41.6
+            ],
+            [
+              -111.89,
+              40.76
+            ],
+            [
+              -114.9,
+              39.25
+            ],
+            [
+              -119.77,
+              39.53
+            ],
+            [
+              -121.5,
+              38.58
+            ],
+            [
+              -122.42,
+              37.77
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "say": "Trucks sank in mud and sand. Bridges broke under their weight.",
+      "mode": "photo",
+      "map": "us",
+      "from": {
+        "lon": -100,
+        "lat": 41,
+        "d": 10,
+        "pitch": 50
+      },
+      "to": {
+        "lon": -104,
+        "lat": 41,
+        "d": 9,
+        "pitch": 52
+      },
+      "photo": {
+        "query": "1919 Motor Transport Corps convoy"
+      },
+      "bw": true,
+      "hi": [
+        "mud",
+        "sand"
+      ]
+    },
+    {
+      "say": "It took sixty two days to cross the country.",
+      "mode": "stat",
+      "map": "us",
+      "from": {
+        "lon": -98,
+        "lat": 39,
+        "d": 22,
+        "pitch": 56
+      },
+      "to": {
+        "lon": -98,
+        "lat": 39,
+        "d": 19,
+        "pitch": 58
+      },
+      "big": "62 DAYS",
+      "sub": "coast to coast",
+      "tags": [
+        "JULY 7 TO SEPT 6, 1919",
+        "81 VEHICLES"
+      ]
+    },
+    {
+      "say": "One young officer on that trip never forgot it. His name was Dwight Eisenhower.",
+      "mode": "photo",
+      "map": "east",
+      "from": {
+        "lon": -77,
+        "lat": 38.9,
+        "d": 4,
+        "pitch": 50
+      },
+      "to": {
+        "lon": -77.2,
+        "lat": 39,
+        "d": 3.5,
+        "pitch": 52
+      },
+      "photo": {
+        "query": "Dwight D. Eisenhower 1919"
+      },
+      "bw": true,
+      "tall": true,
+      "y": 230,
+      "hi": [
+        "eisenhower"
+      ]
+    },
+    {
+      "say": "As president, he signed the law in nineteen fifty six that built the Interstate Highway System.",
+      "mode": "map",
+      "map": "us",
+      "from": {
+        "lon": -96,
+        "lat": 38,
+        "d": 28,
+        "pitch": 58
+      },
+      "to": {
+        "lon": -96,
+        "lat": 38,
+        "d": 24,
+        "pitch": 60
+      },
+      "title": "1956",
+      "routes": [
+        {
+          "pts": [
+            [
+              -74,
+              40.9
+            ],
+            [
+              -75.6,
+              41
+            ],
+            [
+              -80,
+              41.1
+            ],
+            [
+              -83.5,
+              41.5
+            ],
+            [
+              -87.6,
+              41.6
+            ],
+            [
+              -91.5,
+              41.7
+            ],
+            [
+              -95.9,
+              41.25
+            ],
+            [
+              -100.8,
+              41.1
+            ],
+            [
+              -104.8,
+              41.14
+            ],
+            [
+              -110,
+              41.4
+            ],
+            [
+              -111.9,
+              40.76
+            ],
+            [
+              -114,
+              40.7
+            ],
+            [
+              -117.7,
+              40.9
+            ],
+            [
+              -119.8,
+              39.53
+            ],
+            [
+              -121.5,
+              38.58
+            ],
+            [
+              -122.3,
+              37.8
+            ]
+          ]
+        },
+        {
+          "pts": [
+            [
+              -80.2,
+              25.8
+            ],
+            [
+              -80.6,
+              28.1
+            ],
+            [
+              -81.7,
+              30.3
+            ],
+            [
+              -81.1,
+              32.1
+            ],
+            [
+              -79.9,
+              34
+            ],
+            [
+              -77.9,
+              35.9
+            ],
+            [
+              -77.4,
+              37.5
+            ],
+            [
+              -77,
+              38.9
+            ],
+            [
+              -76.6,
+              39.3
+            ],
+            [
+              -75.2,
+              39.95
+            ],
+            [
+              -74,
+              40.75
+            ],
+            [
+              -72.9,
+              41.3
+            ],
+            [
+              -71.4,
+              41.8
+            ],
+            [
+              -71.06,
+              42.36
+            ],
+            [
+              -70.3,
+              43.66
+            ],
+            [
+              -68.8,
+              44.8
+            ]
+          ]
+        },
+        {
+          "pts": [
+            [
+              -118.24,
+              34.05
+            ],
+            [
+              -116.5,
+              33.8
+            ],
+            [
+              -114.6,
+              33.6
+            ],
+            [
+              -112.07,
+              33.45
+            ],
+            [
+              -110.97,
+              32.22
+            ],
+            [
+              -106.49,
+              31.76
+            ],
+            [
+              -103,
+              31
+            ],
+            [
+              -98.49,
+              29.42
+            ],
+            [
+              -95.37,
+              29.76
+            ],
+            [
+              -93.2,
+              30.2
+            ],
+            [
+              -91.15,
+              30.45
+            ],
+            [
+              -90.07,
+              29.95
+            ],
+            [
+              -88.04,
+              30.69
+            ],
+            [
+              -84.28,
+              30.44
+            ],
+            [
+              -81.66,
+              30.33
+            ]
+          ]
+        },
+        {
+          "pts": [
+            [
+              -117,
+              34.9
+            ],
+            [
+              -114.6,
+              35
+            ],
+            [
+              -111.65,
+              35.2
+            ],
+            [
+              -106.65,
+              35.08
+            ],
+            [
+              -101.83,
+              35.22
+            ],
+            [
+              -97.5,
+              35.47
+            ],
+            [
+              -94.4,
+              35.4
+            ],
+            [
+              -92.29,
+              34.75
+            ],
+            [
+              -90.05,
+              35.15
+            ],
+            [
+              -86.78,
+              36.16
+            ],
+            [
+              -83.92,
+              35.96
+            ],
+            [
+              -82.55,
+              35.6
+            ],
+            [
+              -80.24,
+              36.1
+            ],
+            [
+              -78.64,
+              35.78
+            ],
+            [
+              -77.9,
+              34.2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "say": "Today, about forty eight thousand miles of interstate",
+      "mode": "stat",
+      "map": "us",
+      "from": {
+        "lon": -96,
+        "lat": 38,
+        "d": 20,
+        "pitch": 58
+      },
+      "to": {
+        "lon": -96,
+        "lat": 38,
+        "d": 18,
+        "pitch": 60
+      },
+      "big": "48,000",
+      "sub": "miles of interstate",
+      "size": 210
+    },
+    {
+      "say": "carry the trucks that move about seventy percent of America’s freight.",
+      "mode": "text",
+      "map": "us",
+      "from": {
+        "lon": -90,
+        "lat": 37,
+        "d": 12,
+        "pitch": 50
+      },
+      "to": {
+        "lon": -86,
+        "lat": 37,
+        "d": 11,
+        "pitch": 52
+      },
+      "hi": [
+        "seventy",
+        "percent"
+      ],
+      "source": "Source: American Trucking Associations"
+    },
+    {
+      "say": "That same drive now takes a trucker about five days.",
+      "mode": "map",
+      "map": "us",
+      "from": {
+        "lon": -99,
+        "lat": 39.5,
+        "d": 26,
+        "pitch": 56
+      },
+      "to": {
+        "lon": -99,
+        "lat": 39.5,
+        "d": 23,
+        "pitch": 58
+      },
+      "pins": [
+        {
+          "lon": -77.03,
+          "lat": 38.89,
+          "label": "D.C."
+        },
+        {
+          "lon": -122.42,
+          "lat": 37.77,
+          "label": "SAN FRANCISCO"
+        }
+      ],
+      "routes": [
+        {
+          "pts": [
+            [
+              -122.3,
+              37.8
+            ],
+            [
+              -121.5,
+              38.58
+            ],
+            [
+              -119.8,
+              39.53
+            ],
+            [
+              -117.7,
+              40.9
+            ],
+            [
+              -114,
+              40.7
+            ],
+            [
+              -111.9,
+              40.76
+            ],
+            [
+              -110,
+              41.4
+            ],
+            [
+              -104.8,
+              41.14
+            ],
+            [
+              -100.8,
+              41.1
+            ],
+            [
+              -95.9,
+              41.25
+            ],
+            [
+              -91.5,
+              41.7
+            ],
+            [
+              -87.6,
+              41.6
+            ],
+            [
+              -83.5,
+              41.5
+            ],
+            [
+              -80,
+              41.1
+            ],
+            [
+              -75.6,
+              41
+            ],
+            [
+              -74,
+              40.9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "say": "From sixty two days, to five. That’s what the open road built.",
+      "mode": "stat",
+      "map": "us",
+      "from": {
+        "lon": -98,
+        "lat": 39,
+        "d": 20,
+        "pitch": 58
+      },
+      "to": {
+        "lon": -98,
+        "lat": 39,
+        "d": 17,
+        "pitch": 60
+      },
+      "big": "5 DAYS",
+      "sub": "same trip, today",
+      "tags": [
+        "1919: 62 DAYS",
+        "TODAY: 5 DAYS"
+      ]
+    }
+  ]
+}
