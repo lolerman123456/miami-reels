@@ -1,0 +1,228 @@
+{
+  "title": "Five Florida events before next week",
+  "sources": [
+    "WPBF",
+    "Secret Miami",
+    "deeparrival.com",
+    "The Boca Raton Tribune",
+    "Florida Politics"
+  ],
+  "collaborators": [],
+  "igCaption": "Five Florida events before next week.\nDec. 10 to 13, South Florida, free to $49.\n\nSources: WPBF, Secret Miami, deeparrival.com, The Boca Raton Tribune, Florida Politics\n\n#FloridaEvents #SouthFlorida #MiamiEvents #FortLauderdale",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need something before next week? Here are five Florida events, starting with the free ones.",
+      "overlay": [
+        "5 FLORIDA",
+        "EVENTS"
+      ],
+      "emojis": [
+        "📍",
+        "🎄",
+        "🚤",
+        "🎟️"
+      ],
+      "location": {
+        "name": "Fort Lauderdale, Florida",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 80
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number five: Palm Beach County holds a memorial for Detective Alan Smith on December 10. WPBF says deputies and family are coming together for the service.",
+      "caption": "Number 5: Palm Beach County holds a memorial for Detective Alan Smith on Dec. 10. WPBF says deputies and family are coming together for the service.",
+      "overlay": "PALM BEACH",
+      "badge": "DEC 10",
+      "sub": "Detective Alan Smith",
+      "emoji": "🕯️",
+      "stats": [
+        {
+          "value": "DEC 10",
+          "label": "memorial date"
+        }
+      ],
+      "source": "WPBF",
+      "location": {
+        "name": "Palm Beach County, Florida",
+        "lat": 26.71,
+        "lon": -80.05,
+        "h": 50
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -32,
+        "heading": 80,
+        "degrees": 55,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number four: Smorgasburg Fort Lauderdale runs a Jason and Lucia lookalike contest on Saturday, December 12, from noon to 8 p.m. The market at 536 NE 2nd Street has over 25 food vendors, a car show by Cars & Coffee, music, merch, and an 18-and-up contest. If you're there, open NEAR later and see who else showed up.",
+      "caption": "Number 4: Smorgasburg Fort Lauderdale runs a Jason and Lucia lookalike contest on Saturday, Dec. 12, from noon to 8 p.m. The market at 536 NE 2nd Street has 25+ food vendors, a car show by Cars & Coffee, music, merch, and an 18+ contest. If you're there, open NEAR later and see who else showed up.",
+      "overlay": "SMORGASBURG",
+      "badge": "25+ VENDORS",
+      "sub": "Fort Lauderdale",
+      "emoji": "🍔",
+      "stats": [
+        {
+          "value": "25+",
+          "label": "food vendors"
+        },
+        {
+          "value": "18+",
+          "label": "contest entry"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Smorgasburg Fort Lauderdale",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 40
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number three: Fort Lauderdale Water Taxi’s Holiday Lights Cruise starts December 4. Tickets are $49.",
+      "caption": "Number 3: Fort Lauderdale Water Taxi’s Holiday Lights Cruise started Dec. 4. Tickets are $49.",
+      "overlay": "WATER TAXI",
+      "badge": "$49",
+      "sub": "Holiday lights cruise",
+      "emoji": "🚕",
+      "stats": [
+        {
+          "value": "$49",
+          "label": "ticket price"
+        },
+        {
+          "value": "DEC 4",
+          "label": "start date"
+        }
+      ],
+      "source": "deeparrival.com",
+      "location": {
+        "name": "Fort Lauderdale, Florida",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 60
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 900,
+        "pitch": -30,
+        "heading": 220,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number two: Winterfest Boat Parade returns Saturday, December 12, for its 55th year. About 100 lit-up vessels travel 12 miles from the New River north to Pompano Beach. Free viewing areas line public waterfront stretches, with ticketed seating at Las Olas Intracoastal Promenade Park. If you're on the waterfront, open NEAR and see who else caught the parade.",
+      "caption": "Number 2: Winterfest Boat Parade returns Saturday, Dec. 12, for its 55th year. About 100 lit-up vessels travel 12 miles from the New River north to Pompano Beach. Free viewing areas line public waterfront stretches, with ticketed seating at Las Olas Intracoastal Promenade Park. If you're on the waterfront, open NEAR and see who else caught the parade.",
+      "overlay": "WINTERFEST",
+      "badge": "55TH YEAR",
+      "sub": "12 miles on the water",
+      "emoji": "🚤",
+      "stats": [
+        {
+          "value": "100",
+          "label": "lit-up boats"
+        },
+        {
+          "value": "12 MI",
+          "label": "parade route"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Las Olas Intracoastal Promenade Park",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 60
+      },
+      "shot": {
+        "type": "arrive",
+        "range": 1000,
+        "pitch": -34,
+        "heading": 25,
+        "degrees": 85,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number one: The Boca Raton Tribune has a Palm Beach Roundup for December 11 to 13.",
+      "caption": "Number 1: The Boca Raton Tribune has a Palm Beach Roundup for Dec. 11 to 13.",
+      "overlay": "PALM BEACH",
+      "badge": "DEC 11-13",
+      "sub": "Weekend roundup",
+      "emoji": "📅",
+      "stats": [
+        {
+          "value": "DEC 11-13",
+          "label": "weekend dates"
+        }
+      ],
+      "source": "The Boca Raton Tribune",
+      "location": {
+        "name": "West Palm Beach, Florida",
+        "lat": 26.74694444,
+        "lon": -80.13111111,
+        "h": 70
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1400,
+        "pitch": -32,
+        "heading": 300,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one would you actually go to this weekend? Picking which event to hit is easy, but NEAR is what shows you the people you saw there and never met, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 👇",
+      "sub": "Tell us in the comments",
+      "location": {
+        "name": "Miami",
+        "lat": 25.77416667,
+        "lon": -80.19361111,
+        "h": 100
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 180
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "199-five-florida-events-before-next-week"
+}
