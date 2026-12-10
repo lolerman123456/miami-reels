@@ -738,5 +738,342 @@
       "Gary, IN → Chicago, IL|$2.05/mi"
     ],
     "caption": "$4,800 for a turbo and 2 days down. Trucking."
+  },
+  {
+    "id": "lumper300",
+    "setting": "dock",
+    "night": false,
+    "added": "2026-12-10",
+    "cast": [
+      "woman",
+      "man",
+      "man"
+    ],
+    "top": "$300 to unload??",
+    "lines": [
+      "Three hundred dollars. To unload my own trailer.",
+      "Backed into door twelve at six a.m. right on time.",
+      "Guy with the clipboard says lumper fee, cash or comchek only.",
+      "Broker said no touch freight. Rate con says nothing about a lumper.",
+      "I call the broker. Voicemail. Call again. Voicemail.",
+      "Dock guy just shrugs and says, then you can wait till Monday.",
+      "Next load I checked on TruLoader first, every board in one feed, and picked one with lumper paid by the shipper.",
+      "Still waiting on that broker to reimburse me, by the way. Day nine.",
+      "Who should pay the lumper? Driver, broker, or shipper?"
+    ],
+    "beats": [
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "mood": "shock"
+          }
+        }
+      },
+      {
+        "cam": "wide",
+        "acts": {
+          "0": {
+            "act": "arrive",
+            "mood": "neutral"
+          },
+          "1": {
+            "mood": "neutral"
+          },
+          "2": {
+            "mood": "neutral"
+          }
+        }
+      },
+      {
+        "cam": "1",
+        "acts": {
+          "1": {
+            "act": "talk",
+            "mood": "smug",
+            "look": "hero"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "phone",
+            "mood": "confused"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "phone",
+            "mood": "angry"
+          }
+        }
+      },
+      {
+        "cam": "two",
+        "acts": {
+          "0": {
+            "act": "crossarms",
+            "mood": "angry"
+          },
+          "1": {
+            "act": "shrug",
+            "mood": "smug"
+          }
+        }
+      },
+      {
+        "cam": "phone"
+      },
+      {
+        "cam": "wide",
+        "acts": {
+          "0": {
+            "act": "facepalm",
+            "mood": "cringe"
+          },
+          "2": {
+            "act": "laugh",
+            "mood": "laugh"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "point",
+            "mood": "neutral"
+          }
+        }
+      }
+    ],
+    "rows": [
+      "Joliet, IL → Columbus, OH|$2.70/mi",
+      "Joliet, IL → Nashville, TN|$2.55/mi",
+      "Joliet, IL → Kansas City, MO|$2.30/mi"
+    ],
+    "caption": "No touch freight they said. $300 lumper they meant."
+  },
+  {
+    "id": "nightshiftnap",
+    "setting": "cab",
+    "night": true,
+    "added": "2026-12-10",
+    "cast": [
+      "man"
+    ],
+    "top": "Truckers will understand",
+    "lines": [
+      "Three a.m. Seventy miles to the receiver. Eyes getting heavy.",
+      "Rumble strip wakes you up. Heart in your throat.",
+      "Windows down. Energy drink number three. Gas station sunflower seeds.",
+      "You slap your own face and sing out loud to nobody.",
+      "Clock says two hours left on your eleven. Receiver opens at seven.",
+      "So you pull into the rest area and set an alarm for forty minutes.",
+      "Woke up, opened TruLoader, every board in one feed, and the reload was already waiting for after delivery.",
+      "Made the appointment early. Nap was the best decision all week.",
+      "What keeps you awake at three a.m.? Drop it below."
+    ],
+    "beats": [
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "mood": "sleep"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "mood": "shock"
+          }
+        }
+      },
+      {
+        "cam": "wide",
+        "acts": {
+          "0": {
+            "act": "talk",
+            "mood": "awkward"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "dance",
+            "mood": "cringe"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "phone",
+            "mood": "confused"
+          }
+        }
+      },
+      {
+        "cam": "wide",
+        "acts": {
+          "0": {
+            "mood": "sleep"
+          }
+        }
+      },
+      {
+        "cam": "phone"
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "laugh",
+            "mood": "happy"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "point",
+            "mood": "neutral"
+          }
+        }
+      }
+    ],
+    "rows": [
+      "Memphis, TN → Dallas, TX|$2.60/mi",
+      "Memphis, TN → Atlanta, GA|$2.45/mi",
+      "Memphis, TN → St. Louis, MO|$2.25/mi"
+    ],
+    "caption": "Three a.m. hits different when you still have 70 miles"
+  },
+  {
+    "id": "restarearookie",
+    "setting": "restarea",
+    "night": false,
+    "added": "2026-12-10",
+    "cast": [
+      "man",
+      "woman"
+    ],
+    "top": "Week 1 vs year 10",
+    "lines": [
+      "Week one trucker versus year ten trucker at the same rest area.",
+      "Rookie is still smiling. Fresh boots. Clean truck. Wide awake.",
+      "He asks her, how do you find good loads? Dispatch gives me junk.",
+      "She laughs. Junk loads are how they test you, kid.",
+      "He says he took one forty a mile because the broker was nice.",
+      "She just stares at him. Nice does not pay for diesel.",
+      "She shows him TruLoader on her phone, every board in one feed, sorted by rate per mile.",
+      "Next week he turned down a cheap one for the first time. She was proud.",
+      "What is the one thing you wish you knew in week one?"
+    ],
+    "beats": [
+      {
+        "cam": "wide",
+        "acts": {
+          "0": {
+            "mood": "happy"
+          },
+          "1": {
+            "mood": "smug"
+          }
+        }
+      },
+      {
+        "cam": "1",
+        "acts": {
+          "0": {
+            "act": "wave",
+            "mood": "happy"
+          }
+        }
+      },
+      {
+        "cam": "two",
+        "acts": {
+          "0": {
+            "act": "talk",
+            "mood": "confused"
+          },
+          "1": {
+            "mood": "neutral"
+          }
+        }
+      },
+      {
+        "cam": "2",
+        "acts": {
+          "1": {
+            "act": "laugh",
+            "mood": "laugh",
+            "look": "hero"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "shrug",
+            "mood": "awkward"
+          }
+        }
+      },
+      {
+        "cam": "2",
+        "acts": {
+          "1": {
+            "act": "crossarms",
+            "mood": "smug",
+            "look": "hero"
+          }
+        }
+      },
+      {
+        "cam": "phone"
+      },
+      {
+        "cam": "two",
+        "acts": {
+          "0": {
+            "act": "hug",
+            "mood": "happy"
+          },
+          "1": {
+            "act": "hug",
+            "mood": "happy"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "point",
+            "mood": "neutral"
+          }
+        }
+      }
+    ],
+    "rows": [
+      "Phoenix, AZ → Denver, CO|$2.75/mi",
+      "Phoenix, AZ → Los Angeles, CA|$2.40/mi",
+      "Phoenix, AZ → El Paso, TX|$2.20/mi"
+    ],
+    "caption": "Year ten driver had one piece of advice for the rookie"
   }
 ]
