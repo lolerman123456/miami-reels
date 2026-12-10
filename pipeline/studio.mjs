@@ -56,7 +56,7 @@ function chunks(text, maxChars = 26) { // Zack captions: 2-5 words, broken on pu
 
 export async function makeStudio(sc, dir, { publish = false } = {}) {
   fs.mkdirSync(dir, { recursive: true });
-  const speed = sc.speed || (sc.brand === 'truloader' ? 1.08 : 1.12);
+  const speed = sc.speed || (sc.brand === 'truloader' ? 1.2 : 1.22); // Dec 10: faster, but real pauses (below)
   if (sc.brand === 'truloader') { process.env.KOKORO_VOICE ||= 'am_michael'; process.env.KOKORO_SPEED ||= '1.1';
     const { makeNarration } = await import('./voice.mjs'); await makeNarration({ voice: { provider: 'kokoro' }, scenes: sc.scenes.map(s => ({ text: s.say })) }, dir); }
   // narration: one clip per scene, the shot = the clip
@@ -64,7 +64,7 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   for (const [i, s] of sc.scenes.entries()) {
     const raw = sc.brand === 'truloader' ? path.join(dir, 'voice', `${i}.wav`) : path.join(dir, `raw${i}.mp3`);
     if (sc.brand !== 'truloader') await openaiVoice(s.say, raw, sc.voiceStyle || CALM);
-    const clip = path.join(dir, `s${i}.wav`), gap = /\?\s*$/.test(s.say) ? .45 : (s.gap ?? .12);
+    const clip = path.join(dir, `s${i}.wav`), gap = s.gap ?? (/\?\s*$/.test(s.say) ? .5 : /[.!]\s*$/.test(s.say) ? .3 : .08);
     await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', raw, '-af', `atempo=${speed},apad=pad_dur=${gap}`, '-ar', '48000', '-ac', '2', clip]);
     const d = dur(clip); parts.push(clip);
     const { say, ...shot } = s; shots.push({ ...shot, t0: i ? t : 0, t1: t + d });
@@ -77,7 +77,7 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   const vo = path.join(dir, 'vo.wav'); fs.writeFileSync(path.join(dir, 'parts.txt'), [`file '${path.join(ROOT, 'assets', 'sfx', 'tick.wav')}'`].slice(0, 0).concat(parts.map(p => `file '${p}'`)).join('\n'));
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'parts.txt'), '-af', 'adelay=250|250,loudnorm=I=-14:TP=-1.5', vo]);
   // style assets
-  const spec = { duration: +total.toFixed(3), shots, words, caps, brand: sc.style === 'vox' ? (sc.brand === 'truloader' ? 'TRULOADER' : '@GETNEARAPP') : null, cta: sc.cta || null, maps: {} };
+  const spec = { duration: +total.toFixed(3), shots, words, caps, hi: sc.scenes.flatMap(s => s.hi || []), acc: sc.acc || [], brand: sc.style === 'vox' ? (sc.brand === 'truloader' ? 'TRULOADER' : '@GETNEARAPP') : null, cta: sc.cta || null, maps: {} };
   if (sc.style === 'vox') {
     for (const [id, m] of Object.entries(sc.maps || {})) { const f = path.join(dir, `map-${id}.jpg`); await run('python3', [path.join(ROOT, 'studio', 'tiles.py'), f, ...m.bbox.map(String), String(m.z || 5), m.service || 'World_Imagery']);
       spec.maps[id] = { img: `/@spec/map-${id}.jpg`, meta: JSON.parse(fs.readFileSync(f.replace(/\.jpg$/, '.json'), 'utf8')) }; }
@@ -88,9 +88,9 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   writeJSON(path.join(dir, 'spec.json'), spec);
   // sound: narration + soft bed + a whoosh on every cut (zack) / swoosh + a boom on the climax (vox)
   const { makeBeat } = await import('./beat.mjs'); const bed = path.join(dir, 'bed.wav'); await makeBeat(bed, total + 1, { bpm: sc.style === 'vox' ? 96 : 104, light: true, seed: sc.id.length });
-  const sfx = []; shots.forEach((s, i) => { if (i) sfx.push([sc.style === 'vox' ? 'swoosh' : 'whoosh', s.t0 - .12]); if (s.mode === 'stat') sfx.push(['boom', s.t0]); });
+  const sfx = []; shots.forEach((s, i) => { if (i && (i % 2 === 0 || s.sfx)) sfx.push([sc.style === 'vox' ? 'swoosh' : 'whoosh', s.t0 - .12, .2]); if (s.mode === 'stat') sfx.push(['boom', s.t0, .3]); }); // Dec 10: whooshes not overbearing, every other cut
   const inputs = ['-i', vo, '-i', bed, ...sfx.flatMap(([n]) => ['-i', path.join(ROOT, 'assets', 'sfx', `${n}.wav`)])];
-  const fc = [`[1:a]volume=${sc.bed ?? .16}[bed]`, ...sfx.map(([, at], k) => `[${k + 2}:a]adelay=${Math.max(0, Math.round(at * 1000))}|${Math.max(0, Math.round(at * 1000))},volume=.35[x${k}]`),
+  const fc = [`[1:a]volume=${sc.bed ?? .16}[bed]`, ...sfx.map(([, at, v], k) => `[${k + 2}:a]adelay=${Math.max(0, Math.round(at * 1000))}|${Math.max(0, Math.round(at * 1000))},volume=${sfx[k][2]}[x${k}]`),
     `[0:a][bed]${sfx.map((_, k) => `[x${k}]`).join('')}amix=inputs=${2 + sfx.length}:normalize=0:duration=first,alimiter=limit=.95[a]`];
   const mix = path.join(dir, 'mix.wav'); await run('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', fc.join(';'), '-map', '[a]', '-t', String(total), mix]);
   const video = path.join(dir, 'reel.mp4');

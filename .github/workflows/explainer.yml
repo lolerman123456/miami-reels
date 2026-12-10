@@ -15,7 +15,7 @@ permissions:
 jobs:
   explainer:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,3 +67,19 @@ jobs:
           D=$(ls -td out/explainer/*/ 2>/dev/null | head -1); [ -n "$D" ] && [ -f "${D}reel.mp4" ] || exit 0
           N=$(basename "$D"); cp "${D}reel.mp4" "/tmp/$N.mp4"; gh release upload videos "/tmp/$N.mp4" --clobber
           echo "▶ https://github.com/${{ github.repository }}/releases/download/videos/$N.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Post (studio Reels render first, then post from the release)
+        if: success()
+        env:
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          TRULOADER_FB_TOKEN: ${{ secrets.TRULOADER_FB_TOKEN }}
+          TRULOADER_FB_PAGE_ID: ${{ secrets.TRULOADER_FB_PAGE_ID }}
+          TRULOADER_IG_TOKEN: ${{ secrets.TRULOADER_IG_TOKEN }}
+          CLOUDFLARED_BIN: /usr/local/bin/cloudflared
+        run: |
+          S=$(jq -r '.script' requests/explainer.json)
+          [ "$(jq -r '.publish // false' requests/explainer.json)" = "true" ] && [ "$(jq -r '.format // ""' "$S")" = "studio" ] || exit 0
+          NB=$(jq -r '.notBefore // ""' requests/explainer.json); if [ -n "$NB" ]; then W=$(( $(date -d "$NB" +%s) - $(date +%s) )); [ $W -gt 0 ] && [ $W -lt 5400 ] && sleep $W; fi
+          node pipeline/explainer-post.mjs "$S" "$(jq -r '.song // ""' requests/explainer.json)"; OK=$?
+          git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"; git add posted.log
+          git commit -qm "Studio Reel posted" && for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done
+          exit $OK

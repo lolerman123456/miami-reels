@@ -9,6 +9,7 @@ html,body{margin:0;background:#000;overflow:hidden}
 #gl{position:absolute;left:-99999px;top:0}
 #out{display:block}
 </style>
+<script src="/studio/captions.js"></script>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
 </head><body>
 <canvas id="out" width="1080" height="1920"></canvas>
@@ -21,7 +22,7 @@ renderer.setSize(W, H); renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.domElement.id = 'gl'; document.body.appendChild(renderer.domElement);
-let SPEC = null; const BUILT = {};
+let SPEC = null; const BUILT = {}; let HI = new Set(), ACCW = new Set();
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
 const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, seg = (u, a, b) => clamp((u - a) / (b - a));
 
@@ -253,14 +254,14 @@ function draw(t) {
   X.globalAlpha = 1; X.filter = 'none'; X.drawImage(src, 0, 0);
   if (amt > 0) { const n = 7, len = (vert ? H : W) * .35 * amt; X.globalAlpha = 1; X.fillStyle = '#000'; X.drawImage(src, 0, 0);
     for (let k = 0; k < n; k++) { const off = dir * len * (k / n); X.globalAlpha = .28; vert ? X.drawImage(src, 0, off) : X.drawImage(src, off, 0); } X.globalAlpha = 1; }
-  // caption
-  const cap = (SPEC.caps || []).find(c => t >= c.t0 && t < c.t1);
-  if (cap) { X.font = '80px Arimo'; X.textAlign = 'center'; X.textBaseline = 'middle'; const lines = wrap(cap.text, 860); lines.forEach((ln, j) => { const y = H * .69 + (j - (lines.length - 1) / 2) * 92;
-    X.shadowColor = 'rgba(0,0,0,.75)'; X.shadowBlur = 18; X.shadowOffsetY = 4; X.fillStyle = '#fff'; X.fillText(ln, W / 2, y); X.shadowBlur = 0; X.shadowOffsetY = 0; }); }
+  // dynamic captions (studio/captions.js)
+  const cy = { top: .24, mid: .5, bottom: .72 }[s.cap] ?? (typeof s.cap === 'number' ? s.cap : .70);
+  window.Captions.draw(X, SPEC.words || [], t, { y: cy, hi: HI, acc: ACCW });
   if (SPEC.cta && t > SPEC.duration - SPEC.cta.seconds) { const k = clamp((t - (SPEC.duration - SPEC.cta.seconds)) / .3); X.globalAlpha = k; X.font = '800 52px Montserrat'; const w = X.measureText(SPEC.cta.text).width + 90; X.fillStyle = '#fff'; X.beginPath(); X.roundRect(W / 2 - w / 2, 200, w, 100, 50); X.fill(); X.fillStyle = '#111'; X.fillText(SPEC.cta.text, W / 2, 252); X.globalAlpha = 1; }
 }
 function wrap(text, max) { const w = text.split(' '), out = []; let cur = ''; for (const x of w) { const n = cur ? cur + ' ' + x : x; if (X.measureText(n).width > max && cur) { out.push(cur); cur = x; } else cur = n; } if (cur) out.push(cur); return out.slice(0, 2); }
-window.boot = async (spec) => { SPEC = spec; const f1 = new FontFace('Montserrat', 'url(/studio/fonts/Montserrat-900.woff2)', { weight: '900' }), f2 = new FontFace('Montserrat', 'url(/studio/fonts/Montserrat-800.woff2)', { weight: '800' });
+window.boot = async (spec) => { SPEC = spec; HI = new Set((spec.hi || []).map(w => w.toLowerCase().replace(/[^a-z0-9%$+']/g, ''))); ACCW = new Set((spec.acc || []).map(w => w.toLowerCase()));
+  const pf = new FontFace('Playfair Display', 'url(/studio/fonts/Playfair-800i.woff2)', { weight: '800', style: 'italic' }); await pf.load(); document.fonts.add(pf); const f1 = new FontFace('Montserrat', 'url(/studio/fonts/Montserrat-900.woff2)', { weight: '900' }), f2 = new FontFace('Montserrat', 'url(/studio/fonts/Montserrat-800.woff2)', { weight: '800' });
   for (const f of [f1, f2]) { await f.load(); document.fonts.add(f); } await document.fonts.load('80px Arimo'); window.READY = true; };
 window.draw = draw;
 </script></body></html>

@@ -7,9 +7,9 @@
   "maps": {
     "us": {
       "bbox": [
-        -140,
-        12,
-        -52,
+        -150,
+        -8,
+        -45,
         66
       ],
       "z": 5
@@ -143,7 +143,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "fit": true
     },
     {
       "say": "Trucks sank in mud and sand. Bridges broke under their weight.",
@@ -501,7 +502,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "fit": true
     },
     {
       "say": "Today, about forty eight thousand miles of interstate",
@@ -642,7 +644,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "fit": true
     },
     {
       "say": "From sixty two days, to five. That’s what the open road built.",
