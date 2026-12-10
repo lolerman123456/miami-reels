@@ -27,8 +27,15 @@ async function openaiVoice(text, file, style) {
 async function commonsPhoto(query, file) { // first free Wikimedia Commons photo for the query (>= 800 px), saved as jpg
   const UA = { 'User-Agent': 'miami-reels-studio/1.0 (github.com/lolerman123456/miami-reels)' };
   const api = 'https://commons.wikimedia.org/w/api.php?format=json&origin=*&';
-  const j = await (await fetch(api + `action=query&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(query + ' filetype:bitmap')}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1400`, { headers: UA })).json();
-  const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
+  let pages = [];
+  for (const q of [query, query.split(' ').slice(0, 3).join(' ')]) {
+    for (let a = 0; a < 3 && !pages.length; a++) {
+      const r = await fetch(api + `action=query&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1400`, { headers: UA });
+      if (!r.ok) { console.log(`  commons ${r.status} for "${q}"`); await new Promise(x => setTimeout(x, 4000 * (a + 1))); continue; }
+      pages = Object.values((await r.json()).query?.pages || {}).sort((a, b) => a.index - b.index);
+    }
+    if (pages.length) break;
+  }
   for (const p of pages) {
     const ii = p.imageinfo?.[0]; if (!ii || ii.width < 800 || !/\.(jpe?g|png)$/i.test(ii.url)) continue;
     const res = await fetch(ii.thumburl || ii.url, { headers: UA }); if (!res.ok) continue;
@@ -74,7 +81,9 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   if (sc.style === 'vox') {
     for (const [id, m] of Object.entries(sc.maps || {})) { const f = path.join(dir, `map-${id}.jpg`); await run('python3', [path.join(ROOT, 'studio', 'tiles.py'), f, ...m.bbox.map(String), String(m.z || 5), m.service || 'World_Imagery']);
       spec.maps[id] = { img: `/@spec/map-${id}.jpg`, meta: JSON.parse(fs.readFileSync(f.replace(/\.jpg$/, '.json'), 'utf8')) }; }
-    for (const [i, s] of shots.entries()) if (s.photo?.query) { const f = path.join(dir, `photo${i}.jpg`); const p = await commonsPhoto(s.photo.query, f); s.credit ||= p.credit; console.log(`  photo ${i}: ${p.title}`); s.photo = `/@spec/photo${i}.jpg`; }
+    for (const [i, s] of shots.entries()) if (s.photo?.query) { const f = path.join(dir, `photo${i}.jpg`);
+      try { const p = await commonsPhoto(s.photo.query, f); s.credit ||= p.credit; console.log(`  photo ${i}: ${p.title}`); s.photo = `/@spec/photo${i}.jpg`; }
+      catch (e) { console.log(`  photo ${i}: ${e.message} -> text shot`); delete s.photo; s.mode = 'text'; } }
   }
   writeJSON(path.join(dir, 'spec.json'), spec);
   // sound: narration + soft bed + a whoosh on every cut (zack) / swoosh + a boom on the climax (vox)
