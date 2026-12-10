@@ -1,0 +1,220 @@
+{
+  "title": "Florida holiday plans this week",
+  "sources": [
+    "Refresh Miami",
+    "The Florida Times-Union",
+    "Orlando Date Night Guide",
+    "Creative Loafing Tampa",
+    "WCTV"
+  ],
+  "collaborators": [],
+  "igCaption": "Florida holiday plans this week, from tech meetups to markets and lights.\nAcross Florida, there are free and festive events this week.\n\nSources: Refresh Miami, The Florida Times-Union, Orlando Date Night Guide, Creative Loafing Tampa, WCTV\n\n#FloridaEvents #MiamiEvents #OrlandoEvents #TampaEvents",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this week? Start with tech, markets, lights, and one Krampus run.",
+      "overlay": [
+        "FLORIDA",
+        "THIS WEEK"
+      ],
+      "emojis": [
+        "🎄",
+        "💡",
+        "🛍️",
+        "🗓️"
+      ],
+      "location": {
+        "name": "South Miami City Hall",
+        "lat": 25.7076,
+        "lon": -80.2931,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 900,
+        "pitch": -32,
+        "heading": 140
+      }
+    },
+    {
+      "kind": "item",
+      "text": "South Miami Tech Tuesdays is presented by Purple Horizons. Refresh Miami listed it on Wednesday, December 2. It is a clean way to start the week.",
+      "caption": "South Miami Tech Tuesdays is presented by Purple Horizons. Refresh Miami listed it on Wednesday, Dec. 2.",
+      "overlay": "SOUTH MIAMI",
+      "badge": "TECH TUES",
+      "sub": "Presented by Purple Horizons",
+      "emoji": "💻",
+      "stats": [
+        {
+          "value": "DEC 2",
+          "label": "listed date"
+        }
+      ],
+      "source": "Refresh Miami",
+      "location": {
+        "name": "South Miami City Hall",
+        "lat": 25.7076,
+        "lon": -80.2931,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 800,
+        "pitch": -32,
+        "heading": 210,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Jacksonville, Vintage Market Days returns with 120 plus vendors. The Florida Times-Union framed it for holiday shopping on Thursday, December 3. That is a lot of booths to walk through. If you’re browsing those booths, open NEAR and see who else is there.",
+      "caption": "In Jacksonville, Vintage Market Days returns with 120+ vendors. The Florida Times-Union framed it for holiday shopping on Thursday, Dec. 3. If you’re browsing those booths, open NEAR and see who else is there.",
+      "overlay": "JACKSONVILLE",
+      "badge": "120+ VENDORS",
+      "sub": "Vintage Market Days returns",
+      "emoji": "🛍️",
+      "stats": [
+        {
+          "value": "120+",
+          "label": "vendors"
+        }
+      ],
+      "source": "The Florida Times-Union",
+      "location": {
+        "name": "Downtown Jacksonville",
+        "lat": 30.3322,
+        "lon": -81.6557,
+        "h": 80
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -35,
+        "heading": 40,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Orlando has 30 plus festive and free holiday events for 2026. Orlando Date Night Guide published that guide on November 26.",
+      "caption": "Orlando has 30+ festive and free holiday events for 2026. Orlando Date Night Guide published that guide on Nov. 26.",
+      "overlay": "ORLANDO",
+      "badge": "30+ FREE",
+      "sub": "Holiday events in 2026",
+      "emoji": "💡",
+      "stats": [
+        {
+          "value": "30+",
+          "label": "free events"
+        },
+        {
+          "value": "2026",
+          "label": "holiday guide"
+        }
+      ],
+      "source": "Orlando Date Night Guide",
+      "location": {
+        "name": "Lake Eola Park",
+        "lat": 28.5436,
+        "lon": -81.3738,
+        "h": 40
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 125,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tampa has a month of Krampus events kicking off this weekend in Seminole Heights. Creative Loafing Tampa put that on the calendar on Friday, December 4. That is the odd corner of the holiday map. If you go, open NEAR and see who else is at Krampus night.",
+      "caption": "Tampa has a month of Krampus events kicking off this weekend in Seminole Heights. Creative Loafing Tampa put that on the calendar on Friday, Dec. 4. If you go, open NEAR and see who else is at Krampus night.",
+      "overlay": "SEMINOLE HEIGHTS",
+      "badge": "1 MONTH",
+      "sub": "Krampus events kick off",
+      "emoji": "👹",
+      "stats": [
+        {
+          "value": "1 MONTH",
+          "label": "Krampus events"
+        }
+      ],
+      "source": "Creative Loafing Tampa",
+      "location": {
+        "name": "Seminole Heights",
+        "lat": 28.0028,
+        "lon": -82.4593,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 300,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tallahassee also has holiday events and a winter festival with family fun and traffic detours. WCTV reported it on Friday, December 4.",
+      "caption": "Tallahassee also has holiday events and a winter festival with family fun and traffic detours. WCTV reported it on Friday, Dec. 4.",
+      "overlay": "TALLAHASSEE",
+      "badge": "DEC 4",
+      "sub": "Winter festival detours",
+      "emoji": "🚧",
+      "stats": [
+        {
+          "value": "DEC 4",
+          "label": "reported date"
+        }
+      ],
+      "source": "WCTV",
+      "location": {
+        "name": "Downtown Tallahassee",
+        "lat": 30.4383,
+        "lon": -84.2807,
+        "h": 45
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1200,
+        "pitch": -34,
+        "heading": 20,
+        "degrees": 65,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one would you do this week? If you spot someone at the holiday market, beach, or bar and never get their name, NEAR shows you who walked past you, and it is free on the App Store.",
+      "overlay": "WHAT’S YOUR PICK? 🎄",
+      "sub": "Drop the plan",
+      "location": {
+        "name": "Downtown Tallahassee",
+        "lat": 30.4383,
+        "lon": -84.2807,
+        "h": 45
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 250
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "200-florida-holiday-plans-this-week"
+}
