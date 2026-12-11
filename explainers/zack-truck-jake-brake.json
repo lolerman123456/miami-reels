@@ -1,0 +1,21 @@
+{
+  "id": "zack-truck-jake-brake",
+  "format": "studio",
+  "style": "zack",
+  "brand": "truloader",
+  "caption": "That machine-gun sound on a downhill? It's saving the truck's life 🚛🏔️ #trucking #truckdriver #jakebrake #cdl",
+  "scenes": [
+    { "say": "If a semi truck goes down a mountain using only its brakes, the brakes can catch on fire.", "set": "hill", "p": { "hot": true } },
+    { "say": "So big rigs carry a second brake most people have never heard of.", "set": "highway" },
+    { "say": "Picture eighty thousand pounds rolling down a steep grade.", "set": "hill" },
+    { "say": "Ride the brakes the whole way, and the pads get hotter and hotter.", "set": "hotbrakes" },
+    { "say": "But past a certain heat, they stop gripping. Truckers call it brake fade.", "set": "hotbrakes", "p": { "fade": true } },
+    { "say": "You see, the engine itself can be turned into a brake.", "set": "piston", "p": { "tags": [["PISTON", 0, -2.6]] } },
+    { "say": "Normally it squeezes air, and that air pushes the piston right back down, like a spring.", "set": "piston" },
+    { "say": "A jake brake pops a valve open right at the top, and lets that air blast out.", "set": "piston", "p": { "release": true, "tags": [["VALVE", 2.4, 3.4]] } },
+    { "say": "Now the engine soaks up the speed, with that loud machine gun sound.", "set": "hill", "p": { "stack": true } },
+    { "say": "That's why some towns put up signs that say no engine brakes.", "set": "sign" },
+    { "say": "The idea came from Clessie Cummins, the man behind Cummins engines.", "set": "truckCut" },
+    { "say": "So next time a truck growls down a hill? It's saving its brakes for when it really needs them.", "set": "hill", "p": { "stack": true } }
+  ]
+}
