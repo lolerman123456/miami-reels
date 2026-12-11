@@ -86,7 +86,7 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   const vo = path.join(dir, 'vo.wav'); fs.writeFileSync(path.join(dir, 'parts.txt'), [`file '${path.join(ROOT, 'assets', 'sfx', 'tick.wav')}'`].slice(0, 0).concat(parts.map(p => `file '${p}'`)).join('\n'));
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'parts.txt'), '-af', 'adelay=250|250,loudnorm=I=-14:TP=-1.5', vo]);
   // style assets
-  const spec = { duration: +total.toFixed(3), shots, words, caps, hi: sc.scenes.flatMap(s => s.hi || []), acc: sc.acc || [], brand: sc.style === 'vox' ? (sc.brand === 'truloader' ? 'TRULOADER' : '@GETNEARAPP') : null, cta: sc.cta || null, maps: {} };
+  const spec = { chars: sc.chars || {}, counter: sc.counter || null, duration: +total.toFixed(3), shots, words, caps, hi: sc.scenes.flatMap(s => s.hi || []), acc: sc.acc || [], brand: sc.style !== 'zack' ? (sc.brand === 'truloader' ? 'TRULOADER' : '@GETNEARAPP') : null, cta: sc.cta || null, maps: {} };
   if (sc.style === 'vox') {
     for (const [id, m] of Object.entries(sc.maps || {})) { const f = path.join(dir, `map-${id}.jpg`); await run('python3', [path.join(ROOT, 'studio', 'tiles.py'), f, ...m.bbox.map(String), String(m.z || 5), m.service || 'World_Imagery']);
       spec.maps[id] = { img: `/@spec/map-${id}.jpg`, meta: JSON.parse(fs.readFileSync(f.replace(/\.jpg$/, '.json'), 'utf8')) }; }

@@ -1,0 +1,169 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Boris "Stick stories" style (S09), built from the boris-3d skill spec (owner, Dec 11). Vertical 1080x1920, no letterbox.
+     Black silhouette stick people, cream face parts, ONE saturated hoodie colour, a crisp rim-light twin, flat painted cards
+     at real depths under a long lens with baked depth blur, statement pills, corner labels, counters, grain + vignette,
+     pose-to-pose on a 24 fps clock, hard cuts. SPEC = {duration, words, chars:{id:{top}}, shots:[{t0,t1,place,mood,framing,cast,pills,label,counter,title,insert,flash}]} -->
+<style>@font-face{font-family:Arimo;src:url(/studio/fonts/Arimo-Regular.ttf)}html,body{margin:0;background:#000;overflow:hidden}#gl{position:absolute;left:-99999px}</style>
+<script src="/studio/captions.js"></script>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+const W = 1080, H = 1920, out = document.getElementById('out'), X = out.getContext('2d');
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setSize(W, H); R.setPixelRatio(1);
+R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.NoToneMapping; R.domElement.id = 'gl'; document.body.appendChild(R.domElement);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const D = 1.70 / 5.35, u = k => k * D, BODY = '#0b080e', FAR = '#2f2333', CREAM = '#fdefdb';
+const flat = c => new THREE.MeshBasicMaterial({ color: c, transparent: true });
+let SPEC, CHAR = {};
+const PLACES = {}; // id -> {light:[x,y], rim:'#hex', build(mood)}
+// ---------- figure
+function limb(len, w, mat, z) { const g = new THREE.CapsuleGeometry(w / 2, Math.max(.001, len - w), 4, 12); g.translate(0, -len / 2 + w / 2, 0); const m = new THREE.Mesh(g, mat); m.scale.z = .01; m.position.z = z; return m; }
+function rrect(w, h, r) { const s = new THREE.Shape(), a = w / 2, b = h / 2; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, -b + r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, -b + r); s.quadraticCurveTo(-a, -b, -a + r, -b); return new THREE.ShapeGeometry(s, 8); }
+function figure(top, rim) { // returns {root, J, face}
+  const mk = (col, isRim) => {
+    const m = flat(col), far = isRim ? m : flat(FAR), cloth = isRim ? m : flat(top), shade = isRim ? m : flat(new THREE.Color(top).multiplyScalar(.72).getStyle());
+    const root = new THREE.Group(), hip = new THREE.Group(); hip.position.y = u(2.41); root.add(hip); const J = { hip };
+    for (const [s, mat, z] of [[1, far, .003], [-1, m, .007]]) { const th = new THREE.Group(); th.position.x = s * u(.13); hip.add(th); th.add(limb(u(.85), u(.25), mat, z));
+      const sh = new THREE.Group(); sh.position.y = -u(.85); th.add(sh); sh.add(limb(u(1.56), u(.25), mat, z)); const ft = new THREE.Mesh(rrect(u(.58), u(.2), u(.08)), mat); ft.position.set(-s * u(.12) * 0, -u(1.5), z); sh.add(ft); J[s > 0 ? 'thF' : 'thN'] = th; J[s > 0 ? 'shF' : 'shN'] = sh; }
+    const torso = new THREE.Mesh(rrect(u(.52), u(1.8), u(.18)), m); torso.position.set(0, u(.86), .01); hip.add(torso);
+    const hood = new THREE.Mesh(rrect(u(.7), u(1.35), u(.22)), cloth); hood.position.set(0, u(1.05), .012); hip.add(hood); J.hood = hood;
+    const hshade = new THREE.Mesh(rrect(u(.2), u(1.3), u(.1)), shade); hshade.position.set(-u(.25), u(1.05), .0125); hip.add(hshade);
+    const neck = new THREE.Mesh(rrect(u(.2), u(.3), u(.05)), m); neck.position.set(0, u(1.85), .011); hip.add(neck);
+    const head = new THREE.Group(); head.position.set(0, u(2.44), .016); hip.add(head); head.add(new THREE.Mesh(new THREE.CircleGeometry(D / 2, 48), m)); J.head = head;
+    for (const [s, mat, z] of [[1, isRim ? m : flat(FAR), .002], [-1, m, .02]]) { const sa = new THREE.Group(); sa.position.set(s * u(.3), u(1.62), 0); hip.add(sa); sa.add(limb(u(.92), u(.25), mat, z)); if (!isRim) sa.add(Object.assign(limb(u(.6), u(.31), cloth, z + .0005), {}));
+      const el = new THREE.Group(); el.position.y = -u(.92); sa.add(el); el.add(limb(u(.87), u(.25), mat, z)); const hand = new THREE.Mesh(new THREE.CircleGeometry(u(.15), 16), mat); hand.position.set(0, -u(.85), z); el.add(hand); J[s > 0 ? 'saF' : 'saN'] = sa; J[s > 0 ? 'elF' : 'elN'] = el; J[s > 0 ? 'hF' : 'hN'] = hand; }
+    return { root, J };
+  };
+  const main = mk(BODY, false), twin = mk(rim, true); const g = new THREE.Group(); g.add(twin.root, main.root);
+  const fc = document.createElement('canvas'); fc.width = fc.height = 256; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(D, D), new THREE.MeshBasicMaterial({ map: ft, transparent: true })); face.position.z = .002; main.J.head.add(face);
+  return { g, main, twin, fc, ft, key: '' };
+}
+// face parts drawn on the head disc (D units from centre: eyes x±.16 y-.05, mouth y-.30 -> canvas 256 = 1 D)
+function drawFace(F, exp, blink) {
+  const k = exp + (blink ? 'b' : ''); if (F.key === k) return; F.key = k; const g = F.fc.getContext('2d'); g.clearRect(0, 0, 256, 256); g.fillStyle = CREAM; g.strokeStyle = CREAM; g.lineCap = 'round';
+  const P = (x, y) => [128 + x * 256, 128 - y * 256], E = { neutral: 'half', smile: 'half', happy: 'arc', laugh: 'arc', surprised: 'dot', shock: 'ring', scared: 'ring', worried: 'dot', sad: 'half', angry: 'half', smug: 'half', thinking: 'dot', tired: 'half', determined: 'half' }[exp] || 'half';
+  const M = { neutral: 'line', smile: 'smile', happy: 'smile', laugh: 'O', surprised: 'o', shock: 'O', scared: 'wavy', worried: 'wavy', sad: 'frown', angry: 'frown', smug: 'smirk', thinking: 'short', tired: 'line', determined: 'line' }[exp] || 'line';
+  const B = { sad: 'sad', worried: 'sad', scared: 'sad', angry: 'angry', determined: 'angry', surprised: 'up', shock: 'up', thinking: 'one' }[exp];
+  for (const s of [-1, 1]) { const [x, y] = P(s * .16, -.05); g.lineWidth = 9;
+    if (blink) { g.beginPath(); g.moveTo(x - 12, y); g.lineTo(x + 12, y); g.stroke(); }
+    else if (E === 'half') { g.beginPath(); g.arc(x, y, 13, 0, Math.PI); g.fill(); }
+    else if (E === 'dot') { g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); }
+    else if (E === 'ring') { g.lineWidth = 6; g.beginPath(); g.arc(x, y, 15, 0, 7); g.stroke(); }
+    else if (E === 'arc') { g.lineWidth = 7; g.beginPath(); g.arc(x, y + 6, 12, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
+    if (B) { g.lineWidth = 7; const by = y - 46 * 256 / 256 * .18 * 4.4; const a = B === 'sad' ? .26 * s : B === 'angry' ? -.35 * s : 0; if (B === 'one' && s < 0) continue; g.save(); g.translate(x, y - 46); g.rotate(a); g.beginPath(); g.moveTo(-16, B === 'up' ? -6 : 0); g.lineTo(16, B === 'up' ? -6 : 0); g.stroke(); g.restore(); } }
+  const [mx, my] = P(0, -.30); g.lineWidth = 7;
+  if (M === 'line') { g.beginPath(); g.moveTo(mx - 18, my); g.lineTo(mx + 18, my); g.stroke(); }
+  if (M === 'short') { g.beginPath(); g.moveTo(mx - 8, my); g.lineTo(mx + 10, my); g.stroke(); }
+  if (M === 'smile') { g.beginPath(); g.arc(mx, my - 12, 20, .25 * Math.PI, .75 * Math.PI); g.stroke(); }
+  if (M === 'smirk') { g.beginPath(); g.moveTo(mx - 14, my + 2); g.quadraticCurveTo(mx + 6, my + 4, mx + 20, my - 8); g.stroke(); }
+  if (M === 'frown') { g.beginPath(); g.arc(mx, my + 16, 18, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
+  if (M === 'o') { g.beginPath(); g.arc(mx, my, 8, 0, 7); g.fill(); }
+  if (M === 'O') { g.beginPath(); g.ellipse(mx, my, 13, 20, 0, 0, 7); g.fill(); }
+  if (M === 'wavy') { g.beginPath(); g.moveTo(mx - 18, my); for (let i = 1; i <= 6; i++) g.lineTo(mx - 18 + i * 6, my + (i % 2 ? -4 : 4)); g.stroke(); }
+  if (exp === 'tired') { g.lineWidth = 4; g.strokeStyle = '#68657f'; for (const s of [-1, 1]) { const [x, y] = P(s * .16, -.05); g.beginPath(); g.arc(x, y + 14, 12, .2 * Math.PI, .8 * Math.PI); g.stroke(); } }
+  if (exp === 'worried' || exp === 'scared') { g.fillStyle = '#add9fb'; g.beginPath(); g.ellipse(200, 70, 7, 11, 0, 0, 7); g.fill(); }
+  F.ft.needsUpdate = true;
+}
+// poses: angles (rad) for shoulders (sa), elbows (el), thighs (th), shins (sh); + = arm swings outward/up for that side
+const POSES = {
+  idle: { saN: -.12, elN: .1, saF: .12, elF: -.1 },
+  point: { saN: -1.45, elN: -.05, saF: .14, elF: -.1 },
+  wave: { saN: -2.6, elN: -.4, saF: .12, elF: -.1 },
+  cheer: { saN: -2.75, elN: -.2, saF: 2.75, elF: .2 },
+  headhands: { saN: -2.3, elN: -2.1, saF: 2.3, elF: 2.1 },
+  cross: { saN: -.35, elN: -1.9, saF: .35, elF: 1.9 },
+  phone: { saN: -.25, elN: -2.2, saF: .15, elF: -.1 },
+  shrug: { saN: -1.0, elN: 1.4, saF: 1.0, elF: -1.4 },
+  hips: { saN: -.7, elN: 1.6, saF: .7, elF: -1.6 },
+  drive: { saN: -1.1, elN: -.6, saF: 1.1, elF: .6, sit: 1 },
+  sit: { saN: -.4, elN: -.8, saF: .4, elF: .8, sit: 1 },
+  slump: { saN: -.05, elN: 0, saF: .05, elF: 0, lean: .25 },
+};
+function pose(J, p, t, walk) { const q = { ...POSES.idle, ...POSES[p.pose || 'idle'] };
+  if (p.pose === 'wave') q.elN += Math.sin(t * 9) * .35;
+  for (const k of ['saN', 'elN', 'saF', 'elF']) J[k].rotation.z = q[k];
+  const sit = q.sit ? 1 : 0, w = walk ? Math.sin(t * 2 * Math.PI / (8.7 / 24)) : 0;
+  J.thN.rotation.z = 0; J.thF.rotation.z = 0; J.thN.rotation.x = 0;
+  J.thN.rotation.z = w * .35; J.thF.rotation.z = -w * .35; J.shN.rotation.z = Math.max(0, -w) * .5; J.shF.rotation.z = Math.max(0, w) * .5;
+  
+  J.hip.position.y = u(2.41) - (sit ? u(.95) : 0) + (walk ? Math.abs(w) * u(.05) : 0); J.hip.rotation.z = q.lean || 0;
+  J.head.rotation.z = (p.tilt || 0); }
+// ---------- places: painted cards at depths
+function card(w, h, paint, z, y = h / 2) { const c = document.createElement('canvas'); const s = 220; c.width = Math.round(w * s); c.height = Math.round(h * s); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx, transparent: true })); m.position.set(0, y, z); m.userData = { c, tx, paint, z }; return m; }
+function repaint(group, sigma) { group.traverse(o => { const d = o.userData; if (!d || !d.paint) return; const g = d.c.getContext('2d'); g.clearRect(0, 0, d.c.width, d.c.height); const sg = sigma(d.z); g.filter = sg > .3 ? `blur(${sg.toFixed(1)}px)` : 'none'; d.paint(g, d.c.width, d.c.height); g.filter = 'none'; d.tx.needsUpdate = true; }); }
+const glow = (g, x, y, r, col, a = .5) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col.replace(')', `,${a})`).replace('rgb', 'rgba')); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
+const mul = (hex, m) => new THREE.Color(hex).multiplyScalar(m).getStyle();
+function room({ wall, floor, wains, extras }) { return mood => { const G = new THREE.Group(); const M = { day: 1, dusk: .72, night: .4 }[mood] ?? 1;
+  G.add(card(14, 9, (g, w, h) => { g.fillStyle = mul(wall, M); g.fillRect(0, 0, w, h); g.fillStyle = mul(wains || wall, M * .85); g.fillRect(0, h * .62, w, h * .1); g.fillStyle = mul(floor, M); g.fillRect(0, h * .72, w, h * .28);
+    g.strokeStyle = mul(floor, M * .8); g.lineWidth = 3; for (let i = -12; i <= 12; i++) { g.beginPath(); g.moveTo(w / 2 + i * w * .02, h * .72); g.lineTo(w / 2 + i * w * .12, h); g.stroke(); } extras && extras(g, w, h, M); }, -3.5, 2.6));
+  return G; }; }
+PLACES.diner = { light: [.35, .94], rim: '#f8ba74', build: room({ wall: '#c9a27a', floor: '#6d4c3d', wains: '#8e3b35', extras: (g, w, h, M) => {
+  for (let i = 0; i < 3; i++) { g.fillStyle = mul('#7fb2d8', M); g.fillRect(w * (.18 + i * .25), h * .25, w * .16, h * .22); g.fillStyle = mul('#f5e6c8', M); g.fillRect(w * (.18 + i * .25), h * .24, w * .16, h * .015); }
+  g.fillStyle = mul('#b03a2e', M); g.fillRect(w * .05, h * .6, w * .9, h * .06); g.fillStyle = mul('#e9e1d3', M); g.fillRect(w * .05, h * .58, w * .9, h * .02);
+  g.fillStyle = mul('#3a2a24', M); g.font = `900 ${h * .05}px Montserrat`; g.textAlign = 'center'; g.fillText('MILE 88 DINER', w / 2, h * .16); glow(g, w * .5, h * .12, w * .3, 'rgb(255,190,120)', .35); } }) };
+PLACES.cab = { light: [.35, .94], rim: '#8dc6f2', build: mood => { const G = new THREE.Group(), M = { day: 1, dusk: .72, night: .45 }[mood] ?? 1;
+  G.add(card(16, 10, (g, w, h) => { const sky = g.createLinearGradient(0, 0, 0, h * .6); sky.addColorStop(0, mul(mood === 'night' ? '#0e1430' : '#7fb6e6', 1)); sky.addColorStop(1, mul(mood === 'night' ? '#3a3360' : '#f3d9b0', 1)); g.fillStyle = sky; g.fillRect(0, 0, w, h * .6);
+    g.fillStyle = mul('#56606e', M); g.fillRect(0, h * .6, w, h * .4); g.fillStyle = '#f2e7c4'; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(w / 2 - 6 + i * 0, h * .6 + i * h * .07); g.lineTo(w / 2 + 6, h * .6 + i * h * .07); g.lineTo(w / 2 + 10 + i * 6, h * .6 + i * h * .07 + h * .04); g.lineTo(w / 2 - 10 - i * 6, h * .6 + i * h * .07 + h * .04); g.fill(); }
+    if (mood === 'night') { g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) g.fillRect((i * 97) % w, (i * 53) % (h * .4), 3, 3); } }, -12, 2));
+  G.add(card(9, 1.3, (g, w, h) => { g.fillStyle = mul('#1b1b22', 1); g.fillRect(0, 0, w, h); g.fillStyle = mul('#2b2b36', 1); g.fillRect(0, 0, w, h * .12); glow(g, w * .3, h * .5, w * .12, 'rgb(120,200,255)', .5); glow(g, w * .62, h * .45, w * .08, 'rgb(255,120,90)', .4);
+    g.strokeStyle = '#555'; g.lineWidth = 18; g.beginPath(); g.arc(w * .5, h * .05, h * .5, Math.PI, Math.PI * 2); g.stroke(); }, .6, .1));
+  return G; } };
+PLACES.truckstop = { light: [.35, .94], rim: '#f5a85f', build: mood => { const G = new THREE.Group(), M = { day: 1, dusk: .72, night: .42 }[mood] ?? 1;
+  G.add(card(40, 22, (g, w, h) => { const sky = g.createLinearGradient(0, 0, 0, h * .7); sky.addColorStop(0, mood === 'night' ? '#0d1029' : mood === 'dusk' ? '#5b3e74' : '#8cc3ea'); sky.addColorStop(1, mood === 'night' ? '#2b2348' : mood === 'dusk' ? '#f5a85f' : '#f6e3c2'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    g.fillStyle = mul('#3d4a3a', M); for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(i * w / 13 - w * .05, h * .7); g.lineTo(i * w / 13 + w * .02, h * .55 - (i % 3) * h * .04); g.lineTo(i * w / 13 + w * .09, h * .7); g.fill(); } }, -35, 6));
+  G.add(card(14, 9, (g, w, h) => { g.fillStyle = mul('#4d4f55', M); g.fillRect(0, h * .72, w, h * .28); g.fillStyle = mul('#c63b2f', M); g.fillRect(w * .05, h * .12, w * .9, h * .08); g.fillStyle = mul('#e8e8e8', M); g.fillRect(w * .08, h * .2, w * .03, h * .52); g.fillRect(w * .89, h * .2, w * .03, h * .52);
+    for (const x of [.3, .62]) { g.fillStyle = mul('#2f7d4a', M); g.fillRect(w * x, h * .45, w * .08, h * .27); g.fillStyle = mul('#f3e9c9', M); g.fillRect(w * x + w * .015, h * .5, w * .05, h * .05); }
+    g.fillStyle = '#fff4c2'; g.font = `900 ${h * .045}px Montserrat`; g.textAlign = 'center'; g.fillText('DIESEL  $4.29', w / 2, h * .18); if (M < .8) glow(g, w / 2, h * .2, w * .4, 'rgb(255,230,160)', .35); }, -3.5, 2.6));
+  return G; } };
+PLACES.dock = { light: [.35, .94], rim: '#dfe6f5', build: room({ wall: '#7f8a96', floor: '#55595f', wains: '#5d6670', extras: (g, w, h, M) => { for (let i = 0; i < 3; i++) { const x = w * (.1 + i * .3); g.fillStyle = mul('#3c434c', M); g.fillRect(x, h * .2, w * .22, h * .52); g.strokeStyle = mul('#8f99a4', M); g.lineWidth = 6; for (let k = 1; k < 9; k++) { g.beginPath(); g.moveTo(x, h * .2 + k * h * .058); g.lineTo(x + w * .22, h * .2 + k * h * .058); g.stroke(); } g.fillStyle = '#f2c14e'; g.font = `900 ${h * .04}px Montserrat`; g.fillText('DOOR ' + (11 + i), x + w * .03, h * .17); } } }) };
+PLACES.office = { light: [.35, .94], rim: '#c9c6cf', build: room({ wall: '#d6d3c7', floor: '#8b8d92', extras: (g, w, h, M) => { g.fillStyle = mul('#2f4f86', M); g.fillRect(w * .58, h * .26, w * .3, h * .2); g.fillStyle = '#fff'; g.font = `900 ${h * .03}px Montserrat`; g.fillText('BROKERAGE', w * .62, h * .37); g.fillStyle = mul('#6b5a4a', M); g.fillRect(w * .15, h * .55, w * .4, h * .06); for (let i = 0; i < 4; i++) { g.fillStyle = mul('#28303c', M); g.fillRect(w * (.17 + i * .09), h * .44, w * .07, h * .1); glow(g, w * (.205 + i * .09), h * .49, w * .05, 'rgb(140,200,255)', .3); } } }) };
+// ---------- camera framing (vertical frame): head fraction of picture height + head-top position
+const FR = { ws: [.085, .43, 22], ms: [.2, .31, 31], mcu: [.28, .28, 38], cu: [.37, .26, 46] };
+const camera = new THREE.PerspectiveCamera(30, W / H, .05, 400);
+function frame(fr, x, z, t, s) { const [hf, top, fov] = FR[fr] || FR.ms; camera.fov = fov; const h = D / hf, dist = h / 2 / Math.tan(fov * Math.PI / 360);
+  const headTop = u(4.85) + D / 2, cy = headTop + top * h - h / 2 - (s.sit ? u(.95) : 0); const nudge = fr === 'cu' ? 1 : 1 - .03 * ease(clamp((t - s.t0 - 4 / 24) / (40 / 24)));
+  camera.position.set(x, cy, z + dist * nudge); camera.lookAt(x, cy, z); camera.updateProjectionMatrix(); }
+// ---------- build shots
+const BUILT = {};
+function build(i) { const s = SPEC.shots[i]; const P = PLACES[s.place]; const scene = new THREE.Scene(); scene.background = new THREE.Color('#000');
+  const set = P.build(s.mood || 'day'); scene.add(set); const sig = { ws: 1, ms: 4, mcu: 6, cu: 11 }[s.framing] ?? 3; repaint(set, z => z > .5 ? 8 : sig * Math.min(1, Math.abs(z) / 3.5) * (Math.abs(z) > 10 ? 1.4 : 1));
+  const figs = (s.cast || []).map(c => { const ch = SPEC.chars[c.c] || { top: '#2c64c9' }; const F = figure(ch.top, P.rim); F.g.position.set(c.x || 0, 0, c.z || 0); F.g.scale.x = c.flip ? -1 : 1; F.twin.root.position.set(P.light[0] * u(.06), P.light[1] * u(.06), -.002); scene.add(F.g); return { F, c }; });
+  return BUILT[i] = { scene, figs }; }
+function actAt(c, t) { let a = { pose: c.pose, face: c.face, tilt: c.tilt }; for (const k of c.keys || []) if (t >= k.t) a = { ...a, ...k }; return a; }
+function draw(t) { const tq = Math.floor(t * 24 + 1e-6) / 24; const i = SPEC.shots.findIndex((s, k) => t < s.t1 || k === SPEC.shots.length - 1), s = SPEC.shots[i]; const B = BUILT[i] || build(i); const lt = tq - s.t0;
+  let fx = 0, fz = 0; B.figs.forEach(({ F, c }, k) => { const a = actAt(c, lt); const walk = c.walk && lt < (c.walk[1] ?? 1e9); if (c.walk) F.g.position.x = lerp(c.walk[2], c.x, ease(clamp(lt / (c.walk[1] || 1))));
+    pose(F.main.J, a, tq, walk); pose(F.twin.J, a, tq, walk); drawFace(F, a.face || 'neutral', ((t + k * 1.3) % 3.7) < 3 / 24); if (k === (s.focus || 0)) { fx = F.g.position.x; fz = F.g.position.z; } });
+  frame(s.framing || 'ms', s.camX ?? fx, fz, t, { t0: s.t0, sit: (s.cast || [])[s.focus || 0]?.pose === 'drive' || (s.cast || [])[s.focus || 0]?.pose === 'sit' });
+  R.render(B.scene, camera); X.drawImage(R.domElement, 0, 0);
+  if (s.insert) insert(s.insert, lt, s);
+  // post: vignette + grain (Story look)
+  const vg = X.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .62); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.42)'); X.fillStyle = vg; X.fillRect(0, 0, W, H); grain(t);
+  // overlays
+  if (s.label) { X.font = '800 40px Montserrat'; X.fillStyle = '#fbefdd'; X.textAlign = 'left'; X.shadowColor = 'rgba(0,0,0,.6)'; X.shadowBlur = 10; X.fillText(s.label, 60, 150); X.shadowBlur = 0; }
+  (s.pills || []).forEach(p => pill(p, lt));
+  if (SPEC.counter && t >= SPEC.counter.from) counter(t);
+  if (s.title) title(s.title, lt);
+  window.Captions.draw(X, SPEC.words || [], t, { y: .8, scale: .85, hi: new Set(SPEC.hi || []) });
+  if (s.flash && lt < .12) { X.fillStyle = '#fff'; X.globalAlpha = 1 - lt / .12; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }
+  if (SPEC.brand) { X.font = '800 30px Montserrat'; X.fillStyle = 'rgba(255,255,255,.8)'; X.textAlign = 'right'; X.fillText(SPEC.brand, W - 50, H - 70); X.textAlign = 'left'; } }
+const THEME = { fact: ['#d2a052', '#f4e2c3', 'rgba(28,21,21,.9)'], danger: ['#c64746', '#f0ceca', 'rgba(28,21,21,.9)'], success: ['#66d48c', '#d0f0dc', 'rgba(28,21,21,.9)'], gadget: ['#798ed5', '#d8dae9', 'rgba(51,57,81,.94)'], chosen: ['#f7ac4f', '#391707', '#f7ac4f'] };
+function pill(p, lt) { if (lt < (p.at || 0)) return; const k = clamp((lt - (p.at || 0)) / (3 / 24)); const [bd, tx, fill] = THEME[p.theme || 'fact']; X.save(); X.font = '800 50px Montserrat'; const w = X.measureText(p.text).width + 80, h = 100, y = p.y === 'bottom' ? H * .66 : p.y === 'mid' ? H * .5 : H * .17;
+  X.globalAlpha = lerp(.35, 1, k); X.translate(W / 2, y); X.scale(lerp(1.08, 1, k), lerp(1.08, 1, k)); X.fillStyle = fill; X.beginPath(); X.roundRect(-w / 2, -h / 2, w, h, 50); X.fill(); X.lineWidth = 5; X.strokeStyle = bd; X.stroke(); X.fillStyle = tx; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(p.text, 0, 3); X.restore(); }
+function counter(t) { const c = SPEC.counter; let v = c.start; for (const s of c.steps || []) if (t >= s.t) { const k = clamp((t - s.t) / (20 / 24)); v = lerp(v, s.v, 1 - Math.pow(1 - k, 3)); }
+  X.font = '800 42px Montserrat'; X.textAlign = 'right'; X.fillStyle = '#f9eadd'; X.shadowColor = 'rgba(0,0,0,.8)'; X.shadowBlur = 14; X.fillText(c.label + ' ' + (c.fmt === 'money' ? '$' + Math.round(v).toLocaleString('en-US') : Math.round(v)), W - 60, 150); X.shadowBlur = 0; X.textAlign = 'left'; }
+function title(tx, lt) { const k = clamp(lt / .3); X.save(); X.globalAlpha = k; X.textAlign = 'center'; X.font = '900 92px Montserrat'; X.shadowColor = 'rgba(0,0,0,.7)'; X.shadowBlur = 24; X.fillStyle = '#fbefdd'; X.fillText(tx[0], W / 2, H * .38); X.fillStyle = '#fad586'; X.shadowColor = 'rgba(250,180,80,.8)'; X.fillText(tx[1], W / 2, H * .38 + 110); X.restore(); }
+function insert(ins, lt, s) { // full-frame phone / load board insert
+  X.fillStyle = '#0f1220'; X.fillRect(0, 0, W, H); const pw = 640, ph = 1240, px = (W - pw) / 2, py = 300; X.fillStyle = '#111'; X.beginPath(); X.roundRect(px - 24, py - 24, pw + 48, ph + 48, 70); X.fill(); X.fillStyle = ins.bg || '#f7f2e7'; X.beginPath(); X.roundRect(px, py, pw, ph, 50); X.fill();
+  X.fillStyle = ins.head || '#0B2A5C'; X.fillRect(px, py + 40, pw, 120); X.fillStyle = '#fff'; X.font = '900 46px Montserrat'; X.textAlign = 'center'; X.fillText(ins.title || 'LOADS', W / 2, py + 118);
+  (ins.rows || []).forEach((r, j) => { const k = clamp((lt - .15 - j * .22) / .2); if (!k) return; const y = py + 220 + j * 190; X.globalAlpha = k; X.fillStyle = j === (ins.pick ?? -1) && lt > (ins.pickAt || 1) ? '#f7ac4f' : '#fff'; X.beginPath(); X.roundRect(px + 30, y, pw - 60, 160, 26); X.fill();
+    X.fillStyle = '#1b1b22'; X.textAlign = 'left'; X.font = '800 38px Montserrat'; X.fillText(r[0], px + 60, y + 66); X.font = '900 50px Montserrat'; X.fillStyle = r[2] || '#2e7d32'; X.fillText(r[1], px + 60, y + 128); X.globalAlpha = 1; }); X.textAlign = 'left'; }
+let GR = null; function grain(t) { if (!GR) { GR = []; for (let k = 0; k < 4; k++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d'), d = g.createImageData(540, 960); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 14; } g.putImageData(d, 0, 0); GR.push(c); } } X.drawImage(GR[Math.floor(t * 30) % 4], 0, 0, W, H); }
+window.boot = async spec => { SPEC = spec; for (const [w, f] of [['900', 'Montserrat-900'], ['800', 'Montserrat-800']]) { const ff = new FontFace('Montserrat', `url(/studio/fonts/${f}.woff2)`, { weight: w }); await ff.load(); document.fonts.add(ff); }
+  const pf = new FontFace('Playfair Display', 'url(/studio/fonts/Playfair-800i.woff2)', { weight: '800', style: 'italic' }); await pf.load(); document.fonts.add(pf); window.READY = true; };
+window.draw = draw;
+</script></body></html>

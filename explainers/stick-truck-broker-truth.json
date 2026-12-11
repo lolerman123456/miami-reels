@@ -1,0 +1,268 @@
+{
+  "id": "stick-truck-broker-truth",
+  "format": "studio",
+  "style": "stick",
+  "brand": "truloader",
+  "caption": "What if you could hear what your broker REALLY thinks? 👀🚛 #trucking #truckdriver #freightbroker #cdl",
+  "chars": {
+    "you": {
+      "top": "#2c64c9"
+    },
+    "broker": {
+      "top": "#dd4336"
+    },
+    "worker": {
+      "top": "#26c8be"
+    },
+    "server": {
+      "top": "#4fa6a0"
+    }
+  },
+  "scenes": [
+    {
+      "say": "What if every rate a broker gave you came with the truth attached?",
+      "place": "truckstop",
+      "mood": "dusk",
+      "framing": "ws",
+      "cast": [
+        {
+          "c": "you",
+          "x": 0,
+          "face": "thinking"
+        }
+      ],
+      "title": [
+        "WHAT IF YOU",
+        "HEARD THE TRUTH?"
+      ]
+    },
+    {
+      "say": "Monday, six a.m. You pull into the truck stop. Your phone buzzes.",
+      "place": "truckstop",
+      "mood": "day",
+      "framing": "ms",
+      "label": "MONDAY · 6:00 A.M.",
+      "cast": [
+        {
+          "c": "you",
+          "x": 0,
+          "pose": "phone",
+          "face": "neutral"
+        }
+      ]
+    },
+    {
+      "say": "A broker offers one eighty a mile. Best I can do, driver.",
+      "place": "office",
+      "framing": "ms",
+      "cast": [
+        {
+          "c": "broker",
+          "x": 0,
+          "pose": "phone",
+          "face": "smile"
+        }
+      ],
+      "pills": [
+        {
+          "text": "$1.80 / MILE",
+          "theme": "fact",
+          "at": 0.6
+        }
+      ]
+    },
+    {
+      "say": "But now you hear the part he didn't say. The shipper is paying him three twenty.",
+      "place": "office",
+      "framing": "cu",
+      "cast": [
+        {
+          "c": "broker",
+          "x": 0,
+          "pose": "phone",
+          "face": "smug"
+        }
+      ],
+      "pills": [
+        {
+          "text": "SHIPPER PAYS $3.20",
+          "theme": "danger",
+          "at": 1.2,
+          "y": "top"
+        }
+      ]
+    },
+    {
+      "say": "You almost drop your coffee.",
+      "place": "truckstop",
+      "framing": "cu",
+      "cast": [
+        {
+          "c": "you",
+          "x": 0,
+          "pose": "phone",
+          "face": "shock"
+        }
+      ],
+      "flash": true
+    },
+    {
+      "say": "Next stop, the dock. Detention gets paid after two hours, they promise.",
+      "place": "dock",
+      "framing": "ms",
+      "label": "DOOR 12 · 9:40 A.M.",
+      "cast": [
+        {
+          "c": "worker",
+          "x": -0.55,
+          "pose": "point",
+          "face": "smile"
+        },
+        {
+          "c": "you",
+          "x": 0.55,
+          "face": "neutral",
+          "flip": true
+        }
+      ],
+      "focus": 1,
+      "camX": 0
+    },
+    {
+      "say": "The truth? Nobody here has ever paid detention.",
+      "place": "dock",
+      "framing": "cu",
+      "cast": [
+        {
+          "c": "worker",
+          "x": 0,
+          "pose": "cross",
+          "face": "smug"
+        }
+      ],
+      "pills": [
+        {
+          "text": "DETENTION PAID: NEVER",
+          "theme": "danger",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "say": "Plus, it works on everyone. The waitress says the pie is fresh. It is not.",
+      "place": "diner",
+      "framing": "ws",
+      "label": "PLUS",
+      "cast": [
+        {
+          "c": "server",
+          "x": -0.45,
+          "pose": "hips",
+          "face": "smile"
+        },
+        {
+          "c": "you",
+          "x": 0.45,
+          "pose": "cross",
+          "face": "smug",
+          "flip": true
+        }
+      ],
+      "camX": 0
+    },
+    {
+      "say": "The catch? Knowing the truth doesn't book you a better load.",
+      "place": "cab",
+      "mood": "night",
+      "framing": "ms",
+      "label": "THE CATCH?",
+      "cast": [
+        {
+          "c": "you",
+          "x": 0,
+          "pose": "drive",
+          "face": "tired"
+        }
+      ]
+    },
+    {
+      "say": "So you stop calling around, and open TruLoader. Every board in one feed, real rates side by side.",
+      "place": "cab",
+      "mood": "night",
+      "framing": "ms",
+      "insert": {
+        "title": "TRULOADER",
+        "rows": [
+          [
+            "Dallas → Atlanta",
+            "$2.85/mi"
+          ],
+          [
+            "Dallas → Memphis",
+            "$2.40/mi"
+          ],
+          [
+            "Dallas → Houston",
+            "$2.10/mi"
+          ]
+        ],
+        "pick": 0,
+        "pickAt": 2.5
+      }
+    },
+    {
+      "say": "Two eighty five a mile. No lies to listen for.",
+      "place": "cab",
+      "mood": "day",
+      "framing": "ms",
+      "cast": [
+        {
+          "c": "you",
+          "x": 0,
+          "pose": "drive",
+          "face": "happy"
+        }
+      ],
+      "pills": [
+        {
+          "text": "$2.85 / MILE · BOOKED",
+          "theme": "success",
+          "at": 0.4,
+          "y": "top"
+        }
+      ]
+    },
+    {
+      "say": "Turns out the truth was on the board the whole time.",
+      "place": "truckstop",
+      "mood": "dusk",
+      "framing": "ws",
+      "cast": [
+        {
+          "c": "you",
+          "x": 0,
+          "face": "smile",
+          "walk": [
+            -2.4,
+            1.6,
+            -1.6
+          ]
+        }
+      ]
+    },
+    {
+      "say": "So what would you do if you could hear what your broker really thinks?",
+      "place": "truckstop",
+      "mood": "night",
+      "framing": "ms",
+      "cast": [
+        {
+          "c": "you",
+          "x": 0,
+          "pose": "shrug",
+          "face": "thinking"
+        }
+      ]
+    }
+  ]
+}
