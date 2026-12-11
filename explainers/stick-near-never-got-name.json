@@ -1,0 +1,20 @@
+{
+  "id": "stick-near-never-got-name",
+  "format": "studio",
+  "style": "stick",
+  "brand": "near",
+  "speed": 1.32,
+  "chars": { "you": { "top": "#2c64c9" }, "her": { "top": "#e0457b" }, "friend": { "top": "#f6b73c" } },
+  "acc": ["name", "gone"],
+  "scenes": [
+    { "say": "You lock eyes with someone across the club.", "place": "club", "mood": "night", "framing": "ws", "camX": 0, "cast": [{ "c": "you", "x": -0.6, "face": "surprised" }, { "c": "her", "x": 0.6, "flip": true, "face": "smile" }], "title": ["YOU SAW THEM", "ACROSS THE ROOM"], "hi": ["club"] },
+    { "say": "She smiles. You smile back. This is it.", "place": "club", "mood": "night", "framing": "mcu", "cast": [{ "c": "her", "x": 0, "flip": true, "face": "smile", "pose": "wave" }] },
+    { "say": "Your friend: bro, go talk to her.", "place": "club", "mood": "night", "framing": "ms", "cast": [{ "c": "friend", "x": 0, "pose": "point", "face": "determined" }] },
+    { "say": "You: in a minute. Let me finish my drink first.", "place": "club", "mood": "night", "framing": "mcu", "cast": [{ "c": "you", "x": 0, "pose": "idle", "face": "worried", "item": "cup" }], "pills": [{ "text": "THE MISTAKE", "theme": "danger", "at": 0.6 }] },
+    { "say": "One song later, you finally walk over.", "place": "club", "mood": "night", "framing": "ws", "camX": 0, "cast": [{ "c": "you", "x": 0, "face": "determined", "walk": [null, 1.2, -1.2] }] },
+    { "say": "She's gone. No name. No Instagram. Nothing.", "place": "club", "mood": "night", "framing": "ms", "cast": [{ "c": "you", "x": 0, "pose": "headhands", "face": "shock" }], "hi": ["gone"] },
+    { "say": "Now you're checking every tagged photo from that night like a detective.", "place": "office", "mood": "night", "framing": "ms", "cast": [{ "c": "you", "x": 0, "pose": "phone", "face": "tired" }] },
+    { "say": "Your friend: told you.", "place": "club", "mood": "night", "framing": "mcu", "cast": [{ "c": "friend", "x": 0, "pose": "shrug", "face": "smug" }] },
+    { "say": "Tag the friend who always says in a minute.", "place": "club", "mood": "night", "framing": "ws", "camX": 0, "cast": [{ "c": "you", "x": -0.5, "pose": "slump", "face": "sad" }, { "c": "friend", "x": 0.5, "flip": true, "pose": "hips", "face": "laugh" }], "hi": ["tag"] }
+  ]
+}
