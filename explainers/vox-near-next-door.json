@@ -1,0 +1,277 @@
+{
+ "id": "vox-near-next-door",
+ "format": "studio",
+ "style": "vox",
+ "brand": "near",
+ "speed": 1.32,
+ "caption": "MIT found the #1 thing that decides who your friends are \ud83d\udeaa and it's not your personality",
+ "maps": {
+  "us": {
+   "bbox": [
+    -150,
+    -8,
+    -45,
+    66
+   ],
+   "z": 5
+  }
+ },
+ "scenes": [
+  {
+   "say": "Your best friends were decided by something you never noticed.",
+   "mode": "map",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 22,
+    "pitch": 56
+   },
+   "to": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 0.5,
+    "pitch": 60
+   },
+   "glow": true,
+   "capY": 0.5,
+   "hi": [
+    "decided"
+   ]
+  },
+  {
+   "say": "In 1950, MIT psychologists studied a student housing complex called Westgate.",
+   "mode": "map",
+   "map": "us",
+   "from": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 1.2,
+    "pitch": 55,
+    "heading": -10
+   },
+   "to": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 0.6,
+    "pitch": 60,
+    "heading": 10
+   },
+   "title": "MIT \u00b7 1950",
+   "glow": true,
+   "pins": [
+    {
+     "lon": -71.09,
+     "lat": 42.36,
+     "label": "WESTGATE, MIT"
+    }
+   ],
+   "hi": [
+    "Westgate."
+   ]
+  },
+  {
+   "say": "Every couple got assigned an apartment at random.",
+   "mode": "photo",
+   "photo": {
+    "wiki": "Massachusetts Institute of Technology"
+   },
+   "hi": [
+    "random."
+   ],
+   "map": "us",
+   "from": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 1.5,
+    "pitch": 55
+   },
+   "to": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 1.1,
+    "pitch": 58
+   },
+   "glow": true
+  },
+  {
+   "say": "Then they asked: who are your closest friends here?",
+   "mode": "text",
+   "big": "WHO ARE YOUR FRIENDS?",
+   "hi": [
+    "closest"
+   ],
+   "map": "us",
+   "from": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 1.5,
+    "pitch": 55
+   },
+   "to": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 1.1,
+    "pitch": 58
+   },
+   "glow": true
+  },
+  {
+   "say": "Next door neighbors? Forty one percent named each other.",
+   "mode": "stat",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 20,
+    "pitch": 56
+   },
+   "to": {
+    "lon": -96,
+    "lat": 38,
+    "d": 17,
+    "pitch": 58
+   },
+   "big": "41%",
+   "sub": "next-door neighbors",
+   "size": 220,
+   "bar": {
+    "value": 41,
+    "max": 50,
+    "marks": [
+     41,
+     22,
+     10
+    ]
+   }
+  },
+  {
+   "say": "Two doors down? Twenty two percent.",
+   "mode": "stat",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 17,
+    "pitch": 58
+   },
+   "to": {
+    "lon": -96,
+    "lat": 38,
+    "d": 15,
+    "pitch": 58
+   },
+   "big": "22%",
+   "sub": "two doors down",
+   "size": 220,
+   "bar": {
+    "value": 22,
+    "max": 50,
+    "marks": [
+     41,
+     22,
+     10
+    ]
+   }
+  },
+  {
+   "say": "End of the hall? Barely ten.",
+   "mode": "stat",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 15,
+    "pitch": 58
+   },
+   "to": {
+    "lon": -96,
+    "lat": 38,
+    "d": 13,
+    "pitch": 58
+   },
+   "big": "~10%",
+   "sub": "opposite end of the hall",
+   "size": 220,
+   "bar": {
+    "value": 10,
+    "max": 50,
+    "marks": [
+     41,
+     22,
+     10
+    ]
+   }
+  },
+  {
+   "say": "A few steps of distance decided who became friends.",
+   "mode": "text",
+   "big": "DISTANCE > PERSONALITY",
+   "hi": [
+    "steps"
+   ],
+   "map": "us",
+   "from": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 1.5,
+    "pitch": 55
+   },
+   "to": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 1.1,
+    "pitch": 58
+   },
+   "glow": true
+  },
+  {
+   "say": "Psychologists call it the proximity effect. You befriend who you keep running into.",
+   "mode": "text",
+   "big": "THE PROXIMITY EFFECT",
+   "hi": [
+    "proximity",
+    "running"
+   ],
+   "map": "us",
+   "from": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 1.5,
+    "pitch": 55
+   },
+   "to": {
+    "lon": -71.09,
+    "lat": 42.36,
+    "d": 1.1,
+    "pitch": 58
+   },
+   "glow": true
+  },
+  {
+   "say": "So if you want new friends, go where the same people show up every week.",
+   "mode": "map",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 16,
+    "pitch": 55,
+    "heading": -15
+   },
+   "to": {
+    "lon": -96,
+    "lat": 38,
+    "d": 13,
+    "pitch": 58,
+    "heading": 15
+   },
+   "glow": true,
+   "capY": 0.5,
+   "hi": [
+    "every",
+    "week."
+   ]
+  }
+ ]
+}
