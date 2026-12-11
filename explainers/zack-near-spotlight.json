@@ -1,0 +1,19 @@
+{
+  "id": "zack-near-spotlight",
+  "format": "studio",
+  "style": "zack",
+  "brand": "near",
+  "speed": 1.32,
+  "caption": "Nobody at the party is watching you as much as you think 👀 science proved it",
+  "scenes": [
+    { "say": "You walk into a party and feel like every eye is on you.", "set": "party" },
+    { "say": "Your shirt. Your hair. That thing you said five minutes ago.", "set": "party", "p": { "wave": true } },
+    { "say": "Cornell psychologists tested this. They made students wear a super embarrassing T-shirt into a room full of people.", "set": "lineup" },
+    { "say": "The students guessed about half the room noticed.", "set": "stat", "p": { "tag": "~50%", "hi": 6 } },
+    { "say": "The real number? About one in four.", "set": "stat", "p": { "tag": "~25%", "hi": 3 } },
+    { "say": "It's called the spotlight effect. Your brain thinks you're center stage.", "set": "brain" },
+    { "say": "But everyone else is too busy worrying about their own shirt.", "set": "party" },
+    { "say": "So go say hi. Odds are they won't remember your weird joke.", "set": "laugh" },
+    { "say": "They'll just remember you talked to them.", "set": "laugh" }
+  ]
+}
