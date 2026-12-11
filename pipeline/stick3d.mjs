@@ -24,9 +24,9 @@ export function stickSpec(s, times, total) {
   if (shots[0]) shots[0].title = null;
   return { chars, counter: null, duration: total, shots, words: [], caps: [], hi: [], acc: [], brand: null, maps: {} };
 }
-export async function renderStick(s, times, total, out) {
+export async function renderStick(s, times, total, out, audio = null) {
   const spec = stickSpec(s, times, total), f = path.join(path.dirname(out), 'stick-spec.json');
   fs.writeFileSync(f, JSON.stringify(spec));
   const { renderPage } = await import('../studio/render.mjs');
-  await renderPage('studio/stick.html', f, out, {});
+  await renderPage('studio/stick.html', f, out, { audio });
 }
