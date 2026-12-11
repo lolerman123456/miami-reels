@@ -18,10 +18,12 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color('#0b1016'); 
 let SPEC, MAPS = {}, PHOTOS = {}, cur = null;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, seg = (u, a, b) => clamp((u - a) / (b - a));
 const tileXY = (lon, lat, z) => { const n = 2 ** z; return [(lon + 180) / 360 * n, (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n]; };
-function world(m, lon, lat) { const [x, y] = tileXY(lon, lat, m.meta.z); const px = (x - m.meta.x0) * 256, py = (y - m.meta.y0) * 256; return new THREE.Vector3(px / 100 - m.meta.w / 200, 0, py / 100 - m.meta.h / 200); }
+const S5 = z => 2 ** (5 - z), ORG = tileXY(-98, 39, 5); // one shared world for every map (z5 tile units x 2.56), finer maps lie on top
+function world(m, lon, lat) { const [x, y] = tileXY(lon, lat, 5); return new THREE.Vector3((x - ORG[0]) * 2.56, 0, (y - ORG[1]) * 2.56); }
 async function loadMap(id, d) { const tex = await new THREE.TextureLoader().loadAsync(d.img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 16; tex.minFilter = THREE.LinearMipmapLinearFilter;
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(d.meta.w / 100, d.meta.h / 100), new THREE.MeshBasicMaterial({ map: tex })); pl.rotation.x = -Math.PI / 2; pl.visible = false; scene.add(pl); MAPS[id] = { mesh: pl, meta: d.meta }; }
-function camAt(m, v) { const t = world(m, v.lon, v.lat), p = (v.pitch ?? 50) * Math.PI / 180, d = v.d ?? 8, hd = (v.heading ?? 0) * Math.PI / 180;
+  const k = S5(d.meta.z), w = (d.meta.x1 - d.meta.x0) * k * 2.56, h = (d.meta.y1 - d.meta.y0) * k * 2.56, cx = ((d.meta.x0 + d.meta.x1) / 2 * k - ORG[0]) * 2.56, cz = ((d.meta.y0 + d.meta.y1) / 2 * k - ORG[1]) * 2.56;
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, polygonOffset: true, polygonOffsetFactor: -(d.meta.z - 4), polygonOffsetUnits: -(d.meta.z - 4) * 4 })); pl.rotation.x = -Math.PI / 2; pl.position.set(cx, (d.meta.z - 5) * .0004, cz); pl.renderOrder = d.meta.z; scene.add(pl); MAPS[id] = { mesh: pl, meta: d.meta }; }
+function camAt(m, v) { const t = world(m, v.lon, v.lat), p = (v.pitch ?? 50) * Math.PI / 180, d = (v.d ?? 8) * S5(m.meta.z), hd = (v.heading ?? 0) * Math.PI / 180;
   camera.position.set(t.x + Math.sin(hd) * d * Math.cos(p), d * Math.sin(p), t.z + Math.cos(hd) * d * Math.cos(p)); camera.lookAt(t); camera.updateMatrixWorld(); }
 function proj(m, lon, lat) { const v = world(m, lon, lat).project(camera); return [(v.x * .5 + .5) * W, (-v.y * .5 + .5) * H, v.z < 1]; }
 const IVORY = '#f4f1ea', CRIMSON = '#b3261e', AMBER = '#f97316';
@@ -41,6 +43,16 @@ let TS = null; function tiltShift(src) { // tilt-shift: blurred top/bottom fadin
   const g = TS.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.filter = 'blur(8px)'; g.drawImage(src, 0, 0); g.filter = 'none';
   const m = g.createLinearGradient(0, 0, 0, H); m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(.2, 'rgba(0,0,0,0)'); m.addColorStop(.74, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)');
   g.globalCompositeOperation = 'destination-in'; g.fillStyle = m; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; X.drawImage(TS, 0, 0); }
+const CITIES = [[-74,40.7],[-118.2,34],[-87.6,41.9],[-95.4,29.8],[-112.1,33.4],[-75.2,40],[-98.5,29.4],[-117.2,32.7],[-96.8,32.8],[-121.9,37.3],[-97.7,30.3],[-81.7,30.3],[-122.4,37.8],[-83,40],[-86.2,39.8],[-80.8,35.2],[-122.3,47.6],[-104.99,39.7],[-77,38.9],[-71.1,42.4],[-86.8,36.2],[-115.1,36.2],[-122.7,45.5],[-84.4,33.7],[-80.2,25.8],[-93.3,45],[-90.2,38.6],[-82.5,27.9],[-111.9,40.8],[-94.6,39.1],[-90.1,30],[-76.6,39.3],[-83,42.3],[-106.6,35.1],[-95.9,41.3],[-97.5,35.5],[-81.4,28.5],[-78.9,35.8],[-85.8,38.3],[-88,43],[-95.24,38.97],[-89.9,35.1]];
+function cityGlow(m, t) { CITIES.forEach(([lo, la], i) => { const [x, y, ok] = proj(m, lo, la); if (!ok) return; const k = Math.min(1, Math.max(0, (t - i * .045) / .3)); if (!k) return; const r = (5 + 3 * Math.sin(t * 3 + i)) * k;
+  const g = X.createRadialGradient(x, y, 0, x, y, r * 7); g.addColorStop(0, 'rgba(255,214,120,.95)'); g.addColorStop(.25, 'rgba(255,170,60,.45)'); g.addColorStop(1, 'rgba(255,140,0,0)'); X.fillStyle = g; X.beginPath(); X.arc(x, y, r * 7, 0, 7); X.fill(); X.fillStyle = '#fff'; X.beginPath(); X.arc(x, y, r * .6, 0, 7); X.fill(); }); }
+function icons({ n = 10, on = 5 }, u, t) { const w = 84, gap = 10, cols = Math.min(n, 10), x0 = W / 2 - (cols * (w + gap) - gap) / 2, y0 = 1170;
+  for (let i = 0; i < n; i++) { const k = Math.min(1, Math.max(0, (u - .15 - i * .03) / .08)); if (!k) continue; const x = x0 + (i % cols) * (w + gap) + w / 2, y = y0 + Math.floor(i / cols) * 150, lit = i < on, sc = .6 + .4 * k;
+    X.save(); X.translate(x, y); X.scale(sc, sc); X.globalAlpha = k; X.fillStyle = lit ? IVORY : 'rgba(255,255,255,.28)'; X.beginPath(); X.arc(0, -38, 20, 0, 7); X.fill(); X.beginPath(); X.roundRect(-28, -12, 56, 60, 22); X.fill();
+    if (lit) { X.fillStyle = CRIMSON; X.beginPath(); X.arc(0, -38, 9, 0, 7); X.fill(); } X.restore(); } }
+function bar({ value, max = 200, marks = [] }, u) { const x0 = 90, x1 = W - 90, y = 1150, k = Math.min(1, value / max) * (1 - Math.pow(1 - Math.min(1, u / .55), 3));
+  X.fillStyle = 'rgba(255,255,255,.18)'; X.beginPath(); X.roundRect(x0, y - 18, x1 - x0, 36, 18); X.fill(); X.fillStyle = IVORY; X.beginPath(); X.roundRect(x0, y - 18, Math.max(36, (x1 - x0) * k), 36, 18); X.fill();
+  X.font = '800 30px Montserrat'; X.textAlign = 'center'; marks.forEach(mk => { const x = x0 + (x1 - x0) * Math.min(1, mk / max); X.fillStyle = 'rgba(255,255,255,.85)'; X.fillRect(x - 2, y - 32, 4, 64); X.fillText(mk + 'h', x, y + 72); }); X.textAlign = 'left'; }
 function wash(color, a) { X.fillStyle = color; X.globalAlpha = a; X.fillRect(0, 0, W, H); X.globalAlpha = 1; }
 function vignette() { const g = X.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); X.fillStyle = g; X.fillRect(0, 0, W, H); }
 let grainC = null; function grain(t) { if (!grainC) { grainC = []; for (let k = 0; k < 4; k++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const g = c.getContext('2d'), d = g.createImageData(540, 960); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 18; } g.putImageData(d, 0, 0); grainC.push(c); } }
@@ -62,7 +74,6 @@ function photo(s, u, t) { const img = PHOTOS[s.photo]; if (!img) return; const f
 const CAP = (t, y, scale = 1) => window.Captions.draw(X, SPEC.words || [], t, { y, scale, hi: new Set([...(SPEC.hi || [])].map(w => w.toLowerCase().replace(/[^a-z0-9%$+']/g, ''))) });
 function draw(t) {
   const i = SPEC.shots.findIndex((s, k) => t < s.t1 || k === SPEC.shots.length - 1), s = SPEC.shots[i], u = clamp((t - s.t0) / (s.t1 - s.t0)), m = MAPS[s.map];
-  Object.values(MAPS).forEach(q => q.mesh.visible = false); m.mesh.visible = true;
   if (s.fit && !s._fit) { // frame every pin and route point (owner, Dec 10: San Francisco was cut off)
     const pts = [...(s.pins || []).map(p => [p.lon, p.lat]), ...(s.routes || []).flatMap(r => r.pts)];
     const lo = pts.map(p => p[0]), la = pts.map(p => p[1]), c = { lon: (Math.min(...lo) + Math.max(...lo)) / 2, lat: (Math.min(...la) + Math.max(...la)) / 2 - 1.5 }, pitch = Math.max(62, (s.to || s.from).pitch ?? 56);
@@ -74,6 +85,7 @@ function draw(t) {
   X.drawImage(src, 0, 0); X.filter = 'none'; tiltShift(out);
   if (s.mode === 'stat') wash('rgba(145,42,36,1)', .78); if (s.mode === 'photo') wash('rgba(14,19,26,1)', .7); if (s.mode === 'text') wash('rgba(14,19,26,1)', .62);
   // overlays
+  if (s.glow) cityGlow(m, t - s.t0);
   (s.routes || []).forEach(r => route(m, r.pts, seg(t, r.at ?? s.t0, r.end ?? s.t1), r));
   (s.pins || []).forEach(p => { const [x, y, ok] = proj(m, p.lon, p.lat); if (ok) pin(x, y, p.label, (t - (p.at ?? s.t0)) / .35); });
   if (s.title) { const k = ease(seg(u, 0, .15)); X.globalAlpha = k; strip(s.title, W / 2, 210 - (1 - k) * 30, { size: 66 }); X.globalAlpha = 1; }
@@ -84,6 +96,7 @@ function draw(t) {
     const [cx, cy] = [W / 2, 820]; X.strokeStyle = 'rgba(255,255,255,.5)'; X.setLineDash([18, 14]); X.lineWidth = 4; X.beginPath(); X.arc(cx, cy, 380 + Math.sin(t * 4) * 18, 0, 7); X.stroke(); X.setLineDash([]);
     let fs = s.size || 230; X.font = `900 ${fs}px Montserrat`; while (X.measureText(txt.replace(/\d/g, '8')).width > 960 && fs > 60) { fs -= 6; X.font = `900 ${fs}px Montserrat`; } X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#fff'; X.shadowColor = 'rgba(0,0,0,.5)'; X.shadowBlur = 30; X.globalAlpha = k; X.fillText(txt, cx, cy); X.shadowBlur = 0;
     if (s.sub) { X.font = '800 64px Montserrat'; X.fillText(s.sub, cx, cy + 190); } X.globalAlpha = 1;
+    if (s.icons) icons(s.icons, u, t); if (s.bar) bar(s.bar, u);
     (s.tags || []).forEach((tg, j) => { const kk = seg(u, .3 + j * .12, .42 + j * .12); if (kk > 0) { X.globalAlpha = kk; strip(tg, W / 2, 1150 + j * 105, { size: 46, bg: IVORY, fg: CRIMSON, rot: j % 2 ? 1.5 : -1.5 }); X.globalAlpha = 1; } }); X.textAlign = 'left'; }
   if (s.mode === 'stat') CAP(t, s.tags ? .86 : .78, .85);
   vignette(); grain(t);

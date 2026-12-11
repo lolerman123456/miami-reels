@@ -30,15 +30,15 @@ async function commonsPhoto(query, file) { // first free Wikimedia Commons photo
   let pages = [];
   for (const q of [query, query.split(' ').slice(0, 3).join(' ')]) {
     for (let a = 0; a < 3 && !pages.length; a++) {
-      const r = await fetch(api + `action=query&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1400`, { headers: UA });
+      const r = await fetch(api + `action=query&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1280`, { headers: UA });
       if (!r.ok) { console.log(`  commons ${r.status} for "${q}"`); await new Promise(x => setTimeout(x, 4000 * (a + 1))); continue; }
       pages = Object.values((await r.json()).query?.pages || {}).sort((a, b) => a.index - b.index);
     }
     if (pages.length) break;
   }
   for (const p of pages) {
-    const ii = p.imageinfo?.[0]; if (!ii || ii.width < 800 || !/\.(jpe?g|png)$/i.test(ii.url)) continue;
-    const res = await fetch(ii.thumburl || ii.url, { headers: UA }); if (!res.ok) continue;
+    const ii = p.imageinfo?.[0]; if (!ii || ii.width < 560 || !/\.(jpe?g|png)$/i.test(ii.url)) continue;
+    const res = await fetch(ii.thumburl || ii.url, { headers: UA }); if (!res.ok) { console.log(`  commons download ${res.status} ${p.title}`); continue; }
     fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
     const md = ii.extmetadata || {}; const who = (md.Artist?.value || '').replace(/<[^>]+>/g, '').trim().slice(0, 40);
     return { credit: `Photo: ${who || 'Wikimedia Commons'} / ${(md.LicenseShortName?.value || 'Commons').replace(/<[^>]+>/g, '')}`, title: p.title };

@@ -28,20 +28,21 @@
     {
       "say": "A psychologist in Kansas wanted to answer one simple question.",
       "mode": "map",
-      "map": "ks",
+      "map": "us",
       "from": {
-        "lon": -95.24,
-        "lat": 38.97,
-        "d": 1.4,
-        "pitch": 62
+        "lon": -98,
+        "lat": 38.5,
+        "d": 24,
+        "pitch": 58
       },
       "to": {
         "lon": -95.24,
         "lat": 38.97,
-        "d": 3,
-        "pitch": 55
+        "d": 0.4,
+        "pitch": 60
       },
       "title": "KANSAS",
+      "glow": true,
       "pins": [
         {
           "lon": -95.24,
@@ -52,20 +53,24 @@
     },
     {
       "say": "How many hours does it actually take to make a friend?",
-      "mode": "text",
-      "map": "ks",
+      "mode": "map",
+      "map": "us",
       "from": {
-        "lon": -95.3,
-        "lat": 39,
-        "d": 3,
-        "pitch": 50
+        "lon": -84,
+        "lat": 37,
+        "d": 9,
+        "pitch": 55,
+        "heading": -10
       },
       "to": {
-        "lon": -95.1,
-        "lat": 39,
-        "d": 2.6,
-        "pitch": 52
+        "lon": -104,
+        "lat": 38,
+        "d": 9,
+        "pitch": 55,
+        "heading": 10
       },
+      "glow": true,
+      "capY": 0.5,
       "hi": [
         "hours",
         "friend?"
@@ -88,7 +93,7 @@
         "pitch": 52
       },
       "photo": {
-        "query": "University of Kansas Fraser Hall Lawrence"
+        "query": "Fraser Hall (University of Kansas)"
       },
       "hi": [
         "moved"
@@ -112,7 +117,16 @@
       },
       "big": "50 HOURS",
       "sub": "stranger → casual friend",
-      "size": 190
+      "size": 190,
+      "bar": {
+        "value": 50,
+        "max": 220,
+        "marks": [
+          50,
+          90,
+          200
+        ]
+      }
     },
     {
       "say": "Around ninety hours to become a real friend.",
@@ -132,7 +146,16 @@
       },
       "big": "90 HOURS",
       "sub": "→ friend",
-      "size": 190
+      "size": 190,
+      "bar": {
+        "value": 90,
+        "max": 220,
+        "marks": [
+          50,
+          90,
+          200
+        ]
+      }
     },
     {
       "say": "And more than two hundred hours to become a close friend.",
@@ -154,10 +177,15 @@
       "sub": "→ close friend",
       "size": 170,
       "noCount": false,
-      "tags": [
-        "HALL, 2018",
-        "JOURNAL OF SOCIAL AND PERSONAL RELATIONSHIPS"
-      ]
+      "bar": {
+        "value": 200,
+        "max": 220,
+        "marks": [
+          50,
+          90,
+          200
+        ]
+      }
     },
     {
       "say": "Meanwhile, the US Surgeon General says about half of American adults report feeling lonely.",
@@ -185,7 +213,9 @@
       "hi": [
         "half",
         "lonely."
-      ]
+      ],
+      "glow": true,
+      "fit": true
     },
     {
       "say": "That’s one in two people around you.",
@@ -206,24 +236,32 @@
       "big": "1 IN 2",
       "sub": "U.S. adults report loneliness",
       "noCount": true,
-      "source": "U.S. Surgeon General advisory, 2023"
+      "source": "U.S. Surgeon General advisory, 2023",
+      "icons": {
+        "n": 10,
+        "on": 5
+      }
     },
     {
       "say": "So making friends isn’t about a better personality. It’s about hours. And every friendship starts with hour one.",
-      "mode": "text",
+      "mode": "map",
       "map": "us",
       "from": {
-        "lon": -95,
+        "lon": -96,
         "lat": 38,
-        "d": 10,
-        "pitch": 50
+        "d": 16,
+        "pitch": 55,
+        "heading": -15
       },
       "to": {
-        "lon": -93,
+        "lon": -96,
         "lat": 38,
-        "d": 9,
-        "pitch": 52
+        "d": 13,
+        "pitch": 58,
+        "heading": 15
       },
+      "glow": true,
+      "capY": 0.5,
       "hi": [
         "hours.",
         "one."
