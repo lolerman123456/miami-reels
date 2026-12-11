@@ -109,7 +109,7 @@
     {
       "say": "Next stop, the dock. Detention gets paid after two hours, they promise.",
       "place": "dock",
-      "framing": "ms",
+      "framing": "ws",
       "label": "DOOR 12 · 9:40 A.M.",
       "cast": [
         {
