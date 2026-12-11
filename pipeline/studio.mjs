@@ -87,7 +87,8 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   }
   writeJSON(path.join(dir, 'spec.json'), spec);
   // sound: narration + soft bed + a whoosh on every cut (zack) / swoosh + a boom on the climax (vox)
-  const { makeBeat } = await import('./beat.mjs'); const bed = path.join(dir, 'bed.wav'); await makeBeat(bed, total + 1, { bpm: sc.style === 'vox' ? 96 : 104, light: true, seed: sc.id.length });
+  const bed = path.join(dir, 'bed.wav'); // owner, Dec 10: no music in the video, they add their own Instagram sound
+  if (sc.music) { const { makeBeat } = await import('./beat.mjs'); await makeBeat(bed, total + 1, { bpm: sc.style === 'vox' ? 96 : 104, light: true, seed: sc.id.length }); } else await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(total + 1), bed]);
   const sfx = []; shots.forEach((s, i) => { if (i && (i % 2 === 0 || s.sfx)) sfx.push([sc.style === 'vox' ? 'swoosh' : 'whoosh', s.t0 - .12, .2]); if (s.mode === 'stat') sfx.push(['boom', s.t0, .3]); }); // Dec 10: whooshes not overbearing, every other cut
   const inputs = ['-i', vo, '-i', bed, ...sfx.flatMap(([n]) => ['-i', path.join(ROOT, 'assets', 'sfx', `${n}.wav`)])];
   const fc = [`[1:a]volume=${sc.bed ?? .16}[bed]`, ...sfx.map(([, at, v], k) => `[${k + 2}:a]adelay=${Math.max(0, Math.round(at * 1000))}|${Math.max(0, Math.round(at * 1000))},volume=${sfx[k][2]}[x${k}]`),
