@@ -54,7 +54,9 @@ export async function makeTruckFilm(dir, log = '') {
     fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'engine', 'film.gen.js'), 'utf8').replace(/\/\*SPEC\*\/\{[^\n]*?\};/, JSON.stringify(spec) + ';').replace(/\/\*TIMES\*\/\[[^\]]*\]/, JSON.stringify(TIMES)));
   } else fs.writeFileSync(path.join(film, 'film.js'), fs.readFileSync(path.join(ROOT, 'stickman', 'truck', 'film.orig.js'), 'utf8').replace('NEWT=/*NEW*/ORIG', `NEWT=${JSON.stringify(NEW)}`).replace("/*SCENE*/'pullover'", JSON.stringify(s.scene || s.setting || 'pullover')).replace('/*OPTS*/{}', JSON.stringify(s.look || {})));
   const silent = path.join(dir, 'film.mp4');
-  await run('python3', [path.join(ROOT, 'stickman', 'scripts', 'build.py'), film, '--out', silent, '--crf', '20']);
+  const ctl = JSON.parse(fs.readFileSync(path.join(ROOT, 'control.json'), 'utf8')).truloader || {};
+  if (s.beats && (s.stick3d ?? ctl.stick3d)) { const { renderStick } = await import('./stick3d.mjs'); await renderStick(s, [0, ...starts.slice(1), +at.toFixed(3)], +(at + 0.5).toFixed(3), silent); } // owner, Dec 11: Boris-style 3D stickmen
+  else await run('python3', [path.join(ROOT, 'stickman', 'scripts', 'build.py'), film, '--out', silent, '--crf', '20']);
   const F = path.join(ROOT, 'assets', 'fonts', 'ArchivoBlack-Regular.ttf'); const dt = [];
   s.lines.forEach((line, i) => {
     const t0 = starts[i], t1 = (starts[i + 1] ?? at) - 0.08, w = line.replace(/["']/g, '').split(/\s+/).filter(Boolean);
