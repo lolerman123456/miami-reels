@@ -1,0 +1,226 @@
+{
+  "title": "Florida holiday plans this week, free stuff first",
+  "sources": [
+    "Secret Miami",
+    "Town-Crier Newspaper",
+    "WPBF",
+    "I Love the Burg",
+    "83 Degrees Media"
+  ],
+  "collaborators": [],
+  "igCaption": "Free holiday plans first, then the ones worth pricing out.\nDec. 11 weekend, Florida, free to paid\n\nSources: Secret Miami, Town-Crier Newspaper, WPBF, I Love the Burg, 83 Degrees Media\n\n#FloridaEvents #HolidayPlans #WeekendGuide #Florida",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this weekend? Start with the free ones, then decide what deserves money.",
+      "overlay": [
+        "FREE FIRST",
+        "HOLIDAY PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🎆",
+        "🎟️",
+        "☀️"
+      ],
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.7751,
+        "lon": -80.1868,
+        "h": 25
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Miami’s free New Year’s Eve party returns to Bayfront Park on Thursday, December 31. Doors open at 5 p.m., with Afrojack, Sean Paul, Mario, Oscar D’León, and Wilfrido Vargas on the bill.",
+      "caption": "Miami’s free New Year’s Eve party returns to Bayfront Park on Thursday, Dec. 31. Doors open at 5 p.m., with Afrojack, Sean Paul, Mario, Oscar D’León, and Wilfrido Vargas on the bill.",
+      "overlay": "BAYFRONT PARK",
+      "badge": "FREE",
+      "sub": "Doors open 5 p.m.",
+      "emoji": "🎆",
+      "stats": [
+        {
+          "value": "FREE",
+          "label": "Entry"
+        },
+        {
+          "value": "5 PM",
+          "label": "Doors open"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.7751,
+        "lon": -80.1868,
+        "h": 25
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1500,
+        "pitch": -34,
+        "heading": 115,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "At midnight, the Big Orange countdown happens over downtown Miami and Biscayne Bay, followed by fireworks. General admission needs no ticket. VIP open bar tickets start at $9 for guests 21 and up. If you’re there, check NEAR afterward to see who else showed.",
+      "caption": "At midnight, the Big Orange countdown happens over downtown Miami and Biscayne Bay, followed by fireworks. General admission needs no ticket. VIP open bar tickets start at $9 for guests 21 and up. If you’re there, check NEAR afterward to see who else showed.",
+      "overlay": "DOWNTOWN MIAMI",
+      "badge": "$9 VIP",
+      "sub": "Big Orange at midnight",
+      "emoji": "🍊",
+      "stats": [
+        {
+          "value": "$9",
+          "label": "VIP starts"
+        },
+        {
+          "value": "21+",
+          "label": "Open bar"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Downtown Miami Waterfront",
+        "lat": 25.7743,
+        "lon": -80.1876,
+        "h": 80
+      },
+      "shot": {
+        "type": "zoomin",
+        "range": 1700,
+        "pitch": -36,
+        "heading": 245
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Royal Palm Beach’s Winter Festival brings holiday-themed fun this weekend. The Town-Crier Newspaper reported it on Friday, December 11.",
+      "caption": "Royal Palm Beach’s Winter Festival brings holiday-themed fun this weekend. The Town-Crier Newspaper reported it on Friday, Dec. 11.",
+      "overlay": "ROYAL PALM",
+      "badge": "DEC. 11",
+      "sub": "Winter Festival",
+      "emoji": "🎄",
+      "stats": [
+        {
+          "value": "DEC. 11",
+          "label": "Reported"
+        }
+      ],
+      "source": "Town-Crier Newspaper",
+      "location": {
+        "name": "Royal Palm Beach Commons Park",
+        "lat": 26.7096,
+        "lon": -80.2306,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 70,
+        "degrees": 65,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "WPBF has a weekend roundup for the Treasure Coast and Palm Beach on Friday, December 11. It gives you more local options without adding another long drive. If you go, open NEAR and see who else was there.",
+      "caption": "WPBF has a weekend roundup for the Treasure Coast and Palm Beach on Friday, Dec. 11. It gives you more local options without adding another long drive. If you go, open NEAR and see who else was there.",
+      "overlay": "PALM BEACH",
+      "badge": "WEEKEND",
+      "sub": "Treasure Coast picks",
+      "emoji": "🚗",
+      "stats": [
+        {
+          "value": "DEC. 11",
+          "label": "Weekend guide"
+        }
+      ],
+      "source": "WPBF",
+      "location": {
+        "name": "West Palm Beach Waterfront",
+        "lat": 26.7134,
+        "lon": -80.0493,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 155,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "St. Petersburg has a weekend guide from I Love the Burg dated Monday, December 7. Tampa Bay arts and holiday events also run into January 2027 at 83 Degrees Media.",
+      "caption": "St. Petersburg has a weekend guide from I Love the Burg dated Monday, Dec. 7. Tampa Bay arts and holiday events also run into January 2027 at 83 Degrees Media.",
+      "overlay": "ST. PETE",
+      "badge": "JAN. 2027",
+      "sub": "Gulf side plans",
+      "emoji": "🌴",
+      "stats": [
+        {
+          "value": "DEC. 7",
+          "label": "Guide date"
+        },
+        {
+          "value": "JAN. 2027",
+          "label": "Runs into"
+        }
+      ],
+      "source": "I Love the Burg, 83 Degrees Media",
+      "location": {
+        "name": "St. Petersburg Pier",
+        "lat": 27.7731,
+        "lon": -82.6212,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 310,
+        "degrees": 90,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which Florida holiday plan should we price out next? If you saw someone out for the holiday and never got their name, NEAR shows you who walked past you during the day, so get NEAR before you go out tonight.",
+      "overlay": "WHAT NEXT? 🎟️",
+      "sub": "Drop the city",
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.7751,
+        "lon": -80.1868,
+        "h": 25
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1900,
+        "pitch": -32,
+        "heading": 205
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "203-florida-holiday-plans-this-week-free-stu"
+}
