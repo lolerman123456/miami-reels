@@ -1,0 +1,225 @@
+{
+  "title": "5 Florida holiday plans this week, starting free",
+  "sources": [
+    "Secret Miami",
+    "citybiz",
+    "City of Gainesville",
+    "Gainesville Sun",
+    "Florida Times-Union",
+    "Miami New Times"
+  ],
+  "collaborators": [],
+  "igCaption": "Five Florida plans this week, starting with the free ones.\nDec. 10 to 12, Florida, free to opening-week pricing varies\n\nSources: Secret Miami, citybiz, City of Gainesville, Gainesville Sun, Florida Times-Union, Miami New Times\n\n#FloridaEvents #MiamiEvents #GainesvilleFL #HolidayPlans",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need holiday plans in Florida this week? Start with the free art, then move down the list.",
+      "overlay": [
+        "5 FLORIDA",
+        "HOLIDAY PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🎨",
+        "🎅",
+        "🍝"
+      ],
+      "location": {
+        "name": "Miami Beach Convention Center",
+        "lat": 25.7932,
+        "lon": -80.1337,
+        "h": 35
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number five: Miami Art Week on a budget. Secret Miami counted 19 free things to see and do during Art Basel Miami 2026. Citybiz also lists CHROMA as a free Miami Art Week event with 22 plus international artists and live music.",
+      "caption": "No. 5: Miami Art Week on a budget. Secret Miami counted 19 free things to see and do during Art Basel Miami 2026. Citybiz also lists CHROMA as a free Miami Art Week event with 22 plus international artists and live music.",
+      "overlay": "MIAMI ART WEEK",
+      "badge": "19 FREE",
+      "sub": "CHROMA has 22+ artists",
+      "emoji": "🎨",
+      "stats": [
+        {
+          "value": "19",
+          "label": "free things"
+        },
+        {
+          "value": "22+",
+          "label": "artists"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Miami Beach Convention Center",
+        "lat": 25.7932,
+        "lon": -80.1337,
+        "h": 35
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1500,
+        "pitch": -32,
+        "heading": 115,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number four: Gainesville’s Holiday Lights Celebration. The city posted it on October 12, and it is on the holiday calendar. If you go, check NEAR for everyone else at the lights.",
+      "caption": "No. 4: Gainesville’s Holiday Lights Celebration. The city posted it on Oct. 12, and it is on the holiday calendar. If you go, check NEAR for everyone else at the lights.",
+      "overlay": "GAINESVILLE",
+      "badge": "POSTED OCT 12",
+      "sub": "Holiday lights downtown",
+      "emoji": "💡",
+      "stats": [
+        {
+          "value": "OCT 12",
+          "label": "city post"
+        }
+      ],
+      "source": "City of Gainesville",
+      "location": {
+        "name": "Bo Diddley Plaza",
+        "lat": 29.6516,
+        "lon": -82.3248,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 40,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number three: Gainesville again. The Gainesville Sun’s guide runs from Frozen to flying Santa, and it ran on December 9.",
+      "caption": "No. 3: Gainesville again. The Gainesville Sun’s guide runs from Frozen to flying Santa, and it ran on Dec. 9.",
+      "overlay": "FLYING SANTA",
+      "badge": "DEC 9",
+      "sub": "Frozen is on the list",
+      "emoji": "🎅",
+      "stats": [
+        {
+          "value": "DEC 9",
+          "label": "week guide"
+        }
+      ],
+      "source": "Gainesville Sun",
+      "location": {
+        "name": "Hippodrome Theatre",
+        "lat": 29.6515,
+        "lon": -82.3242,
+        "h": 18
+      },
+      "shot": {
+        "type": "arrive",
+        "range": 650,
+        "pitch": -30,
+        "heading": 210,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number two: Vintage Market Days. The Florida Times-Union says it returns with 120 plus vendors. If you wander Vintage Market Days, open NEAR and spot who else browsed.",
+      "caption": "No. 2: Vintage Market Days. The Florida Times-Union says it returns with 120 plus vendors. If you wander Vintage Market Days, open NEAR and spot who else browsed.",
+      "overlay": "VINTAGE MARKET",
+      "badge": "120+ VENDORS",
+      "sub": "Holiday shopping stop",
+      "emoji": "🛍️",
+      "stats": [
+        {
+          "value": "120+",
+          "label": "vendors"
+        }
+      ],
+      "source": "Florida Times-Union",
+      "location": {
+        "name": "Clay County Fairgrounds",
+        "lat": 29.9825,
+        "lon": -81.8216,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 300,
+        "degrees": 75,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "And number one: Julene in Sunny Isles Beach. It opens December 11 inside The Sunny Hotel, the former Newport Beachside Hotel and Resort. The family story goes back to a Ferndale, New York bungalow retreat from the 1940s.",
+      "caption": "And No. 1: Julene in Sunny Isles Beach. It opens Dec. 11 inside The Sunny Hotel, the former Newport Beachside Hotel & Resort. The family story goes back to a Ferndale, New York bungalow retreat from the 1940s.",
+      "overlay": "JULENE",
+      "badge": "OPENS DEC 11",
+      "sub": "Inside The Sunny Hotel",
+      "emoji": "🍸",
+      "stats": [
+        {
+          "value": "DEC 11",
+          "label": "opening"
+        },
+        {
+          "value": "1940s",
+          "label": "family roots"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "The Sunny Hotel",
+        "lat": 25.9309,
+        "lon": -80.1213,
+        "h": 60
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1400,
+        "pitch": -34,
+        "heading": 155,
+        "degrees": 90,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one would you do first? If you keep passing people all day and never learn who they were, NEAR shows you the faces behind those moments, and it is free on the App Store.",
+      "overlay": "PICK ONE 👇",
+      "sub": "Free art, lights, markets, dinner",
+      "location": {
+        "name": "Sunny Isles Beach",
+        "lat": 25.9397,
+        "lon": -80.125,
+        "h": 80
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -35,
+        "heading": 180
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "201-5-florida-holiday-plans-this-week-starti"
+}
