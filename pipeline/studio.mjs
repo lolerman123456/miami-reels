@@ -24,6 +24,15 @@ async function openaiVoice(text, file, style) {
   }
 }
 
+async function wikiPhoto(title, file) { // the article's lead image (free license on Commons) via the Wikipedia REST summary
+  const UA = { 'User-Agent': 'miami-reels-studio/1.0 (github.com/lolerman123456/miami-reels)' };
+  const j = await (await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`, { headers: UA })).json();
+  const src = j.originalimage?.source || j.thumbnail?.source; if (!src) throw new Error(`no lead image on "${title}"`);
+  const url = j.thumbnail?.source ? j.thumbnail.source.replace(/\/\d+px-/, '/1280px-') : src;
+  let r = await fetch(url, { headers: UA }); if (!r.ok) r = await fetch(src, { headers: UA }); if (!r.ok) throw new Error(`image ${r.status}`);
+  fs.writeFileSync(file, Buffer.from(await r.arrayBuffer())); return { credit: 'Photo: Wikimedia Commons', title };
+}
+
 async function commonsPhoto(query, file) { // first free Wikimedia Commons photo for the query (>= 800 px), saved as jpg
   const UA = { 'User-Agent': 'miami-reels-studio/1.0 (github.com/lolerman123456/miami-reels)' };
   const api = 'https://commons.wikimedia.org/w/api.php?format=json&origin=*&';
@@ -32,7 +41,7 @@ async function commonsPhoto(query, file) { // first free Wikimedia Commons photo
     for (let a = 0; a < 3 && !pages.length; a++) {
       const r = await fetch(api + `action=query&generator=search&gsrnamespace=6&gsrlimit=15&gsrsearch=${encodeURIComponent(q)}&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=1280`, { headers: UA });
       if (!r.ok) { console.log(`  commons ${r.status} for "${q}"`); await new Promise(x => setTimeout(x, 4000 * (a + 1))); continue; }
-      pages = Object.values((await r.json()).query?.pages || {}).sort((a, b) => a.index - b.index);
+      pages = Object.values((await r.json()).query?.pages || {}).sort((a, b) => a.index - b.index); console.log(`  commons "${q}": ${pages.length} results`);
     }
     if (pages.length) break;
   }
@@ -81,8 +90,8 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   if (sc.style === 'vox') {
     for (const [id, m] of Object.entries(sc.maps || {})) { const f = path.join(dir, `map-${id}.jpg`); await run('python3', [path.join(ROOT, 'studio', 'tiles.py'), f, ...m.bbox.map(String), String(m.z || 5), m.service || 'World_Imagery']);
       spec.maps[id] = { img: `/@spec/map-${id}.jpg`, meta: JSON.parse(fs.readFileSync(f.replace(/\.jpg$/, '.json'), 'utf8')) }; }
-    for (const [i, s] of shots.entries()) if (s.photo?.query) { const f = path.join(dir, `photo${i}.jpg`);
-      try { const p = await commonsPhoto(s.photo.query, f); s.credit ||= p.credit; console.log(`  photo ${i}: ${p.title}`); s.photo = `/@spec/photo${i}.jpg`; }
+    for (const [i, s] of shots.entries()) if (s.photo?.query || s.photo?.wiki) { const f = path.join(dir, `photo${i}.jpg`);
+      try { const p = s.photo.wiki ? await wikiPhoto(s.photo.wiki, f).catch(() => commonsPhoto(s.photo.query || s.photo.wiki, f)) : await commonsPhoto(s.photo.query, f); s.credit ||= p.credit; console.log(`  photo ${i}: ${p.title}`); s.photo = `/@spec/photo${i}.jpg`; }
       catch (e) { console.log(`  photo ${i}: ${e.message} -> text shot`); delete s.photo; s.mode = 'text'; } }
   }
   writeJSON(path.join(dir, 'spec.json'), spec);
