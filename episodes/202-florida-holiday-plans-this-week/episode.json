@@ -1,0 +1,193 @@
+{
+  "title": "Florida holiday plans this week",
+  "sources": [
+    "WSVN 7News",
+    "Bass Pro Shops",
+    "Florida Keys & Key West",
+    "Secret Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Start with the free holiday stops, then pick the drive you can handle.\nDec. 11 week, Florida holiday stops.\n\nSources: WSVN 7News, Bass Pro Shops, Florida Keys & Key West, Secret Miami\n\n#FloridaEvents #MiamiEvents #HolidayEvents #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need holiday plans this week in Florida? Start with the free family stuff, then decide how far you want to drive.",
+      "overlay": [
+        "HOLIDAY PLANS",
+        "THIS WEEK"
+      ],
+      "emojis": [
+        "🎄",
+        "🎅",
+        "✨",
+        "🚗"
+      ],
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.7751,
+        "lon": -80.1867,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "First free pick: Santa’s Wonderland at Bass Pro Shops and Cabela’s. Bass Pro announced it on October 26, 2026, and called it free family fun.",
+      "caption": "First free pick: Santa’s Wonderland at Bass Pro Shops and Cabela’s. Bass Pro announced it on Oct. 26, 2026, and called it free family fun.",
+      "overlay": "BASS PRO",
+      "badge": "FREE",
+      "sub": "Santa’s Wonderland",
+      "emoji": "🎅",
+      "stats": [
+        {
+          "value": "FREE",
+          "label": "family fun"
+        },
+        {
+          "value": "OCT 26",
+          "label": "announced"
+        }
+      ],
+      "source": "Bass Pro Shops",
+      "location": {
+        "name": "Bass Pro Shops Dania Beach",
+        "lat": 26.0492,
+        "lon": -80.1611,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Miramar, Rosalia’s Kitchen is doing holiday decorations and seasonal food and drink offerings throughout December. WSVN reported it on December 11. If you stop by Rosalia’s, open NEAR and see who else was there.",
+      "caption": "In Miramar, Rosalia’s Kitchen is doing holiday decorations and seasonal food and drink offerings throughout December. WSVN reported it on Dec. 11. If you stop by Rosalia’s, open NEAR and see who else was there.",
+      "overlay": "ROSALIA'S",
+      "badge": "DECEMBER",
+      "sub": "Miramar holiday stop",
+      "emoji": "🍽️",
+      "stats": [
+        {
+          "value": "DEC 11",
+          "label": "reported"
+        },
+        {
+          "value": "DECEMBER",
+          "label": "holiday run"
+        }
+      ],
+      "source": "WSVN 7News",
+      "location": {
+        "name": "Rosalia's Kitchen, Miramar",
+        "lat": 25.9861,
+        "lon": -80.3036,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 700,
+        "pitch": -30,
+        "heading": 95,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Fort Lauderdale has The Shorely on the list too. The venue is using festive decorations and seasonal food and drinks throughout December. If you stop by, open NEAR and see who else was there.",
+      "caption": "Fort Lauderdale has The Shorely on the list too. The venue is using festive decorations and seasonal food and drinks throughout December. If you stop by, open NEAR and see who else was there.",
+      "overlay": "THE SHORELY",
+      "badge": "DECEMBER",
+      "sub": "Fort Lauderdale pick",
+      "emoji": "🍹",
+      "stats": [
+        {
+          "value": "DECEMBER",
+          "label": "seasonal menu"
+        }
+      ],
+      "source": "WSVN 7News",
+      "location": {
+        "name": "The Shorely, Fort Lauderdale",
+        "lat": 26.1224,
+        "lon": -80.1373,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 35,
+        "degrees": 55,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "If you want the road trip version, Key West Holiday Fest is on the Florida Keys and Key West calendar. The listing ran November 25, 2026. If you swing by, check NEAR for who’s at Holiday Fest.",
+      "caption": "If you want the road trip version, Key West Holiday Fest is on the Florida Keys and Key West calendar. The listing ran Nov. 25, 2026. If you swing by, check NEAR for who’s at Holiday Fest.",
+      "overlay": "KEY WEST",
+      "badge": "HOLIDAY FEST",
+      "sub": "Florida Keys listing",
+      "emoji": "🚗",
+      "stats": [
+        {
+          "value": "NOV 25",
+          "label": "listed"
+        }
+      ],
+      "source": "Florida Keys & Key West",
+      "location": {
+        "name": "Key West Historic Seaport",
+        "lat": 24.5626,
+        "lon": -81.8006,
+        "h": 10
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -28,
+        "heading": 220,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Pick the one that fits your week. If you keep spotting people at holiday events but never learn their names, NEAR shows you who walked past you and is free on the App Store.",
+      "overlay": "YOUR PICK 🎄",
+      "sub": "Tell us your plan",
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.7751,
+        "lon": -80.1867,
+        "h": 20
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 200
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "202-florida-holiday-plans-this-week"
+}
