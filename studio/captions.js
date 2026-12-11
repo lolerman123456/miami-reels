@@ -58,7 +58,9 @@
         X.save(); X.globalAlpha = Math.min(1, k * 1.5);
         X.translate(cx, cy - (1 - k) * 14); X.scale(pop, pop);
         X.font = it.fs ? font(it.kind).replace(/\d+(\.\d+)?px/, `${fs}px`) : font(it.kind); X.textAlign = 'left'; X.textBaseline = 'alphabetic';
-        if (it.kind === 'it') { X.shadowColor = 'rgba(255,190,40,.95)'; X.shadowBlur = 34 * scale; X.fillStyle = '#FFC83D'; X.fillText(it.text, 0, 0); X.shadowBlur = 12 * scale; X.fillText(it.text, 0, 0); }
+        X.lineJoin = 'round'; // dark outline under every word so it reads on light 3D rooms too (owner, Dec 10: yellow barely visible)
+        X.strokeStyle = 'rgba(10,10,20,.92)'; X.lineWidth = (it.kind === 'small' ? 9 : 14) * scale; X.strokeText(it.text, 0, 0);
+        if (it.kind === 'it') { X.shadowColor = 'rgba(255,140,0,.9)'; X.shadowBlur = 26 * scale; X.fillStyle = '#FFB800'; X.fillText(it.text, 0, 0); X.shadowBlur = 0; X.fillText(it.text, 0, 0); }
         else if (it.kind === 'big') { X.shadowColor = 'rgba(255,255,255,.55)'; X.shadowBlur = 30 * scale; X.fillStyle = '#fff'; X.fillText(it.text, 0, 0); X.shadowColor = 'rgba(0,0,0,.55)'; X.shadowBlur = 18; X.fillText(it.text, 0, 0); }
         else { X.shadowColor = 'rgba(0,0,0,.75)'; X.shadowBlur = 16; X.shadowOffsetY = 3; X.fillStyle = '#fff'; X.fillText(it.text, 0, 0); }
         X.restore(); cx += it.width + 20;
