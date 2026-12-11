@@ -2,9 +2,7 @@
   "paused": false,
   "postHours": [
     13,
-    16,
-    20,
-    22
+    20
   ],
   "skipDates": [],
   "carousels": {
