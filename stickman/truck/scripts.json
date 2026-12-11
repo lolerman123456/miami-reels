@@ -1110,5 +1110,348 @@
       "Phoenix, AZ → El Paso, TX|$2.20/mi"
     ],
     "caption": "Year ten driver had one piece of advice for the rookie"
+  },
+  {
+    "id": "cheapload",
+    "setting": "diner",
+    "night": false,
+    "added": "2026-12-11",
+    "cast": [
+      "man",
+      "woman"
+    ],
+    "top": "Rate this broker 1-10",
+    "lines": [
+      "A broker just called me at breakfast with the deal of the century.",
+      "Twelve hundred miles. Team freight. Pickup in two hours.",
+      "Rate? One forty a mile. All in. Fuel included.",
+      "I put my coffee down so I would not spill it laughing.",
+      "The waitress heard the number and said, honey, I make more than that.",
+      "He said other drivers would take it. Then let them, buddy.",
+      "Finished my eggs, opened TruLoader, every board in one feed, and found two sixty out of the same city.",
+      "Broker called back an hour later at two twenty. Too late.",
+      "Be honest, what would you rate this broker?"
+    ],
+    "beats": [
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "phone",
+            "mood": "shock"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "phone",
+            "mood": "confused"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "phone",
+            "mood": "cringe"
+          }
+        }
+      },
+      {
+        "cam": "two",
+        "acts": {
+          "0": {
+            "act": "laugh",
+            "mood": "laugh",
+            "item": "coffee"
+          },
+          "1": {
+            "mood": "neutral"
+          }
+        }
+      },
+      {
+        "cam": "2",
+        "acts": {
+          "1": {
+            "act": "talk",
+            "mood": "smug",
+            "look": "hero",
+            "item": "coffee"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "crossarms",
+            "mood": "angry"
+          }
+        }
+      },
+      {
+        "cam": "phone"
+      },
+      {
+        "cam": "wide",
+        "acts": {
+          "0": {
+            "act": "shrug",
+            "mood": "smug"
+          },
+          "1": {
+            "act": "laugh",
+            "mood": "laugh"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "point",
+            "mood": "neutral"
+          }
+        }
+      }
+    ],
+    "rows": [
+      "Atlanta, GA → Dallas, TX|$2.60/mi",
+      "Atlanta, GA → Chicago, IL|$2.45/mi",
+      "Atlanta, GA → Orlando, FL|$2.20/mi"
+    ],
+    "caption": "$1.40 all in and he said it was a good deal"
+  },
+  {
+    "id": "pumpfight",
+    "setting": "gas",
+    "night": true,
+    "added": "2026-12-11",
+    "cast": [
+      "woman",
+      "man"
+    ],
+    "top": "Wait for the last line",
+    "lines": [
+      "Two in the morning, diesel lane, and a pickup truck is parked at my pump.",
+      "Nobody inside. Engine off. Just sitting there.",
+      "Fifteen minutes. My clock is ticking and my tank is on fumes.",
+      "Finally a guy walks out with a hot dog and a big gulp.",
+      "He looks at me and says, oh, were you waiting?",
+      "I just held the nozzle and smiled. I was too tired to argue.",
+      "Filled up, checked TruLoader, every board in one feed, and my next load was twenty miles away.",
+      "Then I saw his truck. It was a diesel too. He really did need that pump.",
+      "Who else has lost a whole hour at the diesel pump?"
+    ],
+    "beats": [
+      {
+        "cam": "wide",
+        "acts": {
+          "0": {
+            "act": "arrive",
+            "mood": "neutral"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "mood": "confused"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "crossarms",
+            "mood": "angry"
+          }
+        }
+      },
+      {
+        "cam": "1",
+        "acts": {
+          "1": {
+            "act": "arrive",
+            "mood": "happy",
+            "item": "cup"
+          }
+        }
+      },
+      {
+        "cam": "two",
+        "acts": {
+          "0": {
+            "mood": "awkward"
+          },
+          "1": {
+            "act": "talk",
+            "mood": "happy",
+            "item": "cup"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "idle",
+            "mood": "smug",
+            "item": "nozzle"
+          }
+        }
+      },
+      {
+        "cam": "phone"
+      },
+      {
+        "cam": "wide",
+        "acts": {
+          "0": {
+            "act": "facepalm",
+            "mood": "cringe"
+          },
+          "1": {
+            "act": "wave",
+            "mood": "happy"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "point",
+            "mood": "neutral"
+          }
+        }
+      }
+    ],
+    "rows": [
+      "Nashville, TN → Atlanta, GA|$2.55/mi",
+      "Nashville, TN → St. Louis, MO|$2.40/mi",
+      "Nashville, TN → Memphis, TN|$2.15/mi"
+    ],
+    "caption": "Fifteen minutes waiting on a hot dog run"
+  },
+  {
+    "id": "dpfclean",
+    "setting": "shop",
+    "night": false,
+    "added": "2026-12-11",
+    "cast": [
+      "man",
+      "man"
+    ],
+    "top": "Nobody talks about this",
+    "lines": [
+      "Nobody tells you a warning light can cost you three days.",
+      "Check engine light came on outside Amarillo. Truck dropped into limp mode.",
+      "Forty five miles an hour on the interstate with my flashers on.",
+      "Shop said the filter was clogged and the whole exhaust system needed a cleaning.",
+      "Two days to get parts. Load sat in my trailer the whole time.",
+      "Mechanic handed me the bill and said, could have been worse.",
+      "While I waited, I lined up my next three loads on TruLoader, every board in one feed.",
+      "Truck came back running better than the day I bought it.",
+      "What is the longest a breakdown ever kept you off the road?"
+    ],
+    "beats": [
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "mood": "sad"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "facepalm",
+            "mood": "shock"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "mood": "cringe"
+          }
+        }
+      },
+      {
+        "cam": "two",
+        "acts": {
+          "0": {
+            "mood": "confused"
+          },
+          "1": {
+            "act": "talk",
+            "mood": "neutral",
+            "item": "wrench"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "crossarms",
+            "mood": "sad"
+          }
+        }
+      },
+      {
+        "cam": "2",
+        "acts": {
+          "1": {
+            "act": "talk",
+            "mood": "smug",
+            "look": "hero",
+            "item": "receipt"
+          }
+        }
+      },
+      {
+        "cam": "phone"
+      },
+      {
+        "cam": "wide",
+        "acts": {
+          "0": {
+            "act": "dance",
+            "mood": "happy",
+            "item": "keys"
+          },
+          "1": {
+            "mood": "happy",
+            "item": "wrench"
+          }
+        }
+      },
+      {
+        "cam": "hero",
+        "acts": {
+          "0": {
+            "act": "point",
+            "mood": "neutral"
+          }
+        }
+      }
+    ],
+    "rows": [
+      "Amarillo, TX → Denver, CO|$2.70/mi",
+      "Amarillo, TX → Oklahoma City, OK|$2.35/mi",
+      "Amarillo, TX → Albuquerque, NM|$2.25/mi"
+    ],
+    "caption": "One warning light, three days off the road"
   }
 ]
