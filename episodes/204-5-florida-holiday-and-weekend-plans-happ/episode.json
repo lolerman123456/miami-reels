@@ -1,0 +1,216 @@
+{
+  "title": "5 Florida holiday and weekend plans happening right now",
+  "sources": [
+    "Secret Miami",
+    "Creative Loafing Tampa Bay",
+    "WMNF 88.5 FM Tampa",
+    "City of Orlando",
+    "Mommy Poppins"
+  ],
+  "collaborators": [],
+  "igCaption": "Five Florida weekend plans, starting with the free food one.\nDec. 11 to 13, Florida, prices vary\n\nSources: Secret Miami, Creative Loafing Tampa Bay, WMNF 88.5 FM Tampa, City of Orlando, Mommy Poppins\n\n#FloridaEvents #SouthFlorida #TampaBay #Orlando",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need a Florida weekend plan right now? Start with the contest where the winner gets free food, drinks and merch.",
+      "overlay": [
+        "WEEKEND",
+        "PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🚤",
+        "🏃",
+        "🎭"
+      ],
+      "location": {
+        "name": "Fort Lauderdale",
+        "lat": 26.1224,
+        "lon": -80.1373,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 120
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Fort Lauderdale, a Jason and Lucia lookalike contest runs this weekend only. The winner gets free food, drinks and GTA VI merch. That is a very specific Florida sentence.",
+      "caption": "In Fort Lauderdale, a Jason and Lucia lookalike contest runs this weekend only. The winner gets free food, drinks and GTA VI merch. That is a very specific Florida sentence.",
+      "overlay": "FORT LAUDERDALE",
+      "badge": "FREE PRIZE",
+      "sub": "Lookalike contest",
+      "emoji": "🕶️",
+      "stats": [
+        {
+          "value": "GTA VI",
+          "label": "merch prize"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Fort Lauderdale",
+        "lat": 26.1224,
+        "lon": -80.1373,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 900,
+        "pitch": -32,
+        "heading": 80,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Also in Fort Lauderdale, the holiday boat parade sails 12 miles of waterways this weekend. Secret Miami called it the Best Show on H2O. If you're on the water, open NEAR and see who else floated by.",
+      "caption": "Also in Fort Lauderdale, the holiday boat parade sails 12 miles of waterways this weekend. Secret Miami called it the Best Show on H2O. If you're on the water, open NEAR and see who else floated by.",
+      "overlay": "FT LAUDERDALE",
+      "badge": "12 MILES",
+      "sub": "Holiday boat parade",
+      "emoji": "🚤",
+      "stats": [
+        {
+          "value": "12 MILES",
+          "label": "parade route"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Fort Lauderdale Intracoastal Waterway",
+        "lat": 26.1187,
+        "lon": -80.1085,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 25,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Seminole Heights, Tampa Bay Krampus events kick off this weekend and run for a month.",
+      "caption": "In Seminole Heights, Tampa Bay Krampus events kick off this weekend and run for a month.",
+      "overlay": "SEMINOLE HEIGHTS",
+      "badge": "1 MONTH",
+      "sub": "Krampus events",
+      "emoji": "👹",
+      "stats": [
+        {
+          "value": "1 MONTH",
+          "label": "event run"
+        }
+      ],
+      "source": "Creative Loafing Tampa Bay",
+      "location": {
+        "name": "Seminole Heights",
+        "lat": 28.0008,
+        "lon": -82.4593,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 210,
+        "degrees": 65,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Around Tampa Bay, WMNF’s weekend list includes Sonora Tukukuy, McKinley James, holiday boat parades and more. If you’re at the boat parade, open NEAR and see who’s around.",
+      "caption": "Around Tampa Bay, WMNF’s weekend list includes Sonora Tukukuy, McKinley James, holiday boat parades and more. If you’re at the boat parade, open NEAR and see who’s around.",
+      "overlay": "TAMPA BAY",
+      "badge": "DEC. 10",
+      "sub": "Music and parades",
+      "emoji": "🎶",
+      "stats": [
+        {
+          "value": "DEC. 10",
+          "label": "weekend list"
+        }
+      ],
+      "source": "WMNF 88.5 FM Tampa",
+      "location": {
+        "name": "Tampa Bay",
+        "lat": 27.9506,
+        "lon": -82.4572,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1600,
+        "pitch": -34,
+        "heading": 145,
+        "degrees": 75,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Orlando, the city lists OUC Half Marathon Weekend at Lake Eola Park. Mommy Poppins also includes Orlando Renaissance Festival and holiday events in its weekend guide.",
+      "caption": "In Orlando, the city lists OUC Half Marathon Weekend at Lake Eola Park. Mommy Poppins also includes Orlando Renaissance Festival and holiday events in its weekend guide.",
+      "overlay": "LAKE EOLA",
+      "badge": "HALF MARATHON",
+      "sub": "Weekend at the park",
+      "emoji": "🏃",
+      "stats": [
+        {
+          "value": "DEC. 5",
+          "label": "city listing"
+        }
+      ],
+      "source": "City of Orlando",
+      "location": {
+        "name": "Lake Eola Park",
+        "lat": 28.5436,
+        "lon": -81.3729,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 300,
+        "degrees": 85,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one would you actually do this weekend? Tried one of these plans and wondered who was around you but never met? NEAR shows you the people who walked past you, and it is free on the App Store.",
+      "overlay": "PICK ONE 🎄",
+      "sub": "Tell us your plan",
+      "location": {
+        "name": "Lake Eola Park",
+        "lat": 28.5436,
+        "lon": -81.3729,
+        "h": 20
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -35,
+        "heading": 300
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "204-5-florida-holiday-and-weekend-plans-happ"
+}
