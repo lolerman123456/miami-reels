@@ -1,0 +1,154 @@
+{
+  "title": "Florida Weekend Plans: Tech, Festival, Family",
+  "sources": [
+    "Refresh Miami",
+    "wtsp.com",
+    "Mommy Poppins"
+  ],
+  "collaborators": [],
+  "igCaption": "Three Florida weekend plans in three cities, from AI to strawberries to family time.\n\nSources: Refresh Miami, wtsp.com, Mommy Poppins\n\n#FloridaWeekend #MiamiBeach #PlantCity #Orlando",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida weekend plans in three different cities? Start with tech, then go festival, then bring the family.",
+      "overlay": [
+        "WEEKEND",
+        "PLANS"
+      ],
+      "emojis": [
+        "📍",
+        "🎟️",
+        "🎶",
+        "👨‍👩‍👧‍👦"
+      ],
+      "location": {
+        "name": "Miami Beach",
+        "lat": 25.790654,
+        "lon": -80.1300455,
+        "h": 80
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Miami Beach, Eco Wave Power is presenting on December 14. The company is expanding from Florida and works on making electricity by the shore. It will present at an Israel conference in Miami Beach.",
+      "caption": "In Miami Beach, Eco Wave Power is presenting on Dec. 14. The company is expanding from Florida and works on making electricity by the shore. It will present at an Israel conference in Miami Beach.",
+      "overlay": "MIAMI BEACH",
+      "badge": "DEC. 14",
+      "sub": "Shore power tech",
+      "emoji": "⚡",
+      "stats": [
+        {
+          "value": "DEC. 14",
+          "label": "presentation"
+        }
+      ],
+      "source": "Refresh Miami",
+      "location": {
+        "name": "Miami Beach Convention Center",
+        "lat": 25.798377,
+        "lon": -80.133692,
+        "h": 80
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1400,
+        "pitch": -34,
+        "heading": 120,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Plant City, tickets for the 2027 Florida Strawberry Festival headliner concerts are now on sale this week. The festival is tied to the strawberry crop there, and the concerts are the part people are grabbing first. If you’re at the headliner show, open NEAR and see who’s there.",
+      "caption": "In Plant City, tickets are now on sale for the 2027 Florida Strawberry Festival headliner concerts. The festival is tied to the strawberry crop there, and the concerts are the part people are grabbing first. If you’re at the headliner show, open NEAR and see who’s there.",
+      "overlay": "PLANT CITY",
+      "badge": "2027 TIX",
+      "sub": "Headliner concerts",
+      "emoji": "🍓",
+      "stats": [
+        {
+          "value": "2027",
+          "label": "festival"
+        }
+      ],
+      "source": "wtsp.com",
+      "location": {
+        "name": "Florida Strawberry Festival Grounds",
+        "lat": 28.014186,
+        "lon": -82.13686,
+        "h": 30
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 80,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Orlando, Mommy Poppins has the Orlando Renaissance Festival, holiday events, and more things to do this weekend. It is the family stop on this list, with a weekend plan built around costumes and seasonal events.",
+      "caption": "In Orlando, Mommy Poppins has the Orlando Renaissance Festival, holiday events, and more things to do this weekend. It is the family stop on this list, with a weekend plan built around costumes and seasonal events.",
+      "overlay": "ORLANDO",
+      "badge": "THIS WEEKEND",
+      "sub": "Family outing",
+      "emoji": "🏰",
+      "stats": [
+        {
+          "value": "DEC. 9",
+          "label": "guide date"
+        }
+      ],
+      "source": "Mommy Poppins",
+      "location": {
+        "name": "Orlando",
+        "lat": 28.538336,
+        "lon": -81.379234,
+        "h": 70
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 245,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which city gets your weekend, Miami Beach, Plant City, or Orlando? If you spot someone at the festival, beach, or family day and never get their name, NEAR shows you who they were, and it is free on the App Store.",
+      "overlay": "PICK ONE 📍",
+      "sub": "What should we cover next?",
+      "location": {
+        "name": "Orlando",
+        "lat": 28.538336,
+        "lon": -81.379234,
+        "h": 70
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2200,
+        "pitch": -30,
+        "heading": 300
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "205-florida-weekend-plans-tech-festival-fami"
+}
