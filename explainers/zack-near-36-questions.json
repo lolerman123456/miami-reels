@@ -1,0 +1,19 @@
+{
+  "id": "zack-near-36-questions",
+  "format": "studio",
+  "style": "zack",
+  "brand": "near",
+  "speed": 1.32,
+  "caption": "36 questions that make strangers feel close 👀 save this for your next date",
+  "scenes": [
+    { "say": "If you sit two total strangers at a table and make them ask thirty six questions, something weird happens.", "set": "table" },
+    { "say": "A psychologist named Arthur Aron tried exactly this in nineteen ninety seven.", "set": "brain" },
+    { "say": "The questions start easy. Who would you want as a dinner guest?", "set": "table" },
+    { "say": "Then they get deeper. What's your most treasured memory?", "set": "table" },
+    { "say": "By question thirty six, they're sharing things they never told their friends.", "set": "laugh" },
+    { "say": "And the pairs said they felt closer than with people they'd known for years.", "set": "stat", "p": { "tag": "45 MIN", "hi": 12 } },
+    { "say": "You see, closeness doesn't come from time. It comes from opening up a little, back and forth.", "set": "brain" },
+    { "say": "The plot twist? Two people from the study later got married.", "set": "party", "p": { "wave": true } },
+    { "say": "So next time you meet someone, skip what do you do. Ask what they'd never give up.", "set": "laugh" }
+  ]
+}
