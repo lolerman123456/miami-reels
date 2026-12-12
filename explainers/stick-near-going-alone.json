@@ -1,0 +1,21 @@
+{
+  "id": "stick-near-going-alone",
+  "format": "studio",
+  "style": "stick",
+  "brand": "near",
+  "speed": 1.32,
+  "caption": "What if you just… went out alone? 👀",
+  "chars": { "you": { "top": "#2c64c9" }, "phone": { "top": "#f6b73c" }, "girl": { "top": "#e0457b" }, "guy": { "top": "#26c8be" } },
+  "acc": ["alone", "both"],
+  "scenes": [
+    { "say": "What if you went to the party alone?", "place": "office", "mood": "night", "framing": "ws", "camX": 0, "cast": [{ "c": "you", "x": 0, "pose": "phone", "face": "worried" }], "title": ["WHAT IF YOU", "WENT ALONE?"], "hi": ["alone?"] },
+    { "say": "Your friends all cancelled. Again.", "place": "office", "mood": "night", "framing": "mcu", "cast": [{ "c": "you", "x": 0, "pose": "phone", "face": "sad" }], "pills": [{ "text": "3 FRIENDS CANCELLED", "theme": "danger", "at": 0.4 }] },
+    { "say": "Your brain says stay home. Everyone will stare.", "place": "office", "mood": "night", "framing": "ms", "cast": [{ "c": "you", "x": 0, "pose": "headhands", "face": "scared" }] },
+    { "say": "You go anyway.", "place": "club", "mood": "night", "framing": "ws", "camX": 0, "cast": [{ "c": "you", "x": 0, "face": "determined", "walk": [null, 1.2, -1.2] }], "label": "11:40 P.M." },
+    { "say": "Plot twist. Nobody is staring. They're all on their phones.", "place": "club", "mood": "night", "framing": "ws", "camX": 0, "cast": [{ "c": "girl", "x": -0.6, "pose": "phone", "face": "neutral" }, { "c": "you", "x": 0, "face": "surprised" }, { "c": "guy", "x": 0.6, "flip": true, "pose": "phone", "face": "neutral" }], "hi": ["Nobody"] },
+    { "say": "Alone, you actually talk to strangers. No friend to hide behind.", "place": "club", "mood": "night", "framing": "ms", "cast": [{ "c": "you", "x": -0.45, "pose": "wave", "face": "smile" }, { "c": "guy", "x": 0.45, "flip": true, "face": "smile" }], "pills": [{ "text": "NO SAFETY NET", "theme": "gadget", "at": 0.5 }] },
+    { "say": "Ten minutes later, you know three people's names.", "place": "club", "mood": "night", "framing": "ws", "camX": 0, "cast": [{ "c": "girl", "x": -0.7, "pose": "cheer", "face": "laugh" }, { "c": "you", "x": 0, "pose": "cheer", "face": "laugh" }, { "c": "guy", "x": 0.7, "flip": true, "face": "laugh" }], "pills": [{ "text": "+3 NEW FRIENDS", "theme": "success", "at": 0.5 }] },
+    { "say": "Meanwhile your friends: wait, who are these people?", "place": "office", "mood": "night", "framing": "mcu", "cast": [{ "c": "phone", "x": 0, "pose": "phone", "face": "shock" }] },
+    { "say": "Tag the friend who would actually go alone.", "place": "club", "mood": "night", "framing": "ms", "cast": [{ "c": "you", "x": 0, "pose": "point", "face": "smug" }], "hi": ["Tag"] }
+  ]
+}
