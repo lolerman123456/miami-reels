@@ -1,16 +1,8 @@
 {
   "paused": false,
-  "postHours": [
-    13,
-    20
-  ],
+  "postHours": [],
   "skipDates": [],
-  "carousels": {
-    "top5": [
-      12,
-      18
-    ]
-  },
+  "carousels": {},
   "tiktokSlideshowsPerDay": 8,
   "tiktokMinScore": 6,
   "tiktokBuffer": false,
