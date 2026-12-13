@@ -1814,5 +1814,347 @@
    "Indianapolis, IN → Detroit, MI|$2.20/mi"
   ],
   "caption": "400 lbs over on the drives, legal by 20"
+ },
+ {
+  "id": "dispatchcall",
+  "setting": "cab",
+  "night": true,
+  "added": "2026-12-13",
+  "cast": [
+   "man"
+  ],
+  "top": "Dispatch be like",
+  "lines": [
+   "Dispatch calls at two a.m. Hey, you awake? Quick question.",
+   "I'm parked, in the bunk, thirty minutes into my ten hour break.",
+   "He says the load got moved up. Can I roll now?",
+   "I tell him my clock says no. He says, it's only a few hours.",
+   "A few hours is how people end up asleep in a ditch.",
+   "I say no. He sighs like I just cancelled Christmas.",
+   "After that call I open TruLoader and look at loads that fit my clock, not his.",
+   "He calls back at six. Never mind, they pushed it to tomorrow.",
+   "What's the craziest thing dispatch ever asked you at two a.m.?"
+  ],
+  "beats": [
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "phone",
+      "mood": "sleep"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "phone",
+      "mood": "sleep"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "phone",
+      "mood": "confused"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "talk",
+      "mood": "angry",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "sad",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "crossarms",
+      "mood": "smug"
+     }
+    }
+   },
+   {
+    "cam": "phone"
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "facepalm",
+      "mood": "cringe"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "point",
+      "mood": "neutral"
+     }
+    }
+   }
+  ],
+  "rows": [
+   "Memphis, TN → Dallas, TX|$2.55/mi",
+   "Memphis, TN → Atlanta, GA|$2.45/mi",
+   "Memphis, TN → St. Louis, MO|$2.30/mi"
+  ],
+  "caption": "Two a.m. quick question from dispatch"
+ },
+ {
+  "id": "defprice",
+  "setting": "gas",
+  "night": false,
+  "added": "2026-12-13",
+  "cast": [
+   "woman",
+   "man"
+  ],
+  "top": "Biggest scam in trucking?",
+  "lines": [
+   "Biggest scam in trucking? The jug of DEF inside the store.",
+   "Pump DEF is broken again, so I walk inside to buy a jug.",
+   "Two and a half gallons. The price on the shelf is twenty two dollars.",
+   "The guy behind me laughs. That's nothing, I paid thirty last week.",
+   "At the pump it's like four dollars a gallon. Inside it's almost triple.",
+   "So now I'm doing math with a receipt in my hand at seven a.m.",
+   "Back in the cab I open TruLoader, pick my next load, and plan a stop with working DEF.",
+   "Next stop, pump works. Feels like I won the lottery.",
+   "What's the worst DEF price you've ever paid?"
+  ],
+  "beats": [
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "angry",
+      "item": "bag"
+     }
+    }
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "act": "walkaway",
+      "mood": "sad"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "shock",
+      "item": "bag"
+     }
+    }
+   },
+   {
+    "cam": "two",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "cringe",
+      "item": "bag"
+     },
+     "1": {
+      "act": "laugh",
+      "mood": "laugh",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "2",
+    "acts": {
+     "1": {
+      "act": "talk",
+      "mood": "smug",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "confused",
+      "item": "receipt"
+     }
+    }
+   },
+   {
+    "cam": "phone"
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "dance",
+      "mood": "happy",
+      "item": "nozzle"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "point",
+      "mood": "neutral"
+     }
+    }
+   }
+  ],
+  "rows": [
+   "Phoenix, AZ → Los Angeles, CA|$2.75/mi",
+   "Phoenix, AZ → El Paso, TX|$2.50/mi",
+   "Phoenix, AZ → Las Vegas, NV|$2.35/mi"
+  ],
+  "caption": "$22 for a jug of DEF inside the store"
+ },
+ {
+  "id": "mealbreak",
+  "setting": "diner",
+  "night": true,
+  "added": "2026-12-13",
+  "cast": [
+   "man",
+   "woman",
+   "man"
+  ],
+  "top": "Tell me you drive a truck",
+  "lines": [
+   "Tell me you drive a truck without telling me you drive a truck.",
+   "I order breakfast at eleven p.m. and nobody blinks.",
+   "The waitress already knows: coffee, black, keep it coming.",
+   "The guy next to me eats in four minutes flat. Clock's running.",
+   "I time my eggs against my thirty minute break.",
+   "Then I fall asleep sitting up, coffee in my hand.",
+   "Waitress taps the table. I wake up, check TruLoader, and line up tomorrow's load.",
+   "She says, same time next week, honey? Yes ma'am.",
+   "What's your go-to truck stop meal at midnight?"
+  ],
+  "beats": [
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "smug",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "act": "talk",
+      "mood": "neutral"
+     },
+     "1": {
+      "act": "idle",
+      "mood": "neutral"
+     }
+    }
+   },
+   {
+    "cam": "2",
+    "acts": {
+     "1": {
+      "act": "talk",
+      "mood": "happy",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "3",
+    "acts": {
+     "2": {
+      "act": "idle",
+      "mood": "neutral",
+      "item": "cup"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "confused",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "sleep",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "phone"
+   },
+   {
+    "cam": "two",
+    "acts": {
+     "0": {
+      "act": "laugh",
+      "mood": "laugh"
+     },
+     "1": {
+      "act": "wave",
+      "mood": "happy",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "point",
+      "mood": "neutral"
+     }
+    }
+   }
+  ],
+  "rows": [
+   "Nashville, TN → Chicago, IL|$2.60/mi",
+   "Nashville, TN → Charlotte, NC|$2.45/mi",
+   "Nashville, TN → Louisville, KY|$2.25/mi"
+  ],
+  "caption": "Breakfast at 11pm and nobody blinks"
  }
 ]
