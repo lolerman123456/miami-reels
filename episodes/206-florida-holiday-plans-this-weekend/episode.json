@@ -1,0 +1,215 @@
+{
+  "title": "Florida holiday plans this weekend",
+  "sources": [
+    "The Old Farmer’s Almanac",
+    "The News-Press",
+    "WTXL ABC 27 Tallahassee News",
+    "6AM City",
+    "Boca Post",
+    "Miami New Times"
+  ],
+  "collaborators": [],
+  "igCaption": "Florida weekend plans from sky watching to holiday events.\nDec. 12 to 17 across Florida.\n\nSources: The Old Farmer’s Almanac, The News-Press, WTXL ABC 27 Tallahassee News, 6AM City, Boca Post, Miami New Times\n\n#Florida #FloridaEvents #WeekendPlans #HolidayEvents",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this weekend? Start with the meteor shower calendar, then check the weather before you drive.",
+      "overlay": [
+        "FLORIDA",
+        "WEEKEND PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🌠",
+        "☔",
+        "📍"
+      ],
+      "location": {
+        "name": "Florida",
+        "lat": 28,
+        "lon": -82,
+        "h": 10
+      },
+      "shot": {
+        "type": "dive",
+        "range": 2200,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "The Old Farmer’s Almanac has a 2026 meteor shower calendar with peak times and dates. It gives you one easy plan for a clear night.",
+      "caption": "The Old Farmer’s Almanac has a 2026 meteor shower calendar with peak times and dates. It gives you one easy plan for a clear night.",
+      "overlay": "FLORIDA SKY",
+      "badge": "2026",
+      "sub": "Meteor calendar",
+      "emoji": "🌠",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "Meteor calendar"
+        }
+      ],
+      "source": "The Old Farmer’s Almanac",
+      "location": {
+        "name": "Florida",
+        "lat": 28,
+        "lon": -82,
+        "h": 10
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1800,
+        "pitch": -30,
+        "heading": 35,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Tallahassee, Elf Night moved to December 17 because of rainy weather in the forecast. WTXL ABC 27 reported the change on Saturday. If you make the rescheduled Elf Night, open NEAR to see who was there.",
+      "caption": "In Tallahassee, Elf Night moved to Dec. 17 because of rainy weather in the forecast. WTXL ABC 27 reported the change on Saturday. If you make the rescheduled Elf Night, open NEAR to see who was there.",
+      "overlay": "TALLAHASSEE",
+      "badge": "DEC 17",
+      "sub": "Elf Night postponed",
+      "emoji": "☔",
+      "stats": [
+        {
+          "value": "DEC 17",
+          "label": "New date"
+        }
+      ],
+      "source": "WTXL ABC 27 Tallahassee News",
+      "location": {
+        "name": "Tallahassee, Florida",
+        "lat": 30.44194444,
+        "lon": -84.28194444,
+        "h": 10
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 120,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "The News-Press reported severe storms and a weekend tornado threat for Florida on Friday, December 11. Keep indoor backup plans ready for Sunday holiday events.",
+      "caption": "The News-Press reported severe storms and a weekend tornado threat for Florida on Friday, Dec. 11. Keep indoor backup plans ready for Sunday holiday events.",
+      "overlay": "LAKELAND",
+      "badge": "DEC 11",
+      "sub": "Storm risk reported",
+      "emoji": "⛈️",
+      "stats": [
+        {
+          "value": "DEC 11",
+          "label": "Storm report"
+        }
+      ],
+      "source": "The News-Press",
+      "location": {
+        "name": "Lakeland, Florida",
+        "lat": 28.05555556,
+        "lon": -81.95444444,
+        "h": 10
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -33,
+        "heading": 210,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "6AM City posted a Plan Ahead guide on October 27 for events happening in Lakeland. That gives you one local backup if the bigger holiday crowds are too much. If you end up there, check NEAR to see who else showed up.",
+      "caption": "6AM City posted a Plan Ahead guide on Oct. 27 for events happening in Lakeland. If you end up there, check NEAR to see who else showed up.",
+      "overlay": "LAKELAND",
+      "badge": "OCT 27",
+      "sub": "Plan Ahead guide",
+      "emoji": "📅",
+      "stats": [
+        {
+          "value": "OCT 27",
+          "label": "Guide posted"
+        }
+      ],
+      "source": "6AM City",
+      "location": {
+        "name": "Lakeland, Florida",
+        "lat": 28.05555556,
+        "lon": -81.95444444,
+        "h": 10
+      },
+      "shot": {
+        "type": "push",
+        "range": 700,
+        "pitch": -30,
+        "heading": 65
+      }
+    },
+    {
+      "kind": "item",
+      "text": "South Florida has a dinner option too. Julene opens December 11 inside The Sunny Hotel in Sunny Isles Beach, the former Newport Beachside Hotel and Resort. Miami-based Lemonade Hospitality developed it.",
+      "caption": "South Florida has a dinner option too. Julene opens Dec. 11 inside The Sunny Hotel in Sunny Isles Beach, the former Newport Beachside Hotel and Resort. Miami-based Lemonade Hospitality developed it.",
+      "overlay": "SUNNY ISLES",
+      "badge": "DEC 11",
+      "sub": "New restaurant opens",
+      "emoji": "🍸",
+      "stats": [
+        {
+          "value": "DEC 11",
+          "label": "Opening date"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "The Sunny Hotel, Sunny Isles Beach",
+        "lat": 25.9302,
+        "lon": -80.1216,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 155,
+        "degrees": 65,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which Florida city should get its own weekend guide next? If you saw someone at a holiday pop-up or beach event and never talked, NEAR shows you who they were, so get NEAR before you go out tonight.",
+      "overlay": "WHAT CITY NEXT? 📍",
+      "sub": "Tell us where to cover",
+      "location": {
+        "name": "Florida",
+        "lat": 28,
+        "lon": -82,
+        "h": 10
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2400,
+        "pitch": -30,
+        "heading": 260
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "206-florida-holiday-plans-this-weekend"
+}
