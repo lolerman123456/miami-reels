@@ -1,20 +1,223 @@
 {
-  "id": "vox-near-talk-strangers",
-  "format": "studio",
-  "style": "vox",
-  "brand": "near",
-  "speed": 1.32,
-  "caption": "Scientists paid people to talk to strangers on the train. The results 👀",
-  "maps": { "us": { "bbox": [-150, -8, -45, 66], "z": 5 } },
-  "scenes": [
-    { "say": "Scientists told people on a Chicago train to talk to a stranger.", "mode": "map", "map": "us", "from": { "lon": -96, "lat": 39, "d": 22, "pitch": 56 }, "to": { "lon": -87.63, "lat": 41.88, "d": 0.6, "pitch": 60 }, "glow": true, "hi": ["stranger."] },
-    { "say": "Most people predicted it would be awkward. Even miserable.", "mode": "map", "map": "us", "from": { "lon": -87.63, "lat": 41.88, "d": 1.4, "pitch": 55, "heading": -10 }, "to": { "lon": -87.63, "lat": 41.88, "d": 0.7, "pitch": 60, "heading": 10 }, "title": "CHICAGO", "pins": [{ "lon": -87.63, "lat": 41.88, "label": "CHICAGO COMMUTER TRAINS" }], "glow": true, "hi": ["awkward."] },
-    { "say": "University of Chicago psychologists Nicholas Epley and Juliana Schroeder ran the test.", "mode": "photo", "map": "us", "from": { "lon": -87.6, "lat": 41.79, "d": 1.5, "pitch": 55 }, "to": { "lon": -87.6, "lat": 41.79, "d": 1.1, "pitch": 58 }, "photo": { "wiki": "Metra" }, "hi": ["Chicago"] },
-    { "say": "Group one sat alone. Group two talked to someone new.", "mode": "text", "map": "us", "from": { "lon": -87.63, "lat": 41.88, "d": 1.5, "pitch": 55 }, "to": { "lon": -87.63, "lat": 41.88, "d": 1.1, "pitch": 58 }, "glow": true, "hi": ["alone.", "new."] },
-    { "say": "The talkers had the most pleasant commute.", "mode": "stat", "map": "us", "from": { "lon": -96, "lat": 38, "d": 20, "pitch": 56 }, "to": { "lon": -96, "lat": 38, "d": 17, "pitch": 58 }, "big": "TALKERS WON", "sub": "most pleasant ride", "size": 170 },
-    { "say": "And not one person reported getting rejected.", "mode": "stat", "map": "us", "from": { "lon": -96, "lat": 38, "d": 17, "pitch": 58 }, "to": { "lon": -96, "lat": 38, "d": 15, "pitch": 58 }, "big": "0 REJECTED", "sub": "per the researchers", "size": 190 },
-    { "say": "Another study found something wild. After a chat, strangers liked you more than you thought.", "mode": "text", "map": "us", "from": { "lon": -96, "lat": 38, "d": 15, "pitch": 55 }, "to": { "lon": -96, "lat": 38, "d": 13, "pitch": 58 }, "glow": true, "hi": ["more"] },
-    { "say": "Psychologists call it the liking gap.", "mode": "stat", "map": "us", "from": { "lon": -96, "lat": 38, "d": 15, "pitch": 58 }, "to": { "lon": -96, "lat": 38, "d": 13, "pitch": 58 }, "big": "THE LIKING GAP", "sub": "Boothby et al., 2018", "size": 150 },
-    { "say": "So the awkward part is mostly in your head. Say hi to the next person you see.", "mode": "map", "map": "us", "from": { "lon": -96, "lat": 38, "d": 16, "pitch": 55, "heading": -15 }, "to": { "lon": -96, "lat": 38, "d": 13, "pitch": 58, "heading": 15 }, "glow": true, "capY": 0.5, "hi": ["head."] }
-  ]
+ "id": "vox-near-talk-strangers",
+ "format": "studio",
+ "style": "vox",
+ "brand": "near",
+ "speed": 1.32,
+ "caption": "Scientists told people to talk to strangers on the train. The results 👀 #psychology #socialanxiety #makingfriends #getnearapp",
+ "maps": {
+  "us": {
+   "bbox": [
+    -150,
+    -8,
+    -45,
+    66
+   ],
+   "z": 5
+  }
+ },
+ "scenes": [
+  {
+   "say": "Scientists told people on a Chicago train to talk to a stranger.",
+   "mode": "map",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 39,
+    "d": 22,
+    "pitch": 56
+   },
+   "to": {
+    "lon": -87.63,
+    "lat": 41.88,
+    "d": 0.6,
+    "pitch": 60
+   },
+   "glow": true,
+   "hi": [
+    "stranger."
+   ]
+  },
+  {
+   "say": "Most people predicted it would be awkward. Even miserable.",
+   "mode": "map",
+   "map": "us",
+   "from": {
+    "lon": -87.63,
+    "lat": 41.88,
+    "d": 1.4,
+    "pitch": 55,
+    "heading": -10
+   },
+   "to": {
+    "lon": -87.63,
+    "lat": 41.88,
+    "d": 0.7,
+    "pitch": 60,
+    "heading": 10
+   },
+   "title": "CHICAGO",
+   "pins": [
+    {
+     "lon": -87.63,
+     "lat": 41.88,
+     "label": "CHICAGO COMMUTER TRAINS"
+    }
+   ],
+   "glow": true,
+   "hi": [
+    "awkward."
+   ]
+  },
+  {
+   "say": "University of Chicago psychologists Nicholas Epley and Juliana Schroeder ran the test.",
+   "mode": "photo",
+   "map": "us",
+   "from": {
+    "lon": -87.6,
+    "lat": 41.79,
+    "d": 1.5,
+    "pitch": 55
+   },
+   "to": {
+    "lon": -87.6,
+    "lat": 41.79,
+    "d": 1.1,
+    "pitch": 58
+   },
+   "photo": {
+    "wiki": "Metra"
+   },
+   "hi": [
+    "Chicago"
+   ]
+  },
+  {
+   "say": "Group one sat alone. Group two talked to someone new.",
+   "mode": "text",
+   "map": "us",
+   "from": {
+    "lon": -87.63,
+    "lat": 41.88,
+    "d": 1.5,
+    "pitch": 55
+   },
+   "to": {
+    "lon": -87.63,
+    "lat": 41.88,
+    "d": 1.1,
+    "pitch": 58
+   },
+   "glow": true,
+   "hi": [
+    "alone.",
+    "new."
+   ]
+  },
+  {
+   "say": "The talkers had the most pleasant commute.",
+   "mode": "stat",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 20,
+    "pitch": 56
+   },
+   "to": {
+    "lon": -96,
+    "lat": 38,
+    "d": 17,
+    "pitch": 58
+   },
+   "big": "TALKERS WON",
+   "sub": "most pleasant ride",
+   "size": 170
+  },
+  {
+   "say": "And not one person reported getting rejected.",
+   "mode": "stat",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 17,
+    "pitch": 58
+   },
+   "to": {
+    "lon": -96,
+    "lat": 38,
+    "d": 15,
+    "pitch": 58
+   },
+   "big": "0 REJECTED",
+   "sub": "per the researchers",
+   "size": 190
+  },
+  {
+   "say": "Another study found something wild. After a chat, strangers liked you more than you thought.",
+   "mode": "text",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 15,
+    "pitch": 55
+   },
+   "to": {
+    "lon": -96,
+    "lat": 38,
+    "d": 13,
+    "pitch": 58
+   },
+   "glow": true,
+   "hi": [
+    "more"
+   ]
+  },
+  {
+   "say": "Psychologists call it the liking gap.",
+   "mode": "stat",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 15,
+    "pitch": 58
+   },
+   "to": {
+    "lon": -96,
+    "lat": 38,
+    "d": 13,
+    "pitch": 58
+   },
+   "big": "THE LIKING GAP",
+   "sub": "Boothby et al., 2018",
+   "size": 150
+  },
+  {
+   "say": "So the awkward part is mostly in your head. Say hi to the next person you see.",
+   "mode": "map",
+   "map": "us",
+   "from": {
+    "lon": -96,
+    "lat": 38,
+    "d": 16,
+    "pitch": 55,
+    "heading": -15
+   },
+   "to": {
+    "lon": -96,
+    "lat": 38,
+    "d": 13,
+    "pitch": 58,
+    "heading": 15
+   },
+   "glow": true,
+   "capY": 0.5,
+   "hi": [
+    "head."
+   ]
+  }
+ ]
 }

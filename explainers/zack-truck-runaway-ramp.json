@@ -1,20 +1,77 @@
 {
-  "id": "zack-truck-runaway-ramp",
-  "format": "studio",
-  "style": "zack",
-  "brand": "truloader",
-  "caption": "Ever wondered what those gravel ramps on mountain highways are for? 🚛⛰️",
-  "scenes": [
-    { "say": "If a loaded semi loses its brakes on a mountain, there's a lane built just for it.", "set": "highway" },
-    { "say": "A loaded truck can weigh eighty thousand pounds. Going downhill, all that weight wants to speed up.", "set": "hill" },
-    { "say": "So the driver presses the brakes. Again and again.", "set": "driver", "p": { "talk": true } },
-    { "say": "But brakes stop a truck by turning speed into heat.", "set": "hill", "p": { "hot": true } },
-    { "say": "On a long grade, the drums get so hot the brakes start to fade. Pedal down, truck still speeding up.", "set": "hotbrakes", "p": { "fade": true } },
-    { "say": "Then the driver sees it. A sign.", "set": "sign", "p": { "lines": ["RUNAWAY", "TRUCK RAMP"] } },
-    { "say": "You see, a runaway ramp is a lane filled with deep, loose gravel, often running uphill.", "set": "sign", "p": { "lines": ["RUNAWAY", "TRUCK RAMP"] } },
-    { "say": "The tires sink in, the gravel grabs them, and gravity helps slow the truck down.", "set": "stopped" },
-    { "say": "That's why truckers downshift before the hill. Let the engine hold the speed, not the brakes.", "set": "gauge" },
-    { "say": "And a jake brake helps too, using the engine itself to slow the rig.", "set": "piston", "p": { "release": true } },
-    { "say": "So next time you see that gravel lane on a mountain, know it's there to save a life.", "set": "highway" }
-  ]
+ "id": "zack-truck-runaway-ramp",
+ "format": "studio",
+ "style": "zack",
+ "brand": "truloader",
+ "caption": "Ever wondered what those gravel ramps on mountain highways are for? 🚛⛰️ #trucking #truckdriver #cdl #trucklife",
+ "scenes": [
+  {
+   "say": "If a loaded semi loses its brakes on a mountain, there's a lane built just for it.",
+   "set": "highway"
+  },
+  {
+   "say": "A loaded truck can weigh eighty thousand pounds. Going downhill, all that weight wants to speed up.",
+   "set": "hill"
+  },
+  {
+   "say": "So the driver presses the brakes. Again and again.",
+   "set": "driver",
+   "p": {
+    "talk": true
+   }
+  },
+  {
+   "say": "But brakes stop a truck by turning speed into heat.",
+   "set": "hill",
+   "p": {
+    "hot": true
+   }
+  },
+  {
+   "say": "On a long grade, the drums get so hot the brakes start to fade. Pedal down, truck still speeding up.",
+   "set": "hotbrakes",
+   "p": {
+    "fade": true
+   }
+  },
+  {
+   "say": "Then the driver sees it. A sign.",
+   "set": "sign",
+   "p": {
+    "lines": [
+     "RUNAWAY",
+     "TRUCK RAMP"
+    ]
+   }
+  },
+  {
+   "say": "You see, a runaway ramp is a lane filled with deep, loose gravel, often running uphill.",
+   "set": "sign",
+   "p": {
+    "lines": [
+     "RUNAWAY",
+     "TRUCK RAMP"
+    ]
+   }
+  },
+  {
+   "say": "The tires sink in, the gravel grabs them, and gravity helps slow the truck down.",
+   "set": "stopped"
+  },
+  {
+   "say": "That's why truckers downshift before the hill. Let the engine hold the speed, not the brakes.",
+   "set": "gauge"
+  },
+  {
+   "say": "And a jake brake helps too, using the engine itself to slow the rig.",
+   "set": "piston",
+   "p": {
+    "release": true
+   }
+  },
+  {
+   "say": "So next time you see that gravel lane on a mountain, know it's there to save a life.",
+   "set": "highway"
+  }
+ ]
 }

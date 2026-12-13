@@ -1,21 +1,210 @@
 {
-  "id": "stick-near-say-hi-first",
-  "format": "studio",
-  "style": "stick",
-  "brand": "near",
-  "speed": 1.32,
-  "caption": "What if you just said hi first? 👋",
-  "chars": { "you": { "top": "#2c64c9" }, "her": { "top": "#26c8be" }, "friend": { "top": "#f6b73c" } },
-  "acc": ["first", "waiting"],
-  "scenes": [
-    { "say": "What if you said hi first?", "place": "club", "mood": "night", "framing": "ws", "camX": 0, "cast": [{ "c": "you", "x": -0.6, "face": "thinking" }, { "c": "her", "x": 0.6, "flip": true, "face": "neutral", "pose": "phone" }], "title": ["WHAT IF YOU", "SAID HI FIRST?"] },
-    { "say": "You've been standing near the same person for twenty minutes.", "place": "club", "mood": "night", "framing": "ms", "cast": [{ "c": "you", "x": 0, "pose": "cross", "face": "worried", "item": "cup" }], "label": "20 MIN LATER" },
-    { "say": "Your brain runs every worst case. What if she ignores me?", "place": "club", "mood": "night", "framing": "mcu", "cast": [{ "c": "you", "x": 0, "pose": "headhands", "face": "scared" }], "pills": [{ "text": "WORST CASE MODE", "theme": "danger", "at": 0.4 }] },
-    { "say": "Meanwhile, she's thinking the exact same thing about you.", "place": "club", "mood": "night", "framing": "mcu", "cast": [{ "c": "her", "x": 0, "pose": "phone", "face": "worried" }], "pills": [{ "text": "SAME THOUGHT", "theme": "gadget", "at": 0.5 }] },
-    { "say": "Two people, both waiting for the other one to go first.", "place": "club", "mood": "night", "framing": "ws", "camX": 0, "cast": [{ "c": "you", "x": -0.6, "face": "worried" }, { "c": "her", "x": 0.6, "flip": true, "face": "worried", "pose": "phone" }], "hi": ["waiting"] },
-    { "say": "So you walk over. Hey. I'm Alex.", "place": "club", "mood": "night", "framing": "ms", "cast": [{ "c": "you", "x": -0.45, "pose": "wave", "face": "smile", "walk": [null, 0.8, -1] }, { "c": "her", "x": 0.45, "flip": true, "face": "surprised" }] },
-    { "say": "She smiles. Finally. I've been bored out of my mind.", "place": "club", "mood": "night", "framing": "mcu", "cast": [{ "c": "her", "x": 0, "face": "laugh", "pose": "cheer" }], "pills": [{ "text": "+1 NEW FRIEND", "theme": "success", "at": 0.5 }] },
-    { "say": "Your friend across the room: wait, how?", "place": "club", "mood": "night", "framing": "ms", "cast": [{ "c": "friend", "x": 0, "pose": "shrug", "face": "shock", "item": "cup" }] },
-    { "say": "Tag the friend who always waits for someone else to go first.", "place": "club", "mood": "night", "framing": "ms", "cast": [{ "c": "you", "x": 0, "pose": "point", "face": "smug" }], "hi": ["Tag"] }
-  ]
+ "id": "stick-near-say-hi-first",
+ "format": "studio",
+ "style": "stick",
+ "brand": "near",
+ "speed": 1.32,
+ "caption": "What if you just said hi first? 👋 Tag the friend who always waits #nightlife #relatable #makingfriends #getnearapp",
+ "chars": {
+  "you": {
+   "top": "#2c64c9"
+  },
+  "her": {
+   "top": "#26c8be"
+  },
+  "friend": {
+   "top": "#f6b73c"
+  }
+ },
+ "acc": [
+  "first",
+  "waiting"
+ ],
+ "scenes": [
+  {
+   "say": "What if you said hi first?",
+   "place": "club",
+   "mood": "night",
+   "framing": "ws",
+   "camX": 0,
+   "cast": [
+    {
+     "c": "you",
+     "x": -0.6,
+     "face": "thinking"
+    },
+    {
+     "c": "her",
+     "x": 0.6,
+     "flip": true,
+     "face": "neutral",
+     "pose": "phone"
+    }
+   ],
+   "title": [
+    "WHAT IF YOU",
+    "SAID HI FIRST?"
+   ]
+  },
+  {
+   "say": "You've been standing near the same person for twenty minutes.",
+   "place": "club",
+   "mood": "night",
+   "framing": "ms",
+   "cast": [
+    {
+     "c": "you",
+     "x": 0,
+     "pose": "cross",
+     "face": "worried",
+     "item": "cup"
+    }
+   ],
+   "label": "20 MIN LATER"
+  },
+  {
+   "say": "Your brain runs every worst case. What if she ignores me?",
+   "place": "club",
+   "mood": "night",
+   "framing": "mcu",
+   "cast": [
+    {
+     "c": "you",
+     "x": 0,
+     "pose": "headhands",
+     "face": "scared"
+    }
+   ],
+   "pills": [
+    {
+     "text": "WORST CASE MODE",
+     "theme": "danger",
+     "at": 0.4
+    }
+   ]
+  },
+  {
+   "say": "Meanwhile, she's thinking the exact same thing about you.",
+   "place": "club",
+   "mood": "night",
+   "framing": "mcu",
+   "cast": [
+    {
+     "c": "her",
+     "x": 0,
+     "pose": "phone",
+     "face": "worried"
+    }
+   ],
+   "pills": [
+    {
+     "text": "SAME THOUGHT",
+     "theme": "gadget",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Two people, both waiting for the other one to go first.",
+   "place": "club",
+   "mood": "night",
+   "framing": "ws",
+   "camX": 0,
+   "cast": [
+    {
+     "c": "you",
+     "x": -0.6,
+     "face": "worried"
+    },
+    {
+     "c": "her",
+     "x": 0.6,
+     "flip": true,
+     "face": "worried",
+     "pose": "phone"
+    }
+   ],
+   "hi": [
+    "waiting"
+   ]
+  },
+  {
+   "say": "So you walk over. Hey. I'm Alex.",
+   "place": "club",
+   "mood": "night",
+   "framing": "ms",
+   "cast": [
+    {
+     "c": "you",
+     "x": -0.45,
+     "pose": "wave",
+     "face": "smile",
+     "walk": [
+      null,
+      0.8,
+      -1
+     ]
+    },
+    {
+     "c": "her",
+     "x": 0.45,
+     "flip": true,
+     "face": "surprised"
+    }
+   ]
+  },
+  {
+   "say": "She smiles. Finally. I've been bored out of my mind.",
+   "place": "club",
+   "mood": "night",
+   "framing": "mcu",
+   "cast": [
+    {
+     "c": "her",
+     "x": 0,
+     "face": "laugh",
+     "pose": "cheer"
+    }
+   ],
+   "pills": [
+    {
+     "text": "+1 NEW FRIEND",
+     "theme": "success",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "Your friend across the room: wait, how?",
+   "place": "club",
+   "mood": "night",
+   "framing": "ms",
+   "cast": [
+    {
+     "c": "friend",
+     "x": 0,
+     "pose": "shrug",
+     "face": "shock",
+     "item": "cup"
+    }
+   ]
+  },
+  {
+   "say": "Tag the friend who always waits for someone else to go first.",
+   "place": "club",
+   "mood": "night",
+   "framing": "ms",
+   "cast": [
+    {
+     "c": "you",
+     "x": 0,
+     "pose": "point",
+     "face": "smug"
+    }
+   ],
+   "hi": [
+    "Tag"
+   ]
+  }
+ ]
 }
