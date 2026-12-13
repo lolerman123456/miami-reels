@@ -1,0 +1,193 @@
+{
+  "title": "Florida Holiday Plans This Week",
+  "sources": [
+    "Secret Miami",
+    "WPBF",
+    "I Love the Burg",
+    "904 Happy Hour"
+  ],
+  "collaborators": [],
+  "igCaption": "Free Florida holiday plans first, then one run, lights, and Central Florida events.\n\nSources: Secret Miami, WPBF, I Love the Burg, 904 Happy Hour\n\n#FloridaEvents #MiamiEvents #HolidayPlans #ThisWeek",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this week that start free, then move to lights, music, and one marathon?",
+      "overlay": [
+        "FREE FIRST",
+        "FLORIDA PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🏃",
+        "🎶",
+        "✨"
+      ],
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.7753,
+        "lon": -80.1861,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start with the free one. Countdown Miami returns to Bayfront Park on Thursday, December thirty-first. Doors open at five p.m. Afrojack, Sean Paul, Mario, Oscar D’León, and Wilfrido Vargas are on the bill, and fireworks follow the midnight Big Orange countdown.",
+      "caption": "Start with the free one. Countdown Miami returns to Bayfront Park on Thursday, Dec. 31. Doors open at 5 p.m. Afrojack, Sean Paul, Mario, Oscar D’León, and Wilfrido Vargas are on the bill, and fireworks follow the midnight Big Orange countdown.",
+      "overlay": "BAYFRONT PARK",
+      "badge": "FREE ENTRY",
+      "sub": "Doors open at 5 p.m.",
+      "emoji": "🎤",
+      "stats": [
+        {
+          "value": "5 PM",
+          "label": "doors open"
+        },
+        {
+          "value": "DEC 31",
+          "label": "concert date"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Bayfront Park",
+        "lat": 25.7753,
+        "lon": -80.1861,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1500,
+        "pitch": -34,
+        "heading": 145,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For the run crowd, the U.S. Polo ASSN. Palm Beaches Marathon is in downtown West Palm Beach. The city map puts West Palm Beach at 26.74694444 north, 80.13111111 west. If you’re running downtown, check NEAR after for who else hit the course.",
+      "caption": "For the run crowd, the U.S. Polo ASSN. Palm Beaches Marathon is in downtown West Palm Beach. The city map puts West Palm Beach at 26.74694444 north, 80.13111111 west. If you’re running downtown, check NEAR after for who else hit the course.",
+      "overlay": "WEST PALM",
+      "badge": "MARATHON",
+      "sub": "Downtown race weekend",
+      "emoji": "🏃",
+      "stats": [
+        {
+          "value": "26.74694444",
+          "label": "map latitude"
+        },
+        {
+          "value": "80.13111111",
+          "label": "map longitude"
+        }
+      ],
+      "source": "WPBF",
+      "location": {
+        "name": "West Palm Beach, Florida",
+        "lat": 26.74694444,
+        "lon": -80.13111111,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1300,
+        "pitch": -32,
+        "heading": 40,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "St. Petersburg has the festival stop. Things To Do In St Pete This Weekend: Best Festivals & Events Going On In St Petersburg posted Monday, December seventh, with weekend festivals and events in the city. If you make it to St. Pete, open NEAR and see who’s there.",
+      "caption": "St. Petersburg has the festival stop. Things To Do In St Pete This Weekend: Best Festivals & Events Going On In St Petersburg posted Monday, Dec. 7, with weekend festivals and events in the city. If you make it to St. Pete, open NEAR and see who’s there.",
+      "overlay": "ST. PETE",
+      "badge": "DEC 7 GUIDE",
+      "sub": "Festivals this weekend",
+      "emoji": "🎪",
+      "stats": [
+        {
+          "value": "DEC 7",
+          "label": "guide posted"
+        }
+      ],
+      "source": "I Love the Burg",
+      "location": {
+        "name": "St. Petersburg, Florida",
+        "lat": 27.82222222,
+        "lon": -82.67055556,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1200,
+        "pitch": -32,
+        "heading": 275,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For lights, Jacksonville has a Christmas Lights Guide for 2026. Central Florida also has holiday events in 2026 with lights, festivals, and family celebrations. If you’re chasing lights in Jacksonville, open NEAR and spot who’s there.",
+      "caption": "For lights, Jacksonville has a Christmas Lights Guide for 2026. Central Florida also has holiday events in 2026 with lights, festivals, and family celebrations. If you’re chasing lights in Jacksonville, open NEAR and spot who’s there.",
+      "overlay": "JACKSONVILLE",
+      "badge": "2026 GUIDE",
+      "sub": "Christmas lights plan",
+      "emoji": "✨",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "lights guide"
+        }
+      ],
+      "source": "904 Happy Hour",
+      "location": {
+        "name": "Jacksonville, Florida",
+        "lat": 30.32611111,
+        "lon": -81.65805556,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -30,
+        "heading": 315,
+        "degrees": 75,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one are you actually doing this week? Whichever holiday plan you pick, if you pass someone cute and never get their name, NEAR shows you who you walked past, so get NEAR before you go out tonight.",
+      "overlay": "COMMENT 🎄",
+      "sub": "Free, run, festival, or lights",
+      "location": {
+        "name": "Jacksonville, Florida",
+        "lat": 30.32611111,
+        "lon": -81.65805556,
+        "h": 20
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2200,
+        "pitch": -28,
+        "heading": 20
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "207-florida-holiday-plans-this-week"
+}
