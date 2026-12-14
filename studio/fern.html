@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Fern-style 3D documentary Shorts (Nico's free MIT kit, owner Dec 14: "use this for NEAR first"). studio/fern/fern.js is the
+     kit's engine unchanged except font paths; this page adapts it to studio/render.mjs: boot(spec) loads the shots (t0/t1 →
+     dur, the narration words → per-shot caption timing) and draw(t) renders shot i at local time t. -->
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import '/studio/fern/fern.js';
+let SPEC = null;
+window.boot = async spec => {
+  SPEC = spec;
+  const shots = spec.shots.map(s => { const words = (spec.words || []).filter(w => w.start >= s.t0 - .01 && w.start < s.t1).map(w => [w.w, Math.max(0, w.start - s.t0)]);
+    return { ...s, dur: s.t1 - s.t0, vo: words.map(w => w[0]).join(' '), words }; });
+  if (shots[0]) shots[0].fadeIn ??= .5; if (shots.length) shots.at(-1).fadeOut ??= .8;
+  await window.FERN.load({ shots }); window.READY = true;
+};
+window.draw = t => { const S = SPEC.shots; let i = S.findIndex(s => t < s.t1); if (i < 0) i = S.length - 1; window.FERN.frame(i, Math.max(0, t - S[i].t0), .5); };
+</script></body></html>

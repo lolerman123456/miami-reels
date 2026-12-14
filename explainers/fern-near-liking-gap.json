@@ -1,0 +1,104 @@
+{
+ "id": "fern-near-liking-gap",
+ "format": "studio",
+ "style": "fern",
+ "brand": "near",
+ "speed": 1.25,
+ "caption": "They liked you more than you think \ud83d\udc40 the liking gap is real (Boothby et al., Psychological Science, 2018) #psychology #socialanxiety #makingfriends #getnearapp",
+ "scenes": [
+  {
+   "say": "You talk to a stranger at a party. You walk away thinking, that was awkward.",
+   "scene": "bar",
+   "title": "AFTER THE CONVERSATION"
+  },
+  {
+   "say": "But in 2018, researchers at Yale and Cornell tested that exact feeling.",
+   "scene": "city",
+   "stamp": [
+    "NEW HAVEN, CONNECTICUT",
+    "2018"
+   ]
+  },
+  {
+   "say": "They paired up total strangers, let them talk for five minutes, then asked both people the same question.",
+   "scene": "suspects",
+   "positions": [
+    [
+     -0.7,
+     0,
+     0
+    ],
+    [
+     0.7,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "say": "How much did you like them? And how much do you think they liked you?",
+   "scene": "suspects",
+   "positions": [
+    [
+     -0.7,
+     0,
+     0
+    ],
+    [
+     0.7,
+     0,
+     0
+    ]
+   ],
+   "revealStart": 0,
+   "tags": [
+    {
+     "text": "YOU LIKED THEM?",
+     "at": [
+      -0.7,
+      2.15,
+      0
+     ],
+     "t": 0.2,
+     "dx": -60
+    },
+    {
+     "text": "THEY LIKED YOU?",
+     "at": [
+      0.7,
+      2.0,
+      0
+     ],
+     "t": 1.0,
+     "dx": 60,
+     "rot": 0.04
+    }
+   ]
+  },
+  {
+   "say": "Almost every time, people liked their partner more than their partner guessed.",
+   "scene": "crowd",
+   "counter": {
+    "from": 0,
+    "to": 5,
+    "label": "MINUTES WAS ENOUGH",
+    "suffix": " MIN"
+   }
+  },
+  {
+   "say": "They called it the liking gap. And it showed up again in dorms, at work, and in groups.",
+   "scene": "crowd",
+   "red": true
+  },
+  {
+   "say": "So the person you're sure didn't like you? Probably did.",
+   "scene": "room",
+   "clock": "2:14 AM"
+  },
+  {
+   "say": "Next time you're out, open NEAR and see who's there. Then say hi. They'll like you more than you think.",
+   "scene": "near",
+   "line": "say hi. they'll like you more than you think"
+  }
+ ]
+}

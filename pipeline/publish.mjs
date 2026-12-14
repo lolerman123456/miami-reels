@@ -140,12 +140,11 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
   if (!charted) { const arts = chart.map(c => norm(c.a.split(/,|&| feat/i)[0]).trim()).filter(a => a.length > 2);
     const onChart = songs.filter(a => ok(a) && arts.some(x => norm(a.display_artist || a.artist).includes(x)));
     if (onChart.length) { charted = onChart[Math.floor(Math.random() * Math.min(onChart.length, 4))]; console.log(`  chart artist in Instagram's list: ${charted.display_artist}`); } }
-  const clean = igUsername === 'truloader' ? [] : songs.slice(0, 30).filter(ok);
+  const clean = songs.slice(0, 30).filter(ok);
   const fresh = hits.length ? hits : clean;
   if (!charted && !fresh.length) { // nothing new: allow an artist used recently rather than no song at all
     const loose = songs.filter(a => !used.has(String(a.audio_id)) && !OFF.test(`${a.title || ''} ${a.display_artist || a.artist || ''}`) && HITS.test(a.display_artist || a.artist || ''));
     if (loose.length) { charted = loose[Math.floor(Math.random() * Math.min(loose.length, 4))]; console.log(`  hit artist (repeat allowed): ${charted.display_artist}`); } }
-  if (!charted && !fresh.length && igUsername === 'truloader') throw new Error('no Top 100 or hit-artist song available for @truloader (no library filler)');
   const song = charted || (fresh.length ? fresh[Math.floor(Math.random() * Math.min(fresh.length, 6))] : (songs.find(a => !OFF.test(`${a.title || ""} ${a.display_artist || a.artist || ""}`)) || songs[0]));
   console.log(`▶ Instagram: trending song "${song.title}" by ${song.display_artist || '?'} (${song.audio_id})`);
   const audio = JSON.stringify({ audio_id: String(song.audio_id), audio_volume: audioVolume, video_volume: 100 });
