@@ -2156,5 +2156,359 @@
    "Nashville, TN → Louisville, KY|$2.25/mi"
   ],
   "caption": "Breakfast at 11pm and nobody blinks"
+ },
+ {
+  "id": "reeferalarm",
+  "setting": "dock",
+  "night": true,
+  "added": "2026-12-14",
+  "cast": [
+   "man",
+   "woman"
+  ],
+  "top": "Truckers will understand",
+  "lines": [
+   "Truckers will understand. Three a.m., the reefer alarm goes off.",
+   "I'm parked at the receiver, waiting for a six a.m. door.",
+   "Unit says thirty eight degrees. Load needs to stay at thirty four.",
+   "I'm out there with a flashlight and a wrench in the cold.",
+   "Night guard walks by and says, you good? Nope.",
+   "Fifteen minutes later it kicks back on. Thirty four. I can breathe again.",
+   "Back in the bunk I open TruLoader and look for a dry van load next week.",
+   "Receiver checks the temp at six and says, perfect, back it in.",
+   "What's the worst alarm you've ever woken up to?"
+  ],
+  "beats": [
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "shock"
+     }
+    }
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "sleep",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "cringe",
+      "item": "clipboard"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "angry",
+      "item": "wrench"
+     }
+    }
+   },
+   {
+    "cam": "two",
+    "acts": {
+     "0": {
+      "act": "shrug",
+      "mood": "sad",
+      "item": "wrench"
+     },
+     "1": {
+      "act": "talk",
+      "mood": "neutral"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "dance",
+      "mood": "happy"
+     }
+    }
+   },
+   {
+    "cam": "phone"
+   },
+   {
+    "cam": "2",
+    "acts": {
+     "1": {
+      "act": "point",
+      "mood": "happy",
+      "item": "clipboard"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "point",
+      "mood": "neutral"
+     }
+    }
+   }
+  ],
+  "rows": [
+   "Fresno, CA → Phoenix, AZ|$2.70/mi",
+   "Fresno, CA → Salt Lake City, UT|$2.55/mi",
+   "Fresno, CA → Reno, NV|$2.35/mi"
+  ],
+  "caption": "3am reefer alarm hits different"
+ },
+ {
+  "id": "firsttire",
+  "setting": "shop",
+  "night": false,
+  "added": "2026-12-14",
+  "cast": [
+   "man",
+   "man"
+  ],
+  "top": "Week 1 vs year 10",
+  "lines": [
+   "Week one versus year ten. A tire blows on the interstate.",
+   "Week one me calls dispatch, panics, and googles what a steer tire is.",
+   "Year ten me already knows the road service number by heart.",
+   "Week one, the mechanic says nine hundred dollars and I just say okay.",
+   "Year ten, I ask for the receipt, the tire brand, and the old tire back.",
+   "Mechanic laughs. You've been doing this a while, huh?",
+   "While he works I open TruLoader and line up the next load out of town.",
+   "Back on the road in two hours, not two days.",
+   "What did your first breakdown cost you?"
+  ],
+  "beats": [
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "shock"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "phone",
+      "mood": "cringe"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "crossarms",
+      "mood": "smug",
+      "item": "coffee"
+     }
+    }
+   },
+   {
+    "cam": "two",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "awkward",
+      "item": "cash"
+     },
+     "1": {
+      "act": "talk",
+      "mood": "smug",
+      "item": "wrench"
+     }
+    }
+   },
+   {
+    "cam": "two",
+    "acts": {
+     "0": {
+      "act": "point",
+      "mood": "neutral",
+      "item": "receipt"
+     },
+     "1": {
+      "act": "idle",
+      "mood": "confused",
+      "item": "wrench"
+     }
+    }
+   },
+   {
+    "cam": "2",
+    "acts": {
+     "1": {
+      "act": "laugh",
+      "mood": "laugh",
+      "item": "wrench"
+     }
+    }
+   },
+   {
+    "cam": "phone"
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "act": "wave",
+      "mood": "happy",
+      "item": "keys"
+     },
+     "1": {
+      "act": "wave",
+      "mood": "happy"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "point",
+      "mood": "neutral"
+     }
+    }
+   }
+  ],
+  "rows": [
+   "Oklahoma City, OK → Dallas, TX|$2.60/mi",
+   "Oklahoma City, OK → Denver, CO|$2.50/mi",
+   "Oklahoma City, OK → Wichita, KS|$2.25/mi"
+  ],
+  "caption": "Week 1 me paid whatever they said"
+ },
+ {
+  "id": "restareaneighbor",
+  "setting": "restarea",
+  "night": true,
+  "added": "2026-12-14",
+  "cast": [
+   "woman",
+   "man"
+  ],
+  "top": "Wait for the last line",
+  "lines": [
+   "Wait for the last line. My rest area neighbor idled his truck all night.",
+   "I pull in at ten p.m. with my clock at zero.",
+   "Spot next to me, a guy's engine running like a lawnmower.",
+   "Midnight. One a.m. Two a.m. Still running.",
+   "I knock on his door with my coffee, ready to say something.",
+   "He opens the window and says, my APU died, I'm freezing. Want some soup?",
+   "We split his soup. I open TruLoader and send him a load going his way.",
+   "Next morning he says, best neighbor I ever had.",
+   "Would you have knocked or just turned up the fan?"
+  ],
+  "beats": [
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "angry"
+     }
+    }
+   },
+   {
+    "cam": "wide",
+    "acts": {
+     "0": {
+      "act": "walkaway",
+      "mood": "sleep",
+      "item": "keys"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "idle",
+      "mood": "cringe"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "facepalm",
+      "mood": "sleep"
+     }
+    }
+   },
+   {
+    "cam": "two",
+    "acts": {
+     "0": {
+      "act": "crossarms",
+      "mood": "angry",
+      "item": "coffee"
+     },
+     "1": {
+      "act": "idle",
+      "mood": "sad"
+     }
+    }
+   },
+   {
+    "cam": "2",
+    "acts": {
+     "1": {
+      "act": "talk",
+      "mood": "sad",
+      "item": "cup"
+     }
+    }
+   },
+   {
+    "cam": "phone"
+   },
+   {
+    "cam": "two",
+    "acts": {
+     "0": {
+      "act": "laugh",
+      "mood": "laugh"
+     },
+     "1": {
+      "act": "wave",
+      "mood": "happy"
+     }
+    }
+   },
+   {
+    "cam": "hero",
+    "acts": {
+     "0": {
+      "act": "shrug",
+      "mood": "neutral"
+     }
+    }
+   }
+  ],
+  "rows": [
+   "Amarillo, TX → Albuquerque, NM|$2.55/mi",
+   "Amarillo, TX → Oklahoma City, OK|$2.40/mi",
+   "Amarillo, TX → Lubbock, TX|$2.15/mi"
+  ],
+  "caption": "Was ready to fight, left with soup"
  }
 ]
