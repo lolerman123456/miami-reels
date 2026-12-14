@@ -1,0 +1,29 @@
+{
+  "id": "versus-truck-65-75",
+  "format": "studio",
+  "style": "versus",
+  "brand": "truloader",
+  "caption": "65 vs 75 mph — which one actually makes you more money? 🚛💸 #trucking #truckdriver #owneroperator #cdl",
+  "versus": {
+    "a": { "label": "65 MPH", "color": "#f2c14e", "speed": 65 },
+    "b": { "label": "75 MPH", "color": "#ef7b3b", "speed": 75 },
+    "question": "Which one makes more money?",
+    "rows": [
+      { "label": "Driving", "a": "38.5 h", "b": "33.3 h", "better": "b" },
+      { "label": "Miles / gal", "a": "7.0", "b": "6.0", "better": "a" },
+      { "label": "Fuel used", "a": "357 gal", "b": "417 gal", "better": "a" },
+      { "label": "Fuel cost", "a": "$1,321", "b": "$1,543", "better": "a" }
+    ]
+  },
+  "scenes": [
+    { "say": "Two trucks. Same load. Twenty five hundred miles. One runs sixty five, one runs seventy five.", "race": true, "reveal": 0 },
+    { "say": "Which one makes more money?", "race": true, "reveal": 0 },
+    { "say": "The seventy five truck gets there about five hours faster. Thirty three hours of driving, versus thirty eight and a half.", "race": true, "reveal": 1, "focus": "b" },
+    { "say": "But speed costs fuel. A common rule of thumb: every mile per hour over fifty five costs about a tenth of a mile per gallon.", "race": true, "reveal": 2, "focus": "a" },
+    { "say": "So seven miles per gallon at sixty five. About six at seventy five.", "race": true, "reveal": 2 },
+    { "say": "That's about sixty more gallons of diesel for the same trip.", "race": true, "reveal": 3, "focus": "a" },
+    { "say": "At three seventy a gallon, that's around two hundred twenty dollars more. Every single week.", "race": true, "reveal": 4, "note": "+$222 / WEEK", "noteColor": "#ef7b3b" },
+    { "say": "Over a year, that's more than eleven thousand dollars, just to save five hours a week.", "race": true, "reveal": 4, "note": "$11,500+ / YEAR", "noteColor": "#ef7b3b" },
+    { "say": "Slow and steady wins. So which one are you running?", "reveal": 4, "winner": "a" }
+  ]
+}

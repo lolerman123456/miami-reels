@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- "A vs B" comparison Reel (owner, Dec 14: comparison videos for TruLoader). Vertical 1080x1920, 2D canvas.
+     Night highway seen from above, two trucks racing side by side (speeds/colours from the spec), two stat cards at the
+     bottom that fill row by row with counting numbers, the better value glows, a winner stamp at the end.
+     SPEC = {duration, words, hi, brand, versus:{a:{label,color,speed}, b:{...}, question, rows:[{label,a,b,better}]},
+             shots:[{t0,t1, reveal:<rows shown>, race:bool, winner:'a'|'b', note:'big text', focus:'a'|'b'}]} -->
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script src="/studio/captions.js"></script>
+</head><body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, X = document.getElementById('out').getContext('2d');
+let SPEC = null;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = k => 1 - Math.pow(1 - clamp(k), 3);
+const ROAD = { x0: 210, x1: 870, top: 330, bot: 1330 };
+function shotAt(t) { const S = SPEC.shots; let i = S.findIndex(s => t < s.t1); if (i < 0) i = S.length - 1; return [i, S[i]]; }
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function bg(t) {
+  X.fillStyle = '#0c1428'; X.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { const x = (i * 157) % W, y = (i * 263 + t * 40) % H; X.fillStyle = 'rgba(160,180,255,.12)'; X.fillRect(x, y, 3, 3); }
+  for (let i = 0; i < 6; i++) { const y = ((i * 330 + t * 260) % (H + 200)) - 100; for (const x of [110, 970]) { const g = X.createRadialGradient(x, y, 0, x, y, 90); g.addColorStop(0, 'rgba(255,230,170,.35)'); g.addColorStop(1, 'rgba(255,230,170,0)'); X.fillStyle = g; X.fillRect(x - 90, y - 90, 180, 180); X.fillStyle = '#fff'; X.beginPath(); X.arc(x, y, 7, 0, 7); X.fill(); } }
+  X.fillStyle = '#1b2236'; X.fillRect(ROAD.x0, 0, ROAD.x1 - ROAD.x0, H);
+  X.fillStyle = '#e8ecf5'; X.fillRect(ROAD.x0 - 8, 0, 8, H); X.fillRect(ROAD.x1, 0, 8, H);
+  const off = (t * 520) % 140; X.fillStyle = '#f2c14e'; for (let y = -140 + off; y < H; y += 140) X.fillRect(W / 2 - 6, y, 12, 70);
+}
+function truck(cx, cy, color, label, glow) {
+  const g = X.createLinearGradient(cx, cy - 330, cx, cy - 60); g.addColorStop(0, 'rgba(255,240,190,0)'); g.addColorStop(1, 'rgba(255,240,190,.32)');
+  X.fillStyle = g; X.beginPath(); X.moveTo(cx - 40, cy - 60); X.lineTo(cx + 40, cy - 60); X.lineTo(cx + 120, cy - 340); X.lineTo(cx - 120, cy - 340); X.fill();
+  X.fillStyle = 'rgba(0,0,0,.35)'; rr(cx - 62, cy - 40, 132, 420, 18); X.fill();
+  X.fillStyle = color; rr(cx - 62, cy - 60, 124, 110, 20); X.fill();
+  X.fillStyle = '#132040'; rr(cx - 46, cy - 36, 92, 26, 6); X.fill();
+  X.fillStyle = '#fff'; rr(cx - 8, cy + 0, 16, 40, 4); X.fill();
+  X.fillStyle = '#f4f6fb'; rr(cx - 62, cy + 62, 124, 300, 10); X.fill();
+  X.strokeStyle = '#c9d0de'; X.lineWidth = 3; for (let y = cy + 100; y < cy + 350; y += 30) { X.beginPath(); X.moveTo(cx - 54, y); X.lineTo(cx + 54, y); X.stroke(); }
+  X.save(); if (glow) { X.shadowColor = color; X.shadowBlur = 40; }
+  X.fillStyle = color; rr(cx - 105, cy + 130, 210, 74, 37); X.fill(); X.restore();
+  X.fillStyle = '#111'; X.font = '900 44px Montserrat'; X.textAlign = 'center'; X.fillText(label, cx, cy + 183);
+}
+function cards(sh, lt, t) {
+  const V = SPEC.versus, rows = V.rows || [], n = sh.reveal ?? 0;
+  for (const [k, side] of [[0, 'a'], [1, 'b']]) {
+    const s = V[side], x = 40 + k * 520, y = 1360, w = 480, h = 520;
+    X.save(); X.fillStyle = 'rgba(10,16,34,.94)'; rr(x, y, w, h, 34); X.fill(); X.lineWidth = 6; X.strokeStyle = s.color;
+    if (sh.winner === side) { X.shadowColor = s.color; X.shadowBlur = 50 + 20 * Math.sin(t * 6); }
+    X.stroke(); X.restore();
+    X.fillStyle = s.color; X.font = '900 74px Montserrat'; X.textAlign = 'center'; X.fillText(s.label, x + w / 2, y + 96);
+    rows.forEach((r, j) => { const ry = y + 170 + j * 84; const on = j < n, fresh = j === n - 1, k2 = fresh ? ease(lt / .6) : 1;
+      X.textAlign = 'left'; X.font = '800 30px Montserrat'; X.fillStyle = on ? '#cfd6e6' : '#5a6378'; X.fillText(r.label.toUpperCase(), x + 30, ry);
+      if (!on) return; const val = String(r[side]); const num = parseFloat(val.replace(/[^0-9.]/g, ''));
+      let txt = val; if (!isNaN(num) && k2 < 1) { const dec = (val.split('.')[1] || '').replace(/[^0-9]/g, '').length; txt = val.replace(/[0-9][0-9,]*\.?[0-9]*/, (num * k2).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec })); }
+      const best = r.better === side; X.textAlign = 'right'; X.font = '900 52px Montserrat'; X.save(); if (best) { X.shadowColor = '#5be38a'; X.shadowBlur = 24; } X.fillStyle = best ? '#6ff09a' : '#fff'; X.fillText(txt, x + w - 28, ry + 6); X.restore(); });
+  }
+}
+function draw(t) {
+  const [i, sh] = shotAt(t), lt = t - sh.t0, V = SPEC.versus; bg(t);
+  // trucks: the faster one pulls ahead over the race shots
+  const race = SPEC.shots.filter(s => s.race), r0 = race.length ? race[0].t0 : 1e9, r1 = race.length ? race.at(-1).t1 : 1e9;
+  const p = clamp((t - r0) / (r1 - r0)), va = V.a.speed || 1, vb = V.b.speed || 1, lead = (vb - va) / Math.max(va, vb);
+  const ya = 900 + p * lead * 300, yb = 900 - p * lead * 300;
+  truck(ROAD.x0 + (ROAD.x1 - ROAD.x0) * .27, ya, V.a.color, V.a.label, sh.focus === 'a' || sh.winner === 'a');
+  truck(ROAD.x0 + (ROAD.x1 - ROAD.x0) * .73, yb, V.b.color, V.b.label, sh.focus === 'b' || sh.winner === 'b');
+  // header
+  const hg = X.createLinearGradient(0, 0, 0, 330); hg.addColorStop(0, 'rgba(12,20,40,1)'); hg.addColorStop(1, 'rgba(12,20,40,.85)'); X.fillStyle = hg; X.fillRect(0, 0, W, 320);
+  let fs = 150; const la = V.a.label, lb = V.b.label; let wa, wb, wv;
+  for (;;) { X.font = `900 ${fs}px Montserrat`; wa = X.measureText(la).width; wb = X.measureText(lb).width; X.font = `900 ${fs * .73}px Montserrat`; wv = X.measureText(' vs ').width; if (wa + wv + wb < 1000 || fs < 60) break; fs -= 6; }
+  let cx = W / 2 - (wa + wv + wb) / 2; X.textAlign = 'left'; X.font = `900 ${fs}px Montserrat`; X.fillStyle = V.a.color; X.fillText(la, cx, 200); cx += wa;
+  X.font = `900 ${fs * .73}px Montserrat`; X.fillStyle = '#e8ecf5'; X.fillText(' vs ', cx, 200); cx += wv; X.font = `900 ${fs}px Montserrat`; X.fillStyle = V.b.color; X.fillText(lb, cx, 200);
+  X.textAlign = 'center'; X.font = '800 46px Montserrat'; X.fillStyle = '#cfd6e6'; X.fillText((V.question || '').toUpperCase(), W / 2, 280);
+  cards(sh, lt, t);
+  if (sh.note) { const k = ease(lt / .3); X.save(); X.globalAlpha = k; X.translate(W / 2, 700); X.scale(.8 + .2 * k, .8 + .2 * k); X.textAlign = 'center'; let nf = 92; X.font = `900 ${nf}px Montserrat`; while (X.measureText(sh.note).width > 900) { nf -= 4; X.font = `900 ${nf}px Montserrat`; } const w = X.measureText(sh.note).width + 90; X.fillStyle = sh.noteColor || '#f2c14e'; rr(-w / 2, -80, w, 130, 30); X.fill(); X.fillStyle = '#111'; X.fillText(sh.note, 0, 10); X.restore(); }
+  if (sh.winner) { const k = ease(lt / .4), c = V[sh.winner].color; X.save(); X.globalAlpha = k; X.translate(sh.winner === 'a' ? 290 : 790, 1330); X.rotate(-.12); X.strokeStyle = c; X.lineWidth = 10; X.font = '900 64px Montserrat'; X.fillStyle = c; rr(-170, -60, 340, 100, 18); X.stroke(); X.fillText('WINNER', 0, 12); X.restore(); }
+  window.Captions.draw(X, SPEC.words || [], t, { y: .62, scale: .9, hi: new Set(SPEC.hi || []) });
+  if (SPEC.brand) { X.textAlign = 'right'; X.font = '800 30px Montserrat'; X.fillStyle = 'rgba(255,255,255,.75)'; X.fillText(SPEC.brand, W - 40, 1310); }
+}
+window.boot = async spec => { SPEC = spec; for (const [w, f] of [['900', 'Montserrat-900'], ['800', 'Montserrat-800']]) { const ff = new FontFace('Montserrat', `url(/studio/fonts/${f}.woff2)`, { weight: w }); await ff.load(); document.fonts.add(ff); }
+  const pf = new FontFace('Playfair Display', 'url(/studio/fonts/Playfair-800i.woff2)', { weight: '800', style: 'italic' }); await pf.load(); document.fonts.add(pf); window.READY = true; };
+window.draw = draw;
+</script></body></html>

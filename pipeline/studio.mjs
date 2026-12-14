@@ -86,7 +86,7 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   const vo = path.join(dir, 'vo.wav'); fs.writeFileSync(path.join(dir, 'parts.txt'), [`file '${path.join(ROOT, 'assets', 'sfx', 'tick.wav')}'`].slice(0, 0).concat(parts.map(p => `file '${p}'`)).join('\n'));
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'parts.txt'), '-af', 'adelay=250|250,loudnorm=I=-14:TP=-1.5', vo]);
   // style assets
-  const spec = { chars: sc.chars || {}, counter: sc.counter || null, duration: +total.toFixed(3), shots, words, caps, hi: sc.scenes.flatMap(s => s.hi || []), acc: sc.acc || [], brand: sc.style !== 'zack' ? (sc.brand === 'truloader' ? 'TRULOADER' : '@GETNEARAPP') : null, cta: sc.cta || null, maps: {} };
+  const spec = { chars: sc.chars || {}, counter: sc.counter || null, duration: +total.toFixed(3), shots, words, caps, hi: sc.scenes.flatMap(s => s.hi || []), acc: sc.acc || [], brand: sc.style !== 'zack' ? (sc.brand === 'truloader' ? 'TRULOADER' : '@GETNEARAPP') : null, cta: sc.cta || null, versus: sc.versus || null, maps: {} };
   const mixed = shots.some(s => s.style && s.style !== sc.style);
   if (sc.style === 'vox' || mixed) {
     // owner, Dec 14: maps were blurry when the camera zoomed onto a city using the z5 US map -> add a sharp detail map
