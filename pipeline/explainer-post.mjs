@@ -16,6 +16,7 @@ if (sc.brand === 'near') {
 } else {
   const { postPageReel } = await import('./truloader.mjs');
   if (!process.env.SKIP_FB) { const fb = await postPageReel(file, sc.caption); console.log('✔ Facebook', fb.url); log(`truloader:explainer-${sc.id}\t${fb.url}`); }
+  try { // Dec 14: no allowed song for @truloader must not fail the run after Facebook already posted
   const ig = await publishReelWithMusic(file, sc.caption, { igUsername: 'truloader', videoUrl: url, token: process.env.TRULOADER_FB_TOKEN, audioVolume: 12, song: song || null });
-  console.log('✔ @truloader', ig); log(`truloader-ig:explainer-${sc.id}\t${ig?.permalink || ig?.url || ''}`);
+  console.log('✔ @truloader', ig); log(`truloader-ig:explainer-${sc.id}\t${ig?.permalink || ig?.url || ''}`); } catch (e) { console.log(`⚠ @truloader Instagram skipped: ${e.message}`); }
 }
