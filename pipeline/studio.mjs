@@ -87,7 +87,15 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'parts.txt'), '-af', 'adelay=250|250,loudnorm=I=-14:TP=-1.5', vo]);
   // style assets
   const spec = { chars: sc.chars || {}, counter: sc.counter || null, duration: +total.toFixed(3), shots, words, caps, hi: sc.scenes.flatMap(s => s.hi || []), acc: sc.acc || [], brand: sc.style !== 'zack' ? (sc.brand === 'truloader' ? 'TRULOADER' : '@GETNEARAPP') : null, cta: sc.cta || null, maps: {} };
-  if (sc.style === 'vox') {
+  const mixed = shots.some(s => s.style && s.style !== sc.style);
+  if (sc.style === 'vox' || mixed) {
+    // owner, Dec 14: maps were blurry when the camera zoomed onto a city using the z5 US map -> add a sharp detail map
+    // (Esri z10-13) around every close-up camera target; finer maps lie on top of the coarse one in vox.html
+    sc.maps = { ...(sc.maps || {}) }; let dn = 0;
+    for (const s of shots) for (const v of [s.from, s.to]) { if (!v || v.lon == null) continue; const mz = sc.maps[s.map]?.z || 5, d = (v.d ?? 8) * 2 ** (5 - mz);
+      if (d > 3) continue; const span = Math.max(.15, d * 6), z = Math.max(8, Math.min(13, Math.round(Math.log2(8 * 360 / span))));
+      if (Object.values(sc.maps).some(m => m.auto && Math.abs(m.c[0] - v.lon) < span / 4 && Math.abs(m.c[1] - v.lat) < span / 4 && m.z >= z)) continue;
+      sc.maps[`auto${dn++}`] = { auto: true, c: [v.lon, v.lat], z, bbox: [v.lon - span, v.lat - span * .7, v.lon + span, v.lat + span * .7] }; }
     for (const [id, m] of Object.entries(sc.maps || {})) { const f = path.join(dir, `map-${id}.jpg`); await run('python3', [path.join(ROOT, 'studio', 'tiles.py'), f, ...m.bbox.map(String), String(m.z || 5), m.service || 'World_Imagery']);
       spec.maps[id] = { img: `/@spec/map-${id}.jpg`, meta: JSON.parse(fs.readFileSync(f.replace(/\.jpg$/, '.json'), 'utf8')) }; }
     for (const [i, s] of shots.entries()) if (s.photo?.query || s.photo?.wiki) { const f = path.join(dir, `photo${i}.jpg`);
@@ -105,7 +113,15 @@ export async function makeStudio(sc, dir, { publish = false } = {}) {
   const mix = path.join(dir, 'mix.wav'); await run('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', fc.join(';'), '-map', '[a]', '-t', String(total), mix]);
   const video = path.join(dir, 'reel.mp4');
   const { renderPage } = await import('../studio/render.mjs');
-  await renderPage(`studio/${sc.style}.html`, path.join(dir, 'spec.json'), video, { audio: mix });
+  if (!mixed) await renderPage(`studio/${sc.style}.html`, path.join(dir, 'spec.json'), video, { audio: mix });
+  else { // owner, Dec 14: mix real rendered scenarios (zack 3D / stick) with the maps — render each run of same-style shots, then join
+    const segs = []; for (const s of shots) { const st = s.style || sc.style; if (segs.length && segs.at(-1).st === st) segs.at(-1).shots.push(s); else segs.push({ st, shots: [s] }); }
+    const parts = [];
+    for (const [k, g] of segs.entries()) { const a = g.shots[0].t0, b = g.shots.at(-1).t1, sh = x => +(x - a).toFixed(3);
+      const ss = { ...spec, duration: +(b - a).toFixed(3), shots: g.shots.map(s => ({ ...s, t0: sh(s.t0), t1: sh(s.t1) })), words: words.filter(w => w.start >= a - .01 && w.start < b).map(w => ({ ...w, start: sh(w.start), end: sh(w.end) })), caps: caps.filter(c => c.t0 >= a - .1 && c.t0 < b).map(c => ({ ...c, t0: sh(c.t0), t1: sh(c.t1) })), brand: g.st === 'zack' ? null : spec.brand };
+      const f = path.join(dir, `seg${k}.json`), o = path.join(dir, `seg${k}.mp4`); writeJSON(f, ss); await renderPage(`studio/${g.st}.html`, f, o, {}); parts.push(o); }
+    fs.writeFileSync(path.join(dir, 'segs.txt'), parts.map(p => `file '${p}'`).join('\n'));
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'segs.txt'), '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', '-movflags', '+faststart', video]); }
   console.log(`✔ ${video} (${total.toFixed(1)} s)`);
   const post = { id: `explainer-${sc.id}`, video, caption: sc.caption, brand: sc.brand };
   writeJSON(path.join(dir, 'post.json'), post);

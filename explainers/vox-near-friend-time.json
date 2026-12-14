@@ -1,0 +1,20 @@
+{
+  "id": "vox-near-friend-time",
+  "format": "studio",
+  "style": "vox",
+  "brand": "near",
+  "speed": 1.32,
+  "caption": "Imagine losing a third of your friend time and not even noticing 😳 #psychology #loneliness #friendship #getnearapp",
+  "maps": { "us": { "bbox": [-150, -8, -45, 66], "z": 5 } },
+  "scenes": [
+    { "say": "Imagine this. Every month, you lose ten hours with your friends. And you don't even notice.", "style": "zack", "set": "party" },
+    { "say": "That's not a guess. It already happened to Americans.", "mode": "map", "map": "us", "from": { "lon": -96, "lat": 38, "d": 22, "pitch": 56 }, "to": { "lon": -96, "lat": 38, "d": 16, "pitch": 58 }, "glow": true, "hi": ["Americans."] },
+    { "say": "In two thousand three, people spent about thirty hours a month with friends.", "mode": "stat", "map": "us", "from": { "lon": -96, "lat": 38, "d": 18, "pitch": 56 }, "to": { "lon": -96, "lat": 38, "d": 15, "pitch": 58 }, "big": "30 HRS", "sub": "with friends per month · 2003", "size": 200, "bar": { "value": 30, "max": 35, "marks": [30, 20] } },
+    { "say": "By twenty twenty, it was about twenty.", "mode": "stat", "map": "us", "from": { "lon": -96, "lat": 38, "d": 15, "pitch": 58 }, "to": { "lon": -96, "lat": 38, "d": 13, "pitch": 58 }, "big": "20 HRS", "sub": "with friends per month · 2020", "size": 200, "bar": { "value": 20, "max": 35, "marks": [30, 20] } },
+    { "say": "The U.S. Surgeon General called it an epidemic of loneliness.", "mode": "map", "map": "us", "from": { "lon": -77.04, "lat": 38.9, "d": 2.5, "pitch": 58 }, "to": { "lon": -77.04, "lat": 38.9, "d": 0.5, "pitch": 62 }, "pins": [{ "lon": -77.04, "lat": 38.9, "label": "WASHINGTON, D.C." }], "title": "2023 ADVISORY", "hi": ["epidemic"] },
+    { "say": "So where did the hours go? Mostly to screens, at home, alone.", "style": "zack", "set": "profile", "p": { "real": "HOME", "fake": "ALONE" } },
+    { "say": "Meanwhile, the bars and parties are still full. Just full of strangers.", "style": "zack", "set": "party", "p": { "wave": true } },
+    { "say": "And every friend you have started as one of those strangers.", "style": "zack", "set": "laugh" },
+    { "say": "So the fix isn't complicated. Go somewhere. Say hi. Get your ten hours back.", "mode": "map", "map": "us", "from": { "lon": -96, "lat": 38, "d": 16, "pitch": 55, "heading": -15 }, "to": { "lon": -96, "lat": 38, "d": 13, "pitch": 58, "heading": 15 }, "glow": true, "capY": 0.5, "hi": ["back."] }
+  ]
+}
