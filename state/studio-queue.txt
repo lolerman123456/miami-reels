@@ -2,7 +2,6 @@ near stick-near-going-alone
 near zack-near-spotlight
 near stick-near-never-got-name
 near zack-near-tall-men
-truloader zack-truck-runaway-ramp
 truloader vox-truck-i90
 truloader stick-truck-broker-truth
 truloader zack-truck-jake-brake
