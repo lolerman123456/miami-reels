@@ -1,0 +1,52 @@
+{
+ "title": "The Weigh Station",
+ "engine": "openai",
+ "oa_voice": "onyx",
+ "pause": 0.35,
+ "hook": "THE SCALE SAID ONE THOUSAND OVER",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Picture this. You're rolling down the interstate with a full load of canned tomatoes."
+  },
+  {
+   "text": "Then you see it. The sign every trucker knows. Weigh station. Open."
+  },
+  {
+   "text": "Your stomach drops a little. Because you never actually saw this load go on."
+  },
+  {
+   "text": "You pull in slow and easy, and roll your truck onto the scale."
+  },
+  {
+   "text": "Here's the rule. On the interstate, a big rig can weigh eighty thousand pounds. Total."
+  },
+  {
+   "text": "But that's not the only number. A tandem axle gets thirty four thousand. No more."
+  },
+  {
+   "text": "The light turns red. They want you around back."
+  },
+  {
+   "text": "Your total is fine. Seventy eight thousand. But your drive axles? Thirty five thousand."
+  },
+  {
+   "text": "One thousand pounds over. Just sitting in the wrong spot."
+  },
+  {
+   "text": "So you do what the old timers taught you. You slide your trailer tandems forward a few holes."
+  },
+  {
+   "text": "That pulls weight off your drives, and onto the trailer."
+  },
+  {
+   "text": "Back on the scale. Thirty three thousand nine hundred. Green light."
+  },
+  {
+   "text": "You roll out, and you finally breathe again."
+  },
+  {
+   "text": "Know your load before the scale does. And find the loads worth the trouble, on TruLoader."
+  }
+ ]
+}
