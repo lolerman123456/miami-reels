@@ -94,19 +94,19 @@ def hook_layer(story):
         else: rows.append(w_)
     rows = rows[:3]
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    y = 330
+    y = 250
     if label:
-        fl = font(46); bb = d.textbbox((0, 0), label, font=fl, stroke_width=6)
+        fl = font(38); bb = d.textbbox((0, 0), label, font=fl, stroke_width=6)
         d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], y - bb[1]), label, font=fl, fill=(253, 201, 2, 255), stroke_width=6, stroke_fill=(11, 18, 32, 255))
-        y += 70
-    fr_ = font(78)
+        y += 58
+    fr_ = font(60)
     for r in rows:
         bb = d.textbbox((0, 0), r, font=fr_); tw, th = bb[2] - bb[0], bb[3] - bb[1]
         while tw > W * 0.86 and fr_.size > 44: fr_ = font(fr_.size - 4); bb = d.textbbox((0, 0), r, font=fr_); tw, th = bb[2] - bb[0], bb[3] - bb[1]
         x0 = (W - tw) / 2
-        d.rectangle((x0 - 22, y - 16, x0 + tw + 22, y + th + 18), fill=(255, 255, 255, 242))
+        d.rectangle((x0 - 16, y - 12, x0 + tw + 16, y + th + 14), fill=(255, 255, 255, 242))
         d.text((x0 - bb[0], y - bb[1]), r, font=fr_, fill=(11, 18, 32, 255))
-        y += th + 46
+        y += th + 36
     _HOOK = im
     return im
 
@@ -258,7 +258,11 @@ def main():
             im = Image.fromarray(np.clip(a * (1 - w_other) + b * w_other + 0.5, 0, 255).astype(np.uint8))
         if gk > 0: im = glow(grade(im, gk), float(os.environ.get("STUDIO_GLOW", "1.0")))
         hk = hook_layer(story)
-        if hk is not None: im.paste(hk, (0, 0), hk)
+        HK_T = float(os.environ.get("STUDIO_HOOK_S", "3.2"))   # Dec 15 owner: the hook covered the video -> only the first ~3 s, then fades
+        if hk is not None and t < HK_T + 0.4:
+            a_ = 1.0 if t < HK_T else max(0.0, 1 - (t - HK_T) / 0.4)
+            hm = hk if a_ >= 1 else Image.fromarray((np.asarray(hk).astype(np.float32) * [1, 1, 1, a_]).astype(np.uint8))
+            im.paste(hm, (0, 0), hm)
         while ci < len(caps) and t >= caps[ci]["e"]: ci += 1
         if ci < len(caps) and caps[ci]["s"] <= t < caps[ci]["e"]:
             age = t - caps[ci]["s"]

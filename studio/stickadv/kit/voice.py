@@ -133,10 +133,29 @@ def offline(text, path):
         subprocess.run(["espeak-ng", "-s", "190", "-f", txt, "-w", path], check=True)
 
 
+OA_STYLE = ("A real person telling a friend a gripping true story, like a top storytelling YouTuber. Warm, natural, human, conversational. "
+            "Relaxed pace, never rushed: breathe at commas, a real beat at every full stop, let big numbers and reveals land with a short pause before them. "
+            "Curious and a little amazed, with energy that rises on the surprising parts and drops low and close on the payoff. Questions rise at the end.")
+
+
+def openai_tts(text, path, voice, instr):
+    import urllib.request
+    body = json.dumps({"model": spec.get("tts_model", "gpt-4o-mini-tts"), "voice": voice, "input": text, "instructions": instr, "response_format": "wav"}).encode()
+    rq = urllib.request.Request("https://api.openai.com/v1/audio/speech", data=body, headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"], "Content-Type": "application/json"})
+    for k in range(4):
+        try:
+            open(path, "wb").write(urllib.request.urlopen(rq, timeout=120).read()); return
+        except Exception as e:
+            print("openai tts retry", k, e)
+    raise SystemExit("OpenAI TTS failed")
+
+
 def speak(i, line, engine, speed_k):
     text = line["text"].strip()
     path = os.path.join(story, "vo", f"line{i:02d}")
-    if engine == "kokoro":
+    if engine == "openai":   # Dec 15 owner: Kokoro sounded fake and rushed -> OpenAI TTS, humanized delivery
+        openai_tts(text, path + ".wav", line.get("voice", spec.get("oa_voice", "ash")), line.get("instructions", spec.get("instructions", OA_STYLE)))
+    elif engine == "kokoro":
         import soundfile as sf
         v = line.get("voice", VOICE)
         sp = float(line.get("speed", SPEED)) * (speed_k if "voice" not in line else 1.0)
@@ -176,9 +195,12 @@ def build(engine, speed_k):
 
 def main():
     engine = "kokoro"
-    try:
+    if spec.get("engine") == "openai" and os.environ.get("OPENAI_API_KEY"):
+        engine = "openai"
+    else:
+      try:
         kokoro()
-    except Exception as e:
+      except Exception as e:
         print("Kokoro could not start (", e, "): falling back to the computer's own voice. Fix kit/setup.py and run voice.py again for the real voice.")
         engine = "offline"
     k = 1.0
@@ -196,7 +218,7 @@ def main():
     json.dump({"voice_end": round(end, 3), "video_end": round(end + tail, 3), "engine": engine, "voice": VOICE, "speed_factor": round(k, 3),
                "words_per_minute": round(wpm), "lines": lines}, open(os.path.join(story, "timing.json"), "w", encoding="utf-8"), indent=1)
     print(f"VOICE DONE: {end:.2f} s of speech, video {end + tail:.2f} s, {n} words, {wpm:.0f} wpm, engine {engine}")
-    if engine != "kokoro":
+    if engine not in ("kokoro", "openai"):
         print("WARNING: this is the fallback voice. check.py will flag it.")
 
 

@@ -1,0 +1,26 @@
+name: Stickman voice (OpenAI)
+# Dec 15 owner: Kokoro sounded fake/rushed -> voice.wav + timing.json made with OpenAI TTS here (the key lives in secrets), committed back
+on:
+  push:
+    branches: [main]
+    paths: [requests/stickvoice.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Voice
+        run: |
+          S=$(jq -r .story requests/stickvoice.json)
+          pip install -q numpy soundfile faster-whisper imageio-ffmpeg
+          FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"whisper\": \"base.en\"}" > studio/stickadv/kit/env.json
+          python3 studio/stickadv/kit/voice.py $S
+          git checkout studio/stickadv/kit/env.json
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add $S/voice.wav $S/timing.json $S/vo
+          git commit -m "OpenAI voice: $S" && for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+        env: { OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}" }
