@@ -183,7 +183,7 @@ def setup(duration=None, samples=None):
     sc.frame_start, sc.frame_end = 1, fr(dur) - 1
     sc.render.engine = "BLENDER_EEVEE"
     sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
-    sc.render.resolution_percentage = 50 if PREVIEW else 100
+    sc.render.resolution_percentage = int(os.environ.get("STUDIO_RES", "50" if PREVIEW else "100"))
     ee = sc.eevee
     _try(ee, "taa_render_samples", 8 if PREVIEW else int(samples or os.environ.get("STUDIO_SAMPLES", "24")))
     # v2 light (names checked against Blender 5.2's EEVEE): screen-space ray tracing for reflections and bounce light,

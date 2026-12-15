@@ -96,3 +96,57 @@ def warehouse(O, w=40, h=9, doors=5):
         box((3.8, 0.1, 0.2), O + V(x, -0.05, 5.0), M("#f2c230"), bevel=0, name="door_head")
         sign(str(i + 1), O + V(x, -0.1, 5.4), w=0.8, h=0.6, board="#1f2a38", ink="#ffffff", posts=False)
     return O + V(0, -0.1, 7.2)
+
+# ---- Dec 15 owner: "hyper detailed — more stuff, outfits, movements" ----
+def liven(people, t0, t1, seed=1, every=(1.2, 2.4), gestures=("raise", "point", "shrug", "wave", "hips", "scratch"),
+          faces=("happy", "grin", "laugh", "smug", "neutral"), talk=True):
+    """background life: people keep gesturing, changing faces, talking and swaying the whole time they're on screen"""
+    r = rnd(seed)
+    for i, p in enumerate(people):
+        t = t0 + r.uniform(0, 0.8)
+        while t < t1 - 0.4:
+            d = r.uniform(*every)
+            p.gesture(t, min(t1, t + d * 0.7), r.choice(gestures))
+            p.expr(t + 0.1, r.choice(faces))
+            if talk and r.random() < 0.5: p.say(t, min(t1, t + d * 0.6))
+            t += d
+        p.bounce(t0, t1, amp=0.015, hz=r.uniform(0.6, 1.1), axis="z")
+
+def plant(at, h=1.4, seed=1):
+    cyl(0.28, 0.45, at, M("#e8e2d8"), seg=16, name="pot")
+    return tree(at + V(0, 0, 0.45), kind="round", h=h, seed=seed)
+
+def poster(at, w=1.2, h=1.6, col="#1769ff", text="", rot=0, ink="#ffffff"):
+    parts = [box((w, 0.04, h), at, M(col), bevel=0.01, name="poster")]
+    if text: parts.append(text3d(text, at + V(0, -0.04, h * 0.55), size=w * 0.16, mat=M(ink, emit=0.3), depth=0.01))
+    g = group(parts, "poster", at=at); g.rotation_euler = (0, 0, math.radians(rot)); return g
+
+def string_lights(a, b, n=16, sag=0.4, cols=("#ffd86b", "#ff7aa8", "#9fe0ff")):
+    mats = [M(c, emit=4.0) for c in cols]
+    for k in range(n):
+        u = k / (n - 1); p = a.lerp(b, u) - V(0, 0, sag * math.sin(u * math.pi))
+        ball(0.07, p, mats[k % len(mats)], seg=8, name="bulb")
+
+def parked_cars(O, n=5, x=7.2, y0=-20, step=6.5, seed=3, rot=0):
+    r = rnd(seed)
+    for i in range(n):
+        car(O + V(x, y0 + i * step, 0.05), rot=rot, col=r.choice(["#d23c3c", "#2f6fd6", "#f2c230", "#e8e8e8", "#2b2b2b", "#2e9a6a"]))
+
+def street_dressing(O, y0=-30, y1=30, side=1, x=7.5, seed=5):
+    """lamp posts, trees, benches, trash cans, bike racks, signs along a sidewalk"""
+    r = rnd(seed)
+    for y in range(int(y0), int(y1), 7):
+        k = r.random()
+        if k < 0.3: lamp_post(O + V(side * x, y, 0.16), lit=False)
+        elif k < 0.55: tree(O + V(side * (x + 0.6), y, 0.16), kind="round", h=r.uniform(3.5, 5), seed=y + seed)
+        elif k < 0.7: bench(O + V(side * x, y, 0.16), rot=90 if side < 0 else -90)
+        elif k < 0.85: cyl(0.28, 0.9, O + V(side * x, y, 0.16), M("#2b3038"), seg=12, name="trashcan")
+        else: plant(O + V(side * x, y, 0.16), seed=y)
+
+def crowd_fill(center, names, area=(8, 6), seed=9, face_to=None):
+    """a busy background: many people spread around, each turned toward the action"""
+    r = rnd(seed); out = []
+    for nm in names:
+        p = char(nm, center + V(r.uniform(-area[0] / 2, area[0] / 2), r.uniform(-area[1] / 2, area[1] / 2), 0), face=r.choice((1, -1)), expr=r.choice(("happy", "neutral", "grin")))
+        out.append(p)
+    return out

@@ -19,9 +19,9 @@ jobs:
         run: |
           S=$(jq -r .story requests/stickadv.json)
           N=$(jq -r .frames $S/edit.json)
-          CH=${CHUNK:-50}
+          CH=${CHUNK:-18}
           echo "story=$S" >> $GITHUB_OUTPUT
-          echo "chunks=$(python3 -c "import json;n=$N;c=$CH;print(json.dumps([f'{a}-{min(n,a+c-1)}' for a in range(1,n+1,c)]+['handles']))")" >> $GITHUB_OUTPUT
+          echo "chunks=$(python3 -c "import json;n=$N;c=$CH;r=[f'{a}-{min(n,a+c-1)}' for a in range(1,n+1,c)];print(json.dumps(r+['h'+x for x in r[::3]]))")" >> $GITHUB_OUTPUT
   render:
     needs: plan
     runs-on: ubuntu-latest
@@ -46,8 +46,9 @@ jobs:
         run: |
           S=$PWD/${{ needs.plan.outputs.story }}
           cd studio/stickadv
-          if [ "${{ matrix.part }}" = handles ]; then ARGS="--handles"; else ARGS="--frames ${{ matrix.part }}"; fi
-          ~/blender/blender -b --factory-startup --python kit/render.py -- $S $ARGS --preview --v3b 2>&1 | grep -vE "^\[v3b\]   |EGL Error" | tail -40
+          export STUDIO_RES=100 STUDIO_SAMPLES=16
+          P="${{ matrix.part }}"; if [ "${P#h}" != "$P" ]; then A=${P#h}; B=$(( ${A#*-} + 2*${CH:-18} )); ARGS="--handles --frames ${A%-*}-$B"; else ARGS="--frames $P"; fi
+          ~/blender/blender -b --factory-startup --python kit/render.py -- $S $ARGS --v3b 2>&1 | grep -vE "^\[v3b\]   |EGL Error" | tail -40
           ls $S/frames* | head
       - uses: actions/upload-artifact@v4
         with:
@@ -73,6 +74,11 @@ jobs:
           FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
           echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\"}" > studio/stickadv/kit/env.json
           python3 studio/stickadv/kit/finish.py $S
+          HOOK=$(jq -r '.hook // empty' $S/script.json)
+          if [ -n "$HOOK" ]; then   # Dec 15 owner: a hook at the top of every video
+            printf '%s' "$HOOK" > /tmp/hook.txt
+            ffmpeg -y -loglevel error -i $S/final.mp4 -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=/tmp/hook.txt:fontsize=62:fontcolor=white:line_spacing=14:box=1:boxcolor=black@0.78:boxborderw=34:x=(w-text_w)/2:y=200" -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -c:a copy $S/final_hook.mp4 && mv $S/final_hook.mp4 $S/final.mp4
+          fi
           ID=$(jq -r '.id // empty' requests/stickadv.json); ID=${ID:-$(basename $S)}
           cp $S/final.mp4 stickadv-$ID.mp4
           gh release upload videos stickadv-$ID.mp4 --clobber

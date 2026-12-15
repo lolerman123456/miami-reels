@@ -190,7 +190,7 @@ def main():
     if music:
         cmd += ["-stream_loop", "-1", "-i", music]
     af = chain(1, 2, ln + ",aresample=48000[a]")
-    cmd += ["-filter_complex", af, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+    cmd += ["-filter_complex", af, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "12",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out]
     blend = dissolve_plan(story) if "--no-dissolves" not in argv else {}
     gk = 0.0 if "--no-grade" in argv else float(opt("--grade", 1.0))
