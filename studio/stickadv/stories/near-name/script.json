@@ -1,0 +1,26 @@
+{
+ "title": "Never Got Their Name",
+ "voice": "am_liam+am_puck",
+ "speed": 1.3,
+ "pause": 0.05,
+ "lines": [
+  {
+   "text": "You meet someone at a party. Great talk. Then they leave."
+  },
+  {
+   "text": "And you never got their name."
+  },
+  {
+   "text": "Here's why it happens. Your brain was busy doing something else."
+  },
+  {
+   "text": "Psychologists call it the next in line effect. You're so busy planning what to say, you never hear it."
+  },
+  {
+   "text": "So next time, say their name back once. Nice to meet you, Maya."
+  },
+  {
+   "text": "And if you still forget? Open NEAR. It shows who was in the room."
+  }
+ ]
+}
