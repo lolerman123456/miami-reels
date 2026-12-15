@@ -1,0 +1,104 @@
+{
+ "fps": 30,
+ "frames": 666,
+ "edits": [
+  {
+   "edit": 66,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 2.167
+  },
+  {
+   "edit": 227,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 7.533
+  },
+  {
+   "edit": 289,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 9.6
+  },
+  {
+   "edit": 445,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 14.8
+  },
+  {
+   "edit": 549,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 18.267
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 2.151,
+   "start": 1,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 2.151,
+   "t1": 7.544,
+   "start": 66,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "westgate"
+  },
+  {
+   "i": 2,
+   "t0": 7.544,
+   "t1": 9.61,
+   "start": 227,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "hall"
+  },
+  {
+   "i": 3,
+   "t0": 9.61,
+   "t1": 14.793,
+   "start": 289,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "pct"
+  },
+  {
+   "i": 4,
+   "t0": 14.793,
+   "t1": 18.254,
+   "start": 445,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "effect"
+  },
+  {
+   "i": 5,
+   "t0": 18.254,
+   "t1": 22.361,
+   "start": 549,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "end"
+  }
+ ]
+}
