@@ -26,8 +26,8 @@ opt = lambda k, d=None: argv[argv.index(k) + 1] if k in argv else d
 FPS = 30
 W, H = 1080, 1920
 CAP_Y = 0.695          # centre of the caption line, fraction of the height
-CAP_PX = 84            # font size: capital letters about 3% of the frame height
-STROKE = 8
+CAP_PX = 112           # font size: capital letters about 3% of the frame height
+STROKE = 12
 
 
 def font(size):
@@ -79,7 +79,40 @@ def caption_words(timing):
 _cache = {}
 
 
+_HOOK = None
+def hook_layer(story):
+    """Dec 15 owner: the hook on top like the viral TruLoader skits: a small yellow label + up to 3 white boxes with dark text"""
+    global _HOOK
+    if _HOOK is not None: return _HOOK or None
+    try: sj = json.load(open(os.path.join(story, "script.json"), encoding="utf-8"))
+    except Exception: sj = {}
+    hook = (sj.get("hook") or "").upper().strip(); label = (sj.get("label") or "").upper().strip()
+    if not hook: _HOOK = False; return None
+    rows = []
+    for w_ in hook.split():
+        if rows and len(rows[-1] + " " + w_) <= 16: rows[-1] += " " + w_
+        else: rows.append(w_)
+    rows = rows[:3]
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    y = 330
+    if label:
+        fl = font(46); bb = d.textbbox((0, 0), label, font=fl, stroke_width=6)
+        d.text(((W - (bb[2] - bb[0])) / 2 - bb[0], y - bb[1]), label, font=fl, fill=(253, 201, 2, 255), stroke_width=6, stroke_fill=(11, 18, 32, 255))
+        y += 70
+    fr_ = font(78)
+    for r in rows:
+        bb = d.textbbox((0, 0), r, font=fr_); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        while tw > W * 0.86 and fr_.size > 44: fr_ = font(fr_.size - 4); bb = d.textbbox((0, 0), r, font=fr_); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        x0 = (W - tw) / 2
+        d.rectangle((x0 - 22, y - 16, x0 + tw + 22, y + th + 18), fill=(255, 255, 255, 242))
+        d.text((x0 - bb[0], y - bb[1]), r, font=fr_, fill=(11, 18, 32, 255))
+        y += th + 46
+    _HOOK = im
+    return im
+
+
 def render_caption(text, scale):
+    text = text.upper()   # Dec 15 owner: same captions as the viral TruLoader skits (big caps, thick outline)
     key = (text, round(scale, 2))
     if key in _cache: return _cache[key]
     ft = font(int(CAP_PX * scale))
@@ -208,6 +241,8 @@ def main():
             a = np.asarray(im, dtype=np.float32); b = np.asarray(ob, dtype=np.float32)
             im = Image.fromarray(np.clip(a * (1 - w_other) + b * w_other + 0.5, 0, 255).astype(np.uint8))
         if gk > 0: im = grade(im, gk)
+        hk = hook_layer(story)
+        if hk is not None: im.paste(hk, (0, 0), hk)
         while ci < len(caps) and t >= caps[ci]["e"]: ci += 1
         if ci < len(caps) and caps[ci]["s"] <= t < caps[ci]["e"]:
             age = t - caps[ci]["s"]

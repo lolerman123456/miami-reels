@@ -72,13 +72,8 @@ jobs:
           ls $S/frames | wc -l; ls $S/frames_h | wc -l
           pip install -q numpy pillow imageio-ffmpeg soundfile
           FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
-          echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\"}" > studio/stickadv/kit/env.json
+          echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"$PWD/assets/fonts/ArchivoBlack-Regular.ttf\"}" > studio/stickadv/kit/env.json
           python3 studio/stickadv/kit/finish.py $S
-          HOOK=$(jq -r '.hook // empty' $S/script.json)
-          if [ -n "$HOOK" ]; then   # Dec 15 owner: a hook at the top of every video
-            printf '%s' "$HOOK" > /tmp/hook.txt
-            ffmpeg -y -loglevel error -i $S/final.mp4 -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=/tmp/hook.txt:fontsize=62:fontcolor=white:line_spacing=14:box=1:boxcolor=black@0.78:boxborderw=34:x=(w-text_w)/2:y=200" -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -c:a copy $S/final_hook.mp4 && mv $S/final_hook.mp4 $S/final.mp4
-          fi
           ID=$(jq -r '.id // empty' requests/stickadv.json); ID=${ID:-$(basename $S)}
           cp $S/final.mp4 stickadv-$ID.mp4
           gh release upload videos stickadv-$ID.mp4 --clobber
