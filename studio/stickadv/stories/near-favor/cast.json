@@ -1,0 +1,5 @@
+{"chars": {
+  "you":   {"outfit": "#1769ff", "trim": "#f4f4f0", "hat": "none", "hair": "short", "hair_color": "#2b1d14"},
+  "buddy": {"outfit": "#e8562a", "trim": "#f4f4f0", "hat": "none", "hair": "curly", "hair_color": "#3b2a1e", "extras": ["stripes"]},
+  "prof":  {"outfit": "#5d6672", "trim": "#f4f4f0", "hat": "none", "hair": "side_part", "hair_color": "#8a8a8a", "glasses": true, "extras": ["tie"]}},
+ "crowd": {"count": 6, "seed": 44, "hats": ["none", "none", "flat_cap"], "outfits": ["#2980b9", "#16a085", "#8e44ad", "#f1c40f", "#34495e", "#e84393"]}}
