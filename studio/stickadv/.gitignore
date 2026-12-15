@@ -1,0 +1,6 @@
+kit/env.json
+smoke/
+stories/*/stills*/
+stories/*/frames*/
+stories/*/final.mp4
+stories/*/check/

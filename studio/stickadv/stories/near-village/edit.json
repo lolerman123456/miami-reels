@@ -1,0 +1,356 @@
+{
+ "fps": 30,
+ "frames": 1055,
+ "edits": [
+  {
+   "edit": 57,
+   "frm": 0,
+   "to": 1,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 1.867
+  },
+  {
+   "edit": 111,
+   "frm": 1,
+   "to": 2,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 3.667
+  },
+  {
+   "edit": 173,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 5.733
+  },
+  {
+   "edit": 187,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 6.2
+  },
+  {
+   "edit": 203,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 6.733
+  },
+  {
+   "edit": 242,
+   "frm": 5,
+   "to": 6,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 8.033
+  },
+  {
+   "edit": 284,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 9.433
+  },
+  {
+   "edit": 408,
+   "frm": 7,
+   "to": 8,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 13.567
+  },
+  {
+   "edit": 521,
+   "frm": 8,
+   "to": 9,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 17.333
+  },
+  {
+   "edit": 568,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 18.9
+  },
+  {
+   "edit": 597,
+   "frm": 10,
+   "to": 11,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 19.867
+  },
+  {
+   "edit": 678,
+   "frm": 11,
+   "to": 12,
+   "frames": 0,
+   "kind": "cut",
+   "t": 22.567
+  },
+  {
+   "edit": 789,
+   "frm": 12,
+   "to": 13,
+   "frames": 0,
+   "kind": "cut",
+   "t": 26.267
+  },
+  {
+   "edit": 859,
+   "frm": 13,
+   "to": 14,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 28.6
+  },
+  {
+   "edit": 940,
+   "frm": 14,
+   "to": 15,
+   "frames": 0,
+   "kind": "cut",
+   "t": 31.3
+  },
+  {
+   "edit": 990,
+   "frm": 15,
+   "to": 16,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 32.967
+  }
+ ],
+ "handles": [
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  238,
+  239,
+  240,
+  241,
+  242,
+  243,
+  244,
+  245,
+  404,
+  405,
+  406,
+  407,
+  408,
+  409,
+  410,
+  411,
+  517,
+  518,
+  519,
+  520,
+  521,
+  522,
+  523,
+  524,
+  593,
+  594,
+  595,
+  596,
+  597,
+  598,
+  599,
+  600,
+  855,
+  856,
+  857,
+  858,
+  859,
+  860,
+  861,
+  862,
+  986,
+  987,
+  988,
+  989,
+  990,
+  991,
+  992,
+  993
+ ],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 1.88,
+   "start": 1,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 1.88,
+   "t1": 3.668,
+   "start": 57,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "faces"
+  },
+  {
+   "i": 2,
+   "t0": 3.668,
+   "t1": 5.727,
+   "start": 111,
+   "look": "v3_tower",
+   "kind": "Cam",
+   "name": "tower"
+  },
+  {
+   "i": 3,
+   "t0": 5.727,
+   "t1": 6.207,
+   "start": 173,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "baker"
+  },
+  {
+   "i": 4,
+   "t0": 6.207,
+   "t1": 6.727,
+   "start": 187,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "mayor"
+  },
+  {
+   "i": 5,
+   "t0": 6.727,
+   "t1": 8.047,
+   "start": 203,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "kid"
+  },
+  {
+   "i": 6,
+   "t0": 8.047,
+   "t1": 9.449,
+   "start": 242,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "every_day"
+  },
+  {
+   "i": 7,
+   "t0": 9.449,
+   "t1": 13.583,
+   "start": 284,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "brain"
+  },
+  {
+   "i": 8,
+   "t0": 13.583,
+   "t1": 17.32,
+   "start": 408,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "village"
+  },
+  {
+   "i": 9,
+   "t0": 17.32,
+   "t1": 18.899,
+   "start": 521,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "everybody"
+  },
+  {
+   "i": 10,
+   "t0": 18.899,
+   "t1": 19.859,
+   "start": 568,
+   "look": "story_late",
+   "kind": "Cam",
+   "name": "now"
+  },
+  {
+   "i": 11,
+   "t0": 19.859,
+   "t1": 22.566,
+   "start": 597,
+   "look": "story_late",
+   "kind": "Cam",
+   "name": "strangers"
+  },
+  {
+   "i": 12,
+   "t0": 22.566,
+   "t1": 26.266,
+   "start": 678,
+   "look": "story_late",
+   "kind": "Cam",
+   "name": "1990"
+  },
+  {
+   "i": 13,
+   "t0": 26.266,
+   "t1": 28.605,
+   "start": 789,
+   "look": "story_late",
+   "kind": "Cam",
+   "name": "2021"
+  },
+  {
+   "i": 14,
+   "t0": 28.605,
+   "t1": 31.31,
+   "start": 859,
+   "look": "story_late",
+   "kind": "Cam",
+   "name": "square"
+  },
+  {
+   "i": 15,
+   "t0": 31.31,
+   "t1": 32.97,
+   "start": 940,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "near"
+  },
+  {
+   "i": 16,
+   "t0": 32.97,
+   "t1": 35.332,
+   "start": 990,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "end"
+  }
+ ]
+}

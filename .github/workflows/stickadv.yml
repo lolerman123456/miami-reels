@@ -1,0 +1,80 @@
+name: Stickman advanced (Blender)
+on:
+  push:
+    branches: [main]
+    paths: [requests/stickadv.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: stickadv, cancel-in-progress: false }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      story: ${{ steps.p.outputs.story }}
+      chunks: ${{ steps.p.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          S=$(jq -r .story requests/stickadv.json)
+          N=$(jq -r .frames $S/edit.json)
+          CH=${CHUNK:-75}
+          echo "story=$S" >> $GITHUB_OUTPUT
+          echo "chunks=$(python3 -c "import json;n=$N;c=$CH;print(json.dumps([f'{a}-{min(n,a+c-1)}' for a in range(1,n+1,c)]+['handles']))")" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.2-v1 }
+      - name: Blender + software GL
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          if [ ! -x ~/blender/blender ]; then
+            F=$(curl -s https://download.blender.org/release/Blender5.2/ | grep -o 'blender-5\.2\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1)
+            mkdir -p ~/blender && curl -sL https://download.blender.org/release/Blender5.2/$F | tar -xJ -C ~/blender --strip-components=1
+          fi
+          echo "{\"blender\": \"$HOME/blender/blender\", \"python\": \"python3\"}" > studio/stickadv/kit/env.json
+      - name: Render ${{ matrix.part }}
+        run: |
+          S=$PWD/${{ needs.plan.outputs.story }}
+          cd studio/stickadv
+          if [ "${{ matrix.part }}" = handles ]; then ARGS="--handles"; else ARGS="--frames ${{ matrix.part }}"; fi
+          ~/blender/blender -b --factory-startup --python kit/render.py -- $S $ARGS --preview --v3b 2>&1 | grep -vE "^\[v3b\]   |EGL Error" | tail -40
+          ls $S/frames* | head
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f-${{ strategy.job-index }}
+          path: |
+            ${{ needs.plan.outputs.story }}/frames/
+            ${{ needs.plan.outputs.story }}/frames_h/
+          retention-days: 3
+  finish:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: f-*, path: parts }
+      - name: Finish
+        run: |
+          S=${{ needs.plan.outputs.story }}
+          mkdir -p $S/frames $S/frames_h
+          for d in parts/*; do cp -n $d/frames/* $S/frames/ 2>/dev/null || true; cp -n $d/frames_h/* $S/frames_h/ 2>/dev/null || true; done
+          ls $S/frames | wc -l; ls $S/frames_h | wc -l
+          pip install -q numpy pillow imageio-ffmpeg soundfile
+          FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf\"}" > studio/stickadv/kit/env.json
+          python3 studio/stickadv/kit/finish.py $S
+          ID=$(jq -r '.id // empty' requests/stickadv.json); ID=${ID:-$(basename $S)}
+          cp $S/final.mp4 stickadv-$ID.mp4
+          gh release upload videos stickadv-$ID.mp4 --clobber
+          echo "https://github.com/${{ github.repository }}/releases/download/videos/stickadv-$ID.mp4"
+        env: { GH_TOKEN: "${{ github.token }}" }
