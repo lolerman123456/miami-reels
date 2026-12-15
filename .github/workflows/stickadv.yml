@@ -76,5 +76,6 @@ jobs:
           ID=$(jq -r '.id // empty' requests/stickadv.json); ID=${ID:-$(basename $S)}
           cp $S/final.mp4 stickadv-$ID.mp4
           gh release upload videos stickadv-$ID.mp4 --clobber
+          cp stickadv-$ID.mp4 explainer-$ID.mp4 && gh release upload videos explainer-$ID.mp4 --clobber   # Dec 15: postable via requests/explainer.json postRendered
           echo "https://github.com/${{ github.repository }}/releases/download/videos/stickadv-$ID.mp4"
         env: { GH_TOKEN: "${{ github.token }}" }
