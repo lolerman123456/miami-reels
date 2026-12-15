@@ -1,5 +1,4 @@
 near stick-near-never-got-name
-truloader vox-truck-i90
 truloader stick-truck-broker-truth
 truloader zack-truck-jake-brake
 truloader zack-truck-air-brakes
