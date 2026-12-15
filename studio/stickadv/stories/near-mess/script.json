@@ -1,0 +1,17 @@
+{"title": "The Beautiful Mess", "engine": "openai", "oa_voice": "echo", "pause": 0.35,
+ "hook": "YOUR WORST MOMENT ISN'T WHAT THEY SEE", "label": "PSYCHOLOGY",
+ "lines": [
+  {"text": "Imagine your name gets called at an open mic night."},
+  {"text": "Your hands are shaking. Your throat feels tight."},
+  {"text": "In your head, everyone is about to watch you fail."},
+  {"text": "But you walk up anyway. And your voice cracks on the very first line."},
+  {"text": "Here's the strange part."},
+  {"text": "In 2018, psychologists at the University of Mannheim tested this exact feeling."},
+  {"text": "People pictured their own weak moments. Asking for help. Admitting a mistake. Saying I like you first."},
+  {"text": "When it was them, they called it weakness."},
+  {"text": "But when someone else did the same thing, they called it brave."},
+  {"text": "The researchers named it the Beautiful Mess Effect."},
+  {"text": "That crack in your voice? The crowd doesn't see a mess. They see someone real."},
+  {"text": "And real is exactly who people walk up to after the show."},
+  {"text": "So say the thing first. And if you want to find your people in the room, open NEAR."}
+ ]}
