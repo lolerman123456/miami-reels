@@ -1,0 +1,8 @@
+{"chars": {
+  "you":   {"outfit": "#e25a7a", "trim": "#f4f4f0", "hat": "none", "hair": "short", "hair_color": "#2b1d14", "extras": ["stripes"]},
+  "w0":    {"outfit": "#8e44ad", "trim": "#f4f4f0", "hat": "none", "hair": "bun", "hair_color": "#2b1d14"},
+  "w5":    {"outfit": "#2980b9", "trim": "#f4f4f0", "hat": "none", "hair": "long", "hair_color": "#a8743c"},
+  "w10":   {"outfit": "#e67e22", "trim": "#f4f4f0", "hat": "none", "hair": "curly", "hair_color": "#3b2a1e"},
+  "w15":   {"outfit": "#2e9a6a", "trim": "#f4f4f0", "hat": "none", "hair": "ponytail", "hair_color": "#d9a640"},
+  "barista": {"outfit": "#3b2a1e", "trim": "#f4f4f0", "hat": "beret", "hat_color": "#1f2a38", "hair": "short", "extras": ["apron"]}},
+ "crowd": {"count": 16, "seed": 33, "hats": ["none", "none", "none", "beret", "flat_cap"], "outfits": ["#2980b9", "#e67e22", "#8e44ad", "#16a085", "#c0392b", "#f1c40f", "#34495e", "#e84393"]}}

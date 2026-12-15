@@ -1,0 +1,188 @@
+{
+ "fps": 30,
+ "frames": 786,
+ "edits": [
+  {
+   "edit": 71,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 2.333
+  },
+  {
+   "edit": 162,
+   "frm": 1,
+   "to": 2,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 5.367
+  },
+  {
+   "edit": 248,
+   "frm": 2,
+   "to": 3,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 8.233
+  },
+  {
+   "edit": 311,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 10.333
+  },
+  {
+   "edit": 431,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 14.333
+  },
+  {
+   "edit": 531,
+   "frm": 5,
+   "to": 6,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 17.667
+  },
+  {
+   "edit": 567,
+   "frm": 6,
+   "to": 7,
+   "frames": 8,
+   "kind": "dissolve",
+   "t": 18.867
+  },
+  {
+   "edit": 670,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 22.3
+  }
+ ],
+ "handles": [
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  244,
+  245,
+  246,
+  247,
+  248,
+  249,
+  250,
+  251,
+  527,
+  528,
+  529,
+  530,
+  531,
+  532,
+  533,
+  534,
+  563,
+  564,
+  565,
+  566,
+  567,
+  568,
+  569,
+  570
+ ],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 2.335,
+   "start": 1,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 2.335,
+   "t1": 5.355,
+   "start": 71,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "screen"
+  },
+  {
+   "i": 2,
+   "t0": 5.355,
+   "t1": 8.23,
+   "start": 162,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "hall"
+  },
+  {
+   "i": 3,
+   "t0": 8.23,
+   "t1": 10.332,
+   "start": 248,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "sit"
+  },
+  {
+   "i": 4,
+   "t0": 10.332,
+   "t1": 14.332,
+   "start": 311,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "four"
+  },
+  {
+   "i": 5,
+   "t0": 14.332,
+   "t1": 17.672,
+   "start": 431,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "winner"
+  },
+  {
+   "i": 6,
+   "t0": 17.672,
+   "t1": 18.859,
+   "start": 531,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "crowd"
+  },
+  {
+   "i": 7,
+   "t0": 18.859,
+   "t1": 22.289,
+   "start": 567,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "effect"
+  },
+  {
+   "i": 8,
+   "t0": 22.289,
+   "t1": 26.349,
+   "start": 670,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "regular"
+  }
+ ]
+}
