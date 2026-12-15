@@ -1,0 +1,206 @@
+{
+ "fps": 30,
+ "frames": 2301,
+ "edits": [
+  {
+   "edit": 177,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 5.867
+  },
+  {
+   "edit": 396,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 13.167
+  },
+  {
+   "edit": 597,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 19.867
+  },
+  {
+   "edit": 737,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 24.533
+  },
+  {
+   "edit": 1122,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 37.367
+  },
+  {
+   "edit": 1228,
+   "frm": 5,
+   "to": 6,
+   "frames": 0,
+   "kind": "cut",
+   "t": 40.9
+  },
+  {
+   "edit": 1442,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 48.033
+  },
+  {
+   "edit": 1568,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 52.233
+  },
+  {
+   "edit": 1878,
+   "frm": 8,
+   "to": 9,
+   "frames": 0,
+   "kind": "cut",
+   "t": 62.567
+  },
+  {
+   "edit": 2034,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 67.767
+  },
+  {
+   "edit": 2134,
+   "frm": 10,
+   "to": 11,
+   "frames": 0,
+   "kind": "cut",
+   "t": 71.1
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.873,
+   "start": 1,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 5.873,
+   "t1": 13.183,
+   "start": 177,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "sign"
+  },
+  {
+   "i": 2,
+   "t0": 13.183,
+   "t1": 19.88,
+   "start": 396,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "worry"
+  },
+  {
+   "i": 3,
+   "t0": 19.88,
+   "t1": 24.52,
+   "start": 597,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "scale"
+  },
+  {
+   "i": 4,
+   "t0": 24.52,
+   "t1": 37.355,
+   "start": 737,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "board"
+  },
+  {
+   "i": 5,
+   "t0": 37.355,
+   "t1": 40.892,
+   "start": 1122,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "red"
+  },
+  {
+   "i": 6,
+   "t0": 40.892,
+   "t1": 48.029,
+   "start": 1228,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "read"
+  },
+  {
+   "i": 7,
+   "t0": 48.029,
+   "t1": 52.228,
+   "start": 1442,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "over"
+  },
+  {
+   "i": 8,
+   "t0": 52.228,
+   "t1": 62.552,
+   "start": 1568,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "slide"
+  },
+  {
+   "i": 9,
+   "t0": 62.552,
+   "t1": 67.774,
+   "start": 1878,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "green"
+  },
+  {
+   "i": 10,
+   "t0": 67.774,
+   "t1": 71.111,
+   "start": 2034,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "rollout"
+  },
+  {
+   "i": 11,
+   "t0": 71.111,
+   "t1": 76.859,
+   "start": 2134,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "end"
+  }
+ ]
+}

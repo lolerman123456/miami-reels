@@ -1,0 +1,5 @@
+{"chars": {"driver": {"outfit": "#3a6b3a", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#c0392b", "hair": "short", "hair_color": "#5a3a22", "facial": "beard", "extras": ["belt", "vest"]},
+ "officer": {"outfit": "#2c3e50", "trim": "#f1c40f", "hat": "police_cap", "hat_color": "#1b2631", "hair": "short", "hair_color": "#2b1d14", "facial": "mustache", "glasses": true, "extras": ["badge", "belt"]},
+ "oldtimer": {"outfit": "#8a5a2b", "trim": "#f4f4f0", "hat": "straw_hat", "hat_color": "#d9b26a", "hair": "short", "hair_color": "#d8d8d0", "facial": "beard", "extras": ["stripes", "belt"]}},
+ "groups": {"tech": {"count": 4, "seed": 6, "base": {"outfit": "#f2c230", "hat": "hard_hat", "hat_color": "#f2c230", "extras": ["vest"]}, "vary": {"hair_color": ["#3b2a1e", "#a8743c", "#111111"], "facial": ["none", "stubble", "mustache"]}}},
+ "crowd": {"count": 10, "seed": 23, "hats": ["none", "flat_cap", "beret", "none"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#c0392b", "#f1c40f", "#e84393", "#7f8c8d"]}}
