@@ -1,0 +1,4 @@
+{"chars": {
+  "driver": {"outfit": "#2e4a7a", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#e8562a", "hair": "short", "hair_color": "#3b2a1e", "facial": "stubble", "extras": ["belt"]},
+  "worker": {"outfit": "#f2c230", "trim": "#e8562a", "hat": "hard_hat", "hat_color": "#f2c230", "hair": "short", "hair_color": "#2b1d14", "extras": ["vest"]}},
+ "crowd": {"count": 4, "seed": 5}}

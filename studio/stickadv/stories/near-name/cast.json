@@ -1,0 +1,4 @@
+{"chars": {
+  "you":  {"outfit": "#e25a7a", "trim": "#f4f4f0", "hat": "none", "hair": "short", "hair_color": "#2b1d14", "extras": ["stripes"]},
+  "maya": {"outfit": "#2e9a6a", "trim": "#f4f4f0", "hat": "none", "hair": "ponytail", "hair_color": "#d9a640", "extras": []}},
+ "crowd": {"count": 12, "seed": 21, "hats": ["none", "none", "beret", "none", "flat_cap"], "outfits": ["#2980b9", "#e67e22", "#8e44ad", "#16a085", "#c0392b", "#f1c40f", "#34495e", "#e84393"]}}
