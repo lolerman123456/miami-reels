@@ -24,7 +24,7 @@ drv.gesture(0.2, 1.4, "wave"); drv.expr(l1, "worried"); drv.gesture(l1 + 0.3, l2
 drv.expr(l2, "angry"); drv.gag(l2 + 0.2, l3, "steam"); drv.hide(l3)
 ph = phone_in_hand(drv, side=1, screen="#9fc4ff"); show_at(ph, 0, l1)
 wk = char("worker", D + V(1.4, -3.4, 1.31), face=-1, expr="neutral"); wk.gesture(l1 + 0.2, l2 - 0.2, "shrug"); wk.expr(l2, "shocked"); wk.hide(l3)
-st = sign("DETENTION", D + V(-3.4, -2.6, 2.0), w=4.2, h=1.0, board="#c21223", ink="#ffffff", posts=False, size=0.55)
+st = sign("DETENTION", D + V(-3.2, -2.4, 3.55), w=4.2, h=1.0, board="#c21223", ink="#ffffff", posts=False, size=0.55)
 show_at(st, l2 + 0.1, l3)
 # ---- H: the highway
 mroad(H + V(0, 0, 0), length=400, width=12)
@@ -40,30 +40,32 @@ def billboard(at, lines, col="#1f2a38", ink="#ffffff"):
         parts.append(text3d(txt, at + V(0, -0.25, 10.6 - k * 1.45), size=sz, mat=M(cl, emit=0.3), depth=0.04, name="bb_text"))
     return group(parts, "billboard", at=at)
 billboard(H + V(11, 30, 0), [("DRIVERS LOSE", 0.9, "#ffffff"), ("$1.3 BILLION", 1.25, "#7BE07F"), ("A YEAR TO DETENTION", 0.62, "#ffffff")], col="#1f4a35")
-billboard(H + V(-11, 70, 0), [("+15 MIN WAITING", 0.85, "#ffffff"), ("+6% CRASH RATE", 1.1, "#ff6b6b"), ("U.S. DOT AUDIT, 2018", 0.55, "#ffffff")], col="#3a1f2a")
+billboard(H + V(-11, 70, 0), [("+15 MIN WAITING", 0.85, "#ffffff"), ("+6% CRASH RATE", 0.95, "#ff6b6b"), ("U.S. DOT AUDIT, 2018", 0.55, "#ffffff")], col="#3a1f2a")
 tk = semi(H + V(3.2, -10, 0.0), rot=0)
 key_move(tk, l3, T.dur + 0.5, to=H + V(3.2, 85, 0.0), kind="linear")
 car(H + V(-3.0, 40, 0.05), rot=180, col="#d23c3c"); car(H + V(-3.0, 80, 0.05), rot=180, col="#f2c230")
 # ---- the ending: back at the dock, the driver checks the broker on his phone
-drv2 = char("driver", D + V(7.8, -6.8, Z), face=-1, expr="determined"); drv2.hide(0.0); drv2.show(l6 - 0.15)
+drv2 = char("driver", D + V(-7.5, -6.2, Z), face=1, expr="determined"); drv2.hide(0.0); drv2.show(l6 - 0.15)
 drv2.expr(W(6, "TruLoader"), "grin"); drv2.gesture(W(6, "TruLoader"), T.dur + 1, "point")
-ph2 = phone_in_hand(drv2, side=-1, screen="#e8562a"); show_at(ph2, l6 - 0.15, None)
-end_sign = group([box((7.2, 0.3, 1.8), D + V(8.0, -1.8, 9.6), M("#0e1b2e"), bevel=0.05, name="tl_board"),
-                  text3d("TRULOADER.COM", D + V(8.0, -1.98, 10.75), size=0.9, mat=M("#ffffff", emit=0.5), depth=0.04),
-                  text3d("CHECK THE BROKER FIRST", D + V(8.0, -1.98, 9.95), size=0.42, mat=M("#e8562a", emit=0.5), depth=0.03)], "tl_sign")
+ph2 = phone_in_hand(drv2, side=1, screen="#e8562a"); show_at(ph2, l6 - 0.15, None)
+end_sign = group([box((7.2, 0.3, 1.8), D + V(-7.5, -1.8, 9.6), M("#0e1b2e"), bevel=0.05, name="tl_board"),
+                  text3d("TRULOADER.COM", D + V(-7.5, -1.98, 10.75), size=0.9, mat=M("#ffffff", emit=0.5), depth=0.04),
+                  text3d("CHECK THE BROKER FIRST", D + V(-7.5, -1.98, 9.95), size=0.42, mat=M("#e8562a", emit=0.5), depth=0.03)], "tl_sign")
 show_at(end_sign, l6 - 0.15, None)
 
 P_ = lambda o, x, y, z: o + V(x, y, z)
+TKY = lambda t: -10 + 95 * (t - l3) / (T.dur + 0.5 - l3)
+TP = lambda t0, t1, z=2.5: H + V(3.2, TKY((t0 + t1) / 2) - 4, z)
 S, SL = "story_day", "story_late"
 Cam(0.0, W(0, "show"), drv, size="full", height="chest", yaw=25, dist=3.4, look=S, name="hook").hook(0.9).arc(-12)
 Cam(W(0, "show"), l1, P_(D, -3.5, 1.8, 7.0), size="wide", height="chest", yaw=0, dist=7.5, pitch=6, into="cut", look=S, name="clock8")
 Cam(l1, W(1, "still"), P_(D, -3.5, 1.8, 7.4), size="mcu", height="eye", yaw=0, dist=3.6, into="cut", look=S, name="spin").push(0.2)
 Cam(W(1, "still"), l2, drv, size="medium", height="chest", yaw=-20, into="cut", look=S, name="waiting").push(0.25)
-Cam(l2, l3, P_(D, -1, -3.4, 2.2), size="wide", height="chest", yaw=12, dist=6.5, look=S, name="detention").snap(push=0.3)
-Cam(l3, W(3, "dollars"), tk, size="wide", height="chest", yaw=-150, dist=11, z=2.5, into="cut", look=S, name="truck").follow(tk, lag=0.1)
+Cam(l2, l3, P_(D, -3.2, -3.4, 3.0), size="medium", height="chest", yaw=8, dist=4.6, look=S, name="detention").snap(push=0.3)
+Cam(l3, W(3, "dollars"), TP(l3, W(3, "dollars")), size="wide", height="chest", yaw=-150, dist=11, into="cut", look=S, name="truck").push(0.2)
 Cam(W(3, "dollars"), l4, P_(H, 11, 30, 9.3), size="wide", height="low", yaw=-30, dist=12, pitch=8, look=S, name="bb1").push(0.2)
-Cam(l4, W(4, "raised"), tk, size="full", height="chest", yaw=160, dist=8, z=2.2, into="cut", look=S, name="truck2").follow(tk, lag=0.1)
+Cam(l4, W(4, "raised"), TP(l4, W(4, "raised"), 2.2), size="full", height="chest", yaw=100, dist=10, into="cut", look=S, name="truck2").arc(10)
 Cam(W(4, "raised"), l5, P_(H, -11, 70, 9.3), size="wide", height="low", yaw=25, dist=12, pitch=8, look=S, name="bb2").push(0.2)
-Cam(l5, l6, tk, size="wide", height="high", yaw=-170, dist=16, z=2, look=SL, name="road").follow(tk, lag=0.2).crane(8)
-Cam(l6, T.dur + 0.15, P_(D, 7.8, -4.5, 4.5), size="wide", height="chest", yaw=-12, dist=10, pitch=10, into="cut", look=SL, name="end").pull(0.25)
+Cam(l5, l6, TP(l5, l6, 2.0), size="wide", height="high", yaw=-170, dist=16, look=SL, name="road").crane(8)
+Cam(l6, T.dur + 0.15, P_(D, -7.5, -5.0, 4.8), size="wide", height="chest", yaw=-8, dist=8.5, pitch=12, into="cut", look=SL, name="end").pull(0.25)
 ink_outlines()

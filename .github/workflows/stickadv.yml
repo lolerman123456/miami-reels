@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: stickadv, cancel-in-progress: false }
+concurrency: { group: "stickadv-${{ github.sha }}", cancel-in-progress: false }
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -19,7 +19,7 @@ jobs:
         run: |
           S=$(jq -r .story requests/stickadv.json)
           N=$(jq -r .frames $S/edit.json)
-          CH=${CHUNK:-75}
+          CH=${CHUNK:-50}
           echo "story=$S" >> $GITHUB_OUTPUT
           echo "chunks=$(python3 -c "import json;n=$N;c=$CH;print(json.dumps([f'{a}-{min(n,a+c-1)}' for a in range(1,n+1,c)]+['handles']))")" >> $GITHUB_OUTPUT
   render:

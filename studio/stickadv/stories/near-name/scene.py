@@ -39,7 +39,7 @@ maya.say(t3 + 0.1, W(3, "You're")); you.expr(t3, "worried"); you.gag(W(3, "You'r
 you.expr(t4, "grin"); you.say(t4, L(4)[1]); you.gesture(t4 + 0.2, L(4)[1], "wave"); maya.expr(W(4, "Maya"), "laugh")
 ppl = []
 r_ = rnd(3)
-for i, (x, y) in enumerate([(-5, 2), (-4.2, 2.8), (-3.4, 2.1), (4.2, 1.6), (5, 2.5), (3.6, 3.2), (-6, -4), (-5.2, -4.6)]):
+for i, (x, y) in enumerate([(-3.6, 1.0), (-2.8, 1.8), (-2.0, 1.1), (2.8, 0.8), (3.6, 1.6), (2.2, 2.0), (-4.4, -3.2), (4.2, -3.4)]):
     p = char("crowd_%02d" % (i + 1), R + V(x, y, Z), face=1 if x < 0 else -1, expr="happy")
     p.say(r_.uniform(0, 2), r_.uniform(3, 6)); p.gesture(r_.uniform(1, 5), r_.uniform(6, 9), r_.choice(["raise", "shrug", "point", "wave"]))
     p.hide(t5); ppl.append(p)
@@ -61,13 +61,13 @@ you2.gesture(W(5, "room"), T.dur + 1, "wave")
 
 P_ = lambda o, x, y, z: o + V(x, y, z)
 SL, SG = "story_late", "story_gold"
-Cam(0.0, t_then, P_(R, 0, -2, 1.3), size="full", height="chest", yaw=20, dist=4.2, look=SG, name="hook").hook(0.9).arc(-14)
-Cam(t_then, t1, P_(R, 2.5, -2, 1.3), size="wide", height="chest", yaw=-25, dist=8.5, look=SG, name="leaves").track(2)
+Cam(0.0, t_then, P_(R, 0, -2, 1.3), size="full", height="chest", yaw=5, dist=5.4, look=SG, name="hook").hook(0.9).arc(-14)
+Cam(t_then, t1, P_(R, 2.5, -2, 1.3), size="wide", height="chest", yaw=30, dist=7.0, look=SG, name="leaves").track(1.5)
 Cam(t1, t2, you, size="mcu", height="eye", yaw=-15, into="cut", look=SG, name="noname").push(0.3)
-Cam(t2, t3, you, size="cu", height="eye", yaw=18, into="cut", look=SG, name="busy").push(0.35)
+Cam(t2, t3, you, size="mcu", height="eye", yaw=18, into="cut", look=SG, name="busy").push(0.35)
 Cam(t3, W(3, "You're"), P_(R, 0, -2, 1.3), size="medium", height="chest", yaw=-30, dist=3.6, look=SG, name="maya").arc(14)
 Cam(W(3, "You're"), t4, you, size="mcu", height="eye", yaw=25, into="cut", look=SG, name="planning").push(0.3)
 Cam(t4, t5, P_(R, 0, -2, 1.3), size="medium", height="chest", yaw=10, dist=3.4, look=SG, name="nice").orbit(-16)
 Cam(t5, W(5, "who"), you2, size="full", height="chest", yaw=-30, into="cut", look=SL, name="street").follow(you2).push(0.2)
-Cam(W(5, "who"), T.dur + 0.15, P_(S, -5.4, -4, 1.3), size="wide", height="chest", yaw=15, dist=6.5, look=SL, name="end").pull(0.3).arc(12)
+Cam(W(5, "who"), T.dur + 0.15, P_(S, -5.4, -4, 1.3), size="wide", height="chest", yaw=-25, dist=6.5, look=SL, name="end").pull(0.3).arc(12)
 ink_outlines()
