@@ -110,7 +110,7 @@ def liven(people, t0, t1, seed=1, every=(1.2, 2.4), gestures=("raise", "point", 
             p.expr(t + 0.1, r.choice(faces))
             if talk and r.random() < 0.5: p.say(t, min(t1, t + d * 0.6))
             t += d
-        p.bounce(t0, t1, amp=0.015, hz=r.uniform(0.6, 1.1), axis="z")
+        p.bounce(t0, t1, 0.015, r.uniform(0.6, 1.1), 2)
 
 def plant(at, h=1.4, seed=1):
     cyl(0.28, 0.45, at, M("#e8e2d8"), seg=16, name="pot")
