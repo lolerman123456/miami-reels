@@ -131,6 +131,22 @@ def render_caption(text, scale):
     return im
 
 
+def glow(im, k=1.0):
+    """Dec 15 owner (glowing medieval stick Shorts): a warm dreamy bloom + richer colour on top of the grade"""
+    if k <= 0: return im
+    from PIL import ImageEnhance
+    a = np.asarray(im, dtype=np.float32) / 255.0
+    lum = a.mean(axis=2, keepdims=True)
+    hi = np.clip((lum - 0.55) / 0.45, 0, 1) * a
+    w, h = im.size
+    small = Image.fromarray((hi * 255).astype(np.uint8)).resize((w // 8, h // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(14))
+    bloom = np.asarray(small.resize((w, h), Image.BILINEAR), dtype=np.float32) / 255.0
+    a = 1 - (1 - a) * (1 - bloom * 0.55 * k)                      # screen-blend the bloom
+    a = a * np.array([1.0 + 0.05 * k, 1.0 + 0.015 * k, 1.0 - 0.04 * k])   # warm
+    im = Image.fromarray(np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8))
+    return ImageEnhance.Color(im).enhance(1 + 0.22 * k)
+
+
 def grade(im, k=1.0):
     """the v2 finish grade (what the top channels do in the compositor): soft bloom on highlights, warm highlights and cool violet
     shadows, +10% saturation, a gentle S contrast and a 12% vignette. k scales all of it (0 = off)."""
@@ -240,7 +256,7 @@ def main():
             if ob.size != (W, H): ob = ob.resize((W, H), Image.LANCZOS)
             a = np.asarray(im, dtype=np.float32); b = np.asarray(ob, dtype=np.float32)
             im = Image.fromarray(np.clip(a * (1 - w_other) + b * w_other + 0.5, 0, 255).astype(np.uint8))
-        if gk > 0: im = grade(im, gk)
+        if gk > 0: im = glow(grade(im, gk), float(os.environ.get("STUDIO_GLOW", "1.0")))
         hk = hook_layer(story)
         if hk is not None: im.paste(hk, (0, 0), hk)
         while ci < len(caps) and t >= caps[ci]["e"]: ci += 1
