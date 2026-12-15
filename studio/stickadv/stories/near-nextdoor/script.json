@@ -1,0 +1,10 @@
+{"title": "Next Door", "voice": "am_liam+am_puck", "speed": 1.3, "pause": 0.05,
+ "hook": "YOUR BEST FRIEND MIGHT LIVE NEXT DOOR", "label": "REAL STUDY",
+ "lines": [
+  {"text": "Your future best friend might live twenty feet away."},
+  {"text": "In 1950, MIT psychologists studied students living in a new apartment complex called Westgate."},
+  {"text": "They asked everyone to name their closest friends."},
+  {"text": "Forty one percent named their next door neighbor. Two doors down? Twenty two percent. The end of the hall? Just ten."},
+  {"text": "It's called the Propinquity Effect. We bond with whoever we bump into the most."},
+  {"text": "So stop scrolling alone in your room. Open NEAR and see who's right next door."}
+ ]}

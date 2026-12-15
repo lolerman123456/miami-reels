@@ -1,0 +1,7 @@
+{"chars": {
+  "you":  {"outfit": "#2e9a6a", "trim": "#f4f4f0", "hat": "none", "hair": "spiky", "hair_color": "#2b1d14", "extras": ["stripes"]},
+  "nb1":  {"outfit": "#e8562a", "trim": "#f4f4f0", "hat": "beret", "hat_color": "#1f2a38", "hair": "long", "hair_color": "#a8743c", "glasses": true},
+  "nb2":  {"outfit": "#1769ff", "trim": "#f4f4f0", "hat": "none", "hair": "curly", "hair_color": "#3b2a1e", "extras": ["vest", "tie"]},
+  "nb3":  {"outfit": "#8e44ad", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#5d4037", "hair": "short", "facial": "beard"},
+  "prof": {"outfit": "#5d6672", "trim": "#f4f4f0", "hat": "none", "hair": "side_part", "hair_color": "#8a8a8a", "glasses": true, "extras": ["tie", "lab_coat"]}},
+ "crowd": {"count": 12, "seed": 71, "hats": ["none", "none", "beret", "flat_cap", "straw_hat", "headscarf"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#c0392b", "#f1c40f", "#e84393", "#34495e", "#9b59b6"]}}
