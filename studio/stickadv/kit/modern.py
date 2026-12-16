@@ -150,3 +150,15 @@ def crowd_fill(center, names, area=(8, 6), seed=9, face_to=None):
         p = char(nm, center + V(r.uniform(-area[0] / 2, area[0] / 2), r.uniform(-area[1] / 2, area[1] / 2), 0), face=r.choice((1, -1)), expr=r.choice(("happy", "neutral", "grin")))
         out.append(p)
     return out
+
+
+def board(at, w, h, lines, col="#1f2a38", ink=("#ffd86b", "#ffffff"), size=None, emit=0.8, name="board"):
+    """a sign board whose text is CENTERED on it (owner Dec 16: text sat low/off-centre on boards).
+    at = bottom centre of the board (box() convention); lines = 1-3 strings. Text faces -Y like text3d."""
+    parts = [box((w, 0.2, h), at, M(col), bevel=0.04, name=name)]
+    n = len(lines); sz = size or min(h / (n * 1.6), w / (max(len(t) for t in lines) * 0.62))
+    gap = sz * 1.35; z0 = at.z + h / 2 + gap * (n - 1) / 2
+    for k, t in enumerate(lines):
+        c = ink[min(k, len(ink) - 1)] if isinstance(ink, (list, tuple)) else ink
+        parts.append(text3d(t, V(at.x, at.y - 0.12, z0 - k * gap), size=sz if k == 0 else sz * 0.8, mat=M(c, emit=emit), depth=0.02))
+    return group(parts, name, at=at + V(0, 0, h / 2))

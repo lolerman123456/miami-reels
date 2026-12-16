@@ -134,7 +134,7 @@ def offline(text, path):
 
 
 OA_STYLE = ("A real person telling a friend a gripping true story, like a top storytelling YouTuber. Warm, natural, human, conversational. "
-            "Relaxed pace, never rushed: breathe at commas, a real beat at every full stop, let big numbers and reveals land with a short pause before them. "
+            "Natural, lively pace, never slow or dragging, never rushed: breathe at commas, a real beat at every full stop, let big numbers and reveals land with a short pause before them. "
             "Curious and a little amazed, with energy that rises on the surprising parts and drops low and close on the payoff. Questions rise at the end.")
 
 
@@ -155,6 +155,10 @@ def speak(i, line, engine, speed_k):
     path = os.path.join(story, "vo", f"line{i:02d}")
     if engine == "openai":   # Dec 15 owner: Kokoro sounded fake and rushed -> OpenAI TTS, humanized delivery
         openai_tts(text, path + ".wav", line.get("voice", spec.get("oa_voice", "ash")), line.get("instructions", spec.get("instructions", OA_STYLE)))
+        tempo = float(line.get("oa_speed", spec.get("oa_speed", 1.12)))   # Dec 16 owner: "very slow, talk slightly faster"
+        if abs(tempo - 1) > 0.01:
+            subprocess.run([FF, "-y", "-loglevel", "error", "-i", path + ".wav", "-filter:a", f"atempo={tempo}", path + "_t.wav"], check=True)
+            os.replace(path + "_t.wav", path + ".wav")
     elif engine == "kokoro":
         import soundfile as sf
         v = line.get("voice", VOICE)
