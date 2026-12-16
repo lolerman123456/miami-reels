@@ -1,0 +1,563 @@
+{
+ "fps": 30,
+ "frames": 2067,
+ "edits": [
+  {
+   "edit": 21,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 0.667
+  },
+  {
+   "edit": 83,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 2.733
+  },
+  {
+   "edit": 131,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 4.333
+  },
+  {
+   "edit": 200,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 6.633
+  },
+  {
+   "edit": 266,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 8.833
+  },
+  {
+   "edit": 332,
+   "frm": 5,
+   "to": 6,
+   "frames": 0,
+   "kind": "cut",
+   "t": 11.033
+  },
+  {
+   "edit": 356,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 11.833
+  },
+  {
+   "edit": 384,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 12.767
+  },
+  {
+   "edit": 414,
+   "frm": 8,
+   "to": 9,
+   "frames": 0,
+   "kind": "cut",
+   "t": 13.767
+  },
+  {
+   "edit": 468,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 15.567
+  },
+  {
+   "edit": 532,
+   "frm": 10,
+   "to": 11,
+   "frames": 0,
+   "kind": "cut",
+   "t": 17.7
+  },
+  {
+   "edit": 663,
+   "frm": 11,
+   "to": 12,
+   "frames": 0,
+   "kind": "cut",
+   "t": 22.067
+  },
+  {
+   "edit": 746,
+   "frm": 12,
+   "to": 13,
+   "frames": 0,
+   "kind": "cut",
+   "t": 24.833
+  },
+  {
+   "edit": 822,
+   "frm": 13,
+   "to": 14,
+   "frames": 0,
+   "kind": "cut",
+   "t": 27.367
+  },
+  {
+   "edit": 898,
+   "frm": 14,
+   "to": 15,
+   "frames": 0,
+   "kind": "cut",
+   "t": 29.9
+  },
+  {
+   "edit": 920,
+   "frm": 15,
+   "to": 16,
+   "frames": 0,
+   "kind": "cut",
+   "t": 30.633
+  },
+  {
+   "edit": 988,
+   "frm": 16,
+   "to": 17,
+   "frames": 0,
+   "kind": "cut",
+   "t": 32.9
+  },
+  {
+   "edit": 1042,
+   "frm": 17,
+   "to": 18,
+   "frames": 0,
+   "kind": "cut",
+   "t": 34.7
+  },
+  {
+   "edit": 1149,
+   "frm": 18,
+   "to": 19,
+   "frames": 0,
+   "kind": "cut",
+   "t": 38.267
+  },
+  {
+   "edit": 1201,
+   "frm": 19,
+   "to": 20,
+   "frames": 0,
+   "kind": "cut",
+   "t": 40.0
+  },
+  {
+   "edit": 1240,
+   "frm": 20,
+   "to": 21,
+   "frames": 0,
+   "kind": "cut",
+   "t": 41.3
+  },
+  {
+   "edit": 1266,
+   "frm": 21,
+   "to": 22,
+   "frames": 0,
+   "kind": "cut",
+   "t": 42.167
+  },
+  {
+   "edit": 1331,
+   "frm": 22,
+   "to": 23,
+   "frames": 0,
+   "kind": "cut",
+   "t": 44.333
+  },
+  {
+   "edit": 1441,
+   "frm": 23,
+   "to": 24,
+   "frames": 0,
+   "kind": "cut",
+   "t": 48.0
+  },
+  {
+   "edit": 1493,
+   "frm": 24,
+   "to": 25,
+   "frames": 0,
+   "kind": "cut",
+   "t": 49.733
+  },
+  {
+   "edit": 1581,
+   "frm": 25,
+   "to": 26,
+   "frames": 0,
+   "kind": "cut",
+   "t": 52.667
+  },
+  {
+   "edit": 1645,
+   "frm": 26,
+   "to": 27,
+   "frames": 0,
+   "kind": "cut",
+   "t": 54.8
+  },
+  {
+   "edit": 1745,
+   "frm": 27,
+   "to": 28,
+   "frames": 0,
+   "kind": "cut",
+   "t": 58.133
+  },
+  {
+   "edit": 1816,
+   "frm": 28,
+   "to": 29,
+   "frames": 0,
+   "kind": "cut",
+   "t": 60.5
+  },
+  {
+   "edit": 1855,
+   "frm": 29,
+   "to": 30,
+   "frames": 0,
+   "kind": "cut",
+   "t": 61.8
+  },
+  {
+   "edit": 1941,
+   "frm": 30,
+   "to": 31,
+   "frames": 0,
+   "kind": "cut",
+   "t": 64.667
+  },
+  {
+   "edit": 2033,
+   "frm": 31,
+   "to": 32,
+   "frames": 0,
+   "kind": "cut",
+   "t": 67.733
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 0.66,
+   "start": 1,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 0.66,
+   "t1": 2.722,
+   "start": 21,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "maya"
+  },
+  {
+   "i": 2,
+   "t0": 2.722,
+   "t1": 4.322,
+   "start": 83,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "t9"
+  },
+  {
+   "i": 3,
+   "t0": 4.322,
+   "t1": 6.643,
+   "start": 131,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "guy"
+  },
+  {
+   "i": 4,
+   "t0": 6.643,
+   "t1": 8.823,
+   "start": 200,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "gotit"
+  },
+  {
+   "i": 5,
+   "t0": 8.823,
+   "t1": 11.023,
+   "start": 266,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "or"
+  },
+  {
+   "i": 6,
+   "t0": 11.023,
+   "t1": 11.843,
+   "start": 332,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "burger"
+  },
+  {
+   "i": 7,
+   "t0": 11.843,
+   "t1": 12.783,
+   "start": 356,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "no"
+  },
+  {
+   "i": 8,
+   "t0": 12.783,
+   "t1": 13.766,
+   "start": 384,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "date"
+  },
+  {
+   "i": 9,
+   "t0": 13.766,
+   "t1": 15.579,
+   "start": 414,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "room"
+  },
+  {
+   "i": 10,
+   "t0": 15.579,
+   "t1": 17.702,
+   "start": 468,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "money"
+  },
+  {
+   "i": 11,
+   "t0": 17.702,
+   "t1": 22.066,
+   "start": 532,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "dutch"
+  },
+  {
+   "i": 12,
+   "t0": 22.066,
+   "t1": 24.846,
+   "start": 663,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "okay"
+  },
+  {
+   "i": 13,
+   "t0": 24.846,
+   "t1": 27.358,
+   "start": 746,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "exact"
+  },
+  {
+   "i": 14,
+   "t0": 27.358,
+   "t1": 29.898,
+   "start": 822,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "pay"
+  },
+  {
+   "i": 15,
+   "t0": 29.898,
+   "t1": 30.627,
+   "start": 898,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "cash"
+  },
+  {
+   "i": 16,
+   "t0": 30.627,
+   "t1": 32.904,
+   "start": 920,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "notonly"
+  },
+  {
+   "i": 17,
+   "t0": 32.904,
+   "t1": 34.704,
+   "start": 988,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "effect"
+  },
+  {
+   "i": 18,
+   "t0": 34.704,
+   "t1": 38.264,
+   "start": 1042,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "lab"
+  },
+  {
+   "i": 19,
+   "t0": 38.264,
+   "t1": 40.004,
+   "start": 1149,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "mimic"
+  },
+  {
+   "i": 20,
+   "t0": 40.004,
+   "t1": 41.304,
+   "start": 1201,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "cross"
+  },
+  {
+   "i": 21,
+   "t0": 41.304,
+   "t1": 42.18,
+   "start": 1240,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "touch"
+  },
+  {
+   "i": 22,
+   "t0": 42.18,
+   "t1": 44.34,
+   "start": 1266,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "prof"
+  },
+  {
+   "i": 23,
+   "t0": 44.34,
+   "t1": 48.015,
+   "start": 1331,
+   "look": "story_room",
+   "kind": "Cam",
+   "name": "liked"
+  },
+  {
+   "i": 24,
+   "t0": 48.015,
+   "t1": 49.735,
+   "start": 1441,
+   "look": "story_night",
+   "kind": "Cam",
+   "name": "friends"
+  },
+  {
+   "i": 25,
+   "t0": 49.735,
+   "t1": 52.682,
+   "start": 1493,
+   "look": "story_night",
+   "kind": "Cam",
+   "name": "laughsame"
+  },
+  {
+   "i": 26,
+   "t0": 52.682,
+   "t1": 54.786,
+   "start": 1581,
+   "look": "story_night",
+   "kind": "Cam",
+   "name": "mirror"
+  },
+  {
+   "i": 27,
+   "t0": 54.786,
+   "t1": 58.146,
+   "start": 1645,
+   "look": "story_night",
+   "kind": "Cam",
+   "name": "nexttime"
+  },
+  {
+   "i": 28,
+   "t0": 58.146,
+   "t1": 60.486,
+   "start": 1745,
+   "look": "story_night",
+   "kind": "Cam",
+   "name": "echo"
+  },
+  {
+   "i": 29,
+   "t0": 60.486,
+   "t1": 61.806,
+   "start": 1816,
+   "look": "story_night",
+   "kind": "Cam",
+   "name": "lean"
+  },
+  {
+   "i": 30,
+   "t0": 61.806,
+   "t1": 64.665,
+   "start": 1855,
+   "look": "story_night",
+   "kind": "Cam",
+   "name": "listen"
+  },
+  {
+   "i": 31,
+   "t0": 64.665,
+   "t1": 67.725,
+   "start": 1941,
+   "look": "story_night",
+   "kind": "Cam",
+   "name": "near"
+  },
+  {
+   "i": 32,
+   "t0": 67.725,
+   "t1": 69.049,
+   "start": 2033,
+   "look": "story_night",
+   "kind": "Cam",
+   "name": "end"
+  }
+ ]
+}
