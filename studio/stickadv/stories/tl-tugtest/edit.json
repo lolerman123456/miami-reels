@@ -1,0 +1,308 @@
+{
+ "fps": 30,
+ "frames": 1983,
+ "edits": [
+  {
+   "edit": 82,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 2.7
+  },
+  {
+   "edit": 190,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 6.3
+  },
+  {
+   "edit": 212,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 7.033
+  },
+  {
+   "edit": 347,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 11.533
+  },
+  {
+   "edit": 447,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 14.867
+  },
+  {
+   "edit": 512,
+   "frm": 5,
+   "to": 6,
+   "frames": 0,
+   "kind": "cut",
+   "t": 17.033
+  },
+  {
+   "edit": 636,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 21.167
+  },
+  {
+   "edit": 693,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 23.067
+  },
+  {
+   "edit": 763,
+   "frm": 8,
+   "to": 9,
+   "frames": 0,
+   "kind": "cut",
+   "t": 25.4
+  },
+  {
+   "edit": 868,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 28.9
+  },
+  {
+   "edit": 1003,
+   "frm": 10,
+   "to": 11,
+   "frames": 0,
+   "kind": "cut",
+   "t": 33.4
+  },
+  {
+   "edit": 1185,
+   "frm": 11,
+   "to": 12,
+   "frames": 0,
+   "kind": "cut",
+   "t": 39.467
+  },
+  {
+   "edit": 1313,
+   "frm": 12,
+   "to": 13,
+   "frames": 0,
+   "kind": "cut",
+   "t": 43.733
+  },
+  {
+   "edit": 1480,
+   "frm": 13,
+   "to": 14,
+   "frames": 0,
+   "kind": "cut",
+   "t": 49.3
+  },
+  {
+   "edit": 1582,
+   "frm": 14,
+   "to": 15,
+   "frames": 0,
+   "kind": "cut",
+   "t": 52.7
+  },
+  {
+   "edit": 1751,
+   "frm": 15,
+   "to": 16,
+   "frames": 0,
+   "kind": "cut",
+   "t": 58.333
+  },
+  {
+   "edit": 1857,
+   "frm": 16,
+   "to": 17,
+   "frames": 0,
+   "kind": "cut",
+   "t": 61.867
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 2.716,
+   "start": 1,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 2.716,
+   "t1": 6.296,
+   "start": 82,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "danny"
+  },
+  {
+   "i": 2,
+   "t0": 6.296,
+   "t1": 7.036,
+   "start": 190,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "backs"
+  },
+  {
+   "i": 3,
+   "t0": 7.036,
+   "t1": 11.548,
+   "start": 212,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "click"
+  },
+  {
+   "i": 4,
+   "t0": 11.548,
+   "t1": 14.863,
+   "start": 347,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "hookup"
+  },
+  {
+   "i": 5,
+   "t0": 14.863,
+   "t1": 17.018,
+   "start": 447,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "cab"
+  },
+  {
+   "i": 6,
+   "t0": 17.018,
+   "t1": 21.165,
+   "start": 512,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "ray"
+  },
+  {
+   "i": 7,
+   "t0": 21.165,
+   "t1": 23.065,
+   "start": 636,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "tug?"
+  },
+  {
+   "i": 8,
+   "t0": 23.065,
+   "t1": 25.389,
+   "start": 693,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "laugh"
+  },
+  {
+   "i": 9,
+   "t0": 25.389,
+   "t1": 28.907,
+   "start": 763,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "point5th"
+  },
+  {
+   "i": 10,
+   "t0": 28.907,
+   "t1": 33.412,
+   "start": 868,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "pull"
+  },
+  {
+   "i": 11,
+   "t0": 33.412,
+   "t1": 39.463,
+   "start": 1003,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "slide"
+  },
+  {
+   "i": 12,
+   "t0": 39.463,
+   "t1": 43.736,
+   "start": 1185,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "drop"
+  },
+  {
+   "i": 13,
+   "t0": 43.736,
+   "t1": 49.296,
+   "start": 1313,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "manual"
+  },
+  {
+   "i": 14,
+   "t0": 49.296,
+   "t1": 52.715,
+   "start": 1480,
+   "look": "story_morning",
+   "kind": "Cam",
+   "name": "jaws"
+  },
+  {
+   "i": 15,
+   "t0": 52.715,
+   "t1": 58.334,
+   "start": 1582,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "rollout"
+  },
+  {
+   "i": 16,
+   "t0": 58.334,
+   "t1": 61.87,
+   "start": 1751,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "coffee"
+  },
+  {
+   "i": 17,
+   "t0": 61.87,
+   "t1": 66.248,
+   "start": 1857,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "end"
+  }
+ ]
+}
