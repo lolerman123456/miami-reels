@@ -1,0 +1,427 @@
+{
+ "fps": 30,
+ "frames": 1956,
+ "edits": [
+  {
+   "edit": 82,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 2.7
+  },
+  {
+   "edit": 148,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 4.9
+  },
+  {
+   "edit": 292,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 9.7
+  },
+  {
+   "edit": 371,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 12.333
+  },
+  {
+   "edit": 401,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 13.333
+  },
+  {
+   "edit": 466,
+   "frm": 5,
+   "to": 6,
+   "frames": 0,
+   "kind": "cut",
+   "t": 15.5
+  },
+  {
+   "edit": 585,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 19.467
+  },
+  {
+   "edit": 715,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 23.8
+  },
+  {
+   "edit": 824,
+   "frm": 8,
+   "to": 9,
+   "frames": 0,
+   "kind": "cut",
+   "t": 27.433
+  },
+  {
+   "edit": 900,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 29.967
+  },
+  {
+   "edit": 998,
+   "frm": 10,
+   "to": 11,
+   "frames": 0,
+   "kind": "cut",
+   "t": 33.233
+  },
+  {
+   "edit": 1034,
+   "frm": 11,
+   "to": 12,
+   "frames": 0,
+   "kind": "cut",
+   "t": 34.433
+  },
+  {
+   "edit": 1116,
+   "frm": 12,
+   "to": 13,
+   "frames": 0,
+   "kind": "cut",
+   "t": 37.167
+  },
+  {
+   "edit": 1174,
+   "frm": 13,
+   "to": 14,
+   "frames": 0,
+   "kind": "cut",
+   "t": 39.1
+  },
+  {
+   "edit": 1241,
+   "frm": 14,
+   "to": 15,
+   "frames": 0,
+   "kind": "cut",
+   "t": 41.333
+  },
+  {
+   "edit": 1291,
+   "frm": 15,
+   "to": 16,
+   "frames": 0,
+   "kind": "cut",
+   "t": 43.0
+  },
+  {
+   "edit": 1371,
+   "frm": 16,
+   "to": 17,
+   "frames": 0,
+   "kind": "cut",
+   "t": 45.667
+  },
+  {
+   "edit": 1455,
+   "frm": 17,
+   "to": 18,
+   "frames": 0,
+   "kind": "cut",
+   "t": 48.467
+  },
+  {
+   "edit": 1496,
+   "frm": 18,
+   "to": 19,
+   "frames": 0,
+   "kind": "cut",
+   "t": 49.833
+  },
+  {
+   "edit": 1554,
+   "frm": 19,
+   "to": 20,
+   "frames": 0,
+   "kind": "cut",
+   "t": 51.767
+  },
+  {
+   "edit": 1624,
+   "frm": 20,
+   "to": 21,
+   "frames": 0,
+   "kind": "cut",
+   "t": 54.1
+  },
+  {
+   "edit": 1663,
+   "frm": 21,
+   "to": 22,
+   "frames": 0,
+   "kind": "cut",
+   "t": 55.4
+  },
+  {
+   "edit": 1719,
+   "frm": 22,
+   "to": 23,
+   "frames": 0,
+   "kind": "cut",
+   "t": 57.267
+  },
+  {
+   "edit": 1799,
+   "frm": 23,
+   "to": 24,
+   "frames": 0,
+   "kind": "cut",
+   "t": 59.933
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 2.7,
+   "start": 1,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s00"
+  },
+  {
+   "i": 1,
+   "t0": 2.7,
+   "t1": 4.901,
+   "start": 82,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s01"
+  },
+  {
+   "i": 2,
+   "t0": 4.901,
+   "t1": 9.684,
+   "start": 148,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s02"
+  },
+  {
+   "i": 3,
+   "t0": 9.684,
+   "t1": 12.344,
+   "start": 292,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s03"
+  },
+  {
+   "i": 4,
+   "t0": 12.344,
+   "t1": 13.329,
+   "start": 371,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s04"
+  },
+  {
+   "i": 5,
+   "t0": 13.329,
+   "t1": 15.502,
+   "start": 401,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s05"
+  },
+  {
+   "i": 6,
+   "t0": 15.502,
+   "t1": 19.45,
+   "start": 466,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s06"
+  },
+  {
+   "i": 7,
+   "t0": 19.45,
+   "t1": 23.793,
+   "start": 585,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s07"
+  },
+  {
+   "i": 8,
+   "t0": 23.793,
+   "t1": 27.433,
+   "start": 715,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s08"
+  },
+  {
+   "i": 9,
+   "t0": 27.433,
+   "t1": 29.967,
+   "start": 824,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s09"
+  },
+  {
+   "i": 10,
+   "t0": 29.967,
+   "t1": 33.247,
+   "start": 900,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s10"
+  },
+  {
+   "i": 11,
+   "t0": 33.247,
+   "t1": 34.437,
+   "start": 998,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s11"
+  },
+  {
+   "i": 12,
+   "t0": 34.437,
+   "t1": 37.177,
+   "start": 1034,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s12"
+  },
+  {
+   "i": 13,
+   "t0": 37.177,
+   "t1": 39.107,
+   "start": 1116,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s13"
+  },
+  {
+   "i": 14,
+   "t0": 39.107,
+   "t1": 41.327,
+   "start": 1174,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s14"
+  },
+  {
+   "i": 15,
+   "t0": 41.327,
+   "t1": 43.007,
+   "start": 1241,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s15"
+  },
+  {
+   "i": 16,
+   "t0": 43.007,
+   "t1": 45.658,
+   "start": 1291,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s16"
+  },
+  {
+   "i": 17,
+   "t0": 45.658,
+   "t1": 48.458,
+   "start": 1371,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s17"
+  },
+  {
+   "i": 18,
+   "t0": 48.458,
+   "t1": 49.846,
+   "start": 1455,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s18"
+  },
+  {
+   "i": 19,
+   "t0": 49.846,
+   "t1": 51.766,
+   "start": 1496,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s19"
+  },
+  {
+   "i": 20,
+   "t0": 51.766,
+   "t1": 54.086,
+   "start": 1554,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s20"
+  },
+  {
+   "i": 21,
+   "t0": 54.086,
+   "t1": 55.392,
+   "start": 1624,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s21"
+  },
+  {
+   "i": 22,
+   "t0": 55.392,
+   "t1": 57.252,
+   "start": 1663,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "s22"
+  },
+  {
+   "i": 23,
+   "t0": 57.252,
+   "t1": 59.932,
+   "start": 1719,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "s23"
+  },
+  {
+   "i": 24,
+   "t0": 59.932,
+   "t1": 65.36,
+   "start": 1799,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "s24"
+  }
+ ]
+}
