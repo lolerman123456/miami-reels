@@ -1,0 +1,17 @@
+{"title": "The Sticker", "engine": "openai", "oa_voice": "onyx", "pause": 0.25,
+ "hook": "THIS LITTLE STICKER SAVES HOURS", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. Luis is two hours into a run when the lights come on behind him."},
+  {"text": "Roadside inspection. Pull over."},
+  {"text": "His stomach drops. That could mean an hour on the shoulder, or worse, getting put out of service."},
+  {"text": "The officer starts at the front. Lights. Tires. Brakes. Air lines. Then the paperwork."},
+  {"text": "Luis just stands there, trying not to look nervous."},
+  {"text": "Forty minutes later, the officer walks back with a small square sticker."},
+  {"text": "It's a CVSA decal. You only get one if your truck passes a full inspection with no critical violations."},
+  {"text": "He sticks it on the cab, right by the door."},
+  {"text": "Two days later, a different state. Another inspection spot. Another officer."},
+  {"text": "But this one sees the decal, nods, and waves him on."},
+  {"text": "That's the point. The sticker is good for up to three months, and inspectors generally skip trucks that wear one, unless something's obviously wrong."},
+  {"text": "Luis rolls through and gets home in time for dinner."},
+  {"text": "Keep your truck right. Then find your next load on TruLoader."}
+ ]}

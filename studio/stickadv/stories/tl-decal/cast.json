@@ -1,0 +1,5 @@
+{"chars": {
+  "luis":  {"outfit": "#c0392b", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#1f2a38", "hair": "short", "hair_color": "#2b1d14", "facial": "mustache", "extras": ["vest"]},
+  "cop1":  {"outfit": "#1f3a68", "trim": "#f1c40f", "hat": "police_cap", "hat_color": "#1f2a38", "hair": "short", "glasses": true, "extras": ["badge", "belt"]},
+  "cop2":  {"outfit": "#5d4037", "trim": "#f1c40f", "hat": "straw_hat", "hat_color": "#c9a26a", "hair": "short", "hair_color": "#bdbdbd", "facial": "beard", "extras": ["badge", "belt", "tie"]}},
+ "crowd": {"count": 12, "seed": 27, "hats": ["none", "flat_cap", "hard_hat", "beret", "straw_hat", "headscarf"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#f1c40f", "#e84393", "#34495e", "#9b59b6"]}}
