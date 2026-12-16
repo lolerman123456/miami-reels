@@ -1,0 +1,19 @@
+{"title": "The Chameleon", "engine": "openai", "oa_voice": "ash", "oa_speed": 1.4, "pause": 0.12,
+ "hook": "REPEAT THIS AND PEOPLE LIKE YOU MORE", "label": "SCIENCE SAYS",
+ "lines": [
+  {"text": "Imagine you're a waitress on a packed Friday night."},
+  {"text": "Table nine orders. A burger, no onions, extra fries."},
+  {"text": "You could just say, got it. Or you could repeat it back, word for word."},
+  {"text": "Burger. No onions. Extra fries."},
+  {"text": "Sounds like nothing, right?"},
+  {"text": "In 2003, Dutch researchers tested exactly this in a real restaurant."},
+  {"text": "At some tables, the waitress just said okay. At others, she repeated the order back exactly."},
+  {"text": "The tables she copied left her noticeably bigger tips."},
+  {"text": "It's called the Chameleon Effect."},
+  {"text": "At New York University, people chatted with a stranger who quietly copied their posture. Crossing their legs. Touching their face."},
+  {"text": "Nobody noticed the copying. But they liked that stranger more, and said the conversation felt smoother."},
+  {"text": "We warm up to people who feel like a mirror."},
+  {"text": "So next time you meet someone, don't perform. Match their energy. Echo their words. Lean in when they lean in."},
+  {"text": "It's not a trick. It just shows you're actually listening."},
+  {"text": "And if you want more people to practice on, open NEAR and see who's around you tonight."}
+ ]}

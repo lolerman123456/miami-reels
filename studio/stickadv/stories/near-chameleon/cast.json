@@ -1,0 +1,8 @@
+{"chars": {
+  "maya":  {"outfit": "#1f2a38", "trim": "#f4f4f0", "hat": "none", "hair": "ponytail", "hair_color": "#a8743c", "extras": ["apron", "badge"]},
+  "guy":   {"outfit": "#e8562a", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#2b2b33", "hair": "short", "hair_color": "#2b1d14", "facial": "stubble", "extras": ["stripes"]},
+  "date":  {"outfit": "#2e9a6a", "trim": "#f4f4f0", "hat": "beret", "hat_color": "#c0392b", "hair": "long", "hair_color": "#3b2a1e", "glasses": true},
+  "prof":  {"outfit": "#5d6672", "trim": "#f4f4f0", "hat": "none", "hair": "side_part", "hair_color": "#8a8a8a", "glasses": true, "extras": ["lab_coat", "tie"]},
+  "subj":  {"outfit": "#8e44ad", "trim": "#f4f4f0", "hat": "none", "hair": "curly", "hair_color": "#2b1d14", "extras": ["vest"]},
+  "mimic": {"outfit": "#2980b9", "trim": "#f4f4f0", "hat": "none", "hair": "spiky", "hair_color": "#a8743c", "extras": ["tie"]}},
+ "crowd": {"count": 14, "seed": 33, "hats": ["none", "none", "beret", "flat_cap", "straw_hat", "headscarf", "bowler"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#c0392b", "#f1c40f", "#e84393", "#34495e", "#9b59b6"]}}
