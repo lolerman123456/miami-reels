@@ -1,0 +1,87 @@
+# TruLoader: The Sticker (CVSA decal: earned by passing a Level I/V inspection with no critical violations, valid up to
+# three months; enforcement generally does not re-inspect decaled vehicles unless an obvious defect). Roadside inspection
+# pull-off, a second state's inspection site, home at dusk.
+from studio import *
+from modern import *
+from modern_look import *
+modern_look(); modern_art()
+Ro, Gs, Hm = V(0, 0, 0), V(1000, 0, 0), V(0, 1000, 0)
+Z = 0.06
+l = [L(i)[0] for i in range(13)]
+def site(O, seed):
+    mroad(O + V(12, 0, 0), length=300, width=11)
+    box((14, 70, 0.05), O + V(-1, 0, 0.005), M("#8f9196", "stone", scale=1.3), bevel=0, name="apron")
+    for y in range(-30, 31, 6): cone = cyl(0.18, 0.6, O + V(5.8, y, Z), M("#ff7a1a"), seg=10, name="cone")
+    for x in (-14, 30): nature(O + V(x, 0, Z), size=(8, 60), n=160, seed=seed + int(x)); 
+    for y in range(-30, 31, 10): tree(O + V(-12, y, Z), kind="round", h=5, seed=seed + y); tree(O + V(28, y, Z), kind="round", h=5, seed=seed + y + 3)
+    skyline(O, n=24, dist=(170, 240), seed=seed, color="#b9c3a3"); mountains(O, n=10, seed=seed + 1); toon_clouds(O, seed=seed + 2)
+# ---- Ro: roadside inspection pull-off
+site(Ro, 11)
+board(Ro + V(-6, 16, 2.4), 5.5, 1.4, ["INSPECTION SITE", "ALL TRUCKS"], col="#1f3a68", ink=("#ffffff", "#ffd86b"))
+cyl(0.12, 2.4, Ro + V(-6, 16.1, 0), M("#8d939b", "metal"), name="pole")
+truck = semi(Ro + V(3, -30, Z), rot=180, cab="#2f6fd6")
+key_move(truck, 0.0, l[1] + 1.0, to=Ro + V(3, 0, Z), kind="out")
+cruiser = car(Ro + V(3, -14, Z), rot=180, col="#f4f4f0")
+key_move(cruiser, 0.0, l[1] + 1.2, to=Ro + V(3, -14, Z), kind="out")
+bar = group([ball(0.16, Ro + V(2.6, -14.2, 1.8), M("#ff3b2f", emit=3.0), name="red"), ball(0.16, Ro + V(3.4, -14.2, 1.8), M("#2f6fff", emit=3.0), name="blue")], "bar")
+dec = group([box((0.04, 0.45, 0.45), Ro + V(1.66, 4.6, 1.45), M("#f2c230", emit=0.4), bevel=0.01, name="decal"),
+             text3d("CVSA", Ro + V(1.63, 4.6, 1.67), size=0.13, mat=M("#1f2a38"), depth=0.005, rot=(90, 0, -90))], "dec", at=Ro + V(1.66, 4.6, 1.67))
+show_at(dec, W(6, "CVSA"), None)
+lu = char("luis", Ro + V(0.4, 3.6, Z), face=1, expr="neutral"); lu.hide(0.0); lu.show(l[2] - 0.1)
+lu.expr(W(2, "drops"), "worried"); lu.gag(W(2, "service"), l[3], "sweat"); lu.gesture(W(4, "stands"), l[5], "hips"); lu.expr(W(4, "nervous"), "worried")
+c1 = char("cop1", Ro + V(0.4, 7.0, Z), face=-1, expr="neutral"); c1.hide(0.0); c1.show(l[2] - 0.1)
+c1.walk(l[3], W(3, "Brakes"), Ro + V(0.6, 1.0, Z)); c1.gesture(W(3, "Lights"), W(3, "Tires"), "point"); c1.gesture(W(3, "Brakes"), W(3, "paperwork"), "point")
+c1.walk(W(3, "Air"), l[4], Ro + V(0.6, -6.0, Z)); c1.gesture(W(3, "paperwork"), l[4], "hold")
+c1.walk(l[5], W(5, "sticker"), Ro + V(0.4, 5.6, Z)); c1.gesture(W(5, "sticker"), l[7], "hold"); c1.expr(W(6, "no"), "happy")
+lu.expr(W(6, "no"), "grin"); lu.walk(l[7], W(7, "door"), Ro + V(1.0, 4.4, Z)); lu.gesture(W(7, "sticks"), l[8], "reach")
+for p in (lu, c1): p.hide(l[8])
+bys = crowd_fill(Ro + V(-6, 8, Z), ["crowd_%02d" % i for i in range(1, 7)], area=(5, 6), seed=4); liven(bys, 0, l[8], seed=3)
+# ---- Gs: another state, another site
+site(Gs, 31)
+board(Gs + V(-3, 22, 3.2), 7, 1.6, ["WELCOME TO GEORGIA"], col="#2e9a6a", ink=("#ffffff",))
+cyl(0.12, 3.2, Gs + V(-3, 22.1, 0), M("#8d939b", "metal"), name="pole")
+board(Gs + V(-6, 10, 2.4), 5.5, 1.4, ["INSPECTION SITE", "OPEN"], col="#1f3a68", ink=("#ffffff", "#2ee66b"))
+t2 = semi(Gs + V(3, -40, Z), rot=180, cab="#2f6fd6")
+key_move(t2, l[8], l[9] + 0.3, to=Gs + V(3, -4, Z), kind="out")
+key_move(t2, W(9, "waves"), l[11], to=Gs + V(3, 60, Z), kind="in")
+d2 = group([box((0.04, 0.45, 0.45), Gs + V(1.66, -40 + 4.6, 1.45), M("#f2c230", emit=0.4), bevel=0.01, name="decal2")], "d2", at=Gs + V(1.66, -40 + 4.6, 1.45))
+key_move(d2, l[8], l[9] + 0.3, to=Gs + V(1.66, -4 + 4.6, 1.45), kind="out"); key_move(d2, W(9, "waves"), l[11], to=Gs + V(1.66, 60 + 4.6, 1.45), kind="in")
+c2 = char("cop2", Gs + V(-0.8, 6, Z), face=1, expr="neutral")
+c2.expr(W(9, "sees"), "smug"); c2.gesture(W(9, "nods"), W(9, "waves"), "point"); c2.gesture(W(9, "waves"), l[11], "wave"); c2.expr(W(9, "waves"), "happy")
+crew = crowd_fill(Gs + V(-9, 16, Z), ["crowd_%02d" % i for i in range(7, 13)], area=(5, 6), seed=8); liven(crew, l[8], l[11], seed=5)
+# ---- Hm: home at dusk
+box((60, 60, 0.05), Hm, M("#6aa04a", "grass", scale=3), bevel=0, name="lawn")
+box((6, 30, 0.06), Hm + V(0, -10, 0), M("#9b9a96", "stone", scale=1.0), bevel=0, name="drive")
+box((12, 8, 4), Hm + V(0, 10, 0), M("#e8c9a0", "paint"), bevel=0.05, name="house")
+box((13, 9, 0.6), Hm + V(0, 10, 4), M("#8a3b2e", "tiles"), bevel=0.05, name="roof")
+for x in (-3.5, 3.5): window(Hm + V(x, 5.98, 1.4), w=1.4, h=1.4, frame="#f4f4f0")
+door(Hm + V(0, 5.97, 0.06), w=1.1, h=2.2, rot=0, color="#2f6fd6")
+string_lights(Hm + V(-6, 5.9, 3.6), Hm + V(6, 5.9, 3.6), n=20)
+nature(Hm + V(-10, 4, Z), size=(8, 14), n=120, seed=71); nature(Hm + V(10, 4, Z), size=(8, 14), n=120, seed=72)
+for x in (-14, 14): tree(Hm + V(x, 8, Z), kind="round", h=5.5, seed=int(x + 40))
+semi(Hm + V(-9, -14, Z), rot=180, cab="#2f6fd6")
+skyline(Hm, n=24, dist=(170, 240), seed=51, color="#c9a3b9"); mountains(Hm, n=8, seed=52); toon_clouds(Hm, seed=53)
+lh = char("luis", Hm + V(-0.6, 1.0, Z), face=1, expr="happy"); lh.hide(0.0); lh.show(l[11] - 0.1)
+fam = [char("crowd_%02d" % i, Hm + V(x, 3.0, Z), face=-1, expr="happy") for i, x in ((3, 1.2), (9, 2.2))]
+for p in fam: p.hide(0.0); p.show(l[11] - 0.1); p.gesture(l[11] + 0.3, l[12], "wave")
+lh.gesture(l[11] + 0.2, l[12], "wave"); lh.say(l[12], T.dur); lh.gesture(W(12, "TruLoader") - 0.3, T.dur, "point"); lh.expr(W(12, "TruLoader"), "grin")
+P_ = lambda o, x, y, z: o + V(x, y, z)
+D, G = "story_day", "story_gold"
+Cam(0.0, l[1], P_(Ro, 3, -12, 2.2), size="wide", height="chest", yaw=-150, dist=16, look=D, name="hook").hook(0.9).arc(-8)
+Cam(l[1], l[2], P_(Ro, 3, -14, 1.6), size="medium", height="chest", yaw=-60, dist=5, into="cut", look=D, name="lights").push(0.2)
+Cam(l[2], W(2, "hour"), lu, size="medium", height="chest", yaw=-70, dist=2.8, into="cut", look=D, name="drops").push(0.2)
+Cam(W(2, "hour"), l[3], P_(Ro, 1, 0, 3.0), size="wide", height="chest", yaw=-100, dist=12, into="cut", look=D, name="shoulder").arc(10)
+Cam(l[3], W(3, "Brakes"), c1, size="medium", height="chest", yaw=-80, dist=3.4, into="cut", look=D, name="front").follow(c1)
+Cam(W(3, "Brakes"), l[4], c1, size="full", height="chest", yaw=-110, dist=5, into="cut", look=D, name="walkaround").follow(c1)
+Cam(l[4], l[5], lu, size="mcu", height="chest", yaw=-50, dist=2.0, into="cut", look=D, name="nervous").push(0.15)
+Cam(l[5], l[6], c1, size="full", height="chest", yaw=-120, dist=5, into="cut", look=D, name="back").follow(c1)
+Cam(l[6], l[7], P_(Ro, 1.66, 4.6, 1.5), size="medium", height="chest", yaw=-80, dist=3.4, into="cut", look=D, name="decal").push(0.25)
+Cam(l[7], l[8], P_(Ro, 1.0, 4.4, 1.4), size="medium", height="chest", yaw=-55, dist=3.2, into="cut", look=D, name="sticks").arc(-12)
+Cam(l[8], W(8, "Another", 1), P_(Gs, -3, 22, 3.2), size="wide", height="chest", yaw=0, dist=12, into="cut", look=D, name="georgia").push(0.2)
+Cam(W(8, "Another", 1), l[9], P_(Gs, 1, 2, 3.0), size="wide", height="chest", yaw=-150, dist=11, into="cut", look=D, name="site2").arc(10)
+Cam(l[9], W(9, "waves"), c2, size="medium", height="chest", yaw=-60, dist=3.0, into="cut", look=D, name="sees").push(0.2)
+Cam(W(9, "waves"), l[10], P_(Gs, 2, 2, 3.0), size="wide", height="chest", yaw=-160, dist=11, into="cut", look=D, name="waveon").track(3)
+Cam(l[10], l[11], P_(Gs, -1, 6, 2.0), size="wide", height="chest", yaw=-150, dist=14, into="cut", look=D, name="months").crane(8)
+Cam(l[11], l[12], P_(Hm, 0, 4, 2.4), size="wide", height="chest", yaw=-10, dist=13, into="cut", look=G, name="home").push(0.2)
+Cam(l[12], T.dur + 0.15, lh, size="medium", height="chest", yaw=20, dist=4.2, into="cut", look=G, name="end").orbit(-14)
+ink_outlines()

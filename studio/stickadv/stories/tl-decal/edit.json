@@ -1,0 +1,291 @@
+{
+ "fps": 30,
+ "frames": 1879,
+ "edits": [
+  {
+   "edit": 159,
+   "frm": 0,
+   "to": 1,
+   "frames": 0,
+   "kind": "cut",
+   "t": 5.267
+  },
+  {
+   "edit": 239,
+   "frm": 1,
+   "to": 2,
+   "frames": 0,
+   "kind": "cut",
+   "t": 7.933
+  },
+  {
+   "edit": 312,
+   "frm": 2,
+   "to": 3,
+   "frames": 0,
+   "kind": "cut",
+   "t": 10.367
+  },
+  {
+   "edit": 439,
+   "frm": 3,
+   "to": 4,
+   "frames": 0,
+   "kind": "cut",
+   "t": 14.6
+  },
+  {
+   "edit": 545,
+   "frm": 4,
+   "to": 5,
+   "frames": 0,
+   "kind": "cut",
+   "t": 18.133
+  },
+  {
+   "edit": 621,
+   "frm": 5,
+   "to": 6,
+   "frames": 0,
+   "kind": "cut",
+   "t": 20.667
+  },
+  {
+   "edit": 747,
+   "frm": 6,
+   "to": 7,
+   "frames": 0,
+   "kind": "cut",
+   "t": 24.867
+  },
+  {
+   "edit": 871,
+   "frm": 7,
+   "to": 8,
+   "frames": 0,
+   "kind": "cut",
+   "t": 29.0
+  },
+  {
+   "edit": 1040,
+   "frm": 8,
+   "to": 9,
+   "frames": 0,
+   "kind": "cut",
+   "t": 34.633
+  },
+  {
+   "edit": 1131,
+   "frm": 9,
+   "to": 10,
+   "frames": 0,
+   "kind": "cut",
+   "t": 37.667
+  },
+  {
+   "edit": 1211,
+   "frm": 10,
+   "to": 11,
+   "frames": 0,
+   "kind": "cut",
+   "t": 40.333
+  },
+  {
+   "edit": 1306,
+   "frm": 11,
+   "to": 12,
+   "frames": 0,
+   "kind": "cut",
+   "t": 43.5
+  },
+  {
+   "edit": 1388,
+   "frm": 12,
+   "to": 13,
+   "frames": 0,
+   "kind": "cut",
+   "t": 46.233
+  },
+  {
+   "edit": 1418,
+   "frm": 13,
+   "to": 14,
+   "frames": 0,
+   "kind": "cut",
+   "t": 47.233
+  },
+  {
+   "edit": 1641,
+   "frm": 14,
+   "to": 15,
+   "frames": 0,
+   "kind": "cut",
+   "t": 54.667
+  },
+  {
+   "edit": 1730,
+   "frm": 15,
+   "to": 16,
+   "frames": 0,
+   "kind": "cut",
+   "t": 57.633
+  }
+ ],
+ "handles": [],
+ "pass_": "main",
+ "shots": [
+  {
+   "i": 0,
+   "t0": 0.0,
+   "t1": 5.279,
+   "start": 1,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "hook"
+  },
+  {
+   "i": 1,
+   "t0": 5.279,
+   "t1": 7.939,
+   "start": 159,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "lights"
+  },
+  {
+   "i": 2,
+   "t0": 7.939,
+   "t1": 10.359,
+   "start": 239,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "drops"
+  },
+  {
+   "i": 3,
+   "t0": 10.359,
+   "t1": 14.609,
+   "start": 312,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "shoulder"
+  },
+  {
+   "i": 4,
+   "t0": 14.609,
+   "t1": 18.129,
+   "start": 439,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "front"
+  },
+  {
+   "i": 5,
+   "t0": 18.129,
+   "t1": 20.677,
+   "start": 545,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "walkaround"
+  },
+  {
+   "i": 6,
+   "t0": 20.677,
+   "t1": 24.856,
+   "start": 621,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "nervous"
+  },
+  {
+   "i": 7,
+   "t0": 24.856,
+   "t1": 28.985,
+   "start": 747,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "back"
+  },
+  {
+   "i": 8,
+   "t0": 28.985,
+   "t1": 34.64,
+   "start": 871,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "decal"
+  },
+  {
+   "i": 9,
+   "t0": 34.64,
+   "t1": 37.655,
+   "start": 1040,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "sticks"
+  },
+  {
+   "i": 10,
+   "t0": 37.655,
+   "t1": 40.335,
+   "start": 1131,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "georgia"
+  },
+  {
+   "i": 11,
+   "t0": 40.335,
+   "t1": 43.488,
+   "start": 1211,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "site2"
+  },
+  {
+   "i": 12,
+   "t0": 43.488,
+   "t1": 46.228,
+   "start": 1306,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "sees"
+  },
+  {
+   "i": 13,
+   "t0": 46.228,
+   "t1": 47.235,
+   "start": 1388,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "waveon"
+  },
+  {
+   "i": 14,
+   "t0": 47.235,
+   "t1": 54.663,
+   "start": 1418,
+   "look": "story_day",
+   "kind": "Cam",
+   "name": "months"
+  },
+  {
+   "i": 15,
+   "t0": 54.663,
+   "t1": 57.628,
+   "start": 1641,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "home"
+  },
+  {
+   "i": 16,
+   "t0": 57.628,
+   "t1": 62.781,
+   "start": 1730,
+   "look": "story_gold",
+   "kind": "Cam",
+   "name": "end"
+  }
+ ]
+}
