@@ -1,0 +1,52 @@
+{
+ "title": "The Tug Test",
+ "engine": "openai",
+ "oa_voice": "echo",
+ "pause": 0.25,
+ "hook": "HE SKIPPED ONE STEP AT 5 AM",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Picture a distribution center at five in the morning."
+  },
+  {
+   "text": "Danny is three weeks into his first trucking job, and he is already running late."
+  },
+  {
+   "text": "He backs under his trailer, hears the click, and figures he's good."
+  },
+  {
+   "text": "He hooks up the air lines. He cranks up the landing gear. He climbs back in the cab."
+  },
+  {
+   "text": "An older driver named Ray walks over and taps on his window."
+  },
+  {
+   "text": "Did you tug it? Danny laughs. It clicked, man."
+  },
+  {
+   "text": "Ray just points at the fifth wheel. Humor me."
+  },
+  {
+   "text": "So Danny pulls forward in low gear, with the trailer brakes still set."
+  },
+  {
+   "text": "And the tractor slides right out from under the trailer."
+  },
+  {
+   "text": "The jaws never closed on the kingpin. And with the landing gear up, the nose of the trailer slams onto the concrete."
+  },
+  {
+   "text": "That's why the CDL manual says to do a tug test, then get out and look. No gap between the plates. Jaws locked around the kingpin."
+  },
+  {
+   "text": "Danny hooks it again. This time he tugs, looks, and finally rolls out."
+  },
+  {
+   "text": "Ray just nods, and goes back to his coffee."
+  },
+  {
+   "text": "Do it right every time. Then find your next load on TruLoader."
+  }
+ ]
+}

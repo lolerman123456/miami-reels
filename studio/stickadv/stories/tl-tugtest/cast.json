@@ -1,0 +1,5 @@
+{"chars": {
+  "danny": {"outfit": "#2f6fd6", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#e8562a", "hair": "short", "hair_color": "#2b1d14", "extras": ["stripes"]},
+  "ray":   {"outfit": "#6b4f2a", "trim": "#f2c230", "hat": "straw_hat", "hat_color": "#c9a26a", "hair": "short", "hair_color": "#bdbdbd", "facial": "beard", "glasses": true, "extras": ["vest", "badge"]},
+  "lumper":{"outfit": "#f2c230", "trim": "#1f2a38", "hat": "hard_hat", "hat_color": "#f2c230", "hair": "short", "extras": ["vest"]}},
+ "crowd": {"count": 14, "seed": 61, "hats": ["hard_hat", "none", "flat_cap", "beret", "hard_hat", "headscarf"], "outfits": ["#f2c230", "#e67e22", "#2980b9", "#16a085", "#c0392b", "#34495e", "#8e44ad"]}}
