@@ -1,0 +1,8 @@
+{"chars": {
+  "you":   {"outfit": "#e84393", "trim": "#f4f4f0", "hat": "none", "hair": "bun", "hair_color": "#2b1d14", "glasses": true, "extras": ["stripes"]},
+  "chips": {"outfit": "#16a085", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#e8562a", "hair": "curly", "hair_color": "#3b2a1e", "facial": "beard", "extras": ["vest"]},
+  "friend":{"outfit": "#f1c40f", "trim": "#1f2a38", "hat": "beret", "hat_color": "#1f2a38", "hair": "long", "hair_color": "#a8743c"},
+  "prof":  {"outfit": "#5d6672", "trim": "#f4f4f0", "hat": "none", "hair": "side_part", "hair_color": "#8a8a8a", "glasses": true, "extras": ["lab_coat", "tie"]},
+  "a":     {"outfit": "#2f6fd6", "trim": "#f4f4f0", "hat": "none", "hair": "short", "hair_color": "#2b1d14", "extras": ["tie"]},
+  "b":     {"outfit": "#c0392b", "trim": "#f4f4f0", "hat": "none", "hair": "ponytail", "hair_color": "#a8743c", "extras": ["badge"]}},
+ "crowd": {"count": 14, "seed": 77, "hats": ["none", "none", "beret", "flat_cap", "straw_hat", "headscarf", "bowler"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#c0392b", "#f1c40f", "#e84393", "#34495e", "#9b59b6"]}}
