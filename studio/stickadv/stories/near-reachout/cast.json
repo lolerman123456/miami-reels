@@ -1,0 +1,8 @@
+{"chars": {
+  "you":  {"outfit": "#6c5ce7", "trim": "#f4f4f0", "hat": "none", "hair": "spiky", "hair_color": "#2b1d14", "facial": "stubble", "extras": ["stripes"]},
+  "sam":  {"outfit": "#e8562a", "trim": "#f4f4f0", "hat": "beret", "hat_color": "#1f2a38", "hair": "curly", "hair_color": "#3b2a1e", "glasses": true, "extras": ["vest", "badge"]},
+  "prof": {"outfit": "#2f4858", "trim": "#f4f4f0", "hat": "none", "hair": "bun", "hair_color": "#1a1a1a", "glasses": true, "extras": ["lab_coat"]},
+  "sender": {"outfit": "#16a085", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#c0392b", "hair": "short", "hair_color": "#a8743c", "extras": ["tie"]},
+  "getter": {"outfit": "#f1c40f", "trim": "#1f2a38", "hat": "none", "hair": "ponytail", "hair_color": "#4a2f1b", "extras": ["apron"]},
+  "barista": {"outfit": "#5a3a24", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#1f2a38", "hair": "short", "hair_color": "#1a1a1a", "facial": "beard", "extras": ["apron"]}},
+ "crowd": {"count": 16, "seed": 51, "hats": ["none", "none", "beret", "flat_cap", "straw_hat", "headscarf", "bowler", "hard_hat"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#c0392b", "#f1c40f", "#e84393", "#34495e", "#9b59b6"]}}

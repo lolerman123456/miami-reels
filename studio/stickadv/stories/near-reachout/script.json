@@ -1,0 +1,20 @@
+{"title": "Just Text Them", "engine": "openai", "oa_voice": "onyx", "oa_speed": 1.4, "pause": 0.12,
+ "hook": "THAT TEXT YOU WON'T SEND? SEND IT", "label": "REAL STUDY",
+ "lines": [
+  {"text": "Imagine it's eleven at night and you're scrolling old photos on your couch."},
+  {"text": "And there's Sam. Your best friend from college. You haven't talked in two years."},
+  {"text": "You type hey, been thinking about you. Then you delete it."},
+  {"text": "Because it feels weird. They're busy. They probably forgot about you."},
+  {"text": "Here's the thing. Your brain is lying to you."},
+  {"text": "In 2022, a team led by psychologist Peggy Liu ran thirteen experiments with over five thousand people."},
+  {"text": "Some people sent a quick note or a small gift to someone they hadn't talked to in a while."},
+  {"text": "Then everyone rated it. How much will they appreciate this?"},
+  {"text": "The senders guessed low. Every single time."},
+  {"text": "The people who got the message loved it way more than the senders expected."},
+  {"text": "And here's the twist. The more out of the blue it was, the bigger the gap."},
+  {"text": "The surprise is the gift."},
+  {"text": "So picture Sam the next morning. Waiting in line for coffee."},
+  {"text": "The phone buzzes. Your name pops up. And Sam starts grinning at the screen like an idiot."},
+  {"text": "That's the text you almost deleted."},
+  {"text": "So send it. And if you want people to actually hang out with, open NEAR and see who's around tonight. Link in bio."}
+ ]}
