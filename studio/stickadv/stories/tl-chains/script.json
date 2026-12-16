@@ -1,0 +1,18 @@
+{"title": "Chain Law", "engine": "openai", "oa_voice": "echo", "pause": 0.25,
+ "hook": "NO CHAINS? THAT'S $1,000", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. Dana is hauling groceries west on I-70, high in the Colorado Rockies."},
+  {"text": "Snow starts falling. Big flakes. Fast."},
+  {"text": "Then the sign lights up. Chain law in effect."},
+  {"text": "The driver parked next to her laughs. Chains? I've got new tires. I'll be fine."},
+  {"text": "Here's the thing. From September to May, every truck on this stretch has to carry chains."},
+  {"text": "When the law is on and you skip them, the fine is five hundred dollars."},
+  {"text": "Spin out and block the highway, and it jumps to a thousand."},
+  {"text": "So Dana gets to work. Cold hands. Ten minutes in the slush."},
+  {"text": "Then she climbs. Slow and steady."},
+  {"text": "Halfway up, she sees him. The guy with the new tires. Sideways across two lanes."},
+  {"text": "Traffic is stopped behind him for miles. And a trooper is already writing."},
+  {"text": "Dana rolls past at twenty miles an hour, chains biting into the snow."},
+  {"text": "Ten minutes cost her nothing. Skipping them cost him a thousand dollars and his whole day."},
+  {"text": "Want loads worth driving safe for? Find them on TruLoader, link in bio."}
+ ]}

@@ -1,0 +1,5 @@
+{"chars": {
+  "dana":    {"outfit": "#c0392b", "trim": "#f4f4f0", "hat": "beret", "hat_color": "#1f2a38", "hair": "ponytail", "hair_color": "#6b3a1e", "extras": ["vest", "belt", "stripes"]},
+  "rookie":  {"outfit": "#f1c40f", "trim": "#1f2a38", "hat": "none", "hair": "spiky", "hair_color": "#e0b25a", "glasses": true, "facial": "stubble", "extras": ["buttons"]},
+  "trooper": {"outfit": "#34495e", "trim": "#f2c230", "hat": "police_cap", "hat_color": "#1f2a38", "hair": "short", "hair_color": "#2a2a2a", "facial": "mustache", "extras": ["badge", "belt", "tie"]}},
+ "crowd": {"count": 12, "seed": 52, "hats": ["none", "beret", "flat_cap", "headscarf", "hard_hat", "bowler"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#9b59b6", "#e84393", "#34495e", "#2e9a6a", "#d35400"]}}
