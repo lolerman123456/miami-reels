@@ -1,0 +1,18 @@
+{"title": "The Can Opener", "engine": "openai", "oa_voice": "echo", "pause": 0.25,
+ "hook": "THIS BRIDGE EATS TRUCKS", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. Marcus is running late through downtown Durham, North Carolina."},
+  {"text": "His phone says turn left. Shortcut. Saves eight minutes."},
+  {"text": "So he turns. And up ahead there's an old railroad bridge."},
+  {"text": "Locals call it the can opener."},
+  {"text": "For years, its clearance was eleven feet eight inches."},
+  {"text": "A standard dry van trailer is thirteen feet six."},
+  {"text": "You can do that math. Hundreds of trucks did it the hard way. Roofs peeled open like sardine cans."},
+  {"text": "In 2019 the railroad raised it eight inches. Trucks still hit it."},
+  {"text": "But Marcus sees the flashing sign. Over height. Turn now."},
+  {"text": "He stops. Gets out. Reads the number on the beam. And laughs, because his trailer would have lost."},
+  {"text": "Here's the lesson. A car GPS doesn't know you're thirteen feet tall."},
+  {"text": "Use a truck route. Read every clearance sign. Never trust a shortcut."},
+  {"text": "Marcus backs out, takes the long way, and makes the delivery on time."},
+  {"text": "Want loads that pay enough to take the long way? Find them on TruLoader, link in bio."}
+ ]}

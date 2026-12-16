@@ -1,0 +1,5 @@
+{"chars": {
+  "marcus": {"outfit": "#2f6fd6", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#e8562a", "hair": "short", "hair_color": "#1a1a1a", "facial": "beard", "extras": ["vest", "belt"]},
+  "local":  {"outfit": "#8e5a2b", "trim": "#f4f4f0", "hat": "straw_hat", "hat_color": "#e8c57a", "hair": "short", "hair_color": "#cfcfcf", "facial": "mustache", "glasses": true, "extras": ["buttons"]},
+  "clerk":  {"outfit": "#2e9a6a", "trim": "#f4f4f0", "hat": "hard_hat", "hat_color": "#f2c230", "hair": "ponytail", "hair_color": "#4a2f1b", "extras": ["badge", "stripes"]}},
+ "crowd": {"count": 14, "seed": 33, "hats": ["none", "none", "beret", "flat_cap", "straw_hat", "headscarf", "hard_hat", "bowler"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#c0392b", "#f1c40f", "#e84393", "#34495e", "#9b59b6"]}}
