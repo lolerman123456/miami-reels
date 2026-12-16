@@ -1,0 +1,5 @@
+{"chars": {
+  "marcus": {"outfit": "#e8562a", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#1f2a38", "hair": "short", "hair_color": "#2b1d14", "facial": "beard", "extras": ["vest", "badge"]},
+  "carguy": {"outfit": "#9aa3ad", "trim": "#f4f4f0", "hat": "none", "hair": "side_part", "hair_color": "#a8743c", "glasses": true, "extras": ["tie"]},
+  "cop":    {"outfit": "#1f3a68", "trim": "#f1c40f", "hat": "police_cap", "hat_color": "#1f2a38", "hair": "short", "facial": "mustache", "extras": ["badge", "belt"]}},
+ "crowd": {"count": 14, "seed": 52, "hats": ["none", "none", "beret", "flat_cap", "straw_hat", "headscarf", "hard_hat"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#c0392b", "#f1c40f", "#e84393", "#34495e", "#9b59b6"]}}

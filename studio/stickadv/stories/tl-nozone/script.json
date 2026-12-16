@@ -1,0 +1,17 @@
+{"title": "The No Zone", "engine": "openai", "oa_voice": "ash", "pause": 0.35,
+ "hook": "HE COULDN'T SEE THE CAR", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture a downtown intersection at rush hour."},
+  {"text": "Marcus is hauling a fifty three foot trailer, and he needs to turn right."},
+  {"text": "He checks his mirrors. Clear. Or so he thinks."},
+  {"text": "Because a little silver car just slid up on his right side."},
+  {"text": "And Marcus cannot see it at all."},
+  {"text": "Truckers call this the No Zone."},
+  {"text": "Federal safety officials say a big rig has blind spots on all four sides."},
+  {"text": "About twenty feet in front of the cab. Up to thirty feet behind the trailer. And a huge one down the right side."},
+  {"text": "So Marcus does what good drivers do. He stops. He waits. He leans over and checks again."},
+  {"text": "There it is. The car scoots past, and nobody gets hurt."},
+  {"text": "Here's the rule worth sharing. If you can't see the driver in his mirror, he can't see you."},
+  {"text": "Marcus finishes the turn a minute late, and nobody even notices."},
+  {"text": "Safe drivers deserve good loads. Find yours on TruLoader."}
+ ]}
