@@ -247,7 +247,10 @@ def main():
     ci = 0
     for i, fp in enumerate(frames):
         t = i / FPS
-        im = Image.open(fp).convert("RGB")
+        try:
+            im = Image.open(fp).convert("RGB"); last_ok = im
+        except Exception:
+            print("bad frame, reusing the previous one:", fp); im = last_ok
         if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
         fnum = int(os.path.splitext(os.path.basename(fp))[0])
         if fnum in blend:
