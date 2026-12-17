@@ -71,7 +71,8 @@ if stills:
         sc.render.filepath = os.path.join(out, f"{label}.jpg")
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
-        print(f"still {label} at {t:.2f} s (frame {f}) in {time.time() - t0:.1f} s")
+        cl = sc.camera.matrix_world.translation if sc.camera else None
+        print(f"still {label} at {t:.2f} s (frame {f}) in {time.time() - t0:.1f} s", "cam", tuple(round(v, 1) for v in cl) if cl is not None else "")
     print("STILLS DONE:", out)
 elif "--handles" in argv:
     out = os.path.join(STORY, (opt("--frames-dir") or "frames") + "_h"); os.makedirs(out, exist_ok=True)       # v3c: --frames-dir NAME -> STORY/NAME_h
