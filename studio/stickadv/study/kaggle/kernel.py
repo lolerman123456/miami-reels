@@ -18,7 +18,8 @@ if not os.path.exists(B + "/blender"):
 sh("apt-get install -y -q libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null 2>&1 || true")
 # assets
 A = os.path.expanduser("~/.cache/stickman-studio/remake"); os.makedirs(A, exist_ok=True)
-src = glob.glob("/kaggle/input/*study-remake-assets*")[0]
+src = next((r for r, d, f in os.walk("/kaggle/input") if "stars.png" in f), None)
+print("dataset at", src, flush=True)
 for root, dirs, files in os.walk(src):
     for f in files:
         rel = os.path.relpath(os.path.join(root, f), src)
