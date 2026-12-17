@@ -1,0 +1,5 @@
+{"chars": {
+  "rosa": {"outfit": "#8e44ad", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#1f2a38", "hair": "ponytail", "hair_color": "#2a1a12", "extras": ["vest", "belt", "badge"]},
+  "gus":  {"outfit": "#e67e22", "trim": "#1f2a38", "hat": "hard_hat", "hat_color": "#f1c40f", "hair": "short", "hair_color": "#5a3a22", "facial": "beard", "extras": ["apron", "stripes"]},
+  "res":  {"outfit": "#f4f4f0", "trim": "#1f5fa8", "hat": "none", "hair": "side_part", "hair_color": "#3b2a1e", "glasses": true, "extras": ["lab_coat", "tie"]}},
+ "crowd": {"count": 12, "seed": 97, "hats": ["none", "flat_cap", "hard_hat", "bowler", "straw_hat", "beret"], "outfits": ["#2980b9", "#16a085", "#c0392b", "#34495e", "#f39c12", "#2e9a6a", "#7f8c8d", "#9b59b6"]}}
