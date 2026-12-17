@@ -1,0 +1,45 @@
+name: Study render on Modal GPUs
+# Owner Dec 17: practice remakes rendered on Modal GPUs (secrets MODAL_TOKEN_ID / MODAL_TOKEN_SECRET). Never posted:
+# the result stays an Actions artifact.
+on:
+  push:
+    branches: [main]
+    paths: [requests/modal.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools + assets
+        run: |
+          sudo apt-get install -y -q fonts-inter fonts-dejavu-core ffmpeg >/dev/null
+          pip install -q modal pillow numpy soundfile
+          S=studio/stickadv/study/$(jq -r '.study // "astro"' requests/modal.json)
+          bash $S/assets.sh | tail -2
+          mkdir -p ~/.cache/stickman-studio/remake/fonts && cp /usr/share/fonts/opentype/inter/Inter-ExtraBold.otf ~/.cache/stickman-studio/remake/fonts/
+          modal volume create study-assets 2>/dev/null || true
+          cd ~/.cache/stickman-studio/remake && modal volume put -f study-assets . / | tail -2
+      - name: Render on Modal
+        run: |
+          J=requests/modal.json
+          modal run studio/stickadv/study/modal/render_modal.py --mode $(jq -r .mode $J) --arg $(jq -r .arg $J) --res $(jq -r '.res // 50' $J) --samples $(jq -r '.samples // 16' $J) --chunks $(jq -r '.chunks // 12' $J) --ref ${{ github.sha }} --study $(jq -r '.study // "astro"' $J) 2>&1 | tail -80
+          ls out | wc -l
+      - name: Assemble
+        run: |
+          J=requests/modal.json; S=studio/stickadv/study/$(jq -r '.study // "astro"' $J)
+          if [ "$(jq -r .mode $J)" = stills ]; then mkdir -p result && cp out/t*.jpg result/; exit 0; fi
+          A=$(jq -r .arg $J | cut -d- -f1)
+          python3 $S/blend.py out
+          python3 $S/burn.py $S/ref_timing.json out /usr/share/fonts/opentype/inter/Inter-ExtraBold.otf
+          AUD=""; if [ -d $S/vo ]; then python3 $S/align.py $S && AUD="-i $S/voice_aligned.wav -map 0:v -map 1:a -c:a aac -b:a 192k -shortest"; fi
+          mkdir -p result && ffmpeg -v error -y -framerate 30 -start_number $A -i out/f%05d.jpg $AUD -c:v libx264 -crf $(jq -r '.crf // 16' $J) -preset slow -pix_fmt yuv420p result/study.mp4
+          ls -la result
+      - uses: actions/upload-artifact@v4
+        with: { name: study-result, path: result/, retention-days: 14 }
