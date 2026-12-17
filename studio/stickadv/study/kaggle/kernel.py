@@ -7,6 +7,12 @@ W = "/kaggle/working"; T = "/kaggle/tmp"; os.makedirs(T, exist_ok=True)
 def sh(c, **k):
     print("+", c[:200], flush=True); return subprocess.run(c, shell=True, check=True, **k)
 t0 = time.time()
+import threading
+def _mon():
+    while True:
+        r = subprocess.run("free -m | sed -n 2p; df -h /kaggle/tmp /kaggle/working | tail -2; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader", shell=True, capture_output=True, text=True).stdout
+        print("[mon %.0fs]" % (time.time() - t0), " | ".join(x.strip() for x in r.splitlines()), flush=True); time.sleep(10)
+threading.Thread(target=_mon, daemon=True).start()
 # code: the public repo at the requested ref (sparse: kit + study only)
 R = f"{T}/repo"
 sh(f"git clone -q --depth 1 --filter=blob:none --sparse -b {JOB.get('ref', 'main')} https://github.com/lolerman123456/miami-reels {R}")
