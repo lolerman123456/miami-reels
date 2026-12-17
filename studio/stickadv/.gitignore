@@ -5,3 +5,5 @@ stories/*/frames*/
 stories/*/final.mp4
 stories/*/check/
 __pycache__/
+study/*/stills*/
+study/*/__pycache__/

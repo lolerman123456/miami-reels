@@ -1,0 +1,68 @@
+name: Study remake (Blender, private artifact)
+# Owner Dec 17: practice remakes of reference Shorts to learn their 3D look. Never posted: the video stays an Actions
+# artifact (no release upload, no Instagram/Facebook).
+on:
+  push:
+    branches: [main]
+    paths: [requests/study.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      chunks: ${{ steps.p.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          N=$(jq -r '.frames // 1837' requests/study.json); CH=$(jq -r '.chunk // 24' requests/study.json)
+          echo "chunks=$(python3 -c "import json;n=$N;c=$CH;print(json.dumps([f'{a}-{min(n-1,a+c-1)}' for a in range(0,n,c)]))")" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.2-v1 }
+      - name: Blender + software GL
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          if [ ! -x ~/blender/blender ]; then
+            F=$(curl -s https://download.blender.org/release/Blender5.2/ | grep -o 'blender-5\.2\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1)
+            mkdir -p ~/blender && curl -sL https://download.blender.org/release/Blender5.2/$F | tar -xJ -C ~/blender --strip-components=1
+          fi
+      - name: Assets
+        run: pip install -q pillow numpy && bash studio/stickadv/study/$(jq -r .study requests/study.json)/assets.sh | tail -3
+      - name: Render ${{ matrix.part }}
+        run: |
+          S=studio/stickadv/study/$(jq -r .study requests/study.json)
+          export RK_RES=$(jq -r '.res // 100' requests/study.json) RK_SAMPLES=$(jq -r '.samples // 24' requests/study.json)
+          ~/blender/blender -b --factory-startup --python $S/render.py -- --frames ${{ matrix.part }} --out $PWD/frames 2>&1 | grep -vE "EGL Error|^Fra:" | tail -15
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ strategy.job-index }}", path: frames/, retention-days: 3 }
+  finish:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: f-*, path: parts, merge-multiple: true }
+      - name: Assemble + captions
+        run: |
+          sudo apt-get install -y -q ffmpeg fonts-inter >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null
+          S=studio/stickadv/study/$(jq -r .study requests/study.json)
+          ls parts | wc -l
+          python3 $S/captions.py $S/ref_timing.json captions.ass
+          A=""; [ -f $S/voice.wav ] && A="-i $S/voice.wav"
+          ffmpeg -v error -y -framerate 30 -start_number 0 -i parts/f%05d.jpg $A -vf "ass=captions.ass" -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest study.mp4 || ffmpeg -v error -y -framerate 30 -start_number 0 -i parts/f%05d.jpg -vf "ass=captions.ass" -c:v libx264 -crf 16 -pix_fmt yuv420p study.mp4
+          ls -la study.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: study-video, path: study.mp4, retention-days: 14 }
