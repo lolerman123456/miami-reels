@@ -9,7 +9,7 @@ K=${KERNEL:-study-render}
 python3 - "$MODE" "$ARG" "$RES" "$SMP" "$STUDY" "$REF" > $D/kernel.py <<P
 import sys, json
 m, a, r, s, st, ref = sys.argv[1:7]
-job = {"study": st, "ref": ref, "mode": m, "res": int(r), "samples": int(s)}
+job = {"study": st, "ref": ref, "mode": m, "res": int(r), "samples": int(s), "procs": int(__import__("os").environ.get("PROCS", "2"))}
 if m == "stills": job["stills"] = a
 if m == "frames": job["frames"] = a
 src = open("$HERE/kernel.py").read().replace("JOB = {}", "JOB = " + json.dumps(job), 1)
