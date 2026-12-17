@@ -26,7 +26,9 @@ def _gl():
 
 def _repo(ref):
     if not os.path.exists("/tmp/repo"):
-        subprocess.run(f"git clone -q --depth 1 --filter=blob:none --sparse -b {ref} https://github.com/lolerman123456/miami-reels /tmp/repo && cd /tmp/repo && git sparse-checkout set studio/stickadv/kit studio/stickadv/study", shell=True, check=True)
+        subprocess.run(f"mkdir -p /tmp/repo && cd /tmp/repo && git init -q && git remote add origin https://github.com/lolerman123456/miami-reels && "
+                       f"git config core.sparseCheckout true && printf 'studio/stickadv/kit/\\nstudio/stickadv/study/\\n' > .git/info/sparse-checkout && "
+                       f"git fetch -q --depth 1 --filter=blob:none origin {ref} && git checkout -q FETCH_HEAD", shell=True, check=True)
     return "/tmp/repo/studio/stickadv/study"
 
 
