@@ -1,3 +1,2 @@
-truloader tl-jackknife
 truloader tl-gators
 near near-insync
