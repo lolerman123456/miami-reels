@@ -1,3 +1,2 @@
 truloader tl-jackknife
-near near-tenth
 truloader tl-gators
