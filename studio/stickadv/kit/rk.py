@@ -263,7 +263,9 @@ def _bake_cam():
     for i, (t0, t1, keys, roll) in enumerate(SHOTS):
         f0 = int(round(t0 * fps)); f1 = int(round(t1 * fps)) - 1
         if i == len(SHOTS) - 1: f1 = SC.frame_end
+        import char3d
         for f in range(f0, f1 + 1):
+            if char3d.FRAMES and f not in char3d.FRAMESET: continue
             t = f / fps
             eye, tgt, lens = _cam_at(keys, t)
             drift = V((0.006 * math.sin(t * 1.3 + i), 0.004 * math.cos(t * 1.7 + i), 0.005 * math.sin(t * 0.9 + 2 * i)))
@@ -289,7 +291,32 @@ def _cam_at(keys, t):
     return k[1], k[2], k[3]
 
 
+def _set_lights():
+    """each light is on only while the camera is near its own set (sets sit ~1000 m apart); keeps shadows in budget"""
+    fps = SC.render.fps
+    lights = [o for o in bpy.data.objects if o.type == "LIGHT"]
+    def home(p): return (round(p.x / 1000.0), round(p.y / 1000.0))
+    spans = []
+    for (t0, t1, keys, roll) in SHOTS:
+        spans.append((t0, home(V(keys[0][1]))))
+    spans.sort()
+    for L in lights:
+        hm = home(L.location); last = None
+        for (t0, h) in spans:
+            hide = h != hm
+            if hide != last:
+                L.hide_render = hide; L.keyframe_insert("hide_render", frame=max(0, int(round(t0 * fps))) if last is not None else 0)
+                last = hide
+        try:
+            L.data.use_custom_distance = True; L.data.cutoff_distance = 80.0
+        except Exception: pass
+    _const(lights)
+
+
 def finish_scene():
+    import char3d
+    if char3d.FRAMES: char3d.FRAMESET = set(char3d.FRAMES)
     from char3d import bake_people
     bake_people()
     _bake_cam()
+    _set_lights()

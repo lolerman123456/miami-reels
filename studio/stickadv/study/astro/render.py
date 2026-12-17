@@ -8,7 +8,12 @@ def opt(k, d=None):
 import bpy
 import scene  # builds everything
 from rk import SC, finish_scene
-import rk
+import rk, char3d
+fr = []
+if opt("--stills"): fr += [int(round(float(x) * rk.SC.render.fps)) for x in opt("--stills").split(",")]
+if opt("--frames"):
+    a, b = [int(x) for x in opt("--frames").split("-")]; fr += list(range(a, b + 1))
+if fr and not opt("--save"): char3d.FRAMES = fr
 finish_scene()
 out = opt("--out", os.path.join(HERE, "stills"))
 os.makedirs(out, exist_ok=True)

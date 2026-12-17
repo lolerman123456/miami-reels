@@ -557,11 +557,15 @@ class Person:
             sp.points[i].co = (*p, 1); sp.points[i].keyframe_insert("co", frame=f)
 
 
+FRAMES = None   # set to a list of frame numbers to bake only those (render chunks / stills)
+
+
 def bake_people(t0=0.0, t1=None, step=1):
     sc = bpy.context.scene; f0, f1 = sc.frame_start, sc.frame_end
     if t1 is not None: f1 = int(t1 * _fps())
+    frames = sorted(set(FRAMES)) if FRAMES else list(range(int(t0 * _fps()), f1 + 1, step))
     for p in PEOPLE:
-        for f in range(int(t0 * _fps()), f1 + 1, step):
+        for f in frames:
             p._bake_frame(f, f / _fps())
     # constant interpolation for visibility keys, smooth for motion
     for ob in bpy.data.objects:
