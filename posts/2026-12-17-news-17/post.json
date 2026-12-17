@@ -1,0 +1,117 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "HOLLYWOOD FATHER",
+    "main": "CAUGHT AFTER 18 MONTHS",
+    "highlight": "SEARCH",
+    "bottom": "WANTED IN HIS BABY’S MURDER",
+    "blur": false,
+    "photo": {
+      "query": "police cruiser lights Connecticut arrest scene night",
+      "prompt": "dramatic police cruiser lights at night during an arrest scene in Connecticut, wet pavement, no people visible, strong contrast",
+      "mark": "stamp: ARRESTED"
+    },
+    "emojis": [
+      "🚔",
+      "🔎",
+      "📍"
+    ],
+    "logos": [],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: Local 10",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "Police say the 18-month search ended",
+      "highlight": "18-month search",
+      "body": "Police say a Hollywood father wanted in the 2025 murder of his 4-month-old daughter was captured after an 18-month manhunt.",
+      "place": "Hollywood",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Hollywood Florida police tape night scene",
+        "prompt": "police tape across a dark Hollywood, Florida street at night, patrol lights in the background, no people visible"
+      },
+      "emoji": "🚔",
+      "chip": "18 MONTHS",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Authorities say they found him in Connecticut",
+      "highlight": "in Connecticut",
+      "body": "Police say they captured him in Connecticut after searching for him across state lines.",
+      "place": "Connecticut",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Connecticut police vehicle night roadside",
+        "prompt": "Connecticut police vehicle pulled over on a dark roadside at night, flashing lights, no people visible"
+      },
+      "emoji": "📍",
+      "chip": "CT",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "The case involves his 4-month-old daughter",
+      "highlight": "4-month-old daughter",
+      "body": "Police say the victim was his 4-month-old daughter.",
+      "place": "Hollywood",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "empty Hollywood Florida neighborhood at dusk police presence",
+        "prompt": "quiet Hollywood, Florida neighborhood street at dusk with police lights in the distance and no people visible"
+      },
+      "emoji": "🕯️",
+      "chip": "4 MONTHS",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "The murder happened in Hollywood in 2025",
+      "highlight": "Hollywood in 2025",
+      "body": "Police say the murder happened in Hollywood in 2025.",
+      "place": "Hollywood",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Hollywood Florida city street night police lights",
+        "prompt": "Hollywood, Florida city street at night with flashing police lights and closed-off road, no people visible"
+      },
+      "emoji": "🏙️",
+      "chip": "2025",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "The arrest puts the case back in view",
+      "highlight": "back in view",
+      "body": "The Connecticut capture brings the South Florida case back into focus.",
+      "place": "South Florida",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "detective bulletin board case file closeup",
+        "prompt": "detective bulletin board with case files, map pins, and notes under low light, no faces visible"
+      },
+      "emoji": "🔎",
+      "chip": "CASE",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: Local 10"
+    }
+  ],
+  "caption": "Police say a Hollywood father wanted in his 4-month-old daughter’s murder was captured in Connecticut after an 18-month manhunt",
+  "hashtags": [
+    "#HollywoodFL",
+    "#BrowardCrime"
+  ],
+  "collaborators": [],
+  "igCaption": "Police say a Hollywood father wanted in his 4-month-old daughter’s murder was captured in Connecticut after an 18-month manhunt\n\n📰 Sources: WPLG Local 10\n\n#HollywoodFL #BrowardCrime #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-17",
+  "id": "2026-12-17-news-17"
+}
