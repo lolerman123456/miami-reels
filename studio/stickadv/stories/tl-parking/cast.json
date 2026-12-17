@@ -1,0 +1,5 @@
+{"chars": {
+  "jason": {"outfit": "#2e6b3a", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#c0392b", "hair": "short", "hair_color": "#4a2f1b", "facial": "stubble", "extras": ["stripes", "belt"]},
+  "rico":  {"outfit": "#e67e22", "trim": "#1f2a38", "hat": "hard_hat", "hat_color": "#1f2a38", "hair": "short", "hair_color": "#1a1a1a", "facial": "beard", "extras": ["vest", "badge", "belt"]},
+  "clerk": {"outfit": "#2980b9", "trim": "#f4f4f0", "hat": "none", "hair": "bun", "hair_color": "#6b3a1e", "glasses": true, "extras": ["apron", "collar"]}},
+ "crowd": {"count": 12, "seed": 71, "hats": ["none", "flat_cap", "hard_hat", "beret", "straw_hat", "bowler"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#9b59b6", "#c0392b", "#34495e", "#2e9a6a", "#f1c40f"]}}
