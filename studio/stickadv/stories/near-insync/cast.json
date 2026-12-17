@@ -1,0 +1,6 @@
+{"chars": {
+  "sam":  {"outfit": "#ff5e3a", "trim": "#f4f4f0", "hat": "none", "hair": "bun", "hair_color": "#3a2214", "extras": ["dress", "belt"]},
+  "theo": {"outfit": "#2d3e8c", "trim": "#f4f4f0", "hat": "none", "hair": "side_part", "hair_color": "#1a1a1a", "facial": "stubble", "extras": ["vest", "bowtie", "buttons"]},
+  "coach": {"outfit": "#f1c40f", "trim": "#1f2a38", "hat": "beret", "hat_color": "#c0392b", "hair": "curly", "hair_color": "#2a1a12", "extras": ["sash", "belt"]},
+  "prof": {"outfit": "#f4f4f0", "trim": "#8c1515", "hat": "none", "hair": "short", "hair_color": "#9a9a9a", "glasses": true, "facial": "mustache", "extras": ["lab_coat", "tie"]}},
+ "crowd": {"count": 16, "seed": 61, "hats": ["none", "none", "beret", "flat_cap", "straw_hat", "bowler", "headscarf"], "outfits": ["#8e44ad", "#16a085", "#e67e22", "#2980b9", "#c0392b", "#27ae60", "#d35400", "#34495e", "#e84393"]}}
