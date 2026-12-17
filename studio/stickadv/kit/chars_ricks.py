@@ -156,7 +156,7 @@ def draw_hair_behind(r, spec):
     if hat_kind(spec) in ("hardhat", "police", "chef"):
         return
     if hs == "long":
-        pts = sup(0, 40, 110, 128, 2.2, 3); r.shape(pts, col, 9, shade=mulc(col, 0.7), cx=0, cy=0, r=130)
+        pts = sup(0, 22, 108, 104, 2.2, 3); r.shape(pts, col, 9, shade=mulc(col, 0.7), cx=0, cy=0, r=120)
     elif hs == "bun":
         r.ell(10, -116, 40, 34, fill=col); r.ell(10, -116, 40, 34, lw=8)
     elif hs == "ponytail":

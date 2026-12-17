@@ -42,6 +42,10 @@ jobs:
             mkdir -p ~/blender && curl -sL https://download.blender.org/release/Blender5.2/$F | tar -xJ -C ~/blender --strip-components=1
           fi
           echo "{\"blender\": \"$HOME/blender/blender\", \"python\": \"python3\"}" > studio/stickadv/kit/env.json
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/stickman-studio/polyhaven, key: polyhaven-2k-v1 }
+      - name: CC0 textures (Poly Haven, Dec 17 ricks look)
+        run: cd studio/stickadv && python3 kit/assets.py fetch --res 2k | tail -2
       - name: Render ${{ matrix.part }}
         run: |
           S=$PWD/${{ needs.plan.outputs.story }}

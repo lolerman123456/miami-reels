@@ -4010,6 +4010,7 @@ def _blob(name, k):
 
 
 def _cutout_mat(path, flat=0.8):
+    if OPTS.get("ricks_chars"): return _cutout_mat_ricks(path)
     if OPTS.get("toon") == "v3": return _cutout_mat_v3(path)
     key = "cut|" + path
     if key in _MATS: return _MATS[key]
@@ -4022,6 +4023,26 @@ def _cutout_mat(path, flat=0.8):
     L.new(t.outputs["Color"], b.inputs["Base Color"]); L.new(t.outputs["Alpha"], b.inputs["Alpha"])
     L.new(t.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = flat
     b.inputs["Roughness"].default_value = 1.0; _try(b.inputs["Specular IOR Level"], "default_value", 0.0)
+    _try(m, "surface_render_method", "DITHERED"); _try(m, "use_transparent_shadow", True)
+    _try(m, "blend_method", "CLIP"); _try(m, "shadow_method", "CLIP")
+    m.use_backface_culling = False
+    return m
+
+
+def _cutout_mat_ricks(path):
+    """Dec 17 ricks look (StyleRicksClipskit rule D20): characters are rendered UNLIT. The drawing (white head, its own soft
+    shade) shows exactly as drawn in every scene: scene lights, tints and grades never touch the figures."""
+    key = "cutR|" + path
+    if key in _MATS: return _MATS[key]
+    m = bpy.data.materials.new(os.path.basename(path)); _MATS[key] = m
+    m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
+    for n in list(N): N.remove(n)
+    out = N.new("ShaderNodeOutputMaterial")
+    t = N.new("ShaderNodeTexImage"); t.interpolation = "Linear"; t.extension = "CLIP"; t.image = _img(path)
+    em = N.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = float(OPTS.get("ricks_char_gain", 1.0))
+    tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
+    L.new(t.outputs["Color"], em.inputs["Color"]); L.new(t.outputs["Alpha"], mx.inputs["Fac"])
+    L.new(tr.outputs["BSDF"], mx.inputs[1]); L.new(em.outputs["Emission"], mx.inputs[2]); L.new(mx.outputs["Shader"], out.inputs["Surface"])
     _try(m, "surface_render_method", "DITHERED"); _try(m, "use_transparent_shadow", True)
     _try(m, "blend_method", "CLIP"); _try(m, "shadow_method", "CLIP")
     m.use_backface_culling = False
