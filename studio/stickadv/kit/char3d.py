@@ -122,7 +122,8 @@ FACES = {
     "grin":    dict(eyes=("arc_up", 0.0), brows=(0.04, 0.0), mouth="teeth"),
     "laugh":   dict(eyes=("arc_up", 0.0), brows=(0.08, 0.0), mouth="big_open"),
     "smug":    dict(eyes=("lid", 0.0), brows=(0.04, -0.12), mouth="smirk"),
-    "shocked": dict(eyes=("dot", 0.16), brows=(0.12, 0.0), mouth="o"),
+    "shocked": dict(eyes=("ring", 0.0), brows=(0.14, 0.0), mouth="o"),
+    "stare":   dict(eyes=("ring", 0.0), brows=(0.04, 0.0), mouth="line"),
     "angry":   dict(eyes=("dot", 0.1), brows=(-0.04, 0.22), mouth="teeth"),
     "worried": dict(eyes=("dot", 0.11), brows=(0.06, -0.2), mouth="wave"),
     "sad":     dict(eyes=("dot", 0.1), brows=(0.02, -0.25), mouth="frown"),
@@ -149,6 +150,9 @@ class Face:
             cx = s * ew
             if etype == "dot":
                 self._blob(cx, eh, esz * 0.62, esz, ink, "eye")
+            elif etype == "ring":                                    # wide open: white eyeball, black rim, pupil
+                self._blob(cx, eh, 0.13, 0.15, mat("eyewhite", "#ffffff", rough=0.4), "eyeball", ring=ink, lift=0.006)
+                self._blob(cx, eh - 0.01, 0.05, 0.06, ink, "eye", lift=0.011)
             elif etype == "arc_up":
                 self._stroke([(cx - 0.085, eh - 0.025), (cx, eh + 0.05), (cx + 0.085, eh - 0.025)], ink, "eye")
             elif etype == "arc_down":

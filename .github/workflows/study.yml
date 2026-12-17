@@ -39,13 +39,17 @@ jobs:
             mkdir -p ~/blender && curl -sL https://download.blender.org/release/Blender5.2/$F | tar -xJ -C ~/blender --strip-components=1
           fi
       - name: Assets
-        run: pip install -q pillow numpy && bash studio/stickadv/study/$(jq -r .study requests/study.json)/assets.sh | tail -3
+        run: |
+          sudo apt-get install -y -q fonts-inter fonts-dejavu-core >/dev/null
+          pip install -q pillow numpy && bash studio/stickadv/study/$(jq -r .study requests/study.json)/assets.sh | tail -3
+          ls ~/.cache/stickman-studio/remake/ui | wc -l
       - name: Render ${{ matrix.part }}
         run: |
           S=studio/stickadv/study/$(jq -r .study requests/study.json)
           export RK_RES=$(jq -r '.res // 100' requests/study.json) RK_SAMPLES=$(jq -r '.samples // 24' requests/study.json)
+          set -o pipefail
           ~/blender/blender -b --factory-startup --python $S/render.py -- --frames ${{ matrix.part }} --out $PWD/frames 2>&1 | grep -vE "EGL Error|^Fra:" | tail -15
-          ls frames | wc -l
+          test $(ls frames | wc -l) -gt 0
       - uses: actions/upload-artifact@v4
         with: { name: "f-${{ strategy.job-index }}", path: frames/, retention-days: 3 }
   finish:
@@ -61,7 +65,8 @@ jobs:
           S=studio/stickadv/study/$(jq -r .study requests/study.json)
           ls parts | wc -l
           python3 $S/captions.py $S/ref_timing.json captions.ass
-          A=""; [ -f $S/voice.wav ] && A="-i $S/voice.wav"
+          pip install -q numpy soundfile
+          A=""; if [ -d $S/vo ]; then python3 $S/align.py $S && A="-i $S/voice_aligned.wav"; fi
           ffmpeg -v error -y -framerate 30 -start_number 0 -i parts/f%05d.jpg $A -vf "ass=captions.ass" -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -shortest study.mp4 || ffmpeg -v error -y -framerate 30 -start_number 0 -i parts/f%05d.jpg -vf "ass=captions.ass" -c:v libx264 -crf 16 -pix_fmt yuv420p study.mp4
           ls -la study.mp4
       - uses: actions/upload-artifact@v4
