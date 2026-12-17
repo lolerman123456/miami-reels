@@ -20,7 +20,7 @@ jobs:
       - name: Check the Modal secrets (lengths/prefixes only)
         run: |
           python3 -c "import os;i=os.environ['MODAL_TOKEN_ID'];s=os.environ['MODAL_TOKEN_SECRET'];print('id', len(i), i[:3], repr(i[-1:]) if i[-1:].isspace() else 'ok-end', '| secret', len(s), s[:3], 'has-space' if any(c.isspace() for c in i+s) else 'no-space')"
-          pip install -q modal && modal token info 2>&1 | grep -vi secret | head -5 || true
+          case "$MODAL_TOKEN_SECRET" in as-*) ;; *) echo "MODAL_TOKEN_SECRET=as-$MODAL_TOKEN_SECRET" >> $GITHUB_ENV; echo "secret: added the missing as- prefix";; esac
       - name: Tools + assets
         run: |
           sudo apt-get install -y -q fonts-inter fonts-dejavu-core ffmpeg >/dev/null
