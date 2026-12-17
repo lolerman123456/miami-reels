@@ -18,6 +18,9 @@ if opt("--frames") and opt("--handles", "1") != "0":
     fr += [c + k for (c, i) in rk.cuts() if a <= c <= b for k in range(rk.DISSOLVE)]
 if fr and not opt("--save"): char3d.FRAMES = fr
 finish_scene()
+try:
+    import gpu; print("GPU", gpu.platform.renderer_get(), flush=True)
+except Exception as e: print("GPU?", e)
 out = opt("--out", os.path.join(HERE, "stills"))
 os.makedirs(out, exist_ok=True)
 if opt("--stills"):

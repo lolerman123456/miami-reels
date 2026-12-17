@@ -15,7 +15,8 @@ sh(f"cd {R} && git sparse-checkout set studio/stickadv/kit studio/stickadv/study
 B = f"{T}/blender"
 if not os.path.exists(B + "/blender"):
     sh(f"mkdir -p {B} && curl -sL https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz | tar -xJ -C {B} --strip-components=1")
-sh("apt-get install -y -q libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null 2>&1 || true")
+DRV = subprocess.run("nvidia-smi --query-gpu=driver_version --format=csv,noheader", shell=True, capture_output=True, text=True).stdout.split(".")[0].strip()
+sh(f"apt-get update -qq >/dev/null 2>&1; apt-get install -y -qq libnvidia-gl-{DRV} libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null 2>&1 || true")
 # assets
 A = os.path.expanduser("~/.cache/stickman-studio/remake"); os.makedirs(A, exist_ok=True)
 src = next((r for r, d, f in os.walk("/kaggle/input") if "stars.png" in f), None)
@@ -29,7 +30,7 @@ print("assets", sorted(os.listdir(A)), flush=True)
 S = f"{R}/studio/stickadv/study/{JOB['study']}"
 env = dict(os.environ, RK_RES=str(JOB.get("res", 50)), RK_SAMPLES=str(JOB.get("samples", 16)), RK_ASSETS=A)
 def blender(args, gpu, log):
-    e = dict(env, CUDA_VISIBLE_DEVICES=str(gpu), __EGL_VENDOR_LIBRARY_FILENAMES="/usr/share/glvnd/egl_vendor.d/10_nvidia.json")
+    e = dict(env, CUDA_VISIBLE_DEVICES=str(gpu))
     return subprocess.Popen(f"{B}/blender -b --factory-startup --python {S}/render.py -- {args} > {log} 2>&1", shell=True, env=e)
 mode = JOB.get("mode", "stills")
 if mode == "stills":
