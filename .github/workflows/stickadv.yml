@@ -46,7 +46,7 @@ jobs:
         run: |
           S=$PWD/${{ needs.plan.outputs.story }}
           cd studio/stickadv
-          export STUDIO_RES=100 STUDIO_SAMPLES=16
+          export STUDIO_RES=$(jq -r '.res // 100' $GITHUB_WORKSPACE/requests/stickadv.json) STUDIO_SAMPLES=$(jq -r '.samples // 16' $GITHUB_WORKSPACE/requests/stickadv.json)   # Dec 17: "res": 50 for cheap checker previews
           P="${{ matrix.part }}"; if [ "${P#h}" != "$P" ]; then A=${P#h}; B=$(( ${A#*-} + 2*${CH:-18} )); ARGS="--handles --frames ${A%-*}-$B"; else ARGS="--frames $P"; fi
           ~/blender/blender -b --factory-startup --python kit/render.py -- $S $ARGS --v3b 2>&1 | grep -vE "^\[v3b\]   |EGL Error" | tail -40
           ls $S/frames* | head

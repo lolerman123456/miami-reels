@@ -22,6 +22,9 @@ ENV = json.load(open(os.path.join(KIT, "env.json"), encoding="utf-8"))
 FF = ENV["ffmpeg"]
 argv = sys.argv[1:]
 story = argv[0]
+try:
+    if json.load(open(os.path.join(story, "script.json"), encoding="utf-8")).get("look") == "ricks": os.environ.setdefault("STUDIO_LOOK", "ricks")
+except Exception: pass
 opt = lambda k, d=None: argv[argv.index(k) + 1] if k in argv else d
 FPS = 30
 W, H = 1080, 1920
@@ -168,6 +171,39 @@ def grade(im, k=1.0):
     return Image.fromarray(np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8))
 
 
+def ricks_glow(im, k=1.0):
+    """Owner Dec 17 ("the glow has a specific premium high quality"): the Rick's Clips glow, exactly the kit's recipe
+    (StyleRicksClipskit docs/01 §5): curves 0/0 0.5/0 1/1 (only the upper half of the tones), gaussian blur sigma 20 px at
+    1080x1920, screen-blended at 0.4 opacity. Highlights get a soft premium halo; mid-tones and shadows stay clean."""
+    if k <= 0: return im
+    a = np.asarray(im, dtype=np.float32) / 255.0
+    hi = np.clip((a - 0.5) / 0.5, 0, 1)
+    w, h = im.size
+    sig = 20.0 * h / 1920.0
+    # blur at quarter size for speed (sigma scales with it)
+    small = Image.fromarray((hi * 255 + 0.5).astype(np.uint8)).resize((w // 4, h // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(sig / 4))
+    g = np.asarray(small.resize((w, h), Image.BICUBIC), dtype=np.float32) / 255.0
+    op = 0.4 * k
+    a = a + (1 - (1 - a) * (1 - g) - a) * op
+    return Image.fromarray(np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8))
+
+
+def ricks_grade(im, k=1.0):
+    """Rick's Clips grade: no vignette, no grain, no warm cast (P119-P123); bright, saturated, contrast-led (P114):
+    whites reach 1.0, a gentle S curve, +12 % saturation."""
+    a = np.asarray(im, dtype=np.float32) / 255.0
+    L = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    lum = a @ L
+    p_hi = float(np.percentile(lum, 99.6)); p_lo = float(np.percentile(lum, 0.4))
+    gain = min(1.25, max(1.0, 0.985 / max(p_hi, 1e-3)))
+    a = np.clip(a * gain, 0, 1)
+    a = a + 0.18 * k * (a * a * (3 - 2 * a) - a)
+    l2 = (a @ L)[..., None]
+    a = np.clip(l2 + (a - l2) * (1 + 0.12 * k), 0, 1)
+    out = Image.fromarray(np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8))
+    return out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=int(70 * k), threshold=2))   # their pictures are crisp
+
+
 _VIG = {}
 
 
@@ -244,7 +280,7 @@ def main():
     blend = dissolve_plan(story) if "--no-dissolves" not in argv else {}
     gk = 0.0 if "--no-grade" in argv else float(opt("--grade", 1.0))
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    ci = 0
+    ci = 0; _prev_pic = None
     for i, fp in enumerate(frames):
         t = i / FPS
         try:
@@ -259,7 +295,11 @@ def main():
             if ob.size != (W, H): ob = ob.resize((W, H), Image.LANCZOS)
             a = np.asarray(im, dtype=np.float32); b = np.asarray(ob, dtype=np.float32)
             im = Image.fromarray(np.clip(a * (1 - w_other) + b * w_other + 0.5, 0, 255).astype(np.uint8))
-        if gk > 0: im = glow(grade(im, gk), float(os.environ.get("STUDIO_GLOW", "1.0")))
+        if gk > 0 and os.environ.get("STUDIO_LOOK") == "ricks": im = ricks_glow(ricks_grade(im, gk), float(os.environ.get("STUDIO_GLOW", "1.0")))
+        elif gk > 0: im = glow(grade(im, gk), float(os.environ.get("STUDIO_GLOW", "1.0")))
+        if os.environ.get("STUDIO_LOOK") == "ricks":      # Rick's Clips hold ~1 frame in 5 (checker: 19-26 new pictures/s, ours 29)
+            if i % 5 == 4 and _prev_pic is not None and fnum not in blend: im = _prev_pic
+            _prev_pic = im
         hk = hook_layer(story)
         HK_T = float(os.environ.get("STUDIO_HOOK_S", "3.2"))   # Dec 15 owner: the hook covered the video -> only the first ~3 s, then fades
         if hk is not None and t < HK_T + 0.4:

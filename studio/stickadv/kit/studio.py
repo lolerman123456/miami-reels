@@ -184,6 +184,7 @@ def setup(duration=None, samples=None):
     sc.render.engine = "BLENDER_EEVEE"
     sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
     sc.render.resolution_percentage = int(os.environ.get("STUDIO_RES", "50" if PREVIEW else "100"))
+    _try(sc.render, "filter_size", float(OPTS.get("filter_size", 1.5)))      # Dec 17 ricks look: 0.8 = crisper (their Laplacian sharpness is 3-7x ours)
     ee = sc.eevee
     _try(ee, "taa_render_samples", 8 if PREVIEW else int(samples or os.environ.get("STUDIO_SAMPLES", "24")))
     # v2 light (names checked against Blender 5.2's EEVEE): screen-space ray tracing for reflections and bounce light,
