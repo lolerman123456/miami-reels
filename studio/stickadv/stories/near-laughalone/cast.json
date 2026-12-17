@@ -1,0 +1,5 @@
+{"chars": {
+  "jay":  {"outfit": "#1abc9c", "trim": "#f4f4f0", "hat": "beret", "hat_color": "#2c3e50", "hair": "curly", "hair_color": "#2a1a12", "facial": "stubble", "extras": ["stripes"]},
+  "rosa": {"outfit": "#e74c3c", "trim": "#f4f4f0", "hat": "none", "hair": "ponytail", "hair_color": "#3b2416", "glasses": true, "extras": ["dress", "collar"]},
+  "prof": {"outfit": "#6d5a43", "trim": "#f4f4f0", "hat": "flat_cap", "hat_color": "#4a3b2a", "hair": "short", "hair_color": "#9a9a9a", "facial": "beard", "glasses": true, "extras": ["vest", "tie"]}},
+ "crowd": {"count": 16, "seed": 29, "hats": ["none", "none", "flat_cap", "beret", "straw_hat", "headscarf", "bowler"], "outfits": ["#2980b9", "#f39c12", "#9b59b6", "#2ecc71", "#34495e", "#e67e22", "#16a085", "#d35400", "#c0392b"]}}
