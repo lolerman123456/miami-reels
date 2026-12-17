@@ -17,10 +17,14 @@ jobs:
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check the Modal secrets (lengths/prefixes only)
+        run: |
+          python3 -c "import os;i=os.environ['MODAL_TOKEN_ID'];s=os.environ['MODAL_TOKEN_SECRET'];print('id', len(i), i[:3], repr(i[-1:]) if i[-1:].isspace() else 'ok-end', '| secret', len(s), s[:3], 'has-space' if any(c.isspace() for c in i+s) else 'no-space')"
+          pip install -q modal && modal token info 2>&1 | grep -vi secret | head -5 || true
       - name: Tools + assets
         run: |
           sudo apt-get install -y -q fonts-inter fonts-dejavu-core ffmpeg >/dev/null
-          pip install -q modal pillow numpy soundfile
+          pip install -q pillow numpy soundfile
           S=studio/stickadv/study/$(jq -r '.study // "astro"' requests/modal.json)
           bash $S/assets.sh | tail -2
           mkdir -p ~/.cache/stickman-studio/remake/fonts && cp /usr/share/fonts/opentype/inter/Inter-ExtraBold.otf ~/.cache/stickman-studio/remake/fonts/

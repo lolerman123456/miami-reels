@@ -9,7 +9,7 @@ import sys, json, os
 m, a, r, s, ch = sys.argv[1:6]
 job = {"study": os.environ.get("STUDY", "astro"), "ref": os.environ.get("REF", "main"), "mode": m, "arg": a, "res": int(r), "samples": int(s), "chunks": int(ch), "upload": os.environ.get("UPLOAD", "1") == "1"}
 tok = json.load(open(os.path.expanduser("~/.modal-token.json")))
-src = open("$HERE/kg_launch.py").read().replace("JOB = {}", "JOB = " + json.dumps(job), 1).replace("MODAL = {}", "MODAL = " + json.dumps(tok), 1)
+src = open("$HERE/kg_launch.py").read().replace("JOB = {}", "JOB = " + repr(job), 1).replace("MODAL = {}", "MODAL = " + repr(tok), 1)
 print(src)
 P
 cat > $D/kernel-metadata.json <<J
