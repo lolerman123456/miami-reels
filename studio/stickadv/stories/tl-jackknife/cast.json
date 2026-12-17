@@ -1,0 +1,5 @@
+{"chars": {
+  "dale": {"outfit": "#1f5fa8", "trim": "#f4f4f0", "hat": "beret", "hat_color": "#2c2c34", "hair": "short", "hair_color": "#5a3a22", "facial": "beard", "extras": ["vest", "belt", "badge"]},
+  "mia":  {"outfit": "#c0392b", "trim": "#f4f4f0", "hat": "none", "hair": "ponytail", "hair_color": "#2a1a12", "glasses": true, "extras": ["stripes", "belt"]},
+  "tech": {"outfit": "#f1c40f", "trim": "#1f2a38", "hat": "hard_hat", "hat_color": "#f4f4f0", "hair": "short", "hair_color": "#1a1a1a", "facial": "mustache", "extras": ["apron", "badge"]}},
+ "crowd": {"count": 12, "seed": 83, "hats": ["none", "beret", "hard_hat", "flat_cap", "bowler", "straw_hat"], "outfits": ["#2980b9", "#16a085", "#e67e22", "#9b59b6", "#c0392b", "#34495e", "#2e9a6a", "#f1c40f"]}}

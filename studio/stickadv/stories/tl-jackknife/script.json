@@ -1,0 +1,17 @@
+{"title": "The Jackknife", "engine": "openai", "oa_voice": "echo", "pause": 0.25,
+ "hook": "HE SLAMMED THE BRAKES ON ICE", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. Five in the morning. A trucker named Dale is rolling down an icy highway."},
+  {"text": "Traffic ahead stops. Fast."},
+  {"text": "So he stomps the brakes. Hard."},
+  {"text": "And that's the mistake."},
+  {"text": "His tractor starts to slow down, but the heavy trailer behind him keeps pushing forward."},
+  {"text": "It swings out to the side, and folds toward the cab like a pocket knife closing."},
+  {"text": "That's called a jackknife."},
+  {"text": "It happens with hard braking, broken equipment, or a slick road like this one."},
+  {"text": "And once that trailer folds, the whole rig can block every lane. The drivers behind have nowhere to go."},
+  {"text": "That's why anti lock brakes were such a big deal. They cut heavy truck crashes in a big way."},
+  {"text": "So here's the play. On ice, slow down early. Leave way more room than you think you need."},
+  {"text": "Brake smooth and steady. Never slam it."},
+  {"text": "Want loads that keep you rolling safe? Find them on TruLoader, link in bio."}
+ ]}
