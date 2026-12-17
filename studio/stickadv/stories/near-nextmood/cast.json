@@ -1,0 +1,7 @@
+{"chars": {
+  "nina":   {"outfit": "#e8505b", "trim": "#f4f4f0", "hat": "none", "hair": "bun", "hair_color": "#3b2416", "glasses": true, "extras": ["collar", "buttons"]},
+  "marco":  {"outfit": "#f1c40f", "trim": "#2c7a3f", "hat": "straw_hat", "hat_color": "#e8cf8a", "hair": "curly", "hair_color": "#2a1a12", "facial": "mustache", "extras": ["apron", "stripes"]},
+  "mail":   {"outfit": "#2e4f86", "trim": "#f4f4f0", "hat": "police_cap", "hat_color": "#1f2a38", "hair": "ponytail", "hair_color": "#a8743c", "extras": ["badge", "belt"]},
+  "newguy": {"outfit": "#16a085", "trim": "#f4f4f0", "hat": "beret", "hat_color": "#34495e", "hair": "short", "hair_color": "#4a2f1b", "facial": "stubble", "extras": ["vest", "tie"]},
+  "prof":   {"outfit": "#f4f4f0", "trim": "#8e3b30", "hat": "none", "hair": "side_part", "hair_color": "#8a8a8a", "glasses": true, "facial": "beard", "extras": ["lab_coat", "bowtie"]}},
+ "crowd": {"count": 16, "seed": 83, "hats": ["none", "none", "flat_cap", "beret", "straw_hat", "bowler", "headscarf"], "outfits": ["#2980b9", "#f39c12", "#9b59b6", "#c0392b", "#2ecc71", "#34495e", "#e67e22", "#1abc9c", "#d35400"]}}
