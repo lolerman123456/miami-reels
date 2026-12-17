@@ -24,7 +24,7 @@ jobs:
       - name: Tools + assets
         run: |
           sudo apt-get install -y -q fonts-inter fonts-dejavu-core ffmpeg >/dev/null
-          pip install -q pillow numpy soundfile
+          pip install -q modal pillow numpy soundfile
           S=studio/stickadv/study/$(jq -r '.study // "astro"' requests/modal.json)
           bash $S/assets.sh | tail -2
           mkdir -p ~/.cache/stickman-studio/remake/fonts && cp /usr/share/fonts/opentype/inter/Inter-ExtraBold.otf ~/.cache/stickman-studio/remake/fonts/
