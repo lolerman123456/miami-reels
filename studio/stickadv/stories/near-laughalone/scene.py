@@ -103,18 +103,18 @@ N, G, D, R_ = "story_night", "story_gold", "story_day", "story_room"
 cams = [
  # 0 hook: the stat, cut to the laughing party then the lonely couch
  (0.0, W(0, "laugh"), jayp, dict(size="mcu", yaw=20, dist=1.7, height="eye"), "hook", R_),
- (W(0, "laugh"), W(0, "alone"), P_(Rp, 0, 0.6, 1.4), dict(size="wide", yaw=0, dist=7.5, height="eye"), "push", R_),
+ (W(0, "laugh"), W(0, "alone"), P_(Rp, 0, 0.6, 1.4), dict(size="wide", yaw=0, dist=5.4, height="eye"), "push", R_),
  (W(0, "alone"), W(0, "counted"), jay, dict(size="full", yaw=-15, dist=3.8), "push", N),
  (W(0, "counted"), l[1], prof, dict(size="mcu", yaw=-25, dist=1.6, height="eye"), "push", D),
  # 1 Friday, alone, couch, TV
- (l[1], W(1, "couch"), P_(Hm, 0, 0.5, 1.4), dict(size="wide", yaw=180, dist=6.0, height="high"), "crane", N),
+ (l[1], W(1, "couch"), P_(Hm, 0, 0.5, 1.4), dict(size="wide", yaw=0, dist=5.2, height="high"), "crane", N),
  (W(1, "couch"), W(1, "comedy"), jay, dict(size="medium", yaw=25, dist=2.4), "push", N),
  (W(1, "comedy"), l[2], P_(Hm, 0, 3.9, 2.15), dict(size="medium", yaw=0, dist=4.5, height="eye"), "push", N),
  # 2 smiles, no sound
  (l[2], W(2, "smiles"), jay, dict(size="cu", yaw=10, dist=1.15, height="eye"), "push", N),
- (W(2, "smiles"), l[3], P_(Hm, -0.2, 0.4, 1.0), dict(size="wide", yaw=150, dist=5.5, height="eye"), "pull", N),
+ (W(2, "smiles"), l[3], P_(Hm, -0.2, 0.4, 1.0), dict(size="wide", yaw=35, dist=4.5, height="eye"), "pull", N),
  # 3 next week, Rosa's, six people
- (l[3], W(3, "Rosa's"), P_(Rp, 0, 0.6, 1.4), dict(size="wide", yaw=-20, dist=8.0, height="high"), "crane", R_),
+ (l[3], W(3, "Rosa's"), P_(Rp, 0, 0.6, 1.4), dict(size="wide", yaw=-20, dist=5.3, height="high"), "crane", R_),
  (W(3, "Rosa's"), W(3, "six"), rosa, dict(size="medium", yaw=-30, dist=2.4), "push", R_),
  (W(3, "six"), l[4], P_(Rp, 0, 1.0, 1.2), dict(size="wide", yaw=15, dist=6.0, height="eye"), "arc", R_),
  # 4 same joke, crying laughing, rolling
@@ -127,7 +127,7 @@ cams = [
  # 6 Provine listens in
  (l[6], W(6, "Provine"), P_(Ml, 0, 5, 3.0), dict(size="wide", yaw=0, dist=16, height="high"), "crane", D),
  (W(6, "Provine"), W(6, "malls"), prof, dict(size="medium", yaw=-25, dist=2.6), "push", D),
- (W(6, "malls"), l[7], P_(Ml, -7.5, 5.5, 1.4), dict(size="medium", yaw=20, dist=5.0), "arc", D),
+ (W(6, "malls"), l[7], P_(Ml, -7.5, 5.5, 1.4), dict(size="medium", yaw=-35, dist=4.0, height="high"), "arc", D),
  # 7 every laugh in the notebook
  (l[7], W(7, "before"), prof, dict(size="mcu", yaw=30, dist=1.4, height="eye"), "push", D),
  (W(7, "before"), l[8], P_(Ml, 6.5, 6.0, 1.4), dict(size="medium", yaw=-20, dist=5.0), "push", D),
@@ -148,13 +148,13 @@ cams = [
  (W(12, "signal"), W(12, "with"), P_(Ml, 1.0, 9.85, 1.45), dict(size="medium", yaw=0, dist=4.5, height="eye"), "push", D),
  (W(12, "with"), l[13], prof, dict(size="mcu", yaw=-20, dist=1.5, height="eye"), "push", D),
  # 13 alone, no one to send it to
- (l[13], W(13, "barely"), P_(Hm, -0.2, 0.4, 1.2), dict(size="wide", yaw=200, dist=6.5, height="high"), "crane", N),
+ (l[13], W(13, "barely"), P_(Hm, -0.2, 0.4, 1.2), dict(size="wide", yaw=20, dist=5.0, height="high"), "crane", N),
  (W(13, "barely"), l[14], jay, dict(size="cu", yaw=-20, dist=1.2, height="eye"), "push", N),
  # 14 you need people to watch with
- (l[14], W(14, "people"), P_(Rp, 0, 0.8, 1.3), dict(size="wide", yaw=-10, dist=7.0, height="eye"), "arc", G),
+ (l[14], W(14, "people"), P_(Rp, 0, 0.8, 1.3), dict(size="wide", yaw=-10, dist=5.2, height="eye"), "arc", G),
  (W(14, "people"), l[15], jayp, dict(size="medium", yaw=20, dist=2.4), "push", G),
  # 15 NEAR
- (l[15], W(15, "NEAR"), P_(Rp, 0, 0.8, 1.3), dict(size="wide", yaw=15, dist=6.5, height="high"), "pull", G),
+ (l[15], W(15, "NEAR"), P_(Rp, 0, 0.8, 1.3), dict(size="wide", yaw=15, dist=5.0, height="high"), "pull", G),
  (W(15, "NEAR"), T.dur + 0.15, P_(Rp, -3.6, 4.0, 2.65), dict(size="medium", yaw=10, dist=5.0, height="eye"), "pull", G),
 ]
 for i, (t0, t1, at, kw, mv, lk) in enumerate(cams):
