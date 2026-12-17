@@ -1,0 +1,20 @@
+{"title": "Next Door Mood", "engine": "openai", "oa_voice": "ash", "oa_speed": 1.4, "pause": 0.12,
+ "hook": "YOUR NEIGHBOR'S MOOD RUBS OFF ON YOU", "label": "REAL STUDY",
+ "lines": [
+  {"text": "Your next door neighbor's good mood can rub off on you. And scientists actually measured it."},
+  {"text": "Imagine this. Nina moves into a new apartment and keeps her door shut."},
+  {"text": "Every morning she grabs her coffee, stares at the ground, and walks past everyone."},
+  {"text": "Next door lives Marco. Always whistling. Always waving at the mail carrier."},
+  {"text": "One morning he leans over the fence. Morning, neighbor. Want some tomatoes?"},
+  {"text": "She almost says no. Then she laughs and takes one."},
+  {"text": "Here's the crazy part. Researchers from Harvard and UC San Diego followed almost five thousand people for twenty years."},
+  {"text": "It was the Framingham Heart Study, in a small town in Massachusetts."},
+  {"text": "They mapped who was friends with who, who lived next door, and who was happy."},
+  {"text": "When a next door neighbor became happy, the people beside them were thirty four percent more likely to be happy too."},
+  {"text": "A happy friend living within a mile? Twenty five percent."},
+  {"text": "But coworkers? No effect at all. Being close mattered."},
+  {"text": "And it kept spreading. Friends of friends of friends. Three steps out."},
+  {"text": "So a few weeks later, Nina's door is open. She's the one waving at the mail carrier."},
+  {"text": "And the new guy down the hall smiles back."},
+  {"text": "Happiness spreads through your street. So find your people nearby. That's what NEAR is for. Link in bio."}
+ ]}
