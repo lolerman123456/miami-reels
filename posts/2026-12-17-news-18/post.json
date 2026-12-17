@@ -1,0 +1,135 @@
+{
+  "sector": "TRAFFIC",
+  "cover": {
+    "top": "TESLA CYBERCAB",
+    "main": "ROLLED ONTO",
+    "highlight": "BEACHWALK",
+    "bottom": "AT OCEAN DRIVE AND 13TH STREET",
+    "blur": false,
+    "photo": {
+      "query": "Miami Beachwalk Ocean Drive 13th Street Tesla Cybercab bicycle dramatic",
+      "prompt": "A dramatic street-level photo of the Miami Beachwalk near Ocean Drive and 13th Street, with a driverless Tesla Cybercab on the pedestrian path and a bicycle in front of it",
+      "mark": "arrow"
+    },
+    "emojis": [
+      "🚲",
+      "🚨"
+    ],
+    "logos": [
+      "tesla.com"
+    ],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: WSVN 7News",
+    "logoFiles": [
+      "logo-c0.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "TRAFFIC",
+      "headline": "It happened near Ocean Drive and 13th Street",
+      "highlight": "Ocean Drive and 13th Street",
+      "body": "Miami Beach police said a Tesla Cybercab veered onto the Beachwalk on Wednesday morning around 10 a.m. No one was injured.",
+      "place": "Miami Beach",
+      "source": "Facebook",
+      "photo": {
+        "query": "Ocean Drive 13th Street Miami Beachwalk morning scene police",
+        "prompt": "A clear morning photo of the Miami Beachwalk near Ocean Drive and 13th Street, with the path, nearby street signs, and a police presence in frame"
+      },
+      "color": "#E82127",
+      "emoji": "🚓",
+      "chip": "10 A.M.",
+      "logo": "tesla.com",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Electrek",
+      "logoFile": "logo-1.png"
+    },
+    {
+      "tag": "TRAFFIC",
+      "headline": "A cyclist ran into the vehicle",
+      "highlight": "cyclist",
+      "body": "Tom Tarasovic was riding his bicycle when he encountered the Cybercab, according to NBC6. He said, “There was nowhere to go.”",
+      "place": "Miami Beach",
+      "source": "Facebook",
+      "photo": {
+        "query": "Miami Beachwalk cyclist facing driverless Tesla Cybercab close-up",
+        "prompt": "A tense close-up photo of a bicyclist stopped on the Miami Beachwalk, facing a driverless Tesla-style cab ahead"
+      },
+      "color": "#E82127",
+      "emoji": "🚲",
+      "chip": "WITNESS",
+      "logo": "tesla.com",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: Hoodline",
+      "logoFile": "logo-2.png"
+    },
+    {
+      "tag": "TRAFFIC",
+      "headline": "One report says he stopped it with his bike",
+      "highlight": "bike",
+      "body": "AutoSpies reported that the cyclist stopped the Cybercab by putting his bike on the hood.",
+      "place": "Miami Beach",
+      "source": "AutoSpies",
+      "photo": {
+        "query": "bicycle on hood Tesla Cybercab Miami Beachwalk",
+        "prompt": "A tight photo of a bicycle placed against the hood of a Tesla Cybercab on the Miami Beachwalk, with the driverless vehicle and pedestrians visible"
+      },
+      "color": "#E82127",
+      "emoji": "🚲",
+      "chip": "BIKE STOP",
+      "logo": "tesla.com",
+      "photoFile": "news-3.jpg",
+      "credit": "Photo: Martin Cid Magazine",
+      "logoFile": "logo-3.png"
+    },
+    {
+      "tag": "TRAFFIC",
+      "headline": "Police said the car rolled onto a pedestrian walkway",
+      "highlight": "pedestrian walkway",
+      "body": "Electrek said the Cybercab drove onto a pedestrian-only Miami Beach walkway. WPLG Local 10 said a witness stopped it.",
+      "place": "Miami Beach",
+      "source": "Electrek",
+      "photo": {
+        "query": "Miami Beach pedestrian-only walkway sign Ocean Drive Art Deco buildings",
+        "prompt": "A sharp photo of the Miami Beach pedestrian-only walkway near Ocean Drive, with signage, palm trees, and Art Deco buildings in the background"
+      },
+      "color": "#E82127",
+      "emoji": "🚶",
+      "chip": "WALKWAY",
+      "logo": "tesla.com",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News",
+      "logoFile": "logo-4.png"
+    },
+    {
+      "tag": "TRAFFIC",
+      "headline": "Police got involved after the Beachwalk incident",
+      "highlight": "police got involved",
+      "body": "The Miami Herald reported that police got involved after the Cybercab entered a forbidden area in Miami Beach.",
+      "place": "Miami Beach",
+      "source": "Miami Herald",
+      "photo": {
+        "query": "Miami Beach police lights Ocean Drive night Art Deco district",
+        "prompt": "A dramatic photo of police lights near Ocean Drive in Miami Beach, with the Beachwalk area and nearby buildings in the background"
+      },
+      "color": "#E82127",
+      "emoji": "🚨",
+      "chip": "POLICE",
+      "logo": "tesla.com",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Electrek",
+      "logoFile": "logo-5.png"
+    }
+  ],
+  "caption": "A driverless Tesla Cybercab rolled onto the Miami Beachwalk, and a cyclist stopped it.",
+  "hashtags": [
+    "#MiamiBeach",
+    "#TeslaCybercab"
+  ],
+  "collaborators": [],
+  "igCaption": "A driverless Tesla Cybercab rolled onto the Miami Beachwalk, and a cyclist stopped it.\n\n📰 Sources: Facebook, AutoSpies, Electrek, Miami Herald\n\n#MiamiBeach #TeslaCybercab #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-17",
+  "id": "2026-12-17-news-18"
+}
