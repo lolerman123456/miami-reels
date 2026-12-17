@@ -114,8 +114,8 @@ show_at(effect, W(12, "pratfall") - 0.3, None); pop_in(effect, W(12, "pratfall")
 for k in range(3):
     arch_window(Cl + V(7.9, -2.5 + k * 3.4, 1.0), w=1.4, h=2.6, rot=90, glow=6.0)
     light_shaft(Cl + V(7.8, -2.5 + k * 3.4, 2.6), Cl + V(2.5, -2.0 + k * 3.4, 0.0), w=1.2, w2=2.2, strength=0.3)
-light("AREA", Cl + V(10, 0, 3.5), energy=5000, color=(1.0, 0.9, 0.75), radius=6, reach=30, rot=(0, -80, 0))
-light("AREA", Cl + V(0, -2, 4.4), energy=3000, color=(1.0, 0.95, 0.88), radius=8, reach=30, rot=(0, 0, 0))
+light("AREA", Cl + V(10, 0, 3.5), energy=8000, color=(1.0, 0.9, 0.75), radius=6, reach=30, rot=(0, -80, 0))
+light("AREA", Cl + V(0, -2, 4.4), energy=6000, color=(1.0, 0.95, 0.88), radius=8, reach=30, rot=(0, 0, 0))
 for x in (-4, 0, 4):
     cyl(0.04, 0.9, Cl + V(x, 3, 3.7), M("#2a2a2a", metal=0.6), name="cord")
     ball(0.32, Cl + V(x, 3, 3.55), GLOW("#fff0c8", 7), name="globe_lamp")
@@ -232,8 +232,8 @@ g2.say(l[14], T.dur); g2.gesture(W(14, "NEAR"), T.dur, "point"); gi.gesture(W(14
 D, R, S_, N = "story_day", "rk_room", "rk_stage", "rk_night"
 c = Cam(0.0, l[1], P_(St, -1.5, 2.5, SZ + 1.2), size="wide", yaw=-8, dist=11, height="chest", look=S_, name="hook")
 c.hook(1.2).move(at=W(0, "knocks") - 0.2, dur=0.8, push=0.5, x=-0.4, yaw=14, shape="snap").shake(W(0, "knocks") + 0.35).move(dur=1.4, pull=0.15, yaw=-8, z=0.2)
-c = Cam(l[1], l[2], P_(Cl, -0.4, 6.0, 1.15), size="macro", yaw=170, dist=0.9, height="chest", look=R, name="tape")
-c.move(at=W(1, "tape") - 0.1, dur=1.8, pull=5.0, yaw=10, z=0.6, shape="ease").move(dur=1.8, pull=0.3, yaw=-14, x=-0.8)
+c = Cam(l[1], l[2], P_(Cl, -0.4, 6.0, 1.15), size="macro", yaw=-25, dist=1.3, height="high", look=R, name="tape")
+c.move(at=l[1] + 0.5, dur=2.2, pull=2.6, yaw=-35, z=0.7, shape="ease").move(dur=1.8, pull=0.3, yaw=-10)
 c = Cam(l[2], W(3, "crash"), P_(St, 0.3, 2.6, SZ + 1.4), size="wide", yaw=-25, dist=7.5, height="chest", look=S_, name="quiz")
 c.arc(22, dur=1.6).move(at=W(2, "ninety") - 0.3, dur=1.2, tilt=6, z=0.9, push=0.25, shape="snap").move(dur=1.6, yaw=-18, pull=0.2)
 c = Cam(W(3, "crash"), l[4], gen, size="mcu", yaw=-20, dist=2.2, height="chest", look=S_, into="cut", name="crash")
