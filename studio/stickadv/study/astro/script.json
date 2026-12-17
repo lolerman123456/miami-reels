@@ -2,8 +2,8 @@
  "title": "study astro",
  "engine": "openai",
  "oa_voice": "ash",
- "oa_speed": 1.15,
- "pause": 0.1,
+ "oa_speed": 1.5,
+ "pause": 0.06,
  "hook": "",
  "label": "",
  "lines": [
