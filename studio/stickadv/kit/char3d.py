@@ -114,6 +114,23 @@ def tube_curve(name, npts, r, m):
     return ob
 
 
+def _hair_mat(col):
+    """clay hair with darker drawn strands (wave bands) like the reference"""
+    key = ("hairstrand", col)
+    if key in _MATS: return _MATS[key]
+    m = bpy.data.materials.new("hair_" + col); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    c = _hex(col); dk = tuple(x * 0.6 for x in c)
+    w = nt.nodes.new("ShaderNodeTexWave"); w.inputs["Scale"].default_value = 16.0; w.inputs["Distortion"].default_value = 2.5
+    w.inputs["Detail"].default_value = 2.0; w.bands_direction = "Z"
+    r = nt.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].position = 0.62; r.color_ramp.elements[0].color = (*c, 1)
+    r.color_ramp.elements[1].position = 0.85; r.color_ramp.elements[1].color = (*dk, 1)
+    nt.links.new(w.outputs["Fac"], r.inputs[0]); nt.links.new(r.outputs[0], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.8
+    for nm in ("Specular IOR Level", "Specular"):
+        if nm in b.inputs: b.inputs[nm].default_value = 0.15
+    _MATS[key] = m; return m
+
+
 # ------------------------------------------------------------------------------------------------ faces
 # strokes in face space: x right, y up, units of head radius; filled shapes are ellipses (cx, cy, rx, ry, rot)
 FACES = {
@@ -143,7 +160,7 @@ class Face:
     """one expression: black strokes and filled shapes stuck on the head sphere (children of the head)"""
     def __init__(self, person, kind):
         self.p, self.kind, self.parts = person, kind, []
-        R = person.R; ink = mat("face_ink", INK, rough=0.7); spec = FACES[kind]
+        R = person.R; ink = mat("face_ink_flat", INK, rough=1.0, spec=0.0); spec = FACES[kind]
         ew, eh = 0.25, 0.12                                         # eye centres
         etype, esz = spec["eyes"]
         for s in (-1, 1):
@@ -180,7 +197,7 @@ class Face:
             self._blob(0, my - 0.0, 0.14, 0.03, w, "teeth", lift=0.009)
         for ob in self.parts: ob.parent = person.head
 
-    def _stroke(self, pts2, m, kind, r=0.013):
+    def _stroke(self, pts2, m, kind, r=0.0095):
         R = self.p.R
         ob = tube_curve(f"{self.p.name}_{self.kind}_{kind}", len(pts2), r * R / 0.27, m)
         for i, (x, y) in enumerate(pts2):
@@ -308,15 +325,17 @@ class Person:
 
     # ---------------- build helpers
     def _hair(self, col, style):
-        R = self.R; hm = mat(f"hair_{col}", col, rough=0.85, spec=0.15)
+        R = self.R; hm = _hair_mat(col)
         def keep(c):
-            # front hairline high, back low
-            return c.z > R * (0.28 + 0.38 * max(0.0, -c.y / R)) - R * 0.25 * max(0, c.y / R)
-        hr = sphere(f"{self.name}_hair", R * 1.035, hm, seg=48, ring=28, scale=(1.0, 0.98, 1.05), cut=keep)
+            # front hairline high and tufty, back low
+            a = math.atan2(c.x, -c.y)
+            wav = 0.06 * math.sin(a * 11) + 0.035 * math.sin(a * 23 + 1.3)
+            return c.z > R * (0.3 + 0.36 * max(0.0, -c.y / R) + wav * max(0.0, -c.y / R)) - R * 0.25 * max(0, c.y / R)
+        hr = sphere(f"{self.name}_hair", R * 1.035, hm, seg=128, ring=64, scale=(1.0, 0.98, 1.05), cut=keep)
         tex = bpy.data.textures.new(f"{self.name}_hairtex", "CLOUDS"); tex.noise_scale = 0.06
         dm = hr.modifiers.new("tuft", "DISPLACE"); dm.texture = tex; dm.strength = 0.03; dm.mid_level = 0.5
         so = hr.modifiers.new("thick", "SOLIDIFY"); so.thickness = 0.02
-        hr.parent = self.head; outline(hr, 0.022); self.parts.append(hr)
+        hr.parent = self.head; outline(hr, 0.014); self.parts.append(hr)
         if style == "bun":
             b = sphere(f"{self.name}_bun", R * 0.32, hm); b.location = (0, R * 0.35, R * 0.95); b.parent = self.head; outline(b, 0.009)
         if style == "spiky":

@@ -142,7 +142,9 @@ def ship(at, name="ship"):
     P.append(box((12, 2.3, 2.1), at + V((0, 0, -1.05)), HULL, bevel=0.55, seg=5, name=name + "_hull"))
     P.append(box((12.1, 2.36, 0.16), at + V((0, 0, -0.28)), ORNG, bevel=0.06, name=name + "_stripe"))
     for k in range(9):
-        P.append(rrect(0.42, 0.5, 0.12, 0.06, at + V((-3.6 + k * 0.85, -1.17, 0.18)), WARM, name=name + "_win"))
+        face = {4: "port_ng.jpg", 6: "port_capt.jpg", 7: "port_nav.jpg"}.get(k)
+        if face: P.append(plane(0.42, 0.5, at + V((-3.6 + k * 0.85, -1.175, 0.18)), img_mat(os.path.join(HERE, face), "win" + face, emit=0.55), name=name + "_winface"))
+        else: P.append(rrect(0.42, 0.5, 0.12, 0.06, at + V((-3.6 + k * 0.85, -1.17, 0.18)), WARM, name=name + "_win"))
         P.append(rrect(0.56, 0.64, 0.16, 0.05, at + V((-3.6 + k * 0.85, -1.15, 0.18)), HULLD, hole=(0.42, 0.5, 0.12), name=name + "_winf"))
     P.append(ui("lodestar.png", 4.2, 0.63, at + V((-1.2, -1.19, 0.72)), emit=0.8))
     nose = cyl(1.05, 2.4, at + V((6.0, 0, 0)), HULLD, r2=0.55, rot=(0, 90, 0), name=name + "_nose", seg=48); P.append(nose)
@@ -168,7 +170,7 @@ def ship(at, name="ship"):
 B = V((1000, 0, 0))
 earth(B + V((0, 60, -78)), 70, rot=(10, 30, 120), name="b_earth")
 light("SUN", B + V((0, 0, 20)), 6.0, col=(1, 0.97, 0.92), size=2, rot=(-55, 25, 40), name="b_sun")
-light("AREA", B + V((0, -14, 6)), 9000, col=(0.7, 0.8, 1.0), size=12, rot=(70, 0, 0), name="b_fill")
+light("AREA", B + V((0, -14, 6)), 3500, col=(0.7, 0.8, 1.0), size=12, rot=(70, 0, 0), name="b_fill")
 shipB, flB = ship(B + V((0, 0, 0)), "shipB")
 for fl in flB: show(fl, W("make") + 0.1, W("Mission")); show(fl, W("real", 1, 59.9), None) if False else None
 key(shipB, 1.1, loc=B + V((-14, 6, 2)), rot=(0, 0, -6)); key(shipB, 2.6, loc=B + V((-1, 6, 3)), rot=(0, 0, 10))
@@ -213,10 +215,10 @@ btnR = ball(0.09, C + V((1.9, 0.56, 1.13)), M("#ff6a4a", emit=0.6, rough=0.25), 
 box((0.36, 0.3, 0.08), C + V((1.9, 0.6, 1.16)), M("#ffd21a", rough=0.3, emit=0.4), bevel=0.02, rot=(-20, 0, 0), name="c_cover")
 ops = []
 for k, (x, col, hair) in enumerate(((-2.55, "#2f6fd6", "#a8743c"), (-1.95, "#2f6fd6", "#3a2a1e"), (-1.25, "#2f6fd6", "#3a2a1e"))):
-    p = Person(f"op{k}", at=C + V((x, 1.45, 0)), yaw=180 + 10 * (k - 1), outfit=col, hair=hair, hat="headset", seed=10 + k, tag_text="")
+    p = Person(f"op{k}", at=C + V((x, 1.38, 0)), yaw=-8 * (k - 1), outfit=col, hair=hair, hat="headset", seed=10 + k, tag_text="")
     p.rise(0, -0.32, 0.01); p.expr(0, "neutral"); p.pose(0, "press", dur=0.01); ops.append(p)
 for k, p in enumerate(ops):
-    p.turn(W("Mission") - 0.3, 175 + 12 * (k - 1)); p.look(W("tells"), yaw=-25)
+    p.look(W("tells"), yaw=20); p.look(W("exactly"), yaw=-10)
     p.expr(W("You're"), "shocked"); p.look(W("You're"), yaw=10, pitch=-8)
 fd = Person("flightdir", at=C + V((0.35, 0.55, 0)), yaw=-12, outfit="#f4f4f0", hair="#2a1a12", hat="headset", seed=21, patches=("flag",), trim="#f4f4f0")
 fd.expr(0, "neutral"); fd.pose(0, "rest", dur=0.01)
@@ -335,17 +337,17 @@ cam_shot(0.0, 1.12, [(0.0, A + V((-0.1, -1.7, 1.45)), A + V((-0.1, 1.5, 1.42)), 
 cam_shot(1.12, W("You", 2) - 0.1, [(1.12, B + V((-9, -9, 6.5)), B + V((-8, 6, 0.0)), 24.0), (2.6, B + V((-3, -9, 7.0)), B + V((-1, 6, 0.5)), 24.0),
                                 (W("You", 2) - 0.1, B + V((1, -6, 3.5)), B + V((8, 40, 12)), 24.0)])
 cam_shot(W("You", 2) - 0.1, 10.0, [(W("You", 2) - 0.1, C + V((-1.75, 2.05, 2.75)), C + V((-1.9, 3.1, 2.6)), 24.0), (W("mission") + 0.2, C + V((0, 0.0, 2.1)), C + V((0, 3.1, 2.2)), 20.0),
-                                 (W("astronauts") + 0.2, C + V((-0.2, -2.6, 1.8)), C + V((-0.2, 3.1, 1.7)), 18.0), (W("order"), C + V((0.1, -2.3, 1.85)), C + V((0.1, 3.1, 1.8)), 18.0),
+                                 (W("astronauts") + 0.2, C + V((-0.3, -3.9, 2.05)), C + V((-0.3, 3.1, 1.75)), 16.0), (W("order"), C + V((0.1, -3.5, 2.05)), C + V((0.1, 3.1, 1.8)), 16.0),
                                  (W("flushing,"), C + V((0.0, -1.2, 2.1)), C + V((0, 3.1, 2.3)), 20.0), (10.0, C + V((0.0, 1.4, 2.45)), C + V((0, 3.1, 2.45)), 24.0)])
 cam_shot(10.0, 13.88, [(10.0, D + V((0.05, -0.75, 1.75)), D + V((0.05, 2.0, 1.6)), 16.0), (10.55, D + V((0.0, -2.35, 1.85)), D + V((0.0, 2.0, 1.6)), 16.0), (13.88, D + V((0.1, -2.2, 1.85)), D + V((0.05, 2.0, 1.55)), 16.0)])
 cam_shot(13.88, 16.58, [(13.88, E + V((0.2, -1.2, 1.7)), E + V((0.0, 1.6, 1.6)), 17.0), (16.58, E + V((0.6, -0.9, 1.75)), E + V((0.9, 1.0, 1.6)), 17.0)])
 cam_shot(16.58, 17.75, [(16.58, A + V((0.0, -0.3, 1.35)), A + V((0.3, 1.3, 1.0)), 18.0), (17.75, A + V((0.1, -0.15, 1.3)), A + V((0.35, 1.3, 1.0)), 18.0)])
-cam_shot(17.75, 23.67, [(17.75, F_ + V((0, 2.0, 1.5)), F_ + V((0, 0.6, 1.3)), 20.0), (W("window,"), F_ + V((0, 1.6, 1.45)), F_ + V((0, 0.6, 1.35)), 20.0),
-                        (W("hundreds"), F_ + V((2.5, 6.0, 4.0)), F_ + V((0, 1.5, 1.6)), 22.0), (23.67, F_ + V((4.0, 7.5, 4.5)), F_ + V((0, 1.5, 1.6)), 24.0)])
+cam_shot(17.75, 23.67, [(17.75, F_ + V((0.1, 1.5, 1.55)), F_ + V((0, 0.6, 1.2)), 17.0), (W("window,"), F_ + V((0.05, 1.3, 1.5)), F_ + V((0, 0.6, 1.25)), 17.0),
+                        (W("hundreds"), F_ + V((1.6, 4.2, 3.6)), F_ + V((0, 0.8, 1.3)), 20.0), (23.67, F_ + V((2.6, 5.6, 4.2)), F_ + V((0, 0.8, 1.3)), 20.0)])
 cam_shot(23.67, 25.62, [(23.67, F_ + V((-0.6, 0.85, 1.78)), F_ + V((-1.64, 0.8, 1.8)), 22.0), (25.62, F_ + V((-0.85, 0.8, 1.8)), F_ + V((-1.64, 0.8, 1.8)), 22.0)])
 cam_shot(25.62, 26.4, [(25.62, F_ + V((1.0, -0.2, 1.6)), F_ + V((1.15, 1.2, 1.05)), 20.0), (26.4, F_ + V((1.05, 0.0, 1.55)), F_ + V((1.15, 1.2, 1.05)), 20.0)])
 cam_shot(26.4, 28.92, [(26.4, C + V((0.05, -2.6, 1.7)), C + V((0.0, 0.5, 1.85)), 17.0), (28.92, C + V((0.05, -2.3, 1.7)), C + V((0.0, 0.5, 1.85)), 17.0)])
-cam_shot(28.92, 33.42, [(28.92, B + V((-0.75, -2.4, 0.2)), B + V((-0.75, 0, 0.2)), 24.0), (30.5, B + V((-2.0, -4.5, 0.6)), B + V((-1.5, 0, 0.5)), 22.0),
+cam_shot(28.92, 33.42, [(28.92, B + V((-0.2, -2.9, 0.2)), B + V((-0.2, 0, 0.18)), 24.0), (30.5, B + V((-2.0, -4.5, 0.6)), B + V((-1.5, 0, 0.5)), 22.0),
                         (33.42, B + V((-6, -22, 4)), B + V((0, 0, 0)), 26.0)])
 
 # ============================================================== second half
@@ -374,13 +376,15 @@ ball(0.16, H + V((0, 13.6, 0)), M("#8fd8ff", emit=12.0), name="h_glowend")
 # nozzle on the ship's side (B): a white jet that kicks the ship sideways
 jetm = M("#e8f4ff", emit=10.0)
 jets = []
-for k in range(60):
-    j = ball(0.03 + 0.02 * (k % 3), B + V((1.0 + 0.05 * math.sin(k), -1.3 - k * 0.09, -0.55 + 0.04 * math.cos(k * 1.7))), jetm, name="b_jet", seg=8); jets.append(j)
+_jr = random.Random(5)
+for k in range(320):
+    d_ = _jr.random() ** 0.7 * 6.0
+    j = ball(0.006 + 0.014 * _jr.random(), B + V((1.0 + _jr.gauss(0, 0.06 + 0.08 * d_), -1.3 - d_, -0.55 + _jr.gauss(0, 0.05 + 0.07 * d_))), jetm, name="b_jet", seg=6); jets.append(j)
 jetg = group("b_jetg", jets, at=B); jetg.parent = shipB; jetg.matrix_parent_inverse = Matrix.Translation(B).inverted()
 show(jetg, W("sprays") - 0.1, W("tiny", 1, 43) + 0.9)
 cyl(0.12, 0.25, B + V((1.0, -1.15, -0.55)), M("#c9ccd2", rough=0.2, metal=0.9), r2=0.08, rot=(90, 0, 0), name="b_sidenozzle").parent = None
 key(shipB, 40.7, loc=B, rot=(0, 0, 0)); key(shipB, 43.9, loc=B + V((0, 3.5, 0)), rot=(0, 0, 9)); key(shipB, 44.0, loc=B, rot=(0, 0, 0))
-key(shipB, 60.1, loc=B, rot=(0, 0, 0)); key(shipB, DUR, loc=B + V((14, 30, 2)), rot=(0, 0, 60)); ease_keys(shipB)
+key(shipB, 60.05, loc=B, rot=(0, 0, 0)); key(shipB, 60.1, loc=B, rot=(0, 0, 90)); key(shipB, DUR, loc=B + V((0, 9, 0.6)), rot=(0, 0, 90)); ease_keys(shipB)
 for fl in flB: show(fl, W("make") + 0.1, W("drift,") + 0.0) if False else None
 # ---------------- I: droplet -> boil -> freeze -> snowflake (macro, black space + hull edge)
 I_ = V((3000, 1000, 0))
@@ -447,4 +451,6 @@ cam_shot(55.75, 56.71, [(55.75, F_ + V((0.25, 0.35, 1.5)), F_ + V((0.15, 0.85, 1
 cam_shot(56.71, 57.92, [(56.71, B + V((0, -30, 10)), B + V((0, 200, 60)), 22.0), (57.92, B + V((0, -30, 10)), B + V((0, 200, 70)), 22.0)])
 cam_shot(57.92, 59.42, [(57.92, F_ + V((0.5, -0.7, 1.75)), F_ + V((0.0, 1.05, 1.75)), 20.0), (59.42, F_ + V((0.45, -0.5, 1.75)), F_ + V((0.0, 1.05, 1.75)), 20.0)])
 cam_shot(59.42, 60.12, [(59.42, K + V((0, -1.1, 0)), K + V((0, 3, 0)), 24.0), (60.12, K + V((0, -0.95, 0)), K + V((0, 3, 0)), 24.0)])
-cam_shot(60.12, DUR, [(60.12, B + V((-12, -10, 3)), B + V((6, 20, 2)), 24.0), (DUR, B + V((-10, -8, 3)), B + V((12, 30, 2)), 24.0)])
+cam_shot(60.12, DUR, [(60.12, B + V((0.5, -16, 3.5)), B + V((0, 6, 0.5)), 24.0), (DUR, B + V((0.4, -15, 3.4)), B + V((0, 14, 1.2)), 24.0)])
+for fl in flB: key(fl, 60.1, hide=False)
+rk._const(flB)

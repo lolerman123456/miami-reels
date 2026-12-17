@@ -51,25 +51,22 @@ def setup(fps=30, dur=60.0, res=(1080, 1920), pct=None, samples=None):
     return SC
 
 
-def _glare(threshold=0.85, size=7, mix=-0.72):
-    SC.use_nodes = True
+def _glare(threshold=0.9, strength=0.55, size=0.7):
+    """Blender 5 compositor: a bloom glow on everything bright (screens, LEDs, the sun, glitter), like the references"""
     try:
-        nt = SC.node_tree
-    except AttributeError:
-        nt = None
-    if nt is None: return
-    for n in list(nt.nodes):
-        if n.type not in ("R_LAYERS", "COMPOSITE"): nt.nodes.remove(n)
-    rl = next((n for n in nt.nodes if n.type == "R_LAYERS"), None) or nt.nodes.new("CompositorNodeRLayers")
-    co = next((n for n in nt.nodes if n.type == "COMPOSITE"), None) or nt.nodes.new("CompositorNodeComposite")
-    gl = nt.nodes.new("CompositorNodeGlare")
-    try:
-        gl.glare_type = "FOG_GLOW"; gl.quality = "HIGH"; gl.threshold = threshold; gl.size = size; gl.mix = mix
-    except Exception:
-        for nm, v in (("Type", "Fog Glow"), ("Threshold", threshold), ("Size", size / 9), ("Strength", 1 + mix)):
-            try: gl.inputs[nm].default_value = v
-            except Exception: pass
-    nt.links.new(rl.outputs["Image"], gl.inputs[0]); nt.links.new(gl.outputs[0], co.inputs[0])
+        tree = bpy.data.node_groups.new("rk_comp", "CompositorNodeTree"); SC.compositing_node_group = tree
+        tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        rl = tree.nodes.new("CompositorNodeRLayers"); gl = tree.nodes.new("CompositorNodeGlare"); out = tree.nodes.new("NodeGroupOutput")
+        for nm, vs in (("Type", ("BLOOM", "Bloom")), ("Quality", ("HIGH", "High"))):
+            if nm in gl.inputs:
+                for v in vs:
+                    try: gl.inputs[nm].default_value = v; break
+                    except Exception: pass
+        for nm, v in (("Threshold", threshold), ("Strength", strength), ("Size", size)):
+            if nm in gl.inputs: gl.inputs[nm].default_value = v
+        tree.links.new(rl.outputs["Image"], gl.inputs["Image"]); tree.links.new(gl.outputs[0], out.inputs[0])
+    except Exception as e:
+        print("bloom skipped:", e)
 
 
 # ------------------------------------------------------------------------------------------------ shapes
