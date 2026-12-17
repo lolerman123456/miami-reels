@@ -19,7 +19,7 @@ if opt("--frames") and opt("--handles", "1") != "0":
 if fr and not opt("--save"): char3d.FRAMES = fr
 finish_scene()
 try:
-    import gpu; print("GPU", gpu.platform.renderer_get(), flush=True)
+    import gpu; gpu.init() if hasattr(gpu, "init") else None; print("GPU", gpu.platform.renderer_get(), flush=True)
 except Exception as e: print("GPU?", e)
 out = opt("--out", os.path.join(HERE, "stills"))
 os.makedirs(out, exist_ok=True)
@@ -33,7 +33,7 @@ if opt("--frames"):
     for f in range(a, b + 1):
         p = os.path.join(out, "f%05d.jpg" % f)
         if os.path.exists(p): continue
-        rk.SC.frame_set(f); rk.SC.render.filepath = p; bpy.ops.render.render(write_still=True)
+        rk.SC.frame_set(f); rk.SC.render.filepath = p; _t = time.time(); bpy.ops.render.render(write_still=True); print("frame", f, "%.1fs" % (time.time() - _t), flush=True)
 if opt("--frames") and opt("--handles", "1") != "0":
     from mathutils import Vector as V
     a, b = [int(x) for x in opt("--frames").split("-")]
