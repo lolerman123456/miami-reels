@@ -197,11 +197,11 @@ def ricks_grade(im, k=1.0):
     # fixed (not per-frame) exposure so light still changes inside a shot like theirs (luma IQR 6-13); brighter mids
     # (their mean luma 107) and a stronger S for contrast p95-p05 ~171
     a = np.clip(a * float(os.environ.get("RICKS_GAIN", "1.25")), 0, 1) ** float(os.environ.get("RICKS_GAMMA", "0.7"))
-    a = a + 0.32 * k * (a * a * (3 - 2 * a) - a)
+    a = a + float(os.environ.get("RICKS_S", "1.0")) * k * (a * a * (3 - 2 * a) - a)   # p2 measured 142 at 0.32
     l2 = (a @ L)[..., None]
     a = np.clip(l2 + (a - l2) * (1 + 0.12 * k), 0, 1)
     out = Image.fromarray(np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8))
-    return out.filter(ImageFilter.UnsharpMask(radius=1.4, percent=int(70 * k), threshold=2))   # their pictures are crisp
+    return out.filter(ImageFilter.UnsharpMask(radius=1.2, percent=int(115 * k), threshold=2))   # their pictures are crisp
 
 
 _VIG = {}

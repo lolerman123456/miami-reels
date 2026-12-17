@@ -262,5 +262,5 @@ c = Cam(l[14], T.dur + 0.1, P_(Pa, 0, 1.0, 1.9), size="wide", yaw=0, dist=7.0, h
 c.move(dur=2.0, pull=0.7, z=0.8, pitch=-4, shape="ease").move(dur=1.4, pull=0.05, shape="ease")
 import studio as _st
 for _c in list(_st._SHOTS):
-    if hasattr(_c, 'creep'): _c.creep(push=0.05, orbit=2.5)
+    if hasattr(_c, 'creep'): _c.creep(push=0.06, orbit=4.0)
 ink_outlines()
