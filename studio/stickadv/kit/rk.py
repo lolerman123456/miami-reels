@@ -227,6 +227,8 @@ def show(ob, t_on=None, t_off=None, kids=True):
     for o in obs:
         if t_on is not None:
             key(o, -1, hide=True); key(o, t_on, hide=False)
+        else:
+            key(o, -1, hide=False)
         if t_off is not None:
             key(o, t_off, hide=True)
     _const(obs)
@@ -251,10 +253,36 @@ def ease_keys(ob, kind="BEZIER"):
                 if kind == "BEZIER": kp.handle_left_type = kp.handle_right_type = "AUTO_CLAMPED"
 
 
-def cam_shot(t0, t1, keys, roll=0.0):
+DISSOLVE = 8   # frames
+
+
+def cam_shot(t0, t1, keys, roll=0.0, into="dissolve"):
     """keys = [(t, eye, target, lens_mm), ...] inside [t0, t1]; the first key's view is the cut-in view.
     The camera is keyed per frame (smooth ease between keys, a tiny handheld drift on top)."""
     SHOTS.append((t0, t1, keys, roll))
+    INTO[t0] = into
+
+
+INTO = {}
+
+
+def cuts():
+    """[(cut_frame, outgoing_shot_index)] for every dissolve join"""
+    fps = SC.render.fps; sh = sorted(SHOTS, key=lambda s: s[0]); out = []
+    for i in range(1, len(sh)):
+        if INTO.get(sh[i][0], "dissolve") == "dissolve": out.append((int(round(sh[i][0] * fps)), i - 1))
+    return out
+
+
+def pose_out(i, t):
+    """camera of shot i at time t, continuing its last move past the shot's end (for dissolve handles)"""
+    t0, t1, keys, roll = sorted(SHOTS, key=lambda s: s[0])[i]
+    if t <= t1 or len(keys) < 2: e, g, l = _cam_at(keys, min(t, t1))
+    else:
+        dt = 1.0 / SC.render.fps
+        e1, g1, l1 = _cam_at(keys, t1); e0, g0, l0 = _cam_at(keys, t1 - dt)
+        k = (t - t1) / dt; e, g, l = V(e1) + (V(e1) - V(e0)) * k, V(g1) + (V(g1) - V(g0)) * k, l1
+    return V(e), V(g), l, roll, (round(V(keys[0][1]).x / 1000.0), round(V(keys[0][1]).y / 1000.0))
 
 
 def _bake_cam():

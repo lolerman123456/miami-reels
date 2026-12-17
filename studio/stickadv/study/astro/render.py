@@ -13,6 +13,9 @@ fr = []
 if opt("--stills"): fr += [int(round(float(x) * rk.SC.render.fps)) for x in opt("--stills").split(",")]
 if opt("--frames"):
     a, b = [int(x) for x in opt("--frames").split("-")]; fr += list(range(a, b + 1))
+if opt("--frames") and opt("--handles", "1") != "0":
+    a, b = [int(x) for x in opt("--frames").split("-")]
+    fr += [c + k for (c, i) in rk.cuts() if a <= c <= b for k in range(rk.DISSOLVE)]
 if fr and not opt("--save"): char3d.FRAMES = fr
 finish_scene()
 out = opt("--out", os.path.join(HERE, "stills"))
@@ -28,4 +31,21 @@ if opt("--frames"):
         p = os.path.join(out, "f%05d.jpg" % f)
         if os.path.exists(p): continue
         rk.SC.frame_set(f); rk.SC.render.filepath = p; bpy.ops.render.render(write_still=True)
+if opt("--frames") and opt("--handles", "1") != "0":
+    from mathutils import Vector as V
+    a, b = [int(x) for x in opt("--frames").split("-")]
+    todo = [(c, i) for (c, i) in rk.cuts() if a <= c <= b]
+    for (c, i) in todo:
+        for k in range(rk.DISSOLVE):
+            f = c + k; p = os.path.join(out, "h%05d.jpg" % f)
+            if os.path.exists(p): continue
+            rk.SC.frame_set(f)
+            e, g, l, roll, home = rk.pose_out(i, f / rk.SC.render.fps)
+            rk.CAM.animation_data_clear(); rk.CAM.data.animation_data_clear()
+            rk.CAM.location = e; q = (g - e).to_track_quat("-Z", "Y").to_euler(); rk.CAM.rotation_euler = q; rk.CAM.data.lens = l
+            for L in [o for o in bpy.data.objects if o.type == "LIGHT"]:
+                if L.animation_data: L.animation_data_clear()
+                L.hide_render = (round(L.location.x / 1000.0), round(L.location.y / 1000.0)) != home
+            rk.SC.render.filepath = p; bpy.ops.render.render(write_still=True)
+    json.dump({"cuts": rk.cuts(), "dissolve": rk.DISSOLVE}, open(os.path.join(out, "edit_%d.json" % a), "w"))
 if opt("--save"): bpy.ops.wm.save_as_mainfile(filepath=opt("--save"))

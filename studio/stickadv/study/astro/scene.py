@@ -134,7 +134,7 @@ HAZ = bpy.data.materials.new("hazard"); HAZ.use_nodes = True; _n = HAZ.node_tree
 _w = _n.nodes.new("ShaderNodeTexWave"); _w.wave_type = "BANDS"; _w.inputs["Scale"].default_value = 6; _w.bands_direction = "DIAGONAL"
 _r = _n.nodes.new("ShaderNodeValToRGB"); _r.color_ramp.interpolation = "CONSTANT"; _r.color_ramp.elements[0].color = (0.9, 0.62, 0.02, 1); _r.color_ramp.elements[1].position = 0.5; _r.color_ramp.elements[1].color = (0.01, 0.01, 0.012, 1)
 _n.links.new(_w.outputs["Fac"], _r.inputs[0]); _n.links.new(_r.outputs[0], _n.nodes["Principled BSDF"].inputs["Base Color"]); _n.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.35
-HULL = M("#3b404c", rough=0.32, metal=0.65); HULLD = M("#22262f", rough=0.38, metal=0.6); ORNG = M("#ff7a14", rough=0.3, emit=1.2)
+HULL = M("#5a6170", rough=0.38, metal=0.3); HULLD = M("#30353f", rough=0.4, metal=0.3); ORNG = M("#ff7a14", rough=0.3, emit=1.2)
 WARM = M("#ffd27a", emit=5.0); GLASS = glass
 
 def ship(at, name="ship"):
@@ -167,7 +167,8 @@ def ship(at, name="ship"):
 # ============================================================== SET B: space (Earth + LODESTAR)
 B = V((1000, 0, 0))
 earth(B + V((0, 60, -78)), 70, rot=(10, 30, 120), name="b_earth")
-light("SUN", B + V((0, 0, 20)), 4.5, col=(1, 0.97, 0.92), size=2, rot=(-55, 25, 40), name="b_sun")
+light("SUN", B + V((0, 0, 20)), 6.0, col=(1, 0.97, 0.92), size=2, rot=(-55, 25, 40), name="b_sun")
+light("AREA", B + V((0, -14, 6)), 9000, col=(0.7, 0.8, 1.0), size=12, rot=(70, 0, 0), name="b_fill")
 shipB, flB = ship(B + V((0, 0, 0)), "shipB")
 for fl in flB: show(fl, W("make") + 0.1, W("Mission")); show(fl, W("real", 1, 59.9), None) if False else None
 key(shipB, 1.1, loc=B + V((-14, 6, 2)), rot=(0, 0, -6)); key(shipB, 2.6, loc=B + V((-1, 6, 3)), rot=(0, 0, 10))
@@ -191,7 +192,8 @@ for nm, a, b in (("cd_3.png", W("exactly") + 0.5, W("when", 1, 6) + 0.25), ("cd_
                  ("cd_NOGO.png", W("order") - 0.25, W("flushing,") - 0.15), ("noflush.png", W("flushing,") - 0.15, None)):
     ui(nm, **SCR, t_on=a, t_off=b)
 ui("offcourse.png", 5.9, 3.3, C + V((0, 3.11, 2.35)), t_on=W("You're") - 0.2)
-ship_mini = ui("clock.png", 0.01, 0.01, C + V((0, 3.0, 2.0)))
+ins = plane(0.95, 1.69, C + V((-1.9, 3.1, 2.55)), img_mat(os.path.join(HERE, "inset.jpg"), "inset", emit=1.4), name="c_inset"); show(ins, None, W("exactly") + 0.5)
+insf = rrect(1.03, 1.77, 0.03, 0.02, C + V((-1.9, 3.105, 2.55)), M("#3a8cff", emit=3.0), hole=(0.95, 1.69, 0.02), name="c_insetframe"); show(insf, None, W("exactly") + 0.5)
 # desks + operators
 DESK = M("#2a2f45", rough=0.4, metal=0.3)
 for x in (-2.2, -0.9):
@@ -332,7 +334,7 @@ glitF = glitter(F_ + V((0.5, 7, 2.6)), 260, (3, 2.5, 1.2), W("hundreds") - 0.2, 
 cam_shot(0.0, 1.12, [(0.0, A + V((-0.1, -1.7, 1.45)), A + V((-0.1, 1.5, 1.42)), 17.0), (1.12, A + V((-0.1, -1.45, 1.45)), A + V((-0.1, 1.5, 1.42)), 17.0)])
 cam_shot(1.12, W("You", 2) - 0.1, [(1.12, B + V((-9, -9, 6.5)), B + V((-8, 6, 0.0)), 24.0), (2.6, B + V((-3, -9, 7.0)), B + V((-1, 6, 0.5)), 24.0),
                                 (W("You", 2) - 0.1, B + V((1, -6, 3.5)), B + V((8, 40, 12)), 24.0)])
-cam_shot(W("You", 2) - 0.1, 10.0, [(W("You", 2) - 0.1, C + V((0, 2.2, 2.4)), C + V((0, 3.1, 2.4)), 24.0), (W("mission") + 0.2, C + V((0, 0.0, 2.1)), C + V((0, 3.1, 2.2)), 20.0),
+cam_shot(W("You", 2) - 0.1, 10.0, [(W("You", 2) - 0.1, C + V((-1.75, 2.05, 2.75)), C + V((-1.9, 3.1, 2.6)), 24.0), (W("mission") + 0.2, C + V((0, 0.0, 2.1)), C + V((0, 3.1, 2.2)), 20.0),
                                  (W("astronauts") + 0.2, C + V((-0.2, -2.6, 1.8)), C + V((-0.2, 3.1, 1.7)), 18.0), (W("order"), C + V((0.1, -2.3, 1.85)), C + V((0.1, 3.1, 1.8)), 18.0),
                                  (W("flushing,"), C + V((0.0, -1.2, 2.1)), C + V((0, 3.1, 2.3)), 20.0), (10.0, C + V((0.0, 1.4, 2.45)), C + V((0, 3.1, 2.45)), 24.0)])
 cam_shot(10.0, 13.88, [(10.0, D + V((0.05, -0.75, 1.75)), D + V((0.05, 2.0, 1.6)), 16.0), (10.55, D + V((0.0, -2.35, 1.85)), D + V((0.0, 2.0, 1.6)), 16.0), (13.88, D + V((0.1, -2.2, 1.85)), D + V((0.05, 2.0, 1.55)), 16.0)])
@@ -385,7 +387,9 @@ I_ = V((3000, 1000, 0))
 box((6, 0.4, 3), I_ + V((0, 3.0, -1.6)), HULL, bevel=0.2, name="i_hull"); box((6, 0.42, 0.12), I_ + V((0, 3.0, -0.2)), ORNG, bevel=0.04, name="i_stripe")
 water = bpy.data.materials.new("water"); water.use_nodes = True; wb = water.node_tree.nodes["Principled BSDF"]
 wb.inputs["Base Color"].default_value = (0.45, 0.75, 1.0, 1); wb.inputs["Transmission Weight"].default_value = 0.55; wb.inputs["Roughness"].default_value = 0.05; wb.inputs["Emission Color"].default_value = (0.3, 0.6, 1.0, 1); wb.inputs["Emission Strength"].default_value = 0.6; wb.inputs["IOR"].default_value = 1.33
-drop = ball(0.5, I_ + V((0, 0, 0.6)), water, name="i_drop", seg=64); show(drop, None, W("freezes"))
+water.use_raytrace_refraction = True if hasattr(water, "use_raytrace_refraction") else None
+wb.inputs["Transmission Weight"].default_value = 1.0; wb.inputs["Emission Strength"].default_value = 0.15
+drop = ball(0.32, I_ + V((0, 0, 0.6)), water, name="i_drop", seg=64); show(drop, None, W("freezes"))
 for k in range(30):
     b_ = ball(0.03 + 0.03 * random.random(), I_ + V((random.uniform(-0.35, 0.35), random.uniform(-0.35, 0.35), 0.6 + random.uniform(-0.35, 0.35))), M("#ffffff", rough=0.1, emit=1.5), name="i_bub", seg=10)
     show(b_, W("boils"), W("freezes"))
