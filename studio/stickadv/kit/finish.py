@@ -194,10 +194,10 @@ def ricks_grade(im, k=1.0):
     a = np.asarray(im, dtype=np.float32) / 255.0
     L = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
     lum = a @ L
-    p_hi = float(np.percentile(lum, 99.6)); p_lo = float(np.percentile(lum, 0.4))
-    gain = min(1.25, max(1.0, 0.985 / max(p_hi, 1e-3)))
-    a = np.clip(a * gain, 0, 1)
-    a = a + 0.18 * k * (a * a * (3 - 2 * a) - a)
+    # fixed (not per-frame) exposure so light still changes inside a shot like theirs (luma IQR 6-13); brighter mids
+    # (their mean luma 107) and a stronger S for contrast p95-p05 ~171
+    a = np.clip(a * float(os.environ.get("RICKS_GAIN", "1.25")), 0, 1) ** float(os.environ.get("RICKS_GAMMA", "0.7"))
+    a = a + 0.32 * k * (a * a * (3 - 2 * a) - a)
     l2 = (a @ L)[..., None]
     a = np.clip(l2 + (a - l2) * (1 + 0.12 * k), 0, 1)
     out = Image.fromarray(np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8))
