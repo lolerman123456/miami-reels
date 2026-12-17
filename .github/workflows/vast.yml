@@ -1,0 +1,66 @@
+name: GPU render (Vast)
+# Owner Dec 17: rent one RTX 3090 per job (cheapest verified host, reliability >= 99%, not CN, <= $0.20/hr), render,
+# download the result from the machine's own web port, then ALWAYS destroy it. No GitHub token is sent to the host.
+on:
+  push:
+    branches: [main]
+    paths: [requests/vast.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      VAST_API_KEY: ${{ secrets.VAST_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rent a 3090
+        id: rent
+        run: |
+          pip install -q vastai
+          vastai set api-key "$VAST_API_KEY" >/dev/null
+          J=requests/vast.json; MAXP=$(jq -r '.max_price // 0.20' $J)
+          vastai search offers "gpu_name=RTX_3090 num_gpus=1 verified=true reliability>=0.99 dph<=$MAXP rentable=true geolocation notin [CN,RU] inet_down>=100 disk_space>=40" -o dph --raw > offers.json
+          python3 -c "import json;o=json.load(open('offers.json'));print(len(o),'offers');[print(x['id'],x.get('geolocation'),round(x['dph_total'],3),x.get('reliability2')) for x in o[:5]]"
+          K=$(jq -r .kind $J); T=$(jq -r .target $J); TP=$(jq -r '.target_path // ""' $J)
+          ENVS="-p 8000:8000 -e NVIDIA_DRIVER_CAPABILITIES=all -e SHA=${{ github.sha }} -e KIND=$K -e TARGET=$T -e TARGET_PATH=$TP -e RES=$(jq -r '.res // 100' $J) -e SAMPLES=$(jq -r '.samples // 32' $J) -e PROCS=$(jq -r '.procs // 3' $J)"
+          ON="curl -sL https://raw.githubusercontent.com/lolerman123456/miami-reels/${{ github.sha }}/studio/stickadv/vast/job.sh -o /job.sh && bash /job.sh"
+          for OID in $(python3 -c "import json;[print(x['id']) for x in json.load(open('offers.json'))[:4]]"); do
+            R=$(vastai create instance $OID --image nvidia/cuda:12.4.1-runtime-ubuntu22.04 --disk 40 --env "$ENVS" --onstart-cmd "$ON" --raw 2>&1 || true)
+            ID=$(echo "$R" | python3 -c "import json,sys;d=json.loads(sys.stdin.read());print(d.get('new_contract',''))" 2>/dev/null)
+            [ -n "$ID" ] && break; echo "offer $OID failed: $R"
+          done
+          [ -n "$ID" ] || { echo "no machine"; exit 1; }
+          echo "id=$ID" >> $GITHUB_OUTPUT; echo "instance $ID"
+      - name: Wait for the render
+        run: |
+          ID=${{ steps.rent.outputs.id }}
+          for i in $(seq 1 480); do
+            vastai show instance $ID --raw > inst.json 2>/dev/null || true
+            IP=$(jq -r '.public_ipaddr // empty' inst.json); PORT=$(jq -r '.ports["8000/tcp"][0].HostPort // empty' inst.json)
+            if [ -n "$IP" ] && [ -n "$PORT" ]; then
+              S=$(curl -s -m 10 http://$IP:$PORT/status.txt || true)
+              [ $((i % 10)) = 0 ] && { echo "$(date -u +%H:%M) $S"; curl -s -m 10 http://$IP:$PORT/log.txt | tail -3; }
+              if [ "$S" = done ]; then curl -s -m 600 -o final.mp4 http://$IP:$PORT/final.mp4; ls -la final.mp4; break; fi
+              if [ "$S" = error ]; then curl -s http://$IP:$PORT/log.txt | tail -60; for f in blender0 blender1 blender2; do curl -s http://$IP:$PORT/$f.txt | grep -v EGL | tail -15; done; exit 1; fi
+            fi
+            sleep 30
+          done
+          [ -s final.mp4 ]
+      - name: Destroy the machine
+        if: always()
+        run: |
+          [ -n "${{ steps.rent.outputs.id }}" ] && vastai destroy instance ${{ steps.rent.outputs.id }} && echo destroyed || true
+      - name: Deliver
+        run: |
+          J=requests/vast.json
+          if [ "$(jq -r .kind $J)" = story ]; then
+            ID=$(jq -r .id $J); cp final.mp4 stickadv-$ID.mp4; cp final.mp4 explainer-$ID.mp4
+            gh release upload videos stickadv-$ID.mp4 explainer-$ID.mp4 --clobber
+          else mkdir -p result && mv final.mp4 result/study.mp4; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: vast-result, path: "result/", retention-days: 14, if-no-files-found: ignore }
