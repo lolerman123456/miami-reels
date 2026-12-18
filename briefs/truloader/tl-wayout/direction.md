@@ -27,11 +27,12 @@
 10. **"Wednesday afternoon, Marcus unloads…"** Warehouse dock in Miami: lumpers unloading his trailer, then Marcus opens his phone.
 11. **Marcus's line.** Close-up on his face dropping. Insert: phone load board showing outbound loads at low rates, many trucks.
 12. **"…only half the trip."** Pull way back: one map line down into Florida, one line back up. The way-out line glows red.
-13. **"…check what the way out pays."** Marcus at the truck stop the next time, checking both directions on his phone before booking. Ray nods.
-14. **"Find loads both ways on TruLoader."** Phone screen with the TruLoader app (brand blue #1769FF; logo: https://truloader.com/brand/logo-white.png), Marcus pulling out at sunset heading north. Ends on the line. No extra end card longer than 1 s.
+13. **"Next time he gets a Miami load, he pulls up TruLoader first…"** A new morning, same Atlanta truck stop. Marcus in his cab, phone in hand: the TruLoader app (brand blue #1769FF; logo https://truloader.com/brand/logo-white.png) shows the Miami load, then he swipes to the loads leaving Miami that week. Over-the-shoulder push-in on the screen, then his face, thinking. He decides. TruLoader is just the tool he uses here, like a driver would use any app; no slogans, no feature list.
+14. **Ray's line.** Ray, leaning on his red cab at the fuel island, sees Marcus checking his phone and nods. Small smile.
+15. **"Link's in the bio."** Marcus pulls out at sunrise. End on the line. No extra end card longer than 1 s.
 
 ## Things to avoid
-- No corporate ad voice and no "Introducing…". The plug is one plain line at the end.
+- No corporate ad voice and no "Introducing…". TruLoader shows up inside the story (Marcus uses it to check the way out), not as a pitch.
 - Don't show $3.00 / $1.80 as real averages.
 - Nothing drives through anything; trucks stay in their lanes; no camera inside a vehicle or wall; text only on proper boards/screens, centered.
 
