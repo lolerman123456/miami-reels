@@ -1,0 +1,116 @@
+{
+  "sector": "EVENTS",
+  "cover": {
+    "top": "THIS IS WHERE",
+    "main": "SOUTH FLORIDA IS GOING OUT",
+    "highlight": "THIS WEEKEND",
+    "bottom": "SAVE THIS",
+    "blur": false,
+    "photo": {
+      "query": "South Florida nightlife crowd holiday lights dramatic outdoor venue",
+      "prompt": "A dramatic South Florida night scene with a crowded outdoor venue, bright lights, palm trees, and people heading out for the night"
+    },
+    "emojis": [
+      "👀",
+      "🎶",
+      "🎄"
+    ],
+    "logos": [],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "EVENTS",
+      "headline": "Anako in Little River, Miami",
+      "highlight": "Anako",
+      "body": "Anako is open at 8222 NE Second Ave. in Miami. It serves Filipino dishes from chefs Leicel Ros and Nancy Dominguez, including oxtail kare-kare.",
+      "place": "Little River, Miami",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Anako Miami dining room Filipino restaurant Little River",
+        "prompt": "A striking restaurant photo of Anako in Little River, with a warm dining room, plated Filipino food, and a chef working in the background"
+      },
+      "emoji": "🍽️",
+      "chip": "OPEN NOW",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "La Sponda in Coconut Grove, Miami",
+      "highlight": "La Sponda",
+      "body": "La Sponda is open at Grove Isle Drive in Coconut Grove. The menu centers on regional Italian cooking and bayfront views.",
+      "place": "Coconut Grove, Miami",
+      "source": "Eater Miami",
+      "photo": {
+        "query": "La Sponda Coconut Grove Miami waterfront restaurant",
+        "prompt": "A dramatic waterfront restaurant scene in Coconut Grove with glowing windows, bay views, and an elegant dining room at night"
+      },
+      "emoji": "🍝",
+      "chip": "OPEN NOW",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Buccan in Coral Gables",
+      "highlight": "Buccan",
+      "body": "Buccan is open at 100 Miracle Mile in Coral Gables. The restaurant brings Clay Conley’s short rib empanadas and agnolotti to South Florida.",
+      "place": "Coral Gables",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Buccan Coral Gables restaurant Miracle Mile interior",
+        "prompt": "A sharp restaurant photo of Buccan on Miracle Mile, with a plated dish in the foreground and the dining room behind it"
+      },
+      "emoji": "🥟",
+      "chip": "OPEN NOW",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Fooq's in Little River, Miami",
+      "highlight": "Fooq's",
+      "body": "Fooq's is open at 150 NW 73rd St. in Little River. The new location adds a dining room, patio, and upstairs music lounge.",
+      "place": "Little River, Miami",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Fooq's Little River Miami restaurant patio night",
+        "prompt": "A dramatic Little River restaurant scene with an outdoor patio, soft lighting, and a lively upstairs lounge visible through the windows"
+      },
+      "emoji": "🥗",
+      "chip": "OPEN NOW",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Frankie & Wally's in Coral Gables",
+      "highlight": "Frankie & Wally's",
+      "body": "Frankie & Wally's is open at 216 Palermo Ave. in Coral Gables. The sandwich shop also has a small market and a grab-and-go setup.",
+      "place": "Coral Gables",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Frankie and Wally's Coral Gables sandwich shop counter",
+        "prompt": "A specific sandwich-shop photo with an overstuffed Italian sub, a small market shelf, and a bright Coral Gables storefront"
+      },
+      "emoji": "🥪",
+      "chip": "OPEN NOW",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "South Florida has plans this week. Tag a friend and tell us who you’re taking 👀",
+  "hashtags": [
+    "#SouthFloridaEvents",
+    "#MiamiEvents"
+  ],
+  "collaborators": [],
+  "igCaption": "South Florida has plans this week. Tag a friend and tell us who you’re taking 👀\n\n📰 Sources: Miami New Times, Eater Miami\n\n#SouthFloridaEvents #MiamiEvents #miami #southflorida",
+  "kind": "upcoming",
+  "kicker": "THIS WEEK IN SOUTH FLORIDA 🎟️",
+  "date": "2026-12-18",
+  "id": "2026-12-18-upcoming"
+}
