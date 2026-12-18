@@ -1,17 +1,56 @@
-{"title": "The Forty Dollar Nap", "engine": "openai", "oa_voice": "echo", "oa_speed": 1.12, "pause": 0.25,
- "hook": "THIS SOUND COSTS YOU $8,000 A YEAR", "label": "TRUCKERS ONLY",
+{
+ "title": "The Forty Dollar Nap",
+ "engine": "eleven",
+ "pause": 0.12,
+ "hook": "THIS SOUND COSTS YOU $8,000 A YEAR",
+ "label": "TRUCKERS ONLY",
  "lines": [
-  {"text": "Hear that low rumble outside every truck stop at two in the morning? That's money. Burning."},
-  {"text": "Luis parks in Cheyenne. It's nine degrees out, so he leaves the engine running all night for heat. Everybody does."},
-  {"text": "A big rig sitting at idle burns about point eight gallons of diesel an hour. That's the number the Department of Energy uses."},
-  {"text": "Ten hours in the bunk, eight gallons gone."},
-  {"text": "At five bucks a gallon, that's forty dollars a night just to stay warm."},
-  {"text": "Do it two thousand hours a year and you're looking at about eight grand."},
-  {"text": "Argonne lab figures trucks idling at rest stops burn over a billion gallons a year."},
-  {"text": "Luis didn't buy it until he did the math on a diner napkin."},
-  {"text": "So he put some of that money into a diesel bunk heater. It runs off the tank and sips fuel while the engine stays off."},
-  {"text": "First night, it's quiet. He actually sleeps."},
-  {"text": "Next morning the fuel gauge has barely moved."},
-  {"text": "Now when he's lying in the bunk scrolling TruLoader for tomorrow's load, the only thing running is the heater."},
-  {"text": "Link's in the bio."}
- ]}
+  {
+   "text": "Hear that low rumble outside every truck stop at two in the morning? That's money. Burning."
+  },
+  {
+   "text": "Luis parks in Cheyenne. It's nine degrees out, so he leaves the engine running all night for heat. Everybody does."
+  },
+  {
+   "text": "A big rig sitting at idle burns about point eight gallons of diesel an hour. That's the number the Department of Energy uses."
+  },
+  {
+   "text": "Ten hours in the bunk, eight gallons gone."
+  },
+  {
+   "text": "At five bucks a gallon, that's forty dollars a night just to stay warm."
+  },
+  {
+   "text": "Do it two thousand hours a year and you're looking at about eight grand."
+  },
+  {
+   "text": "Argonne lab figures trucks idling at rest stops burn over a billion gallons a year."
+  },
+  {
+   "text": "Luis didn't buy it until he did the math on a diner napkin."
+  },
+  {
+   "text": "So he put some of that money into a diesel bunk heater. It runs off the tank and sips fuel while the engine stays off."
+  },
+  {
+   "text": "First night, it's quiet. He actually sleeps."
+  },
+  {
+   "text": "Next morning the fuel gauge has barely moved."
+  },
+  {
+   "text": "Now when he's lying in the bunk scrolling TruLoader for tomorrow's load, the only thing running is the heater."
+  },
+  {
+   "text": "Link's in the bio."
+  }
+ ],
+ "el_voice": "IKne3meq5aSn9XLyUdCD",
+ "el_speed": 1.15,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ }
+}

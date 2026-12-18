@@ -20,6 +20,7 @@ DUR = round(TM["video_end"], 2)
 setup(dur=DUR)
 from rk_modern import *
 night_sky(1.1, tint=(0.05, 0.07, 0.14))
+rk.CAM_ENERGY = 14.0; rk.CAM_EASE = "flow"      # owner Dec 18: constant motion, never parked
 t = W
 
 def vis(ob, windows, kids=True):
@@ -43,7 +44,7 @@ def stack_tip(root_at, yaw_deg, side=1):
 LUIS = dict(outfit="#8a2a2a", hair="#2a1a12", hair_style="short", hat="cap", hat_color="#1d2a44", seed=22, tag_text="LUIS", trim="#f2c230")
 SP = 4.2; XS = [-14.7 + i * SP for i in range(8)]; LX = XS[4]          # Luis parks in spot 4 (x = 2.1)
 CABS = ["#c8352f", "#3f5f8a", "#f2c230", "#7a4fd0", "#2f8a52", "#e07a2e", "#5a6a7a", "#d9dde3"]
-T_OFF = W("So", 1, 40.0)          # Luis's engine goes off when he buys the heater
+T_OFF = W("So", 1, W("napkin"))          # Luis's engine goes off when he buys the heater
 
 # ============================================================== the truck stop (built twice: A = snowy night, F = sunrise)
 def truck_stop(O, night=True, tag="a"):
@@ -128,9 +129,9 @@ vis(doe, [(W("Department") - 0.3, W("Ten") + 0.1)]); vis(gal, [(W("A") - 0.1, W(
 JUG = M("#e04a1f", rough=0.4, spec=0.6)
 for k in range(8):
     j = box((0.32, 0.22, 0.46), B + V((-3.0 + k * 0.6, -1.4, 0)), JUG, bevel=0.06, name="b_jug")
-    pop = W("eight", 1, 22.0) + k * 0.09
+    pop = W("eight", 1, W("bunk")) + k * 0.09
     key(j, -1, scale=0.01); key(j, pop - 0.01, scale=0.01); key(j, pop + 0.18, scale=1.1); key(j, pop + 0.3, scale=1.0)
-    key(j, W("At", 1, 23.0) - 0.05, scale=1.0); key(j, W("At", 1, 23.0) + 0.25 + k * 0.03, scale=0.01)
+    key(j, W("At", 1, W("gone")) - 0.05, scale=1.0); key(j, W("At", 1, W("gone")) + 0.25 + k * 0.03, scale=0.01)
 night40 = board(B + V((0, 2.6, 0)), 3.8, 1.8, ["$40", "A NIGHT"], bg="#1d2a44", fg="#f2c230", emit=0.9, post=1.4, name="b_40")
 vis(night40, [(W("forty") - 0.2, W("Do") + 0.05)])
 for k in range(10):     # a stack of twenties growing on "forty dollars"
@@ -140,7 +141,7 @@ chart, bars = bar_chart(B + V((0.4, 2.4, 0)), [("1 NIGHT", 0.03, "#e04a1f"), ("1
                         title="IDLING: ~$8,000 / YEAR", t_grow=(W("thousand") - 0.2, W("grand")))
 vis(chart, [(W("Do") - 0.1, W("Argonne") + 0.1)])
 luB = Person("luisB", at=B + V((2.9, -0.6, 0)), yaw=-25, **LUIS)
-luB.expr(0, "neutral"); luB.pose(W("point") - 0.1, "point", side=-1); luB.expr(W("eight", 1, 22.0), "worried"); luB.pose(W("forty"), "facepalm")
+luB.expr(0, "neutral"); luB.pose(W("point") - 0.1, "point", side=-1); luB.expr(W("eight", 1, W("bunk")), "worried"); luB.pose(W("forty"), "facepalm")
 luB.expr(W("forty"), "shocked"); luB.pose(W("grand") - 0.3, "reach"); luB.expr(W("grand"), "shocked"); luB.shake(W("grand"), W("grand") + 0.6, 3)
 aim(light("SPOT", B + V((0, -4, 9)), 5000, col=(1.0, 0.95, 0.9), size=0.6, name="b_key", spot=70), B + V((0, 1, 1)))
 light("AREA", B + V((0, -10, 8)), 2500, col=(0.6, 0.75, 1.0), size=14, rot=(55, 0, 0), name="b_fill")
@@ -199,9 +200,9 @@ fl = emit_mat("d_fuelline", (1.0, 0.55, 0.15), 0.0)
 tube([D + V((-1.5, 0.9, 0.97)), D + V((-1.45, 0.75, 1.05)), D + V((-1.38, 0.64, 1.15)), HT + V((-0.21, 0, 0.07))], 0.025, fl, name="d_line")
 kmat(fl, 0, 0.0); kmat(fl, W("tank") - 0.3, 0.0); kmat(fl, W("tank"), 9.0)
 mech = Person("d_mech", at=D + V((-1.2, -3.3, 0)), yaw=200, outfit="#1d2a44", hair="#1b1b1b", hat="cap", hat_color="#c8352f", seed=70, tag_text="MECHANIC", trim="#f2c230")
-hbox = bunk_heater(V((0, 0, 0)), name="d_heaterbox"); mech.hold("R", hbox, offset=(0, -0.12, 0.05)); vis(hbox, [(-1, W("It", 1, 43.0))])
-vis(heater, [(W("It", 1, 43.0), DUR + 1)])
-mech.pose(0, "hold", dur=0.01); mech.expr(0, "smug"); mech.say(W("So", 1, 40.0), W("heater")); mech.pose(W("tank") - 0.2, "point", side=-1)
+hbox = bunk_heater(V((0, 0, 0)), name="d_heaterbox"); mech.hold("R", hbox, offset=(0, -0.12, 0.05)); vis(hbox, [(-1, W("It", 1, W("heater")))])
+vis(heater, [(W("It", 1, W("heater")), DUR + 1)])
+mech.pose(0, "hold", dur=0.01); mech.expr(0, "smug"); mech.say(W("So", 1, W("napkin")), W("heater")); mech.pose(W("tank") - 0.2, "point", side=-1)
 luD = Person("luisD", at=D + V((0.4, -4.4, 0)), yaw=160, **LUIS)
 luD.pose(0, "cross", dur=0.01); luD.expr(0, "neutral"); luD.expr(W("heater"), "happy"); luD.pose(W("sips"), "hips"); luD.expr(W("sips"), "grin")
 tc = box((1.2, 0.6, 1.1), D + V((8, 8.6, 0)), M("#c8352f", rough=0.35, metal=0.3), bevel=0.03, name="d_toolchest")
@@ -232,7 +233,7 @@ light("AREA", E + V((0, -2.2, 2.0)), 60, col=(1.0, 0.85, 0.7), size=1.5, rot=(60
 # the dash with the fuel gauge (a few metres away, its own close shot)
 G = E + V((5, 0, 0))
 box((1.6, 0.6, 1.6), G + V((0, 0.25, 0)), M("#23252b", rough=0.55), bevel=0.06, name="g_dash")
-gauge, needle = fuel_gauge(G + V((0, -0.06, 1.3)), t_drop=(W("fuel", 1, 51.0), W("moved") + 0.4), v0=0.74, v1=0.72, name="g_fuel")
+gauge, needle = fuel_gauge(G + V((0, -0.06, 1.3)), t_drop=(W("fuel", 1, W("Next")), W("moved") + 0.4), v0=0.74, v1=0.72, name="g_fuel")
 board(G + V((0.55, -0.06, 1.18)), 0.42, 0.2, ["ENGINE OFF"], bg="#0d0f14", fg="#2f8a52", emit=1.2, depth=0.02, name="g_lbl")
 box((1.8, 0.05, 1.0), G + V((0, 0.65, 1.6)), GLASS_CLEAR, bevel=0.0, name="g_ws")
 box((8, 0.05, 4), G + V((0, 4, 0.6)), emit_mat("g_dawn", (1.0, 0.6, 0.3), 1.6), bevel=0.0, name="g_dawn")
@@ -246,21 +247,21 @@ orbit(t("That's"), t("Luis"), tipA, 4.0, 40, -20, h0=-0.4, h1=0.2, look_z=0.2, l
 fly(t("Luis"), t("so"), [A + V((9, -8, 2.4)), A + V((8, -3, 2.0)), A + V((2, -16, 3.2)), A + V((-6, -18, 2.6))],
     [A + V((LX, -4, 1.8)), A + V((LX, 1, 1.6)), A + V((-6, -10, 2.4)), A + V((-8, -12, 2.6))], lens=[22, 22, 24, 26])
 fly(t("so"), t("A"), [A + V((LX + 4, -4, 2.0)), A + V((LX + 6, -6, 7)), A + V((LX, -22, 16))], [A + V((LX, 2, 2.6)), A + V((LX, 4, 3.5)), A + V((0, 8, 3))], lens=22, into="cut")
-orbit(t("A"), t("That's", 1, 18.0), B + V((-0.2, 1.0, 0)), 8.0, 20, -12, h0=2.6, h1=2.0, look_z=1.7, lens=20, r1=7.2, into="cut")
-fly(t("That's", 1, 18.0), t("Ten"), [B + V((2.4, -5.4, 2.0)), B + V((1.6, -4.2, 2.1))], B + V((1.2, 2.6, 2.2)), lens=22, into="cut")
-fly(t("Ten"), t("eight", 1, 22.0), [E + V((1.6, -2.4, 1.5)), E + V((1.1, -2.0, 1.4))], E + V((-0.3, 0.1, 1.05)), lens=24, into="cut")
-fly(t("eight", 1, 22.0), t("At", 1, 23.0), [B + V((0.2, -6.4, 1.6)), B + V((-0.4, -5.6, 1.5))], B + V((-0.9, -1.4, 0.35)), lens=22, into="cut")
-orbit(t("At", 1, 23.0), t("Do"), B + V((-0.4, 0.8, 0)), 6.0, 25, -20, h0=2.2, h1=2.0, look_z=1.4, lens=22, r1=5.2)
+orbit(t("A"), t("That's", 1, W("hour")), B + V((-0.2, 1.0, 0)), 8.0, 20, -12, h0=2.6, h1=2.0, look_z=1.7, lens=20, r1=7.2, into="cut")
+fly(t("That's", 1, W("hour")), t("Ten"), [B + V((2.4, -5.4, 2.0)), B + V((1.6, -4.2, 2.1))], B + V((1.2, 2.6, 2.2)), lens=22, into="cut")
+fly(t("Ten"), t("eight", 1, W("bunk")), [E + V((1.6, -2.4, 1.5)), E + V((1.1, -2.0, 1.4))], E + V((-0.3, 0.1, 1.05)), lens=24, into="cut")
+fly(t("eight", 1, W("bunk")), t("At", 1, W("gone")), [B + V((0.2, -6.4, 1.6)), B + V((-0.4, -5.6, 1.5))], B + V((-0.9, -1.4, 0.35)), lens=22, into="cut")
+orbit(t("At", 1, W("gone")), t("Do"), B + V((-0.4, 0.8, 0)), 6.0, 25, -20, h0=2.2, h1=2.0, look_z=1.4, lens=22, r1=5.2)
 fly(t("Do"), t("Argonne"), [B + V((4.5, -5.5, 1.4)), B + V((2.5, -5.0, 1.8)), B + V((0.6, -4.4, 2.1))], [B + V((0.4, 2.4, 1.8)), B + V((0.6, 2.4, 2.0)), B + V((0.4, 2.4, 2.1))], lens=22)
 fly(t("Argonne"), t("Luis", 2), [B2 + V((0, -9, 3.0)), B2 + V((0, -4, 6)), B2 + V((2, 6, 9)), B2 + V((4, 18, 11))],
     [B2 + V((0, -2, 2.8)), B2 + V((0, 2, 2.0)), B2 + V((0, 14, 0.5)), B2 + V((0, 30, 0))], lens=[24, 22, 20, 20], ease="smooth", into="cut")
-orbit(t("Luis", 2), t("So", 1, 40.0), C + V((-3.0, 2.7, 0)), 2.7, -30, 25, h0=2.3, h1=2.0, look_z=1.15, lens=22, r1=2.3, into="cut")
-fly(t("So", 1, 40.0), t("It", 1, 43.0), [D + V((0, -16, 3.2)), D + V((1.0, -10, 2.4)), D + V((1.6, -7.6, 1.9))], [D + V((-1, 0, 1.8)), D + V((-0.5, -3, 1.5)), D + V((-0.5, -3.8, 1.4))], lens=22, into="cut")
-fly(t("It", 1, 43.0), t("First"), [D + V((3.0, -1.4, 1.0)), D + V((1.0, -0.8, 1.1)), D + V((-0.2, -0.55, 1.15))], [D + V((-1.1, -1.5, 0.8)), HT + V((0.2, 0, 0.05)), HT + V((-0.1, 0, 0.05))], lens=[24, 26, 28])
-orbit(t("First"), t("He", 1, 49.0), LT + V((0, -6, 0)), 14.0, -20, 20, h0=6.0, h1=4.5, look_z=3.0, lens=22, into="cut")
-fly(t("He", 1, 49.0), t("Next"), [E + V((0.9, -1.7, 1.5)), E + V((0.6, -1.5, 1.45))], E + V((-0.3, 0.1, 1.0)), lens=26, into="cut")
-fly(t("Next"), t("fuel", 1, 51.0), [F + V((14, -12, 6)), F + V((9, -6, 3.5)), F + V((5.5, -2.5, 2.2))], [F + V((LX, 4, 2.4)), F + V((LX, 4, 2.0)), F + V((LX + 1.9, 4.2, 1.5))], lens=22, into="cut")
-fly(t("fuel", 1, 51.0), t("Now"), [G + V((0.4, -1.9, 1.55)), G + V((0.1, -1.4, 1.42))], G + V((0.15, -0.06, 1.28)), lens=[28, 30], into="cut")
+orbit(t("Luis", 2), t("So", 1, W("napkin")), C + V((-3.0, 2.7, 0)), 2.7, -30, 25, h0=2.3, h1=2.0, look_z=1.15, lens=22, r1=2.3, into="cut")
+fly(t("So", 1, W("napkin")), t("It", 1, W("heater")), [D + V((0, -16, 3.2)), D + V((1.0, -10, 2.4)), D + V((1.6, -7.6, 1.9))], [D + V((-1, 0, 1.8)), D + V((-0.5, -3, 1.5)), D + V((-0.5, -3.8, 1.4))], lens=22, into="cut")
+fly(t("It", 1, W("heater")), t("First"), [D + V((3.0, -1.4, 1.0)), D + V((1.0, -0.8, 1.1)), D + V((-0.2, -0.55, 1.15))], [D + V((-1.1, -1.5, 0.8)), HT + V((0.2, 0, 0.05)), HT + V((-0.1, 0, 0.05))], lens=[24, 26, 28])
+orbit(t("First"), t("He", 1, W("quiet")), LT + V((0, -6, 0)), 14.0, -20, 20, h0=6.0, h1=4.5, look_z=3.0, lens=22, into="cut")
+fly(t("He", 1, W("quiet")), t("Next"), [E + V((0.9, -1.7, 1.5)), E + V((0.6, -1.5, 1.45))], E + V((-0.3, 0.1, 1.0)), lens=26, into="cut")
+fly(t("Next"), t("fuel", 1, W("Next")), [F + V((14, -12, 6)), F + V((9, -6, 3.5)), F + V((5.5, -2.5, 2.2))], [F + V((LX, 4, 2.4)), F + V((LX, 4, 2.0)), F + V((LX + 1.9, 4.2, 1.5))], lens=22, into="cut")
+fly(t("fuel", 1, W("Next")), t("Now"), [G + V((0.4, -1.9, 1.55)), G + V((0.1, -1.4, 1.42))], G + V((0.15, -0.06, 1.28)), lens=[28, 30], into="cut")
 light("POINT", G + V((0, -0.9, 1.7)), 25, col=(1.0, 0.85, 0.7), size=0.2, name="g_key")
 orbit(t("Now"), t("Link's"), E + V((-0.3, 0.0, 0)), 2.3, 30, -25, h0=1.6, h1=1.4, look_z=1.0, lens=24, r1=1.8, into="cut")
 fly(t("Link's"), DUR, [A + V((LX + 3, -6, 3)), A + V((LX + 2, -18, 9)), A + V((0, -40, 18))], [A + V((LX, 4, 3)), A + V((LX, 4, 2)), A + V((0, 8, 2))], lens=22, into="cut")
