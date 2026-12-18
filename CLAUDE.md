@@ -133,3 +133,5 @@ Weekly "highest paying lanes" map Reel for the **TruLoader Facebook Page** (Page
 
 **Owner, Dec 17 (evening): NEAR goes BACK to the old feed: map Reels + slideshows (AI images on OpenAI credits, copy @onlyindade's style, never generic Miami jokes), news at the start of the day like before, plus top events, deals, viral clips and social posts.** `control.json` → `postHours` [13, 16, 20, 22] (map Reels) and `carousels` {clip 8+17, brief 9, viral 10+18, shareslop 11+19, upcoming 12, deals 14, social 15+21}: one post an hour, 8am-10pm NY. The NEAR 3D-video routine (trig_01J484jK7oYjJFsWQcGMqNcU) is disabled; the night routine builds TruLoader only. TruLoader is prioritized for the 3D stickman videos (new Rick's-style 3D look from studio/stickadv/kit/char3d.py + rk.py once the owner approves the astronaut clone).
 
+
+**Dec 17: AI images were dead since Nov 12 (OpenAI shut down gpt-image-1/-1-mini/-1.5).** `pipeline/imagemodels.mjs` now reads the key's gpt-image models from `/v1/models` (cheap ones first, best first for covers/shareslop); `OPENAI_IMAGE_MODEL`/`OPENAI_IMAGE_MODEL_HQ` still override.
