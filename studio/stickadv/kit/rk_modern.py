@@ -12,7 +12,8 @@ grouped under one empty (key its location/rotation to drive them; keep a clear l
 """
 import math, random
 import bpy
-from mathutils import Vector as V
+from mathutils import Vector as V, Matrix
+from char3d import _fcurves
 import rk
 from rk import M, box, cyl, ball, text, light, group, plane, tube, key, rrect
 
@@ -673,3 +674,105 @@ def quarry_wall(at, w=120.0, tiers=4, step=6.0, h=5.0, col="#b39a7a", name="qwal
         c = tuple(min(1.0, v * (1 + 0.06 * k)) for v in rk._hex(col))
         P.append(box((w, step, h * (k + 1)), o + V((0, k * step + step / 2, 0)), M("#%02x%02x%02x" % tuple(int(min(255, (v ** (1 / 2.2)) * 255)) for v in c), rough=0.95), bevel=0.3, name=name))
     return P
+
+
+# ------------------------------------------------------------------------------------------------ oversize (Dec 18, tl-blade)
+def turbine_blade(at, length=62.0, root_r=1.6, col="#f2f2ee", name="blade"):
+    """a wind turbine blade lying along +X (root at `at`, tip toward +X): round root flange, swelling chord, long taper"""
+    o = V(at); W_ = M(col, rough=0.3, spec=0.6); P = []
+    P.append(cyl(root_r, 0.4, o, M("#8a8f96", rough=0.4, metal=0.7), rot=(0, 90, 0), seg=40, name=name + "_flange"))
+    segs = 10
+    for k in range(segs):
+        x0 = 0.4 + k * (length - 0.4) / segs; x1 = 0.4 + (k + 1) * (length - 0.4) / segs
+        r0 = root_r * (1.0 - 0.85 * (k / segs) ** 0.8); r1 = root_r * (1.0 - 0.85 * ((k + 1) / segs) ** 0.8)
+        c = cyl(r0, x1 - x0, o + V((x0, 0, 0)), W_, rot=(0, 90, 0), seg=32, r2=r1, name=name + "_seg")
+        # Dec 18: a slim airfoil, not a fat pipe: round at the root, then a flat, wide-ish chord (rot (0,90,0): local x = world z)
+        c.scale = (1.0, 1.0, 1.0) if k == 0 else (0.42, 1.35, 1.0); P.append(c)
+    P.append(box((length * 0.6, 0.06, 0.15), o + V((length * 0.45, 0, root_r * 0.5)), M("#c8352f", rough=0.4), bevel=0.0, name=name + "_stripe"))
+    return group(name, P, at=o)
+
+
+def blade_rig(at, yaw=0.0, cab="#1769ff", length=62.0, name="bladerig"):
+    """tractor + a telescoping blade trailer: front dolly under the root, a long steel spine, a steerable rear dolly near
+    the middle of the blade. Front +X. Returns dict(root, blade, length). The blade overhangs far behind the rear dolly."""
+    o = V(at); P = []; CAB = PAINT(cab)
+    cx = o.x
+    P.append(box((6.2, 1.1, 0.35), V((cx + 1.8, o.y, o.z + 0.75)), DARK, bevel=0.01, name=name + "_frame"))
+    P.append(box((2.0, 2.45, 2.25), V((cx + 2.3, o.y, o.z + 1.05)), CAB, bevel=0.12, name=name + "_cab", seg=4))
+    P.append(box((1.2, 2.2, 0.55), V((cx + 2.3, o.y, o.z + 3.28)), CAB, bevel=0.15, name=name + "_roof", seg=4))
+    P.append(box((1.9, 2.1, 1.25), V((cx + 4.15, o.y, o.z + 1.0)), CAB, bevel=0.18, name=name + "_hood", seg=4))
+    P.append(box((0.08, 1.3, 1.05), V((cx + 5.12, o.y, o.z + 1.08)), CHROME, bevel=0.03, name=name + "_grille"))
+    P.append(box((0.35, 2.4, 0.35), V((cx + 5.2, o.y, o.z + 0.55)), CHROME, bevel=0.06, name=name + "_bumper"))
+    P.append(box((0.05, 2.1, 0.95), V((cx + 3.31, o.y, o.z + 2.05)), GLASS, bevel=0.0, rot=(0, -12, 0), name=name + "_windshield"))
+    amb = emit_mat(name + "_amber", (1.0, 0.55, 0.05), 6.0)
+    for k in range(5): P.append(box((0.08, 0.1, 0.05), V((cx + 2.6, o.y - 0.5 + k * 0.25, o.z + 3.58)), amb, bevel=0.01, name=name + "_clear"))
+    for sy in (-1, 1):
+        P.append(cyl(0.11, 2.6, V((cx + 1.15, o.y + sy * 1.0, o.z + 1.7)), CHROME, seg=20, name=name + "_stack"))
+        for ax in (cx + 4.3, cx - 0.3, cx + 0.95): P += wheel(V((ax, o.y + sy * 1.02, o.z + 0.52)), name=name + "_cw")
+    # front dolly + root cradle
+    P.append(box((5.0, 2.5, 0.4), V((cx - 2.6, o.y, o.z + 1.1)), M("#3a3d44", rough=0.4, metal=0.6), bevel=0.02, name=name + "_dolly"))
+    for ax in (cx - 1.4, cx - 2.6, cx - 3.8):
+        for sy in (-1, 1): P += wheel(V((ax, o.y + sy * 1.02, o.z + 0.52)), name=name + "_dw")
+    P.append(box((1.2, 3.0, 1.8), V((cx - 3.0, o.y, o.z + 1.5)), M("#f2c230", rough=0.4, metal=0.4), bevel=0.04, name=name + "_cradle"))
+    # spine + rear steer dolly ~ 0.45 of the blade back
+    rd = cx - 3.6 - length * 0.42
+    P.append(box(((cx - 3.6) - rd, 0.5, 0.35), V(((cx - 3.6 + rd) / 2, o.y, o.z + 1.05)), M("#3a3d44", rough=0.4, metal=0.6), bevel=0.0, name=name + "_spine"))
+    for ax in (rd + 1.2, rd, rd - 1.2):
+        for sy in (-1, 1): P += wheel(V((ax, o.y + sy * 1.02, o.z + 0.52)), name=name + "_rw")
+    P.append(box((3.6, 2.5, 0.4), V((rd, o.y, o.z + 1.1)), M("#3a3d44", rough=0.4, metal=0.6), bevel=0.02, name=name + "_rdolly"))
+    P.append(box((1.0, 2.6, 1.2), V((rd, o.y, o.z + 1.5)), M("#f2c230", rough=0.4, metal=0.4), bevel=0.04, name=name + "_rcradle"))
+    bl = turbine_blade(V((cx - 3.0, o.y, o.z + 2.6)), length=length, name=name + "_blade"); bl.rotation_euler.z = math.radians(180); P.append(bl)
+    flag = M("#ff3b1f", rough=0.6, emit=0.4)
+    P.append(box((0.05, 0.5, 0.5), V((cx - 3.0 - length + 0.3, o.y, o.z + 2.6)), flag, bevel=0.0, name=name + "_tipflag"))
+    P.append(board(V((cx + 5.3, o.y - 0.0, o.z + 3.0)), 2.4, 0.5, ["OVERSIZE LOAD"], yaw=-90, bg="#f2c230", fg="#111111", depth=0.02, name=name + "_sign"))
+    root = group(name, P, at=o); root.rotation_euler.z = math.radians(yaw)
+    return dict(root=root, length=length)
+
+
+def pilot_car(at, yaw=0.0, col="#f4f4f0", name="pilot"):
+    """an escort pickup: OVERSIZE LOAD banner on a roof rack, amber light bar (dict['bar'] to flash), flag poles"""
+    d = pickup(at, yaw=0.0, col=col, name=name, beams=False)
+    o = V(at); P = []
+    bar = emit_mat(name + "_bar", (1.0, 0.55, 0.05), 14.0)
+    P.append(box((0.35, 1.6, 0.14), o + V((0.3, 0, 1.75)), bar, bevel=0.03, name=name + "_lightbar"))
+    P.append(box((0.05, 1.9, 0.12), o + V((0.95, 0, 1.95)), M("#2a2c30", rough=0.4, metal=0.6), bevel=0.0, name=name + "_rack"))
+    sg = board(o + V((0.98, 0, 1.75)), 1.9, 0.42, ["OVERSIZE LOAD"], yaw=-90, bg="#f2c230", fg="#111111", depth=0.02, name=name + "_sign")
+    P.append(sg)
+    for sy in (-0.95, 0.95):
+        P.append(cyl(0.015, 1.6, o + V((-2.3, sy, 1.0)), M("#c9ccd2", rough=0.3, metal=0.8), seg=6, name=name + "_pole"))
+        P.append(box((0.02, 0.4, 0.3), o + V((-2.3, sy - 0.2 * (1 if sy > 0 else -1), 2.4)), M("#ff3b1f", rough=0.6, emit=0.3), bevel=0.0, name=name + "_flag"))
+    for p in P: p.parent = d["root"]; p.matrix_parent_inverse = Matrix.Translation(V(at)).inverted()
+    d["root"].rotation_euler.z = math.radians(yaw); d["bar"] = bar
+    return d
+
+
+def wind_turbine(at, h=80.0, blade=40.0, name="wt", spin_from=0.0, spin_to=60.0, rps=0.15):
+    """a white tower + nacelle + 3 blades; the rotor spins (keyed) between spin_from and spin_to seconds"""
+    o = V(at); WH = M("#f2f2ee", rough=0.35); P = []
+    P.append(cyl(2.4, h, o, WH, seg=32, r2=1.4, name=name + "_tower"))
+    P.append(box((8, 3.2, 3.2), o + V((1.5, 0, h)), WH, bevel=0.5, name=name + "_nacelle"))
+    hub = rk._link(bpy.data.objects.new(name + "_rotor", None)); hub.location = o + V((-2.8, 0, h + 1.6))
+    parts = [ball(1.6, o + V((-3.2, 0, h + 1.6)), WH, scale=(1.4, 1, 1), name=name + "_hub")]
+    for k in range(3):
+        a = math.radians(90 + k * 120)
+        b = box((0.5, 1.6, blade), o + V((-3.0, 0, h + 1.6)), WH, bevel=0.2, rot=(math.degrees(a) - 90, 0, 0), name=name + "_b", origin="bottom")
+        parts.append(b)
+    for p in parts: p.parent = hub; p.matrix_parent_inverse = Matrix.Translation(hub.location).inverted()
+    hub.rotation_mode = "XYZ"
+    key(hub, spin_from, rot=(0, 0, 0)); key(hub, spin_to, rot=(360 * rps * (spin_to - spin_from), 0, 0))
+    ad = hub.animation_data
+    if ad and ad.action:
+        for fc in _fcurves(ad.action):
+            for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+    P.append(hub)
+    return group(name, P, at=o)
+
+
+def traffic_light(at, yaw=0.0, arm=5.0, state="green", name="tlight"):
+    o = V(at); G = M("#2a2c30", rough=0.4, metal=0.6); P = [cyl(0.12, 6.0, o, G, seg=12, name=name + "_pole"),
+                                                          box((arm, 0.18, 0.18), o + V((arm / 2, 0, 5.8)), G, bevel=0.0, name=name + "_arm")]
+    P.append(box((0.35, 0.4, 1.0), o + V((arm - 0.3, 0, 4.9)), M("#1b1d22", rough=0.4), bevel=0.04, name=name + "_head"))
+    cols = {"red": (1, 0.1, 0.05), "yellow": (1, 0.7, 0.1), "green": (0.2, 1, 0.3)}
+    for k, c in enumerate(("red", "yellow", "green")):
+        P.append(ball(0.11, o + V((arm - 0.3, -0.21, 5.2 - k * 0.3)), emit_mat(f"{name}_{c}", cols[c], 9.0 if c == state else 0.3), name=name + "_lamp", seg=12))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
