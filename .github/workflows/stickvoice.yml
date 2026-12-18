@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v4   # Dec 18: Hugging Face rate-limited (429) the whisper download; keep the model cached
+        with: { path: ~/.cache/huggingface, key: hf-whisper-base-en-v1 }
       - name: Voice
         run: |
           S=$(jq -r .story requests/stickvoice.json)
