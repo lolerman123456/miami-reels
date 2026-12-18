@@ -1,0 +1,1493 @@
+{
+ "at": "2026-12-18T21:03:19.043Z",
+ "days": 30,
+ "page": "TruLoader",
+ "fb": [
+  {
+   "id": "2240741730121572",
+   "at": "2026-12-18T19:44:23+0000",
+   "url": "https://www.facebook.com/reel/2240741730121572/",
+   "cap": "A trucker got tired of waiting, and changed the whole world 📦🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2240741730121572/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-box",
+   "hook": "A TRUCKER GOT BORED AND CHANGED THE WORLD",
+   "first": "Picture this. It's 1937. A young trucker named Malcom McLean is stuck at a dock in New Jersey.",
+   "voice": "echo"
+  },
+  {
+   "id": "1071020076017331",
+   "at": "2026-12-18T17:44:18+0000",
+   "url": "https://www.facebook.com/reel/1071020076017331/",
+   "cap": "That orange number on a tanker tells firefighters exactly what's inside 🚒🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1071020076017331/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-placard",
+   "hook": "THIS NUMBER TELLS FIREFIGHTERS EVERYTHING",
+   "first": "Picture this. A tanker rolls over on the interstate. Fuel is leaking everywhere.",
+   "voice": "echo"
+  },
+  {
+   "id": "1702114841447231",
+   "at": "2026-12-18T15:45:08+0000",
+   "url": "https://www.facebook.com/reel/1702114841447231/",
+   "cap": "This strip of tape is why that car stopped in time 🚛✨",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1702114841447231/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-tape",
+   "hook": "THIS TAPE STOPS CARS FROM HITTING YOU",
+   "first": "Picture this. Midnight, on a dark country road. Marco is swinging his trailer across both lanes.",
+   "voice": "echo"
+  },
+  {
+   "id": "2238742147067598",
+   "at": "2026-12-18T12:44:27+0000",
+   "url": "https://www.facebook.com/reel/2238742147067598/",
+   "cap": "Why do some trucks drive around with wheels hanging in the air? 🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2238742147067598/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-liftaxle",
+   "hook": "WHY ARE THOSE TRUCK WHEELS IN THE AIR",
+   "first": "Picture this. A dump truck rolls past you with wheels hanging in the air.",
+   "voice": "echo"
+  },
+  {
+   "id": "1884206889693216",
+   "at": "2026-12-17T19:44:41+0000",
+   "url": "https://www.facebook.com/reel/1884206889693216/",
+   "cap": "That chunk of rubber on the interstate has a name, and it's probably not the retread's fau",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1884206889693216/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-gators",
+   "hook": "A TIRE CHUNK FLEW AT HER WINDSHIELD",
+   "first": "Picture this. A trucker named Rosa is cruising the interstate at sixty five.",
+   "voice": "echo"
+  },
+  {
+   "id": "2626929891152763",
+   "at": "2026-12-17T17:26:44+0000",
+   "url": "https://www.facebook.com/reel/2626929891152763/",
+   "cap": "One hard stomp on the brakes can fold your whole rig 🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2626929891152763/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-jackknife",
+   "hook": "HE SLAMMED THE BRAKES ON ICE",
+   "first": "Picture this. Five in the morning. A trucker named Dale is rolling down an icy highway.",
+   "voice": "echo"
+  },
+  {
+   "id": "2165912747379635",
+   "at": "2026-12-17T12:44:38+0000",
+   "url": "https://www.facebook.com/reel/2165912747379635/",
+   "cap": "One trucker's death is why your next parking spot exists 🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2165912747379635/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-parking",
+   "hook": "THE NIGHT NO LOT HAD ROOM",
+   "first": "Picture this. It's 2009. A trucker named Jason Rivenburg is hauling a load through South Carolina.",
+   "voice": "echo"
+  },
+  {
+   "id": "1739595650856217",
+   "at": "2026-12-17T02:17:45+0000",
+   "url": "https://www.facebook.com/reel/1739595650856217/",
+   "cap": "No chains in a Colorado snowstorm can cost you $1,000 🚛❄️",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1739595650856217/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-chains",
+   "hook": "NO CHAINS? THAT'S $1,000",
+   "first": "Picture this. Dana is hauling groceries west on I-70, high in the Colorado Rockies.",
+   "voice": "echo"
+  },
+  {
+   "id": "2078686132809624",
+   "at": "2026-12-16T22:36:59+0000",
+   "url": "https://www.facebook.com/reel/2078686132809624/",
+   "cap": "This bridge has peeled the roof off hundreds of trucks 🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2078686132809624/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-bridge",
+   "hook": "THIS BRIDGE EATS TRUCKS",
+   "first": "Picture this. Marcus is running late through downtown Durham, North Carolina.",
+   "voice": "echo"
+  },
+  {
+   "id": "4422522311211275",
+   "at": "2026-12-16T18:04:31+0000",
+   "url": "https://www.facebook.com/reel/4422522311211275/",
+   "cap": "That little square sticker on the cab door is worth more than it looks 🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "4422522311211275/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-decal",
+   "hook": "THIS LITTLE STICKER SAVES HOURS",
+   "first": "Picture this. Luis is two hours into a run when the lights come on behind him.",
+   "voice": "onyx"
+  },
+  {
+   "id": "2254575952606254",
+   "at": "2026-12-16T15:04:17+0000",
+   "url": "https://www.facebook.com/reel/2254575952606254/",
+   "cap": "\"It clicked\" is not the same as locked 🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2254575952606254/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-tugtest",
+   "hook": "HE SKIPPED ONE STEP AT 5 AM",
+   "first": "Picture a distribution center at five in the morning.",
+   "voice": "echo"
+  },
+  {
+   "id": "1466011048518754",
+   "at": "2026-12-16T05:07:23+0000",
+   "url": "https://www.facebook.com/reel/1466011048518754/",
+   "cap": "Every big rig has a spot where your car simply disappears 🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1466011048518754/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-nozone",
+   "hook": "HE COULDN'T SEE THE CAR",
+   "first": "Picture a downtown intersection at rush hour.",
+   "voice": "ash"
+  },
+  {
+   "id": "1350168053902111",
+   "at": "2026-12-16T00:19:00+0000",
+   "url": "https://www.facebook.com/reel/1350168053902111/",
+   "cap": "The scale said one thousand over. Here's how a driver fixed it in five minutes. 🚛⚖️",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1350168053902111/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-weighstation",
+   "hook": "THE SCALE SAID ONE THOUSAND OVER",
+   "first": "Picture this. You're rolling down the interstate with a full load of canned tomatoes.",
+   "voice": "onyx"
+  },
+  {
+   "id": "1616515380161093",
+   "at": "2026-12-15T18:10:45+0000",
+   "url": "https://www.facebook.com/reel/1616515380161093/",
+   "cap": "Look around any grocery store. Almost everything in it rode on a truck 🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1616515380161093/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-72percent",
+   "hook": "",
+   "first": "Look around this grocery store. Almost everything in it rode on a truck.",
+   "voice": ""
+  },
+  {
+   "id": "2291611065041166",
+   "at": "2026-12-15T14:07:53+0000",
+   "url": "https://www.facebook.com/reel/2291611065041166/",
+   "cap": "A car cuts you off at 65 mph. Now what? 🚛💨",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2291611065041166/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-stopping",
+   "hook": "",
+   "first": "A car cuts in front of you at sixty five miles an hour.",
+   "voice": ""
+  },
+  {
+   "id": "1382181083894305",
+   "at": "2026-12-15T04:37:12+0000",
+   "url": "https://www.facebook.com/reel/1382181083894305/",
+   "cap": "That loud BRRRAP on the highway? Here's what a jake brake actually does 🚛 #trucking #truc",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1382181083894305/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "zack-truck-jake-brake",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "2225963648036496",
+   "at": "2026-12-15T02:32:10+0000",
+   "url": "https://www.facebook.com/reel/2225963648036496/",
+   "cap": "62 days to cross America. Today a trucker does it in 5 🇺🇸🚛 #trucking #truckdriver #hist",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2225963648036496/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "vox-truck-62-days",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "1197011819640634",
+   "at": "2026-12-15T02:11:57+0000",
+   "url": "https://www.facebook.com/reel/1197011819640634/",
+   "cap": "If a semi loses all its air, the brakes don't fail. They slam on 🚛 #trucking #truckdriver",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1197011819640634/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "zack-truck-air-brakes",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "1764355845020454",
+   "at": "2026-12-15T01:51:54+0000",
+   "url": "https://www.facebook.com/reel/1764355845020454/",
+   "cap": "That loud BRRRAP on the highway? Here's what a jake brake actually does 🚛 #trucking #truc",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1764355845020454/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "zack-truck-jake-brake",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "1900001167675895",
+   "at": "2026-12-15T01:10:19+0000",
+   "url": "https://www.facebook.com/reel/1900001167675895/",
+   "cap": "That loud BRRRAP on the highway? Here's what a jake brake actually does 🚛 #trucking #truc",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1900001167675895/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "zack-truck-jake-brake",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "2375205843318461",
+   "at": "2026-12-15T00:49:46+0000",
+   "url": "https://www.facebook.com/reel/2375205843318461/",
+   "cap": "What if you could hear what your broker REALLY thinks? 👀🚛 #trucking #truckdriver #freigh",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2375205843318461/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "stick-truck-broker-truth",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "1815207506433973",
+   "at": "2026-12-15T00:46:08+0000",
+   "url": "https://www.facebook.com/reel/1815207506433973/",
+   "cap": "America's longest interstate is over 3,000 miles. Have you run all of it? 🚛🇺🇸 #trucking",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1815207506433973/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "vox-truck-i90",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "1209197361656621",
+   "at": "2026-12-14T20:22:15+0000",
+   "url": "https://www.facebook.com/reel/1209197361656621/",
+   "cap": "65 vs 75 mph — which one actually makes you more money? 🚛💸 #trucking #truckdriver #owner",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1209197361656621/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "versus-truck-65-75",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "1207437061968565",
+   "at": "2026-12-14T18:13:05+0000",
+   "url": "https://www.facebook.com/reel/1207437061968565/",
+   "cap": "3am reefer alarm hits different",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1207437061968565/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1637257544264040",
+   "at": "2026-12-14T15:13:33+0000",
+   "url": "https://www.facebook.com/reel/1637257544264040/",
+   "cap": "Ever wondered what those gravel ramps on mountain highways are for? 🚛⛰️ #trucking #truckd",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1637257544264040/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "zack-truck-runaway-ramp",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "1920886705929759",
+   "at": "2026-12-14T13:53:50+0000",
+   "url": "https://www.facebook.com/reel/1920886705929759/",
+   "cap": "💰 States paying the most per mile this week (dec 14 – dec 20), and what's left after dies",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1920886705929759/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2986055001755626",
+   "at": "2026-12-14T01:02:02+0000",
+   "url": "https://www.facebook.com/reel/2986055001755626/",
+   "cap": "Breakfast at 11pm and nobody blinks",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2986055001755626/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "4737812706507831",
+   "at": "2026-12-13T22:00:32+0000",
+   "url": "https://www.facebook.com/reel/4737812706507831/",
+   "cap": "$22 for a jug of DEF inside the store",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "4737812706507831/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1155285533754296",
+   "at": "2026-12-13T18:11:23+0000",
+   "url": "https://www.facebook.com/reel/1155285533754296/",
+   "cap": "Two a.m. quick question from dispatch",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1155285533754296/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2600751303684658",
+   "at": "2026-12-13T13:53:02+0000",
+   "url": "https://www.facebook.com/reel/2600751303684658/",
+   "cap": "⛽ Diesel by region this week (EIA, week of 12/07/26). U.S. avg $5.286/gal.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2600751303684658/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1332306089037517",
+   "at": "2026-12-13T00:59:39+0000",
+   "url": "https://www.facebook.com/reel/1332306089037517/",
+   "cap": "400 lbs over on the drives, legal by 20",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1332306089037517/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1170966639004505",
+   "at": "2026-12-12T22:00:57+0000",
+   "url": "https://www.facebook.com/reel/1170966639004505/",
+   "cap": "He really took the last spot and said nice truck",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1170966639004505/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2040243909989093",
+   "at": "2026-12-12T18:08:04+0000",
+   "url": "https://www.facebook.com/reel/2040243909989093/",
+   "cap": "6 hours waiting, 20 minutes unloading",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2040243909989093/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1497212855668853",
+   "at": "2026-12-12T13:54:31+0000",
+   "url": "https://www.facebook.com/reel/1497212855668853/",
+   "cap": "💰 States paying the most per mile this week (dec 7 – dec 13), and what's left after diese",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1497212855668853/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1175809358694196",
+   "at": "2026-12-12T01:04:52+0000",
+   "url": "https://www.facebook.com/reel/1175809358694196/",
+   "cap": "One warning light, three days off the road",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1175809358694196/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1695720102288372",
+   "at": "2026-12-11T22:01:27+0000",
+   "url": "https://www.facebook.com/reel/1695720102288372/",
+   "cap": "Fifteen minutes waiting on a hot dog run",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1695720102288372/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "29665363649769990",
+   "at": "2026-12-11T18:08:21+0000",
+   "url": "https://www.facebook.com/reel/29665363649769990/",
+   "cap": "$1.40 all in and he said it was a good deal",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "29665363649769990/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissi"
+   }
+  },
+  {
+   "id": "1670708871210819",
+   "at": "2026-12-11T13:52:37+0000",
+   "url": "https://www.facebook.com/reel/1670708871210819/",
+   "cap": "🚛 Highest paying lanes this week (Dec 7 – Dec 13)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1670708871210819/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1005422602186979",
+   "at": "2026-12-11T00:52:51+0000",
+   "url": "https://www.facebook.com/reel/1005422602186979/",
+   "cap": "Year ten driver had one piece of advice for the rookie",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1005422602186979/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1794261121651298",
+   "at": "2026-12-10T21:52:27+0000",
+   "url": "https://www.facebook.com/reel/1794261121651298/",
+   "cap": "Three a.m. hits different when you still have 70 miles",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1794261121651298/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1183952537494922",
+   "at": "2026-12-10T17:54:38+0000",
+   "url": "https://www.facebook.com/reel/1183952537494922/",
+   "cap": "No touch freight they said. $300 lumper they meant.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1183952537494922/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1090901090649518",
+   "at": "2026-12-10T13:52:39+0000",
+   "url": "https://www.facebook.com/reel/1090901090649518/",
+   "cap": "🚛 Highest paying lanes this week (Dec 7 – Dec 13)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1090901090649518/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1836015397666613",
+   "at": "2026-12-10T00:54:48+0000",
+   "url": "https://www.facebook.com/reel/1836015397666613/",
+   "cap": "Found out at the scale my load was double brokered",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1836015397666613/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1656240092657843",
+   "at": "2026-12-09T21:55:00+0000",
+   "url": "https://www.facebook.com/reel/1656240092657843/",
+   "cap": "$4,800 for a turbo and 2 days down. Trucking.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1656240092657843/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1618068110337732",
+   "at": "2026-12-09T17:53:15+0000",
+   "url": "https://www.facebook.com/reel/1618068110337732/",
+   "cap": "First hot meal in 3 days and dispatch calls with a $1.60 load",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1618068110337732/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1615802926889150",
+   "at": "2026-12-09T13:51:35+0000",
+   "url": "https://www.facebook.com/reel/1615802926889150/",
+   "cap": "🚛 The #1 paying lane on the load boards this week (Dec 7 – Dec 13). Would you run it?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1615802926889150/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2075988909777076",
+   "at": "2026-12-09T04:30:30+0000",
+   "url": "https://www.facebook.com/reel/2075988909777076/",
+   "cap": "Why truckers fall asleep, and the method pros use to stop it. If your eyes get heavy, pull",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2075988909777076/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "truloader-never-asleep-doc",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "1012706198578756",
+   "at": "2026-12-09T00:56:33+0000",
+   "url": "https://www.facebook.com/reel/1012706198578756/",
+   "cap": "Diesel jumped 40 cents overnight and the broker still offered $1.80",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1012706198578756/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2692269151230570",
+   "at": "2026-12-08T21:52:53+0000",
+   "url": "https://www.facebook.com/reel/2692269151230570/",
+   "cap": "Would you deadhead 200 miles for this one? 🤔",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2692269151230570/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1438489489355821",
+   "at": "2026-12-08T17:59:26+0000",
+   "url": "https://www.facebook.com/reel/1438489489355821/",
+   "cap": "14 minutes left on the clock and the lights come on",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1438489489355821/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  }
+ ],
+ "ig": [
+  {
+   "id": "18113628739945849",
+   "at": "2026-12-18T19:48:13+0000",
+   "url": "https://www.instagram.com/reel/DhGiPZppn9F/",
+   "cap": "A trucker got tired of waiting, and changed the whole world 📦🚛",
+   "likes": 4,
+   "comments": 0,
+   "views": 144,
+   "reach": 120,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 25037,
+   "video": "tl-box",
+   "hook": "A TRUCKER GOT BORED AND CHANGED THE WORLD",
+   "first": "Picture this. It's 1937. A young trucker named Malcom McLean is stuck at a dock in New Jersey.",
+   "voice": "echo"
+  },
+  {
+   "id": "18113303306619698",
+   "at": "2026-12-18T17:46:44+0000",
+   "url": "https://www.instagram.com/reel/DhGUg0ciWvx/",
+   "cap": "That orange number on a tanker tells firefighters exactly what's inside 🚒🚛",
+   "likes": 70,
+   "comments": 0,
+   "views": 1357,
+   "reach": 1133,
+   "shares": 0,
+   "saves": 6,
+   "avg_ms": 29761,
+   "video": "tl-placard",
+   "hook": "THIS NUMBER TELLS FIREFIGHTERS EVERYTHING",
+   "first": "Picture this. A tanker rolls over on the interstate. Fuel is leaking everywhere.",
+   "voice": "echo"
+  },
+  {
+   "id": "18000341241054183",
+   "at": "2026-12-18T15:48:26+0000",
+   "url": "https://www.instagram.com/reel/DhGG4UvtJRt/",
+   "cap": "This strip of tape is why that car stopped in time 🚛✨",
+   "likes": 41,
+   "comments": 1,
+   "views": 1309,
+   "reach": 1071,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 31613,
+   "video": "tl-tape",
+   "hook": "THIS TAPE STOPS CARS FROM HITTING YOU",
+   "first": "Picture this. Midnight, on a dark country road. Marco is swinging his trailer across both lanes.",
+   "voice": "echo"
+  },
+  {
+   "id": "18157564453543300",
+   "at": "2026-12-18T12:48:12+0000",
+   "url": "https://www.instagram.com/reel/DhFyM4YTf1U/",
+   "cap": "Why do some trucks drive around with wheels hanging in the air? 🚛",
+   "likes": 30,
+   "comments": 0,
+   "views": 588,
+   "reach": 526,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 37171,
+   "video": "tl-liftaxle",
+   "hook": "WHY ARE THOSE TRUCK WHEELS IN THE AIR",
+   "first": "Picture this. A dump truck rolls past you with wheels hanging in the air.",
+   "voice": "echo"
+  },
+  {
+   "id": "18111864107215624",
+   "at": "2026-12-17T19:47:47+0000",
+   "url": "https://www.instagram.com/reel/DhD9hRiqyOH/",
+   "cap": "That chunk of rubber on the interstate has a name, and it's probably not the retread's fau",
+   "likes": 45,
+   "comments": 0,
+   "views": 1290,
+   "reach": 1063,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 31243,
+   "video": "tl-gators",
+   "hook": "A TIRE CHUNK FLEW AT HER WINDSHIELD",
+   "first": "Picture this. A trucker named Rosa is cruising the interstate at sixty five.",
+   "voice": "echo"
+  },
+  {
+   "id": "18156005815557390",
+   "at": "2026-12-17T17:30:27+0000",
+   "url": "https://www.instagram.com/reel/DhDttVQTPJu/",
+   "cap": "One hard stomp on the brakes can fold your whole rig 🚛",
+   "likes": 34,
+   "comments": 0,
+   "views": 753,
+   "reach": 650,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 23074,
+   "video": "tl-jackknife",
+   "hook": "HE SLAMMED THE BRAKES ON ICE",
+   "first": "Picture this. Five in the morning. A trucker named Dale is rolling down an icy highway.",
+   "voice": "echo"
+  },
+  {
+   "id": "18115331564577031",
+   "at": "2026-12-17T12:48:50+0000",
+   "url": "https://www.instagram.com/reel/DhDNbknSfet/",
+   "cap": "One trucker's death is why your next parking spot exists 🚛",
+   "likes": 58,
+   "comments": 2,
+   "views": 1312,
+   "reach": 1110,
+   "shares": 1,
+   "saves": 4,
+   "avg_ms": 28110,
+   "video": "tl-parking",
+   "hook": "THE NIGHT NO LOT HAD ROOM",
+   "first": "Picture this. It's 2009. A trucker named Jason Rivenburg is hauling a load through South Carolina.",
+   "voice": "echo"
+  },
+  {
+   "id": "17923417062521353",
+   "at": "2026-12-17T02:21:49+0000",
+   "url": "https://www.instagram.com/reel/DhCFxTNM47k/",
+   "cap": "No chains in a Colorado snowstorm can cost you $1,000 🚛❄️",
+   "likes": 1,
+   "comments": 0,
+   "views": 138,
+   "reach": 131,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 16486,
+   "video": "tl-chains",
+   "hook": "NO CHAINS? THAT'S $1,000",
+   "first": "Picture this. Dana is hauling groceries west on I-70, high in the Colorado Rockies.",
+   "voice": "echo"
+  },
+  {
+   "id": "17938852266144334",
+   "at": "2026-12-16T22:40:27+0000",
+   "url": "https://www.instagram.com/reel/DhBshgwhm5r/",
+   "cap": "This bridge has peeled the roof off hundreds of trucks 🚛",
+   "likes": 46,
+   "comments": 0,
+   "views": 1191,
+   "reach": 1024,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 28881,
+   "video": "tl-bridge",
+   "hook": "THIS BRIDGE EATS TRUCKS",
+   "first": "Picture this. Marcus is running late through downtown Durham, North Carolina.",
+   "voice": "echo"
+  },
+  {
+   "id": "18474434773184340",
+   "at": "2026-12-16T18:07:18+0000",
+   "url": "https://www.instagram.com/reel/DhBNQu-BbjA/",
+   "cap": "That little square sticker on the cab door is worth more than it looks 🚛",
+   "likes": 78,
+   "comments": 1,
+   "views": 1690,
+   "reach": 1277,
+   "shares": 0,
+   "saves": 3,
+   "avg_ms": 35522,
+   "video": "tl-decal",
+   "hook": "THIS LITTLE STICKER SAVES HOURS",
+   "first": "Picture this. Luis is two hours into a run when the lights come on behind him.",
+   "voice": "onyx"
+  },
+  {
+   "id": "18395337133228842",
+   "at": "2026-12-16T15:07:54+0000",
+   "url": "https://www.instagram.com/reel/DhA4n99BORQ/",
+   "cap": "\"It clicked\" is not the same as locked 🚛",
+   "likes": 73,
+   "comments": 0,
+   "views": 1357,
+   "reach": 1119,
+   "shares": 1,
+   "saves": 2,
+   "avg_ms": 31906,
+   "video": "tl-tugtest",
+   "hook": "HE SKIPPED ONE STEP AT 5 AM",
+   "first": "Picture a distribution center at five in the morning.",
+   "voice": "echo"
+  },
+  {
+   "id": "18137245696771744",
+   "at": "2026-12-16T05:10:26+0000",
+   "url": "https://www.instagram.com/reel/Dg_0Ym1zKpT/",
+   "cap": "Every big rig has a spot where your car simply disappears 🚛",
+   "likes": 2,
+   "comments": 0,
+   "views": 160,
+   "reach": 150,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 11937,
+   "video": "tl-nozone",
+   "hook": "HE COULDN'T SEE THE CAR",
+   "first": "Picture a downtown intersection at rush hour.",
+   "voice": "ash"
+  },
+  {
+   "id": "18155028928482119",
+   "at": "2026-12-16T00:22:31+0000",
+   "url": "https://www.instagram.com/reel/Dg_TUhCBjD5/",
+   "cap": "The scale said one thousand over. Here's how a driver fixed it in five minutes. 🚛⚖️",
+   "likes": 49,
+   "comments": 1,
+   "views": 1565,
+   "reach": 1260,
+   "shares": 2,
+   "saves": 4,
+   "avg_ms": 35187,
+   "video": "tl-weighstation",
+   "hook": "THE SCALE SAID ONE THOUSAND OVER",
+   "first": "Picture this. You're rolling down the interstate with a full load of canned tomatoes.",
+   "voice": "onyx"
+  },
+  {
+   "id": "18115101230528071",
+   "at": "2026-12-15T18:14:54+0000",
+   "url": "https://www.instagram.com/reel/Dg-pMaqiFj-/",
+   "cap": "Look around any grocery store. Almost everything in it rode on a truck 🚛",
+   "likes": 1,
+   "comments": 0,
+   "views": 150,
+   "reach": 127,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 7900,
+   "video": "tl-72percent",
+   "hook": "",
+   "first": "Look around this grocery store. Almost everything in it rode on a truck.",
+   "voice": ""
+  },
+  {
+   "id": "17938875825148073",
+   "at": "2026-12-15T14:10:12+0000",
+   "url": "https://www.instagram.com/reel/Dg-NTS_hfby/",
+   "cap": "A car cuts you off at 65 mph. Now what? 🚛💨",
+   "likes": 2,
+   "comments": 0,
+   "views": 162,
+   "reach": 120,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 11685,
+   "video": "tl-stopping",
+   "hook": "",
+   "first": "A car cuts in front of you at sixty five miles an hour.",
+   "voice": ""
+  },
+  {
+   "id": "18205223563383644",
+   "at": "2026-12-15T05:12:04+0000",
+   "url": "https://www.instagram.com/reel/Dg9MCqfKoTo/",
+   "cap": "That loud BRRRAP on the highway? Here's what a jake brake actually does 🚛",
+   "likes": 8,
+   "comments": 0,
+   "views": 592,
+   "reach": 483,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 20972,
+   "video": "zack-truck-jake-brake",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "18083395274412358",
+   "at": "2026-12-15T04:11:00+0000",
+   "url": "https://www.instagram.com/reel/Dg87bfAMEmY/",
+   "cap": "If a semi loses all its air, the brakes don't fail. They slam on 🚛",
+   "likes": 42,
+   "comments": 0,
+   "views": 1294,
+   "reach": 1034,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 18676,
+   "video": "zack-truck-air-brakes",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "17960302140291759",
+   "at": "2026-12-15T03:08:59+0000",
+   "url": "https://www.instagram.com/reel/Dg89zH7oH2s/",
+   "cap": "62 days to cross America. Today a trucker does it in 5 🇺🇸🚛",
+   "likes": 6,
+   "comments": 1,
+   "views": 564,
+   "reach": 433,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 33499,
+   "video": "vox-truck-62-days",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "18056208917817258",
+   "at": "2026-12-15T02:08:29+0000",
+   "url": "https://www.instagram.com/reel/Dg862PgBVyW/",
+   "cap": "Appointment at 8. Still at the dock at noon. Detention costs drivers up to $1.3 BILLION a ",
+   "likes": 11,
+   "comments": 0,
+   "views": 473,
+   "reach": 327,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 18814
+  },
+  {
+   "id": "18658951342034479",
+   "at": "2026-12-15T01:49:50+0000",
+   "url": "https://www.instagram.com/reel/Dg8yCyHtqq-/",
+   "cap": "What if you could hear what your broker REALLY thinks? 👀🚛",
+   "likes": 0,
+   "comments": 0,
+   "views": 134,
+   "reach": 117,
+   "shares": 0,
+   "saves": 2,
+   "avg_ms": 11335,
+   "video": "stick-truck-broker-truth",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "18173862826488211",
+   "at": "2026-12-15T00:48:18+0000",
+   "url": "https://www.instagram.com/reel/Dg8xojxTLpF/",
+   "cap": "America's longest interstate is over 3,000 miles. Have you run all of it? 🚛🇺🇸",
+   "likes": 0,
+   "comments": 0,
+   "views": 153,
+   "reach": 124,
+   "shares": 1,
+   "saves": 0,
+   "avg_ms": 12469,
+   "video": "vox-truck-i90",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "18097629383498396",
+   "at": "2026-12-14T18:16:58+0000",
+   "url": "https://www.instagram.com/reel/Dg8EufrsdZi/",
+   "cap": "3am reefer alarm hits different",
+   "likes": 21,
+   "comments": 0,
+   "views": 1300,
+   "reach": 1014,
+   "shares": 1,
+   "saves": 1,
+   "avg_ms": 15443
+  },
+  {
+   "id": "18128646991941973",
+   "at": "2026-12-14T13:57:29+0000",
+   "url": "https://www.instagram.com/reel/Dg7m_YTKjr0/",
+   "cap": "💰 States paying the most per mile this week (dec 14 – dec 20), and what's left after dies",
+   "likes": 1,
+   "comments": 0,
+   "views": 112,
+   "reach": 106,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 4529
+  },
+  {
+   "id": "18127254397916994",
+   "at": "2026-12-14T01:04:13+0000",
+   "url": "https://www.instagram.com/reel/Dg6OpK1KMtX/",
+   "cap": "Breakfast at 11pm and nobody blinks",
+   "likes": 11,
+   "comments": 0,
+   "views": 1204,
+   "reach": 1040,
+   "shares": 1,
+   "saves": 0,
+   "avg_ms": 9455
+  },
+  {
+   "id": "18001052280101176",
+   "at": "2026-12-13T22:02:39+0000",
+   "url": "https://www.instagram.com/reel/Dg553zKvPn_/",
+   "cap": "$22 for a jug of DEF inside the store",
+   "likes": 16,
+   "comments": 0,
+   "views": 1937,
+   "reach": 1586,
+   "shares": 2,
+   "saves": 3,
+   "avg_ms": 14595
+  },
+  {
+   "id": "18351116485253310",
+   "at": "2026-12-13T18:15:26+0000",
+   "url": "https://www.instagram.com/reel/Dg5fv7jxtXd/",
+   "cap": "Two a.m. quick question from dispatch",
+   "likes": 19,
+   "comments": 0,
+   "views": 1312,
+   "reach": 1028,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 14885
+  },
+  {
+   "id": "17881099341636348",
+   "at": "2026-12-13T13:54:57+0000",
+   "url": "https://www.instagram.com/reel/Dg5CD0rBZBr/",
+   "cap": "⛽ Diesel by region this week (EIA, week of 12/07/26). U.S. avg $5.286/gal.",
+   "likes": 1,
+   "comments": 0,
+   "views": 116,
+   "reach": 105,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 5366
+  },
+  {
+   "id": "18121546274105425",
+   "at": "2026-12-13T01:01:27+0000",
+   "url": "https://www.instagram.com/reel/Dg3pjVQNXZE/",
+   "cap": "400 lbs over on the drives, legal by 20",
+   "likes": 8,
+   "comments": 1,
+   "views": 559,
+   "reach": 431,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 13089
+  },
+  {
+   "id": "17921860842262556",
+   "at": "2026-12-12T22:04:11+0000",
+   "url": "https://www.instagram.com/reel/Dg3VGIexAO0/",
+   "cap": "He really took the last spot and said nice truck",
+   "likes": 0,
+   "comments": 0,
+   "views": 179,
+   "reach": 132,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 82582
+  },
+  {
+   "id": "18121088129149481",
+   "at": "2026-12-12T18:10:09+0000",
+   "url": "https://www.instagram.com/reel/Dg26dAHx20d/",
+   "cap": "6 hours waiting, 20 minutes unloading",
+   "likes": 5,
+   "comments": 0,
+   "views": 543,
+   "reach": 430,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 10784
+  },
+  {
+   "id": "17972674602206964",
+   "at": "2026-12-12T13:58:30+0000",
+   "url": "https://www.instagram.com/reel/Dg2devJhJDJ/",
+   "cap": "💰 States paying the most per mile this week (dec 7 – dec 13), and what's left after diese",
+   "likes": 1,
+   "comments": 0,
+   "views": 117,
+   "reach": 100,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 8298
+  },
+  {
+   "id": "18076916030784212",
+   "at": "2026-12-12T01:09:11+0000",
+   "url": "https://www.instagram.com/reel/Dg1FbWOtmzW/",
+   "cap": "One warning light, three days off the road",
+   "likes": 6,
+   "comments": 0,
+   "views": 737,
+   "reach": 651,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 8095
+  },
+  {
+   "id": "18661072090012533",
+   "at": "2026-12-11T22:03:37+0000",
+   "url": "https://www.instagram.com/reel/Dg0wYneOjnW/",
+   "cap": "Fifteen minutes waiting on a hot dog run",
+   "likes": 0,
+   "comments": 0,
+   "views": 154,
+   "reach": 124,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 9357
+  },
+  {
+   "id": "18148673605517573",
+   "at": "2026-12-11T18:10:30+0000",
+   "url": "https://www.instagram.com/reel/Dg0VsjnxNUe/",
+   "cap": "$1.40 all in and he said it was a good deal",
+   "likes": 0,
+   "comments": 0,
+   "views": 148,
+   "reach": 126,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 11677
+  },
+  {
+   "id": "18358110364270170",
+   "at": "2026-12-11T13:56:28+0000",
+   "url": "https://www.instagram.com/reel/Dgz4arSMoCN/",
+   "cap": "🚛 Highest paying lanes this week (Dec 7 – Dec 13)",
+   "likes": 0,
+   "comments": 0,
+   "views": 119,
+   "reach": 106,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 6039
+  },
+  {
+   "id": "18291556852289670",
+   "at": "2026-12-11T00:55:11+0000",
+   "url": "https://www.instagram.com/reel/DgyfMkTC6vJ/",
+   "cap": "Year ten driver had one piece of advice for the rookie",
+   "likes": 3,
+   "comments": 0,
+   "views": 371,
+   "reach": 286,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 13836
+  },
+  {
+   "id": "18135432385835333",
+   "at": "2026-12-10T21:55:17+0000",
+   "url": "https://www.instagram.com/reel/DgyKgWES8uV/",
+   "cap": "Three a.m. hits different when you still have 70 miles",
+   "likes": 28,
+   "comments": 0,
+   "views": 1312,
+   "reach": 1067,
+   "shares": 12,
+   "saves": 2,
+   "avg_ms": 14324
+  },
+  {
+   "id": "18026021762937209",
+   "at": "2026-12-10T17:58:27+0000",
+   "url": "https://www.instagram.com/reel/DgxvdUBMWfb/",
+   "cap": "No touch freight they said. $300 lumper they meant.",
+   "likes": 0,
+   "comments": 0,
+   "views": 143,
+   "reach": 117,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 12519
+  },
+  {
+   "id": "18008192763034897",
+   "at": "2026-12-10T13:56:14+0000",
+   "url": "https://www.instagram.com/reel/DgxTn_xMpuW/",
+   "cap": "🚛 Highest paying lanes this week (Dec 7 – Dec 13)",
+   "likes": 0,
+   "comments": 0,
+   "views": 119,
+   "reach": 104,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 7047
+  },
+  {
+   "id": "17918188632492597",
+   "at": "2026-12-10T00:57:51+0000",
+   "url": "https://www.instagram.com/reel/Dgv6s-BNESz/",
+   "cap": "Found out at the scale my load was double brokered",
+   "likes": 1,
+   "comments": 0,
+   "views": 186,
+   "reach": 161,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 10792
+  },
+  {
+   "id": "17977418559189757",
+   "at": "2026-12-09T21:57:09+0000",
+   "url": "https://www.instagram.com/reel/DgvmAW7BEEF/",
+   "cap": "$4,800 for a turbo and 2 days down. Trucking.",
+   "likes": 0,
+   "comments": 0,
+   "views": 181,
+   "reach": 153,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 10699
+  },
+  {
+   "id": "18025572992950333",
+   "at": "2026-12-09T17:55:49+0000",
+   "url": "https://www.instagram.com/reel/DgvKWbSsvHO/",
+   "cap": "First hot meal in 3 days and dispatch calls with a $1.60 load",
+   "likes": 5,
+   "comments": 0,
+   "views": 257,
+   "reach": 210,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 9784
+  },
+  {
+   "id": "18033726767857299",
+   "at": "2026-12-09T13:54:50+0000",
+   "url": "https://www.instagram.com/reel/DguurUgERhy/",
+   "cap": "🚛 The #1 paying lane on the load boards this week (Dec 7 – Dec 13). Would you run it?",
+   "likes": 0,
+   "comments": 0,
+   "views": 121,
+   "reach": 101,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 4236
+  },
+  {
+   "id": "18116946719156556",
+   "at": "2026-12-09T04:41:13+0000",
+   "url": "https://www.instagram.com/reel/DgtvhgRAZPY/",
+   "cap": "Why truckers fall asleep, and the method pros use to stop it. If your eyes get heavy, pull",
+   "likes": 1,
+   "comments": 0,
+   "views": 48,
+   "reach": 40,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 8345,
+   "video": "truloader-never-asleep-doc",
+   "hook": "",
+   "first": "",
+   "voice": ""
+  },
+  {
+   "id": "18107640413560546",
+   "at": "2026-12-09T00:59:34+0000",
+   "url": "https://www.instagram.com/reel/DgtWB_gkVEI/",
+   "cap": "Diesel jumped 40 cents overnight and the broker still offered $1.80",
+   "likes": 0,
+   "comments": 0,
+   "views": 161,
+   "reach": 125,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 10623
+  },
+  {
+   "id": "17994473877109094",
+   "at": "2026-12-08T21:55:53+0000",
+   "url": "https://www.instagram.com/reel/DgtA_dDFemj/",
+   "cap": "Would you deadhead 200 miles for this one? 🤔",
+   "likes": 1,
+   "comments": 0,
+   "views": 117,
+   "reach": 106,
+   "shares": 0,
+   "saves": 1,
+   "avg_ms": 7137
+  },
+  {
+   "id": "17867930433695823",
+   "at": "2026-12-08T18:03:48+0000",
+   "url": "https://www.instagram.com/reel/DgsmZWLAgTr/",
+   "cap": "14 minutes left on the clock and the lights come on",
+   "likes": 23,
+   "comments": 0,
+   "views": 1465,
+   "reach": 1068,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 16847
+  },
+  {
+   "id": "18068832728792793",
+   "at": "2026-12-08T13:54:47+0000",
+   "url": "https://www.instagram.com/reel/DgsKEh3vV6K/",
+   "cap": "🚛 Highest paying lanes this week (Dec 7 – Dec 13)",
+   "likes": 0,
+   "comments": 0,
+   "views": 111,
+   "reach": 103,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 6650
+  },
+  {
+   "id": "17984320620149809",
+   "at": "2026-12-08T00:59:00+0000",
+   "url": "https://www.instagram.com/reel/DgqxDynjeyE/",
+   "cap": "Missed the appointment by 2 minutes. Come back tomorrow, driver.",
+   "likes": 5,
+   "comments": 0,
+   "views": 317,
+   "reach": 264,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 12892
+  },
+  {
+   "id": "17958487965331185",
+   "at": "2026-12-07T22:16:27+0000",
+   "url": "https://www.instagram.com/reel/Dgqektok8C6/",
+   "cap": "⛽ Diesel by region this week (EIA, week of 11/30/26). U.S. avg $5.474/gal.",
+   "likes": 0,
+   "comments": 0,
+   "views": 36,
+   "reach": 29,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 4234
+  }
+ ]
+}
