@@ -1,5 +1,4 @@
 near near-laughalone
-truloader tl-liftaxle
 truloader tl-tape
 truloader tl-placard
 truloader tl-box
