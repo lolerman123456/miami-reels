@@ -328,6 +328,7 @@ def _glide(u, kind):
     sm = u * u * (3 - 2 * u)
     if kind == "smooth": return sm                     # eases in and out
     if kind == "snap": return 1 - (1 - u) ** 2.4       # fast start, long settle
+    if kind == "flow": return 0.85 * u + 0.15 * sm     # "flow": near-constant speed, never parks (owner Dec 18: constant motion)
     return 0.55 * u + 0.45 * sm                        # "glide": already moving on frame 1, soft landing
 
 
@@ -342,13 +343,41 @@ def _spline_at(keys, t, kind):
     return e, g, l
 
 
-def fly(t0, t1, eyes, targets, lens=22.0, ease="glide", into="dissolve", roll=0.0):
+CAM_ENERGY = 0.0   # deg/s: minimum orbit speed every fly() gets when its own move is small (stories set it; owner Dec 18 "constant motion")
+CAM_EASE = "glide"
+
+
+def _energize(eyes, targets, dur, energy):
+    """if the eye barely travels compared with its distance to the subject, swing it around the subject (Z axis)
+    so the frame is always moving: total swing = energy * dur degrees, centred on the planned path"""
+    d = max(0.3, (V(eyes[0]) - V(targets[0])).length)
+    travel = sum((V(eyes[k + 1]) - V(eyes[k])).length for k in range(len(eyes) - 1))
+    need = math.radians(energy * dur) * d
+    if travel >= need: return eyes
+    swing = math.radians(energy * dur) * (1 - travel / max(1e-6, need))
+    out = []
+    n = max(1, len(eyes) - 1)
+    for k, (e, g) in enumerate(zip(eyes, targets)):
+        a = swing * (k / n - 0.5); v = V(e) - V(g)
+        out.append(V(g) + V((v.x * math.cos(a) - v.y * math.sin(a), v.x * math.sin(a) + v.y * math.cos(a), v.z)))
+    return out
+
+
+def fly(t0, t1, eyes, targets, lens=22.0, ease=None, into="dissolve", roll=0.0, energy=None):
     """ONE fluid camera move through waypoints (Catmull-Rom spline, no stops): fly-overs, sweeps past objects, push-throughs.
     eyes/targets: lists of points (targets may be one point). lens: one value or a list per waypoint.
     ease: glide (moving from frame 1, soft landing) | smooth | snap | linear."""
     if not isinstance(targets, (list, tuple)) or (len(targets) and isinstance(targets[0], (int, float))): targets = [targets] * len(eyes)
     if len(targets) == 1: targets = list(targets) * len(eyes)
     lenses = lens if isinstance(lens, (list, tuple)) else [lens] * len(eyes)
+    ease = ease or CAM_EASE
+    energy = CAM_ENERGY if energy is None else energy
+    if energy > 0:
+        if len(eyes) == 2:     # give a 2-point move a middle waypoint so the swing is an arc, not a chord
+            eyes = [V(eyes[0]), V(eyes[0]).lerp(V(eyes[1]), 0.5), V(eyes[1])]
+            targets = [V(targets[0]), V(targets[0]).lerp(V(targets[-1]), 0.5), V(targets[-1])]
+            lenses = [lenses[0], (lenses[0] + lenses[-1]) / 2, lenses[-1]]
+        eyes = _energize(eyes, targets, t1 - t0, energy)
     n = len(eyes) - 1
     keys = [(t0 + (t1 - t0) * k / max(1, n), V(eyes[k]), V(targets[k]), float(lenses[k])) for k in range(len(eyes))]
     SPLINE[id(keys)] = ease
@@ -356,7 +385,7 @@ def fly(t0, t1, eyes, targets, lens=22.0, ease="glide", into="dissolve", roll=0.
     return keys
 
 
-def orbit(t0, t1, center, radius, az0, az1, h0=1.7, h1=None, look_z=1.4, lens=22.0, r1=None, ease="glide", into="dissolve", n=8, roll=0.0):
+def orbit(t0, t1, center, radius, az0, az1, h0=1.7, h1=None, look_z=1.4, lens=22.0, r1=None, ease=None, into="dissolve", n=8, roll=0.0):
     """circle around a subject in one fluid move. az in degrees: 0 = camera south of center (looking north), 90 = east.
     radius -> r1 and height h0 -> h1 change along the way (spiral in/out, crane up/down while circling)."""
     c = V(center); h1 = h0 if h1 is None else h1; r1 = radius if r1 is None else r1
@@ -365,7 +394,7 @@ def orbit(t0, t1, center, radius, az0, az1, h0=1.7, h1=None, look_z=1.4, lens=22
         u = k / n; a = math.radians(az0 + (az1 - az0) * u); r = radius + (r1 - radius) * u
         eyes.append(c + V((math.sin(a) * r, -math.cos(a) * r, h0 + (h1 - h0) * u)))
         tg.append(c + V((0, 0, look_z)))
-    return fly(t0, t1, eyes, tg, lens=lens, ease=ease, into=into, roll=roll)
+    return fly(t0, t1, eyes, tg, lens=lens, ease=ease, into=into, roll=roll, energy=0)
 
 
 def _cam_at(keys, t):

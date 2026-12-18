@@ -150,10 +150,38 @@ def openai_tts(text, path, voice, instr):
     raise SystemExit("OpenAI TTS failed")
 
 
+def eleven_tts(text, path, voice_id, prev="", nxt=""):
+    """Dec 18 (owner sent an ElevenLabs key): ElevenLabs TTS, one request per line with the neighbouring lines as context
+    (previous_text / next_text) so the delivery flows like one take. Key: ELEVENLABS_API_KEY (never stored in the repo)."""
+    import urllib.request
+    vs = spec.get("el_settings", {"stability": 0.38, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True})
+    vs = dict(vs, speed=float(spec.get("el_speed", 1.12)))
+    body = json.dumps({"text": text, "model_id": spec.get("el_model", "eleven_multilingual_v2"), "voice_settings": vs,
+                       "previous_text": prev, "next_text": nxt}).encode()
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128"
+    rq = urllib.request.Request(url, data=body, headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json", "Accept": "audio/mpeg"})
+    for k in range(4):
+        try:
+            open(path + ".mp3", "wb").write(urllib.request.urlopen(rq, timeout=120).read()); break
+        except Exception as e:
+            print("elevenlabs retry", k, e)
+    else:
+        raise SystemExit("ElevenLabs TTS failed")
+    subprocess.run([FF, "-y", "-loglevel", "error", "-i", path + ".mp3", "-ar", str(SR), "-ac", "1", path + ".wav"], check=True)
+
+
 def speak(i, line, engine, speed_k):
     text = line["text"].strip()
     path = os.path.join(story, "vo", f"line{i:02d}")
-    if engine == "openai":   # Dec 15 owner: Kokoro sounded fake and rushed -> OpenAI TTS, humanized delivery
+    if engine == "eleven":
+        L = spec["lines"]
+        eleven_tts(text, path, line.get("el_voice", spec.get("el_voice", "iP95p4xoKVk53GoZ742B")),
+                   L[i - 1]["text"] if i > 0 else "", L[i + 1]["text"] if i + 1 < len(L) else "")
+        tempo = float(line.get("el_tempo", spec.get("el_tempo", 1.0)))
+        if abs(tempo - 1) > 0.01:
+            subprocess.run([FF, "-y", "-loglevel", "error", "-i", path + ".wav", "-filter:a", f"atempo={tempo}", path + "_t.wav"], check=True)
+            os.replace(path + "_t.wav", path + ".wav")
+    elif engine == "openai":   # Dec 15 owner: Kokoro sounded fake and rushed -> OpenAI TTS, humanized delivery
         openai_tts(text, path + ".wav", line.get("voice", spec.get("oa_voice", "ash")), line.get("instructions", spec.get("instructions", OA_STYLE)))
         tempo = float(line.get("oa_speed", spec.get("oa_speed", 1.12)))   # Dec 16 owner: "very slow, talk slightly faster"
         if abs(tempo - 1) > 0.01:
@@ -199,7 +227,11 @@ def build(engine, speed_k):
 
 def main():
     engine = "kokoro"
-    if spec.get("engine") == "openai" and os.environ.get("OPENAI_API_KEY"):
+    if spec.get("engine") == "eleven" and os.environ.get("ELEVENLABS_API_KEY"):
+        engine = "eleven"
+    elif spec.get("engine") == "eleven":
+        raise SystemExit("engine eleven needs ELEVENLABS_API_KEY (run voice.py where the key is set; it is not a GitHub secret)")
+    elif spec.get("engine") == "openai" and os.environ.get("OPENAI_API_KEY"):
         engine = "openai"
     else:
       try:
@@ -222,7 +254,7 @@ def main():
     json.dump({"voice_end": round(end, 3), "video_end": round(end + tail, 3), "engine": engine, "voice": VOICE, "speed_factor": round(k, 3),
                "words_per_minute": round(wpm), "lines": lines}, open(os.path.join(story, "timing.json"), "w", encoding="utf-8"), indent=1)
     print(f"VOICE DONE: {end:.2f} s of speech, video {end + tail:.2f} s, {n} words, {wpm:.0f} wpm, engine {engine}")
-    if engine not in ("kokoro", "openai"):
+    if engine not in ("kokoro", "openai", "eleven"):
         print("WARNING: this is the fallback voice. check.py will flag it.")
 
 
