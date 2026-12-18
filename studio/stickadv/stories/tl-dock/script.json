@@ -1,0 +1,16 @@
+{"title": "Dock Nine in the Rain", "engine": "openai", "oa_voice": "echo", "oa_speed": 1.12, "pause": 0.25,
+ "hook": "ONE FOOT OF ROOM, IN THE RAIN", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. A rainy night at a busy warehouse. Jada has to back her trailer into dock nine."},
+  {"text": "There's a truck parked on each side. About a foot to spare."},
+  {"text": "She could swing in from the right. But that's the blind side. She'd barely see her trailer."},
+  {"text": "So she loops around the lot and sets up from the left. Her side."},
+  {"text": "The CDL manual says it plainly. Back toward the driver's side whenever you can."},
+  {"text": "She rolls the window down and watches the trailer corner in her mirror."},
+  {"text": "Slow. As slow as the truck will go."},
+  {"text": "Halfway in, something feels off. So she stops. Gets out. Looks."},
+  {"text": "Truckers call it GOAL. Get out and look."},
+  {"text": "A forklift is sitting right behind her trailer, in the rain, with no lights on."},
+  {"text": "She waves it clear, climbs back in, and kisses the dock without a scratch."},
+  {"text": "Want loads that are worth the tight docks? Find them on TruLoader, link in bio."}
+ ]}
