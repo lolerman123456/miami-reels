@@ -3,7 +3,7 @@
 ChatGPT (or Codex) drops each video here; Claude reviews, improves and posts it.
 
 ## What ChatGPT commits (one folder per video)
-`incoming/<brand>/<id>/` (brand = `truloader` or `near`, id = short-slug, never reused)
+`incoming/truloader/<id>/` (TruLoader only for now, owner Dec 18; id = short-slug, never reused)
 - `video.mp4` — 1080x1920, 30 fps, H.264 + AAC, ≤ 90 MB (git limit is 100 MB)
 - `post.json` — `{"id", "brand", "caption", "sources": ["url", ...]}`
 - `script.json` — the spoken lines + on-screen hook/label
