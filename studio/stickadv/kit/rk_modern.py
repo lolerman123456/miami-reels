@@ -505,7 +505,7 @@ def gull(at, name="gull"):
 def placard(at, yaw=0.0, cls="3", col="#d62b20", word="FLAMMABLE", size=0.7, name="placard"):
     """a hazmat diamond (red, class number, word) facing -Y at yaw 0"""
     o = V(at); P = [box((size, 0.02, size), o, M(col, rough=0.45, emit=0.15), bevel=0.0, rot=(0, 45, 0), name=name, origin="center"),
-                    box((size * 1.06, 0.015, size * 1.06), o + V((0, 0.006, 0)), M("#f4f2ec", rough=0.5), bevel=0.0, rot=(0, 45, 0), name=name + "_rim", origin="center")]
+                    box((size * 1.06, 0.015, size * 1.06), o + V((0, 0.012, 0)), M("#f4f2ec", rough=0.5), bevel=0.0, rot=(0, 45, 0), name=name + "_rim", origin="center")]
     P.append(text(word, o + V((0, -0.02, 0.0)), size * 0.14, M("#ffffff", rough=0.4, emit=0.4), font=FONT, name=name + "_w"))
     P.append(text(cls, o + V((0, -0.02, -size * 0.42)), size * 0.2, M("#ffffff", rough=0.4, emit=0.4), font=FONT, name=name + "_n"))
     for k, (dx, dz) in enumerate(((-0.08, 0.18), (0.0, 0.26), (0.08, 0.18))):   # a little flame
@@ -534,8 +534,8 @@ def tanker(at, yaw=0.0, cab="#2f5d8a", length=12.5, name="tanker", lights_on=Tru
     tl = emit_mat(name + "_tail", (1.0, 0.05, 0.03), 5.0 if lights_on else 0.4)
     for sy in (-0.9, 0.9): P.append(box((0.05, 0.25, 0.14), V((tx0 - 0.02, o.y + sy, o.z + 1.0)), tl, bevel=0.0, name=name + "_taillight"))
     if placards:
-        P.append(placard(V((tx0 - 0.05, o.y, o.z + 2.2)), yaw=90, name=name + "_plR"))
-        P.append(un_panel(V((tx0 - 0.07, o.y, o.z + 1.25)), yaw=90, name=name + "_unR"))
+        P.append(placard(V((tx0 - 0.05, o.y, o.z + 2.2)), yaw=-90, name=name + "_plR"))
+        P.append(un_panel(V((tx0 - 0.07, o.y, o.z + 1.25)), yaw=-90, name=name + "_unR"))
         for sy in (-1, 1):
             P.append(placard(V((o.x - length * 0.45, o.y + sy * 1.34, o.z + 2.05)), yaw=0 if sy < 0 else 180, name=name + "_plS"))
     cx = o.x + 1.0
@@ -609,3 +609,67 @@ def book(at=V((0, 0, 0)), col="#ff7a12", title="ERG", name="book", open_=False):
         P.append(text(title, o + V((0.076, -0.012, 0.05)), 0.03, M("#c81e1e", rough=0.5), font=FONT, name=name + "_t"))
         for k in range(6): P.append(box((0.11, 0.002, 0.008), o + V((0.076, -0.008, 0.01 - k * 0.022)), M("#444444", rough=0.6), bevel=0.0, name=name + "_line", origin="center"))
     return group(name, P, at=o)
+
+
+# ------------------------------------------------------------------------------------------------ quarry (Dec 18, tl-liftaxle)
+def dump_truck(at, yaw=0.0, col="#f2c230", name="dump", load=True, lift_axles=2):
+    """a straight dump truck (front +X): cab, frame, steel box, gravel load (key dict['load'] z), 2 drive axles,
+    `lift_axles` air-lift axles ahead of the drives (dict['lifts']: empties you key up/down: z +0.35 = raised)."""
+    o = V(at); C = PAINT(col); BOX = M("#5a5f66", rough=0.45, metal=0.5); P = []
+    P.append(box((8.4, 1.0, 0.35), o + V((0, 0, 0.75)), DARK, bevel=0.01, name=name + "_frame"))
+    P.append(box((2.1, 2.45, 2.2), o + V((3.1, 0, 1.0)), C, bevel=0.14, name=name + "_cab", seg=4))
+    P.append(box((1.6, 2.2, 1.2), o + V((4.7, 0, 0.95)), C, bevel=0.18, name=name + "_hood", seg=4))
+    P.append(box((0.08, 1.4, 1.0), o + V((5.52, 0, 1.0)), CHROME, bevel=0.03, name=name + "_grille"))
+    P.append(box((0.35, 2.4, 0.35), o + V((5.6, 0, 0.5)), CHROME, bevel=0.06, name=name + "_bumper"))
+    P.append(box((0.05, 2.1, 0.95), o + V((4.12, 0, 2.0)), GLASS, bevel=0.0, rot=(0, -12, 0), name=name + "_ws"))
+    for sy in (-1, 1):
+        P.append(box((0.05, 0.02, 0.8), o + V((3.6, sy * 1.23, 2.0)), GLASS, bevel=0.0, name=name + "_sidewin"))
+        P.append(cyl(0.11, 2.4, o + V((2.0, sy * 1.0, 1.5)), CHROME, seg=20, name=name + "_stack"))
+        P += wheel(o + V((4.6, sy * 1.02, 0.55)), name=name + "_steer")
+        for ax in (-2.6, -3.9): P += wheel(o + V((ax, sy * 1.02, 0.55)), name=name + "_drive")
+    P.append(box((6.4, 2.5, 1.6), o + V((-1.2, 0, 1.15)), BOX, bevel=0.06, name=name + "_box"))
+    for k in range(7):
+        for sy in (-1, 1): P.append(box((0.1, 0.05, 1.5), o + V((-4.2 + k * 1.0, sy * 1.27, 1.2)), BOX, bevel=0.0, name=name + "_rib"))
+    lo = ball(1.0, o + V((-1.2, 0, 2.6)), M("#9a8f80", rough=0.95), scale=(3.0, 1.15, 0.6), name=name + "_load", seg=24)
+    P.append(lo)
+    lifts = []
+    for k in range(lift_axles):
+        ax = 0.2 + k * 1.25; parts = []
+        for sy in (-1, 1): parts += wheel(o + V((ax, sy * 1.02, 0.55)), r=0.5, name=name + f"_lift{k}")
+        parts.append(box((0.3, 2.0, 0.2), o + V((ax, 0, 0.45)), DARK, bevel=0.0, name=name + f"_liftbeam{k}"))
+        for sy in (-0.5, 0.5): parts.append(cyl(0.16, 0.35, o + V((ax, sy, 0.62)), M("#1b1d22", rough=0.7), seg=16, name=name + f"_airbag{k}"))
+        lg = group(name + f"_liftaxle{k}", parts, at=o + V((ax, 0, 0))); lifts.append(lg); P.append(lg)
+    root = group(name, P, at=o); root.rotation_euler.z = math.radians(yaw)
+    for lg in lifts: lg.location = lg.location   # local, keyed by the scene
+    return dict(root=root, load=lo, lifts=lifts)
+
+
+def loader(at, yaw=0.0, col="#f2b632", name="loader"):
+    """a front-end wheel loader (front +X) with a bucket on arms; dict['arm'] rotates about Y to lift the bucket"""
+    o = V(at); C = PAINT(col); P = []
+    P.append(box((3.6, 2.4, 1.3), o + V((-0.6, 0, 0.9)), C, bevel=0.15, name=name + "_body", seg=4))
+    P.append(box((1.7, 1.9, 1.7), o + V((0.3, 0, 2.1)), C, bevel=0.12, name=name + "_cab", seg=4))
+    for sx in (-1, 1): P.append(box((1.5, 0.02, 1.3), o + V((0.3, sx * 0.96, 2.3)), GLASS, bevel=0.0, name=name + "_win"))
+    for ax in (1.2, -1.6):
+        for sy in (-1, 1): P += wheel(o + V((ax, sy * 1.2, 0.85)), r=0.85, w=0.6, name=name + "_w")
+    arm_parts = []
+    for sy in (-0.7, 0.7): arm_parts.append(box((3.0, 0.25, 0.3), o + V((2.2, sy, 1.6)), C, bevel=0.03, rot=(0, 18, 0), name=name + "_arm"))
+    arm_parts.append(box((1.1, 2.7, 1.0), o + V((3.7, 0, 0.7)), M("#5a5f66", rough=0.45, metal=0.5), bevel=0.05, name=name + "_bucket"))
+    rocks = ball(0.6, o + V((3.7, 0, 1.25)), M("#9a8f80", rough=0.95), scale=(1.4, 1.9, 0.6), name=name + "_rocks", seg=16); arm_parts.append(rocks)
+    arm = group(name + "_armg", arm_parts, at=o + V((0.8, 0, 1.6)))
+    P.append(arm)
+    root = group(name, P, at=o); root.rotation_euler.z = math.radians(yaw)
+    return dict(root=root, arm=arm, rocks=rocks)
+
+
+def gravel_pile(at, r=6.0, h=4.0, col="#9a8f80", name="pile"):
+    return cyl(r, h, V(at), M(col, rough=0.95), seg=40, r2=0.4, name=name)
+
+
+def quarry_wall(at, w=120.0, tiers=4, step=6.0, h=5.0, col="#b39a7a", name="qwall"):
+    """terraced pit walls rising behind (+Y), each bench a bit lighter"""
+    o = V(at); P = []
+    for k in range(tiers):
+        c = tuple(min(1.0, v * (1 + 0.06 * k)) for v in rk._hex(col))
+        P.append(box((w, step, h * (k + 1)), o + V((0, k * step + step / 2, 0)), M("#%02x%02x%02x" % tuple(int(min(255, (v ** (1 / 2.2)) * 255)) for v in c), rough=0.95), bevel=0.3, name=name))
+    return P
