@@ -1,0 +1,113 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "POLICE SAY",
+    "main": "A WILTON MANORS WOMAN THREATENED HER DAD",
+    "highlight": "THREATENED",
+    "bottom": "AND KEPT HER PARENTS IN UNSANITARY CONDITIONS",
+    "blur": false,
+    "photo": {
+      "query": "Wilton Manors Florida police outside home at night",
+      "prompt": "dramatic police lights outside a Wilton Manors home at night, wet pavement, close view of the house and cruiser, no people visible",
+      "mark": "stamp: ARRESTED"
+    },
+    "emojis": [
+      "🚔",
+      "🏠",
+      "⚠️"
+    ],
+    "logos": [
+      "local10.com"
+    ],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: Local 10",
+    "logoFiles": [
+      "logo-c0.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "Police say she threatened to kill her father",
+      "highlight": "threatened to kill her father",
+      "body": "Police arrested a Wilton Manors woman Thursday after accusing her of abusing her elderly parents.",
+      "place": "Wilton Manors",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Florida police vehicle outside residential street night",
+        "prompt": "police SUV parked on a quiet South Florida residential street at night, flashing lights reflecting off nearby homes, no people visible"
+      },
+      "emoji": "🚔",
+      "chip": "THU",
+      "logo": "local10.com",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10",
+      "logoFile": "logo-1.png"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Police say her parents lived in unsanitary conditions",
+      "highlight": "unsanitary conditions",
+      "body": "Investigators said the woman forced the elderly couple to live in unsanitary conditions.",
+      "place": "Wilton Manors",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "damaged home exterior Florida night police lights",
+        "prompt": "deteriorated house exterior in South Florida with police lights washing across the facade, closed windows, cluttered yard, no people visible"
+      },
+      "emoji": "🏚️",
+      "chip": "HOME",
+      "logo": "local10.com",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10",
+      "logoFile": "logo-2.png"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Police also accused her of financial exploitation",
+      "highlight": "financially exploited",
+      "body": "Local 10 reported that police accused her of financially exploiting her elderly parents.",
+      "place": "Wilton Manors",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "money paperwork table close up Florida",
+        "prompt": "close-up of cash, bank statements and a pen on a table under harsh light, no names or faces visible"
+      },
+      "emoji": "💳",
+      "chip": "MONEY",
+      "logo": "local10.com",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10",
+      "logoFile": "logo-3.png"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "The arrest happened Thursday in Broward County",
+      "highlight": "Thursday",
+      "body": "The arrest came after police laid out accusations of abuse, threats and exploitation.",
+      "place": "Broward County",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Broward County courthouse exterior Florida cloudy sky",
+        "prompt": "Broward County courthouse exterior in Fort Lauderdale under a cloudy sky, wide shot, no people visible"
+      },
+      "emoji": "⚖️",
+      "chip": "ARREST",
+      "logo": "local10.com",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10",
+      "logoFile": "logo-4.png"
+    }
+  ],
+  "caption": "Police say she threatened to kill her father and kept her parents in unsanitary conditions.",
+  "hashtags": [
+    "#WiltonManors",
+    "#BrowardCounty"
+  ],
+  "collaborators": [],
+  "igCaption": "Police say she threatened to kill her father and kept her parents in unsanitary conditions.\n\n📰 Sources: WPLG Local 10\n\n#WiltonManors #BrowardCounty #miami #southflorida",
+  "kind": "brief",
+  "kicker": "THE DADE BRIEF ☕",
+  "date": "2026-12-18",
+  "id": "2026-12-18-brief"
+}
