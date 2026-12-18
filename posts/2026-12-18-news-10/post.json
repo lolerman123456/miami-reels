@@ -1,0 +1,123 @@
+{
+  "sector": "USA",
+  "cover": {
+    "top": "ETHICS PANEL SAYS",
+    "main": "CORY MILLS GOT",
+    "highlight": "$450K CASH",
+    "bottom": "FROM UNKNOWN SOURCE",
+    "blur": false,
+    "photo": {
+      "query": "Cory Mills official portrait United States House of Representatives",
+      "prompt": "dramatic editorial portrait of Florida Rep. Cory Mills with the U.S. Capitol behind him and bank deposit slips in the foreground"
+    },
+    "emojis": [
+      "💵",
+      "🏛️",
+      "⚖️"
+    ],
+    "logos": [
+      "local10.com"
+    ],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: New York Post",
+    "logoFiles": [
+      "logo-c0.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "USA",
+      "headline": "Panel says Mills got over $450K in cash",
+      "highlight": "over $450K",
+      "body": "The House Ethics Committee says Florida Rep. Cory Mills received over $450,000 in cash from an unknown source during his time in Congress.",
+      "place": "Florida",
+      "source": "Local 10",
+      "photo": {
+        "query": "Cory Mills official portrait United States House of Representatives",
+        "prompt": "close-up news photo of Cory Mills with cash deposit records spread across a desk, serious newsroom lighting",
+        "mark": "circle"
+      },
+      "emoji": "💵",
+      "chip": "$450K+",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "USA",
+      "headline": "House panel referred Mills to DOJ on Friday",
+      "highlight": "referred to DOJ",
+      "body": "The committee referred Mills to the Justice Department on Friday over what it says were potential crimes tied to the deposits.",
+      "place": "Washington, D.C.",
+      "source": "WTOP News",
+      "photo": {
+        "query": "United States Department of Justice building Washington DC exterior",
+        "prompt": "wide exterior photo of the Department of Justice building at dusk with flags and a formal federal look"
+      },
+      "emoji": "⚖️",
+      "chip": "FRI 12/18",
+      "logo": "justice.gov",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: Local 10",
+      "logoFile": "logo-2.png"
+    },
+    {
+      "tag": "USA",
+      "headline": "Headlines call it a criminal probe",
+      "highlight": "criminal probe",
+      "body": "Reporters described the referral as a criminal probe over the cash deposits and the unknown source of the money.",
+      "place": "Washington, D.C.",
+      "source": "ABC News - Breaking News, Latest News and Videos",
+      "photo": {
+        "query": "United States Capitol building at night Wikimedia Commons",
+        "prompt": "nighttime photo of the U.S. Capitol with a restrained investigative feel and dark sky"
+      },
+      "emoji": "🏛️",
+      "chip": "PROBE",
+      "photoFile": "news-3.jpg",
+      "credit": "Photo: Daily Press"
+    },
+    {
+      "tag": "USA",
+      "headline": "The referral centers on cash deposits",
+      "highlight": "cash deposits",
+      "body": "The amount in question is more than $450,000 in cash deposits, according to the committee's referral.",
+      "place": "Florida",
+      "source": "Local 10",
+      "photo": {
+        "query": "stack of bank deposit slips and cash on a desk editorial photo",
+        "prompt": "tight editorial photo of deposit slips, a calculator and stacked cash on a desk, no people"
+      },
+      "emoji": "💵",
+      "chip": "$450K+",
+      "photoFile": "news-4.jpg",
+      "credit": "Photo: WNEM"
+    },
+    {
+      "tag": "USA",
+      "headline": "The next step is a Justice Department review",
+      "highlight": "Justice Department review",
+      "body": "The case now moves to the Justice Department, which will decide what to do with the referral.",
+      "place": "Washington, D.C.",
+      "source": "Local 10",
+      "photo": {
+        "query": "federal courthouse exterior Washington DC dramatic editorial photo",
+        "prompt": "dramatic photo of a federal courthouse entrance with stone columns and a security barrier"
+      },
+      "emoji": "➡️",
+      "chip": "NEXT",
+      "photoFile": "news-5.jpg",
+      "credit": "Photo: WTOP"
+    }
+  ],
+  "caption": "The ethics panel says Cory Mills got over $450,000 in cash from an unknown source",
+  "hashtags": [
+    "#CoryMills",
+    "#FloridaPolitics"
+  ],
+  "collaborators": [],
+  "igCaption": "The ethics panel says Cory Mills got over $450,000 in cash from an unknown source\n\n📰 Sources: Local 10, WTOP News, ABC News - Breaking News, Latest News and Videos\n\n#CoryMills #FloridaPolitics #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-18",
+  "id": "2026-12-18-news-10"
+}
