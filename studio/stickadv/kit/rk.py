@@ -314,7 +314,62 @@ def _bake_cam():
                 for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"     # each frame keyed: no blending across cuts
 
 
+SPLINE = {}     # id(keys) -> ease kind: shots whose keys are waypoints of ONE fluid move (no stop at each key)
+
+
+def _cr(p0, p1, p2, p3, u):
+    """uniform Catmull-Rom between p1 and p2"""
+    u2, u3 = u * u, u * u * u
+    return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3)
+
+
+def _glide(u, kind):
+    if kind == "linear": return u
+    sm = u * u * (3 - 2 * u)
+    if kind == "smooth": return sm                     # eases in and out
+    if kind == "snap": return 1 - (1 - u) ** 2.4       # fast start, long settle
+    return 0.55 * u + 0.45 * sm                        # "glide": already moving on frame 1, soft landing
+
+
+def _spline_at(keys, t, kind):
+    t0, t1 = keys[0][0], keys[-1][0]
+    u = _glide(min(1.0, max(0.0, (t - t0) / max(1e-4, t1 - t0))), kind)
+    n = len(keys) - 1; x = u * n; i = min(n - 1, int(x)); f = x - i
+    def pick(j, k): return V(keys[max(0, min(n, j))][k])
+    e = _cr(pick(i - 1, 1), pick(i, 1), pick(i + 1, 1), pick(i + 2, 1), f)
+    g = _cr(pick(i - 1, 2), pick(i, 2), pick(i + 1, 2), pick(i + 2, 2), f)
+    l = keys[i][3] + (keys[i + 1][3] - keys[i][3]) * f
+    return e, g, l
+
+
+def fly(t0, t1, eyes, targets, lens=22.0, ease="glide", into="dissolve", roll=0.0):
+    """ONE fluid camera move through waypoints (Catmull-Rom spline, no stops): fly-overs, sweeps past objects, push-throughs.
+    eyes/targets: lists of points (targets may be one point). lens: one value or a list per waypoint.
+    ease: glide (moving from frame 1, soft landing) | smooth | snap | linear."""
+    if not isinstance(targets, (list, tuple)) or (len(targets) and isinstance(targets[0], (int, float))): targets = [targets] * len(eyes)
+    if len(targets) == 1: targets = list(targets) * len(eyes)
+    lenses = lens if isinstance(lens, (list, tuple)) else [lens] * len(eyes)
+    n = len(eyes) - 1
+    keys = [(t0 + (t1 - t0) * k / max(1, n), V(eyes[k]), V(targets[k]), float(lenses[k])) for k in range(len(eyes))]
+    SPLINE[id(keys)] = ease
+    cam_shot(t0, t1, keys, roll=roll, into=into)
+    return keys
+
+
+def orbit(t0, t1, center, radius, az0, az1, h0=1.7, h1=None, look_z=1.4, lens=22.0, r1=None, ease="glide", into="dissolve", n=8, roll=0.0):
+    """circle around a subject in one fluid move. az in degrees: 0 = camera south of center (looking north), 90 = east.
+    radius -> r1 and height h0 -> h1 change along the way (spiral in/out, crane up/down while circling)."""
+    c = V(center); h1 = h0 if h1 is None else h1; r1 = radius if r1 is None else r1
+    eyes, tg = [], []
+    for k in range(n + 1):
+        u = k / n; a = math.radians(az0 + (az1 - az0) * u); r = radius + (r1 - radius) * u
+        eyes.append(c + V((math.sin(a) * r, -math.cos(a) * r, h0 + (h1 - h0) * u)))
+        tg.append(c + V((0, 0, look_z)))
+    return fly(t0, t1, eyes, tg, lens=lens, ease=ease, into=into, roll=roll)
+
+
 def _cam_at(keys, t):
+    if id(keys) in SPLINE: return _spline_at(keys, t, SPLINE[id(keys)])
     if t <= keys[0][0]: return keys[0][1], keys[0][2], keys[0][3]
     for (ta, ea, ga, la), (tb, eb, gb, lb) in zip(keys, keys[1:]):
         if ta <= t <= tb:
