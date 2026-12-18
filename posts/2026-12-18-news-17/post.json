@@ -1,0 +1,129 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "HIALEAH USPS WORKER",
+    "main": "VIRAL POST-OFFICE MELTDOWN",
+    "highlight": "LED TO ARREST",
+    "bottom": "OVER LEGAL PAPERS",
+    "blur": false,
+    "photo": {
+      "query": "Hialeah post office exterior police presence dramatic evening",
+      "prompt": "dramatic photo of the Hialeah post office exterior with a police car parked outside and red-blue lights reflecting on the building",
+      "mark": "stamp: ARRESTED"
+    },
+    "emojis": [
+      "📬",
+      "🚔",
+      "📄"
+    ],
+    "logos": [
+      "usps.com"
+    ],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: WSVN 7News",
+    "logoFiles": [
+      "logo-c0.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "The arrest came after a viral post-office meltdown over a shipping envelope",
+      "highlight": "shipping envelope",
+      "body": "Police said the confrontation at a Hialeah post office started when a customer asked for clarification about a shipping envelope.",
+      "place": "Hialeah",
+      "source": "NBC 6 South Florida",
+      "photo": {
+        "query": "USPS shipping counter Hialeah post office interior",
+        "prompt": "close-up of a USPS service counter with a shipping envelope on it and a tense post office interior in the background, no faces visible"
+      },
+      "emoji": "📦",
+      "chip": "STARTED HERE",
+      "logo": "usps.com",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Univision",
+      "logoFile": "logo-1.png"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Video showed a profanity-laced argument at the counter",
+      "highlight": "profanity-laced",
+      "body": "WPLG reported the employee was caught on camera yelling at the customer during the dispute.",
+      "place": "Hialeah",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "post office counter cellphone recording scene",
+        "prompt": "dramatic post office counter scene with someone filming on a phone, no faces visible, fluorescent lighting"
+      },
+      "emoji": "📱",
+      "chip": "ON VIDEO",
+      "logo": "usps.com",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: Diario Las Am&#233;ricas",
+      "logoFile": "logo-2.png"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Police say she grabbed the customer's legal documents",
+      "highlight": "legal documents",
+      "body": "WPLG reported police accused Tyeishala Smith-Peebles of snatching the customer's legal papers during the confrontation.",
+      "place": "Hialeah",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "legal papers on postal counter close-up",
+        "prompt": "close-up of legal papers on a post office counter with one hand reaching toward them, no faces visible"
+      },
+      "emoji": "📄",
+      "chip": "PAPERS",
+      "logo": "usps.com",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News",
+      "logoFile": "logo-3.png"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Police also say she threatened to throw a tape dispenser at him",
+      "highlight": "tape dispenser",
+      "body": "WPLG reported police accused Smith-Peebles of threatening to throw a tape dispenser at the customer.",
+      "place": "Hialeah",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "tape dispenser close-up post office counter",
+        "prompt": "close-up of a tape dispenser on a harshly lit USPS counter, dramatic shadows, no people visible"
+      },
+      "emoji": "🧻",
+      "chip": "TAPE DISPENSER",
+      "logo": "usps.com",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Univision",
+      "logoFile": "logo-4.png"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Smith-Peebles turned herself in to Hialeah police",
+      "highlight": "turned herself in",
+      "body": "NBC 6 reported the USPS employee surrendered to Hialeah police after the video spread online. WSVN identified her as 45 years old.",
+      "place": "Hialeah",
+      "source": "NBC 6 South Florida",
+      "photo": {
+        "query": "Hialeah police station exterior patrol car night",
+        "prompt": "Hialeah police station exterior at night with a patrol car parked outside and flashing lights, no people visible"
+      },
+      "emoji": "🚔",
+      "chip": "45 YEARS OLD",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: Diario Las Am&#233;ricas"
+    }
+  ],
+  "caption": "A shipping envelope question turned into a viral Hialeah post office arrest.",
+  "hashtags": [
+    "#Hialeah",
+    "#USPS"
+  ],
+  "collaborators": [],
+  "igCaption": "A shipping envelope question turned into a viral Hialeah post office arrest.\n\n📰 Sources: NBC 6 South Florida, WPLG Local 10\n\n#Hialeah #USPS #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-18",
+  "id": "2026-12-18-news-17"
+}
