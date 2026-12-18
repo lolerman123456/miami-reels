@@ -50,8 +50,16 @@ if [ "$KIND" = study ]; then
 else
   S=/w/repo/$TARGET_PATH; cd /w/repo/studio/stickadv
   echo "{\"blender\": \"$BL\", \"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"/w/repo/assets/fonts/ArchivoBlack-Regular.ttf\"}" > kit/env.json
-  STUDIO_RES=$RES STUDIO_SAMPLES=$SAMPLES $BL -b --factory-startup --python kit/render.py -- $S --v3b > /out/blender0.txt 2>&1
-  STUDIO_RES=$RES STUDIO_SAMPLES=$SAMPLES $BL -b --factory-startup --python kit/render.py -- $S --handles --v3b > /out/blender1.txt 2>&1
+  # Dec 18: PROCS Blender processes side by side on the one GPU (frames split in ranges), then the dissolve handles
+  ( while true; do n=$(ls $S/frames 2>/dev/null | wc -l); echo "$n frames $(date -u +%H:%M)" > /out/progress.txt; sleep 30; done ) &
+  N=$(python3 -c "import json;print(json.load(open('$S/edit.json'))['frames'])"); P=${PROCS:-3}; STEP=$(( (N + P - 1) / P ))
+  for k in $(seq 0 $((P-1))); do a=$((k*STEP+1)); b=$(( (k+1)*STEP )); [ $b -gt $N ] && b=$N
+    STUDIO_RES=$RES STUDIO_SAMPLES=$SAMPLES RK_SAMPLES=$SAMPLES $BL -b --factory-startup --python kit/render.py -- $S --frames $a-$b --v3b > /out/blender$k.txt 2>&1 &
+  done; wait
+  for k in $(seq 0 $((P-1))); do a=$((k*STEP+1)); b=$(( (k+1)*STEP )); [ $b -gt $N ] && b=$N
+    STUDIO_RES=$RES STUDIO_SAMPLES=$SAMPLES RK_SAMPLES=$SAMPLES $BL -b --factory-startup --python kit/render.py -- $S --handles --frames $a-$b --v3b > /out/handles$k.txt 2>&1 &
+  done; wait
+  ls $S/frames | wc -l; ls $S/frames_h 2>/dev/null | wc -l
   python3 kit/finish.py $S && cp $S/final.mp4 /out/final.mp4
 fi
 [ -s /out/final.mp4 ] && echo done > /out/status.txt || echo error > /out/status.txt

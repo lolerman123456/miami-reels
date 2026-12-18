@@ -59,6 +59,7 @@ def mat(name, col, rough=0.55, emit=0.0, spec=0.3, outline=False, metal=0.0):
 
 def _hex(h):
     h = h.lstrip("#")
+    if len(h) in (3, 4): h = "".join(c * 2 for c in h[:3])
     def lin(c):
         c = int(c, 16) / 255
         return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
@@ -276,7 +277,7 @@ class Track:
 
 
 def _lerp(a, b, u):
-    if a is None or b is None: return b if u >= 0.5 else a
+    if a is None or b is None or isinstance(a, str) or isinstance(b, str): return b if u >= 0.5 else a
     if isinstance(a, (tuple, list, V)): return V(a).lerp(V(b), u)
     return a + (b - a) * u
 
