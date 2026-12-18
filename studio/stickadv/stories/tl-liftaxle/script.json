@@ -1,0 +1,15 @@
+{"title": "The Wheels in the Air", "engine": "openai", "oa_voice": "echo", "oa_speed": 1.12, "pause": 0.25,
+ "hook": "WHY ARE THOSE TRUCK WHEELS IN THE AIR", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. A dump truck rolls past you with wheels hanging in the air."},
+  {"text": "Broken? Nope. Those are lift axles. And they go up and down on purpose."},
+  {"text": "Meet Dee. She hauls gravel out of a quarry at sunrise."},
+  {"text": "Empty, her truck is light. There's not much weight to spread, so the extra axles stay up."},
+  {"text": "Then the loader drops a mountain of rock in the bed."},
+  {"text": "Now she flips a switch. Air bags push the wheels down onto the road."},
+  {"text": "Here's why. Federal law caps a single axle at twenty thousand pounds, and a whole truck at eighty thousand."},
+  {"text": "More wheels on the ground means the weight gets spread out. Easier on the pavement. Easier on bridges."},
+  {"text": "But before a tight turn, she lifts them again. Otherwise the tires drag sideways and scrub the road."},
+  {"text": "So next time you see wheels in the air, the truck isn't broken. It's empty, or it's turning."},
+  {"text": "Want loads that keep your wheels turning? Find them on TruLoader, link in bio."}
+ ]}
