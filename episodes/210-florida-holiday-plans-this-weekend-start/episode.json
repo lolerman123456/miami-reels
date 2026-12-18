@@ -1,0 +1,193 @@
+{
+  "title": "Florida holiday plans this weekend, starting free",
+  "sources": [
+    "Mommy Poppins",
+    "Orlando Date Night Guide",
+    "WKMG",
+    "Visit Orlando"
+  ],
+  "collaborators": [],
+  "igCaption": "Start with the free Orlando holiday list, then build the weekend from there.\n\nSources: Mommy Poppins, Orlando Date Night Guide, WKMG, Visit Orlando\n\n#Florida #Orlando #HolidayEvents #WeekendPlans",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this weekend? Orlando has a free list first.",
+      "overlay": [
+        "FREE FIRST",
+        "HOLIDAY WEEKEND"
+      ],
+      "emojis": [
+        "🎄",
+        "✨",
+        "🎁",
+        "🌴"
+      ],
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 40
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start in Orlando with the free stuff. Mommy Poppins lists 56 free holiday and Christmas events for kids in Orlando. That gives families a plan before anyone buys tickets or parking.",
+      "caption": "Start in Orlando with the free stuff. Mommy Poppins lists 56 free holiday and Christmas events for kids in Orlando. That gives families a plan before anyone buys tickets or parking.",
+      "overlay": "ORLANDO",
+      "badge": "56 FREE",
+      "sub": "Holiday events for kids",
+      "emoji": "🎅",
+      "stats": [
+        {
+          "value": "56",
+          "label": "free events"
+        }
+      ],
+      "source": "Mommy Poppins",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 40
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 900,
+        "pitch": -32,
+        "heading": 40,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Orlando Date Night Guide also has 30+ festive and free holiday events for 2026. That guide was posted on November 26. If you hit one, check NEAR for who else made it out tonight.",
+      "caption": "Orlando Date Night Guide also has 30+ festive and free holiday events for 2026. That guide was posted on Nov. 26. If you hit one, check NEAR for who else made it out tonight.",
+      "overlay": "FREE ORLANDO",
+      "badge": "30+ FREE",
+      "sub": "Posted Nov. 26",
+      "emoji": "🗓️",
+      "stats": [
+        {
+          "value": "30+",
+          "label": "free events"
+        },
+        {
+          "value": "2026",
+          "label": "holiday guide"
+        }
+      ],
+      "source": "Orlando Date Night Guide",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 40
+      },
+      "shot": {
+        "type": "push",
+        "range": 800,
+        "pitch": -30,
+        "heading": 115
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For this weekend, WKMG narrowed Central Florida down to 6 things to do. Their December 17 roundup points to lights, space, and giving back. If you go, check NEAR and see who’s at the lights.",
+      "caption": "For this weekend, WKMG narrowed Central Florida down to 6 things to do. Their Dec. 17 roundup points to lights, space, and giving back. If you go, check NEAR and see who’s at the lights.",
+      "overlay": "CENTRAL FL",
+      "badge": "6 PICKS",
+      "sub": "Lights, space, giving",
+      "emoji": "🚀",
+      "stats": [
+        {
+          "value": "6",
+          "label": "weekend picks"
+        },
+        {
+          "value": "DEC 17",
+          "label": "roundup date"
+        }
+      ],
+      "source": "WKMG",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 40
+      },
+      "shot": {
+        "type": "zoomIn",
+        "range": 850,
+        "pitch": -34,
+        "heading": 260
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Visit Orlando published its December must-do list on December 1. Orlando Date Night Guide also has 50+ best things to do in Orlando this month, and that list was updated December 14. If you’re out in Orlando, NEAR shows who else was at the event.",
+      "caption": "Visit Orlando published its December must-do list on Dec. 1. Orlando Date Night Guide also has 50+ best things to do in Orlando this month, and that list was updated Dec. 14. If you’re out in Orlando, NEAR shows who else was at the event.",
+      "overlay": "DECEMBER LIST",
+      "badge": "50+ THINGS",
+      "sub": "Updated Dec. 14",
+      "emoji": "📍",
+      "stats": [
+        {
+          "value": "50+",
+          "label": "Orlando things"
+        },
+        {
+          "value": "DEC 14",
+          "label": "updated"
+        }
+      ],
+      "source": "Visit Orlando",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 40
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 900,
+        "pitch": -32,
+        "heading": 325,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which free Orlando holiday plan would you try first this weekend? Hit a free holiday event and spot someone you passed but never met? NEAR shows you who walked by you during the day, so get NEAR before you go out tonight.",
+      "overlay": "WHAT'S FIRST? 🎄",
+      "sub": "Drop the plan",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 40
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1700,
+        "pitch": -32,
+        "heading": 180
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "210-florida-holiday-plans-this-weekend-start"
+}
