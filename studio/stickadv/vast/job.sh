@@ -16,6 +16,25 @@ printf 'studio/stickadv/kit/\nstudio/stickadv/study/\nassets/fonts/\n%s\n' "${TA
 git fetch -q --depth 1 --filter=blob:none origin $SHA && git checkout -q FETCH_HEAD || { echo error > /out/status.txt; exit 1; }
 mkdir -p /opt/blender && curl -sL https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz | tar -xJ -C /opt/blender --strip-components=1
 BL=/opt/blender/blender; FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+# Eevee must draw on the NVIDIA GPU, not the CPU (llvmpipe). Check, fix with the driver's own GL libs, else stop.
+cat > /tmp/gpucheck.py <<'P'
+import bpy, gpu
+sc = bpy.context.scene; sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x = 64; sc.render.resolution_y = 64
+bpy.ops.mesh.primitive_cube_add(); c = bpy.data.objects.new("c", bpy.data.cameras.new("c")); sc.collection.objects.link(c); sc.camera = c
+sc.render.filepath = "/tmp/gc.png"; bpy.ops.render.render(write_still=True)
+print("GPUCHECK", gpu.platform.renderer_get())
+P
+gpucheck() { $BL -b --factory-startup --python /tmp/gpucheck.py 2>/dev/null | grep GPUCHECK | tee -a /out/gpu.txt; }
+G=$(gpucheck)
+if echo "$G" | grep -qi llvmpipe || [ -z "$G" ]; then
+  DRV=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1)
+  apt-get install -y -qq libnvidia-gl-${DRV%%.*} >/dev/null 2>&1 || {
+    curl -sfL -o /tmp/nv.run https://us.download.nvidia.com/XFree86/Linux-x86_64/$DRV/NVIDIA-Linux-x86_64-$DRV.run &&
+    sh /tmp/nv.run --no-kernel-module --silent --no-questions --accept-license --no-nouveau-check --no-x-check --no-systemd --install-libglvnd >/dev/null 2>&1; }
+  G=$(gpucheck)
+fi
+echo "$G" | grep -qi llvmpipe && { echo "error: Blender is drawing on the CPU, not the GPU" | tee -a /out/gpu.txt; echo error > /out/status.txt; sleep 3600; exit 1; }
+( while true; do n=$(ls /w/frames 2>/dev/null | grep -c '^f'); echo "$n frames $(date -u +%H:%M)" > /out/progress.txt; sleep 30; done ) &
 echo rendering > /out/status.txt
 if [ "$KIND" = study ]; then
   S=/w/repo/studio/stickadv/study/$TARGET

@@ -43,9 +43,9 @@ jobs:
             IP=$(jq -r '.public_ipaddr // empty' inst.json); PORT=$(jq -r '.ports["8000/tcp"][0].HostPort // empty' inst.json)
             if [ -n "$IP" ] && [ -n "$PORT" ]; then
               S=$(curl -s -m 10 http://$IP:$PORT/status.txt || true)
-              [ $((i % 10)) = 0 ] && { echo "$(date -u +%H:%M) $S"; curl -s -m 10 http://$IP:$PORT/log.txt | tail -3; }
+              [ $((i % 6)) = 0 ] && echo "$(date -u +%H:%M) $S | $(curl -s -m 10 http://$IP:$PORT/gpu.txt | tail -1) | $(curl -s -m 10 http://$IP:$PORT/progress.txt)"
               if [ "$S" = done ]; then curl -s -m 600 -o final.mp4 http://$IP:$PORT/final.mp4; ls -la final.mp4; break; fi
-              if [ "$S" = error ]; then curl -s http://$IP:$PORT/log.txt | tail -60; for f in blender0 blender1 blender2; do curl -s http://$IP:$PORT/$f.txt | grep -v EGL | tail -15; done; exit 1; fi
+              if [ "$S" = error ]; then curl -s http://$IP:$PORT/gpu.txt; curl -s http://$IP:$PORT/log.txt | tail -60; for f in blender0 blender1 blender2; do curl -s http://$IP:$PORT/$f.txt | grep -v EGL | tail -15; done; exit 1; fi
             fi
             sleep 30
           done
