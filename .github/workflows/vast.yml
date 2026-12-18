@@ -44,13 +44,22 @@ jobs:
             if [ -n "$IP" ] && [ -n "$PORT" ]; then
               S=$(curl -s -m 10 http://$IP:$PORT/status.txt || true)
               [ $((i % 6)) = 0 ] && echo "$(date -u +%H:%M) $S | $(curl -s -m 10 http://$IP:$PORT/gpu.txt | tail -1) | $(curl -s -m 10 http://$IP:$PORT/progress.txt)"
-              if [ "$S" = done ]; then   # Dec 18: a cut transfer (curl 18) lost tl-box -> retry until the size matches the server's
-                for k in 1 2 3 4 5 6; do
-                  curl -s -m 900 -o final.mp4 http://$IP:$PORT/final.mp4 || true
-                  want=$(curl -sI -m 20 http://$IP:$PORT/final.mp4 | awk -F': ' 'tolower($1)=="content-length"{print $2+0}')
-                  have=$(stat -c %s final.mp4 2>/dev/null || echo 0); echo "download $k: $have / $want"
-                  [ -n "$want" ] && [ "$have" = "$want" ] && [ "$have" -gt 0 ] && break; sleep 10
-                done; ls -la final.mp4; break; fi
+              if [ "$S" = done ]; then   # Dec 18: cut transfers lost tl-box and tl-idle -> fetch 8 MB parts, verify every checksum
+                curl -s -m 30 -o parts.txt http://$IP:$PORT/parts.txt; curl -s -m 30 -o final.sha256 http://$IP:$PORT/final.sha256
+                ok=1; : > final.mp4
+                while read -r name size sum; do
+                  [ -n "$name" ] || continue; got=0
+                  for k in $(seq 1 15); do
+                    curl -s -m 300 -o "$name" "http://$IP:$PORT/$name" || true
+                    [ "$(sha256sum "$name" 2>/dev/null | cut -d' ' -f1)" = "$sum" ] && { got=1; break; }
+                    echo "  $name try $k: $(stat -c %s "$name" 2>/dev/null || echo 0) / $size"; sleep 5
+                  done
+                  [ $got = 1 ] || { ok=0; echo "PART $name FAILED"; break; }
+                  cat "$name" >> final.mp4; rm -f "$name"
+                done < parts.txt
+                if [ $ok = 1 ] && [ "$(sha256sum final.mp4 | cut -d' ' -f1)" = "$(cat final.sha256)" ]; then echo "download verified: $(stat -c %s final.mp4) bytes, $(wc -l < parts.txt) parts"
+                else echo "::error::download incomplete or corrupt; NOT uploading"; rm -f final.mp4; exit 1; fi
+                break; fi
               if [ "$S" = error ]; then curl -s http://$IP:$PORT/gpu.txt; curl -s http://$IP:$PORT/log.txt | tail -60; for f in blender0 blender1 blender2; do curl -s http://$IP:$PORT/$f.txt | grep -v EGL | tail -15; done; exit 1; fi
             fi
             sleep 30
