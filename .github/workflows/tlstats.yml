@@ -1,0 +1,33 @@
+name: TruLoader stats
+
+# Per-video performance for TruLoader (Facebook Page Reels + Instagram @truloader) → state/tlstats.json + state/tlstats.md.
+# Daily, or commit requests/tlstats.json → {"days": 30, "at": "<ISO timestamp>"}.
+on:
+  push:
+    branches: [main]
+    paths: ['requests/tlstats.json']
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pull TruLoader stats
+        env:
+          TRULOADER_FB_TOKEN: ${{ secrets.TRULOADER_FB_TOKEN }}
+          TRULOADER_FB_PAGE_ID: ${{ secrets.TRULOADER_FB_PAGE_ID }}
+        run: node pipeline/tlstats.mjs "$(jq -r '.days // 30' requests/tlstats.json 2>/dev/null || echo 30)"
+      - name: Save
+        run: |
+          git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"
+          git add state/tlstats.json state/tlstats.md && git commit -qm "TruLoader stats" && { git pull -q --rebase --autostash && git push -q; } || true
