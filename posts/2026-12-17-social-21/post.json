@@ -1,0 +1,110 @@
+{
+  "sector": "NIGHTLIFE",
+  "cover": {
+    "top": "THE 5 STAGES OF",
+    "main": "YOUR MIAMI NIGHT",
+    "highlight": "GOING OFF",
+    "bottom": "BY 3AM",
+    "blur": false,
+    "photo": {
+      "query": "",
+      "prompt": "five stylish friends laughing outside a glowing Brickell rooftop elevator at 3am, one holding Cuban coffee, one checking an Uber surge, Miami skyline lights behind them, flash photo style"
+    },
+    "emojis": [
+      "🌃",
+      "☕",
+      "📍"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You said Brickell for one drink",
+      "highlight": "one drink",
+      "body": "Now you’re on a rooftop taking skyline pics like rent is due in content.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "two friends posing with mocktails on a packed Brickell rooftop lounge, glittering Miami skyline behind them, warm sunset turning into neon night, candid flash photography"
+      },
+      "emoji": "🏙️",
+      "chip": "STAGE 1",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You joined the Wynwood line debate",
+      "highlight": "Wynwood line",
+      "body": "One friend says it moves fast. Another is already checking another bar on NEAR.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a group of four friends standing in a long Wynwood bar line under colorful murals and neon signs, one person checking a phone, everyone dressed for a night out, lively street scene"
+      },
+      "emoji": "🎨",
+      "chip": "STAGE 2",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You followed the sparklers",
+      "highlight": "the sparklers",
+      "body": "You weren’t going to the table, then the whole section waved like they knew you.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a crowded South Beach club with bottle-service sparklers overhead, a smiling woman leading her friends toward a glowing table, blue and pink club lights, confetti in the air"
+      },
+      "emoji": "✨",
+      "chip": "STAGE 3",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You checked Uber at 3:07am",
+      "highlight": "Uber at",
+      "body": "Surge said absolutely not, so everyone suddenly became very passionate about food.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "three friends outside a South Beach club at 3:07am staring at a phone with shocked faces, neon club sign glowing, taxis and rideshares passing, humid late-night Miami street"
+      },
+      "emoji": "🚗",
+      "chip": "STAGE 4",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You ended with Cuban coffee",
+      "highlight": "Cuban coffee",
+      "body": "Sunglasses on, shoes tired, already discussing the beach like heroes.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a friend group at a late-night Miami ventanita ordering Cuban coffee after going out, one person in sunglasses, everyone laughing under bright cafe lights, early morning glow starting"
+      },
+      "emoji": "☕",
+      "chip": "STAGE 5",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "tag the friend who turns one Brickell drink into a full Miami tour 🌃",
+  "hashtags": [
+    "MiamiNightOut",
+    "BrickellRooftop"
+  ],
+  "collaborators": [],
+  "igCaption": "tag the friend who turns one Brickell drink into a full Miami tour 🌃\n\n#MiamiNightOut #BrickellRooftop #miami #southflorida",
+  "kind": "social",
+  "kicker": "MIAMI AFTER DARK 🪩",
+  "date": "2026-12-17",
+  "id": "2026-12-17-social-21"
+}
