@@ -355,6 +355,22 @@ class Person:
             br.location = (0, -R * 0.62, R * 0.48); br.rotation_euler = (math.radians(-12), 0, 0); br.parent = self.head; outline(br, 0.008)
             badge = sphere(f"{self.name}_capbadge", R * 0.14, mat("gold", "#e3b341", rough=0.3, metal=0.8), scale=(1, 0.3, 1))
             badge.location = (0, -R * 0.98, R * 0.72); badge.parent = self.head
+        elif kind == "fedora":     # Dec 18: 1930s-50s hat (crown + brim + band)
+            crown = sphere(f"{self.name}_fcrown", R * 0.78, hm, scale=(1.0, 0.92, 0.62), cut=lambda c: c.z > -R * 0.1)
+            crown.location = (0, 0, R * 0.92); crown.parent = self.head; outline(crown, 0.01)
+            band_ = sphere(f"{self.name}_fband", R * 0.8, mat("fband", "#141417", rough=0.5), scale=(1.0, 0.93, 0.12))
+            band_.location = (0, 0, R * 0.9); band_.parent = self.head
+            br = sphere(f"{self.name}_fbrim", R * 1.25, hm, scale=(1.0, 0.95, 0.05)); br.location = (0, 0, R * 0.82); br.parent = self.head; outline(br, 0.008)
+        elif kind == "flatcap":    # newsboy / dock cap
+            crown = sphere(f"{self.name}_fccrown", R * 1.04, hm, scale=(1.08, 1.12, 0.5), cut=lambda c: c.z > R * 0.05)
+            crown.location = (0, -R * 0.06, R * 0.55); crown.rotation_euler = (math.radians(-8), 0, 0); crown.parent = self.head; outline(crown, 0.01)
+            br = sphere(f"{self.name}_fcbrim", R * 0.6, hm, scale=(1.0, 0.6, 0.07)); br.location = (0, -R * 0.78, R * 0.5)
+            br.rotation_euler = (math.radians(-10), 0, 0); br.parent = self.head; outline(br, 0.008)
+        elif kind == "hardhat":
+            crown = sphere(f"{self.name}_hhcrown", R * 1.08, hm, scale=(1.0, 1.05, 0.72), cut=lambda c: c.z > R * 0.02)
+            crown.location = (0, 0, R * 0.45); crown.parent = self.head; outline(crown, 0.01)
+            br = sphere(f"{self.name}_hhbrim", R * 1.22, hm, scale=(1.0, 1.05, 0.05)); br.location = (0, 0, R * 0.47); br.parent = self.head; outline(br, 0.008)
+            ridge = sphere(f"{self.name}_hhridge", R * 0.2, hm, scale=(0.5, 4.2, 0.5)); ridge.location = (0, 0, R * 1.2); ridge.parent = self.head
         elif kind == "headset":
             band = bpy.data.curves.new(f"{self.name}_band", "CURVE"); band.dimensions = "3D"; band.bevel_depth = 0.012
             sp = band.splines.new("NURBS"); sp.points.add(4); sp.order_u = 3; sp.use_endpoint_u = True

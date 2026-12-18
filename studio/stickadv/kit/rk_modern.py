@@ -97,12 +97,12 @@ def board(at, w, h, lines, yaw=0.0, bg="#1d2a44", fg="#f4f4f0", emit=0.0, depth=
     objs = []
     bgm = emit_mat(name + "_bg", bg, emit) if emit else M(bg, rough=0.45)
     objs.append(box((w + 0.08, depth + 0.02, h + 0.08), at + V((0, 0.01, post)), M(frame, rough=0.4, metal=0.4), bevel=0.02, name=name + "_frame"))
-    objs.append(box((w, depth, h), at + V((0, 0, post + 0.04)), bgm, bevel=0.01, name=name + "_face"))
+    objs.append(box((w, depth, h), at + V((0, -0.014, post + 0.04)), bgm, bevel=0.01, name=name + "_face"))   # in front of the frame (no z-fight)
     n = len(lines); sz = size or min(h / (n + 0.6), w / max(4, max(len(l) for l in lines) * 0.62))
     fgm = emit_mat(name + "_fg", fg, 1.6 + emit) if emit else M(fg, rough=0.4, emit=0.2)
     for i, l in enumerate(lines):
         z = at.z + post + 0.04 + h / 2 + (n - 1) / 2 * sz * 1.15 - i * sz * 1.15
-        objs.append(text(l, V((at.x, at.y - depth / 2 - 0.006, z)), sz, fgm, font=FONT, name=f"{name}_t{i}", extrude=0.004))
+        objs.append(text(l, V((at.x, at.y - depth / 2 - 0.02, z)), sz, fgm, font=FONT, name=f"{name}_t{i}", extrude=0.004))
     if post:
         for sx in (-1, 1):
             objs.append(cyl(0.05, post + 0.1, at + V((sx * w * 0.35, 0.05, 0)), M("#8a8f96", rough=0.4, metal=0.8), seg=16, name=name + "_post"))
@@ -362,3 +362,140 @@ def phone(at=V((0, 0, 0)), screen="TruLoader", col="#1769ff", name="phone"):
                     box((0.07, 0.002, 0.145), o + V((0, -0.0065, 0)), emit_mat(name + "_scr", col, 2.5), bevel=0.0, name=name + "_scr", origin="center"),
                     text(screen, o + V((0, -0.008, 0.0)), 0.014, M("#ffffff", rough=0.3, emit=2.0), font=FONT, name=name + "_t")]
     return group(name, P, at=o)
+
+
+# ------------------------------------------------------------------------------------------------ day + ports (Dec 18, tl-box)
+def day_sky(top=(0.18, 0.42, 0.95), horizon=(0.75, 0.86, 1.0), strength=1.0, warm=0.0):
+    """bright gradient sky (zenith -> horizon), optional warm sunrise tint at the horizon"""
+    w = rk.SC.world; nt = w.node_tree; bg = nt.nodes["Background"]
+    co = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); cr = nt.nodes.new("ShaderNodeValToRGB")
+    hz = tuple(h * (1 - warm) + c * warm for h, c in zip(horizon, (1.0, 0.62, 0.35)))
+    cr.color_ramp.elements[0].position = 0.0; cr.color_ramp.elements[0].color = (*hz, 1)
+    cr.color_ramp.elements[1].position = 0.45; cr.color_ramp.elements[1].color = (*top, 1)
+    nt.links.new(co.outputs["Generated"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], cr.inputs["Fac"])
+    nt.links.new(cr.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = strength
+    return w
+
+
+def sun(at, energy=4.0, rot=(-50, 15, 35), col=(1.0, 0.95, 0.86), name="sun"):
+    return light("SUN", at, energy, col=col, size=1.5, rot=rot, name=name)
+
+
+def water(at, size=(800, 800), col="#1f5f8a", name="water"):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rk._hex(col), 1); b.inputs["Roughness"].default_value = 0.08
+    for nm in ("Specular IOR Level",):
+        if nm in b.inputs: b.inputs[nm].default_value = 0.8
+    tc = nt.nodes.new("ShaderNodeTexCoord"); ns = nt.nodes.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 0.6
+    bmp = nt.nodes.new("ShaderNodeBump"); bmp.inputs["Strength"].default_value = 0.35
+    nt.links.new(tc.outputs["Object"], ns.inputs["Vector"]); nt.links.new(ns.outputs["Fac"], bmp.inputs["Height"]); nt.links.new(bmp.outputs["Normal"], b.inputs["Normal"])
+    return box((size[0], size[1], 0.1), V(at) + V((0, 0, -0.1)), m, bevel=0.0, name=name)
+
+
+CONTAINER_COLS = ["#c8352f", "#1769ff", "#2f8a52", "#e07a2e", "#7a4fd0", "#d9b02a", "#3f8fa8", "#8a3b2a", "#5a6a7a"]
+
+
+def container(at, yaw=0.0, col="#c8352f", length=12.2, name="box", logo=None, detail=True):
+    """a corrugated steel shipping container (front = +X end doors), 2.44 m wide, 2.6 m tall"""
+    o = V(at); C = M(col, rough=0.45, metal=0.35, spec=0.5); P = [box((length, 2.44, 2.6), o, C, bevel=0.03, name=name)]
+    ribm = M(col, rough=0.5, metal=0.3)
+    for k in range(int(length / 0.3) if detail else 0):
+        x = o.x - length / 2 + 0.25 + k * 0.3
+        for sy in (-1, 1): P.append(box((0.08, 0.03, 2.3), V((x, o.y + sy * 1.23, o.z + 0.15)), ribm, bevel=0.0, name=name + "_rib"))
+    for sx in (-1, 1):
+        P.append(box((0.05, 2.3, 2.4), V((o.x + sx * length / 2, o.y, o.z + 0.1)), M(col, rough=0.5, metal=0.3), bevel=0.0, name=name + "_door"))
+        for sy in (-0.45, 0.45): P.append(box((0.07, 0.05, 2.3), V((o.x + sx * (length / 2 + 0.02), o.y + sy, o.z + 0.15)), CHROME, bevel=0.0, name=name + "_lockbar"))
+    for sx in (-1, 1):
+        for sy in (-1, 1): P.append(box((0.18, 0.18, 2.62), V((o.x + sx * (length / 2 - 0.09), o.y + sy * 1.13, o.z - 0.01)), DARK, bevel=0.0, name=name + "_post"))
+    if logo: P.append(text(logo, V((o.x, o.y - 1.26, o.z + 1.3)), 0.6, M("#ffffff", rough=0.4), font=FONT, name=name + "_logo"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def container_stack(at, nx=4, ny=3, nz=3, yaw=0.0, seed=1, name="stack", gap=0.3, detail=False):
+    r = random.Random(seed); o = V(at); G = []
+    for ix in range(nx):
+        for iy in range(ny):
+            h = r.randint(1, nz)
+            for iz in range(h):
+                G.append(container(o + V((ix * (12.2 + gap), iy * (2.44 + gap), iz * 2.6)), col=r.choice(CONTAINER_COLS), name=f"{name}_c", detail=detail))
+    g = group(name, G, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def ship(at, length=160.0, beam=21.0, hull="#2b2f36", deck="#7a3b2a", house_at=-0.4, name="ship", tanker=True):
+    """a cargo ship / tanker on the water, bow +X: hull with red boot-top, deck, superstructure aft, mast, deck pipes"""
+    o = V(at); P = []
+    H = M(hull, rough=0.45, metal=0.3); RED = M("#9a2a22", rough=0.6)
+    P.append(box((length, beam, 9.0), o + V((0, 0, -5.0)), H, bevel=0.6, name=name + "_hull", seg=3))
+    P.append(box((length * 0.06, beam * 0.6, 8.8), o + V((length / 2 + length * 0.02, 0, -4.9)), H, bevel=1.2, name=name + "_bow", seg=3))
+    P.append(box((length + 0.4, beam + 0.4, 1.4), o + V((0, 0, -5.0)), RED, bevel=0.2, name=name + "_boot"))
+    P.append(box((length - 2, beam - 1.0, 0.3), o + V((0, 0, 3.9)), M(deck, rough=0.7), bevel=0.0, name=name + "_deck"))
+    for sy in (-1, 1): P.append(box((length - 4, 0.12, 1.1), o + V((0, sy * (beam / 2 - 0.3), 4.2)), M("#d8d6d0", rough=0.5), bevel=0.0, name=name + "_rail"))
+    hx = o.x + house_at * length
+    P.append(box((14, beam - 3, 9), V((hx, o.y, o.z + 4.2)), M("#e9e7e2", rough=0.5), bevel=0.3, name=name + "_house"))
+    P.append(box((10, beam - 1, 3), V((hx + 1, o.y, o.z + 13.2)), M("#e9e7e2", rough=0.5), bevel=0.2, name=name + "_bridge"))
+    for k in range(7): P.append(box((1.0, 0.05, 1.2), V((hx + 5.6, o.y - (beam - 1) / 2 + 1 + k * 2.6, o.z + 14.0)), M("#1a2533", rough=0.1, spec=0.8), bevel=0.0, rot=(0, 0, 90), name=name + "_window"))
+    P.append(cyl(1.6, 7, V((hx - 4, o.y, o.z + 13.2)), M("#2b2f36", rough=0.4), seg=24, name=name + "_funnel"))
+    P.append(cyl(1.65, 1.5, V((hx - 4, o.y, o.z + 17.5)), M("#c8352f", rough=0.4), seg=24, name=name + "_funnelband"))
+    P.append(cyl(0.3, 14, V((o.x + length * 0.42, o.y, o.z + 4)), M("#d8d6d0", rough=0.5), seg=12, name=name + "_mast"))
+    if tanker:
+        for sy in (-2.5, 0, 2.5): P.append(cyl(0.35, length * 0.6, V((o.x - length * 0.05, o.y + sy, o.z + 4.6)), M("#8a8f96", rough=0.4, metal=0.7), rot=(0, 90, 0), seg=12, name=name + "_pipe"))
+    return group(name, P, at=o)
+
+
+def gantry_crane(at, yaw=0.0, h=38.0, span=30.0, boom=55.0, col="#e04a1f", name="gantry"):
+    """a ship-to-shore container crane: 4 legs on rails, a boom reaching out over the water (+Y), spreader + cab"""
+    o = V(at); C = M(col, rough=0.4, metal=0.5); P = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            P.append(box((1.2, 1.2, h), o + V((sx * 8, sy * span / 2, 0)), C, bevel=0.05, name=name + "_leg"))
+        P.append(box((1.0, span, 1.4), o + V((sx * 8, 0, h * 0.42)), C, bevel=0.05, name=name + "_tie"))
+    P.append(box((17, span + 2, 2.2), o + V((0, 0, h)), C, bevel=0.05, name=name + "_top"))
+    P.append(box((4.0, boom + span, 2.2), o + V((0, (boom - span) / 2 + span / 2 - span / 2, h + 2.2)), C, bevel=0.05, name=name + "_boom"))
+    for k in range(6): P.append(tube([o + V((0, -span / 2, h + 9)), o + V((0, -span / 2 + 6 + k * (boom + span) / 6, h + 4.4))], 0.08, M("#2a2c30", rough=0.4, metal=0.7), name=name + "_stay", order=2))
+    P.append(box((1.6, 6, 9), o + V((0, -span / 2, h + 2.2)), C, bevel=0.05, name=name + "_apex"))
+    P.append(box((3.2, 3.4, 2.6), o + V((0, span / 2 + 6, h - 1.0)), M("#f4f4f0", rough=0.5), bevel=0.1, name=name + "_cab"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def old_truck(at, yaw=0.0, col="#2f5d4a", name="oldtruck", bed=True):
+    """a 1930s flatbed truck: rounded fenders, round headlights, open cab, wooden bed (front +X)"""
+    o = V(at); C = PAINT(col); P = []
+    P.append(box((3.2, 1.6, 0.25), o + V((-1.0, 0, 0.75)), M("#6b4a32", rough=0.8), bevel=0.02, name=name + "_bed")) if bed else None
+    for k in range(5): P.append(box((3.2, 0.05, 0.4), o + V((-1.0, -0.8 + k * 0.4, 1.0)), M("#7a5638", rough=0.85), bevel=0.0, name=name + "_slat")) if bed and k in (0, 4) else None
+    P.append(box((1.3, 1.6, 1.5), o + V((1.1, 0, 0.7)), C, bevel=0.12, name=name + "_cab", seg=4))
+    P.append(box((1.2, 1.5, 0.1), o + V((1.1, 0, 2.2)), M("#1b1d22", rough=0.6), bevel=0.04, name=name + "_roof"))
+    P.append(box((1.5, 1.0, 0.85), o + V((2.4, 0, 0.75)), C, bevel=0.2, name=name + "_hood", seg=4))
+    P.append(box((0.08, 0.9, 0.8), o + V((3.16, 0, 0.78)), CHROME, bevel=0.02, name=name + "_grille"))
+    hl = emit_mat(name + "_hl", (1.0, 0.95, 0.8), 2.0)
+    for sy in (-0.62, 0.62):
+        P.append(cyl(0.14, 0.12, o + V((3.05, sy, 1.25)), CHROME, rot=(0, 90, 0), seg=20, name=name + "_lamp"))
+        P.append(cyl(0.11, 0.02, o + V((3.17, sy, 1.25)), hl, rot=(0, 90, 0), seg=20, name=name + "_lens"))
+        P.append(ball(0.5, o + V((2.4, sy * 1.0, 0.55)), C, scale=(1.3, 0.45, 0.55), name=name + "_fender"))
+        P.append(ball(0.5, o + V((-1.6, sy * 1.0, 0.55)), C, scale=(1.2, 0.45, 0.5), name=name + "_fenderR"))
+        for ax in (2.4, -1.6): P += wheel(V((o.x + ax, o.y + sy * 0.95, o.z + 0.45)), r=0.45, w=0.2, name=name + "_w")
+    g = group(name, [p for p in P if p is not None], at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def bale(at, name="bale"):
+    """a cotton bale: off-white wrapped block with dark bands"""
+    o = V(at); P = [box((1.1, 0.55, 0.7), o, M("#ece6d6", rough=0.95), bevel=0.06, name=name)]
+    for x in (-0.33, 0, 0.33): P.append(box((0.04, 0.57, 0.72), o + V((x, 0, -0.01)), M("#3a2e24", rough=0.6), bevel=0.0, name=name + "_band"))
+    return group(name, P, at=o)
+
+
+def warehouse(at, w=40.0, d=20.0, h=10.0, col="#8a6a52", doors=4, sign=None, name="warehouse"):
+    """brick-red dock warehouse (faces -Y): roller doors, a long sign, roof"""
+    o = V(at); P = [box((w, d, h), o + V((0, d / 2, 0)), M(col, rough=0.8), bevel=0.05, name=name),
+                    box((w + 1, d + 1, 0.5), o + V((0, d / 2, h)), M("#4a3a30", rough=0.7), bevel=0.05, name=name + "_roof")]
+    for k in range(doors):
+        x = o.x - w / 2 + w * (k + 0.5) / doors
+        P.append(box((4.0, 0.1, 4.6), V((x, o.y - 0.05, o.z)), M("#6a6e74", rough=0.5, metal=0.5), bevel=0.0, name=name + "_door"))
+        for z in range(12): P.append(box((4.0, 0.03, 0.04), V((x, o.y - 0.11, o.z + 0.3 + z * 0.36)), M("#55595f", rough=0.5), bevel=0.0, name=name + "_slat"))
+    if sign: P.append(text(sign, V((o.x, o.y - 0.1, o.z + h - 1.5)), 1.4, M("#f4f2ec", rough=0.5), font=FONT, name=name + "_sign"))
+    return P
+
+
+def gull(at, name="gull"):
+    o = V(at); W = M("#f4f4f0", rough=0.6)
+    return [ball(0.12, o, W, scale=(1.6, 0.8, 0.7), name=name), box((0.5, 0.06, 0.02), o + V((0, -0.25, 0.05)), W, bevel=0.0, rot=(18, 0, 0), name=name + "_wingL"),
+            box((0.5, 0.06, 0.02), o + V((0, 0.25, 0.05)), W, bevel=0.0, rot=(-18, 0, 0), name=name + "_wingR")]
