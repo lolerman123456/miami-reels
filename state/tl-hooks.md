@@ -1,5 +1,7 @@
 # TruLoader hook playbook (owner, Dec 18: "don't keep doing 'Picture this', test new hooks every video, check the page, see what gets views, adjust")
 
+**The governing guide is `studio/stickadv/guides/truloader-engine.md`** (9 hook families with 64 examples, psychology, integration levels 0–5, script architecture, scoring). This file is the running log + what our numbers say. Log columns now include the hook family, the mechanism and the integration level.
+
 Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @truloader views/reach/watch time per video; Facebook plays need the read_insights permission on the token, not granted yet) BEFORE writing a new script. Pick the opening style that has been used least lately among the ones performing well, and add a row to the log when the video is built.
 
 ## What the numbers say so far (Instagram @truloader, Dec 8–18; young videos, small samples)
@@ -18,8 +20,8 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 7. Overheard line / dialogue first: "'Just drop it at door four,' the guard says. Door four doesn't exist."
 8. Challenge / quiz: "Bet you can't name what this little yellow sign on the trailer means."
 
-## Log (newest last): video · on-screen hook · opening style · IG views after 48 h
-| video | hook | style | views 48h |
+## Log (newest last): video · on-screen hook · opening style / hook family · integration level · IG views after 48 h
+| video | hook | style / family | views 48h |
 |---|---|---|---|
 | tl-decal | THIS LITTLE STICKER SAVES HOURS | picture-this | 1,690 |
 | tl-weighstation | THE SCALE SAID ONE THOUSAND OVER | picture-this (you) | 1,565 |
@@ -34,4 +36,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-tape | THIS TAPE STOPS CARS FROM HITTING YOU | picture-this | (posted Dec 18) |
 | tl-liftaxle | WHY ARE THOSE TRUCK WHEELS IN THE AIR | picture-this | (posted Dec 18) |
 | tl-box | A TRUCKER GOT BORED AND CHANGED THE WORLD | picture-this (history) | (posted Dec 18) |
-| tl-idle | THIS SOUND COSTS YOU $8,000 A YEAR | sound cue | (rendering) |
+| tl-idle | THIS SOUND COSTS YOU $8,000 A YEAR | sound cue · Identity call + loss aversion · integration L3 | (rendering) |
