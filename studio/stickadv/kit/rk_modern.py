@@ -15,7 +15,7 @@ import bpy
 from mathutils import Vector as V, Matrix
 from char3d import _fcurves
 import rk
-from rk import M, box, cyl, ball, text, light, group, plane, tube, key, rrect
+from rk import M, box, cyl, ball, text, light, group, plane, tube, key, rrect, torus
 
 FONT = None
 for _f in ("/usr/share/fonts/truetype/inter/Inter-ExtraBold.ttf", "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",
@@ -844,3 +844,159 @@ def forklift(at, yaw=0.0, col="#f2b632", lights=False, name="fork"):
     hl = emit_mat(name + "_hl", (1.0, 0.95, 0.8), 8.0 if lights else 0.0)
     P.append(box((0.05, 0.2, 0.12), o + V((1.15, 0.45, 2.3)), hl, bevel=0.0, name=name + "_lamp"))
     g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return dict(root=g, lamp=hl)
+
+
+# ------------------------------------------------------------------------------------------------ winter truck stop (Dec 18, tl-idle)
+def snow(center, size=(60, 40), n=320, top=12.0, speed=1.6, seed=7, name="snow"):
+    """slow drifting snowflakes (small bright balls looping forever via a CYCLES modifier, with a little sideways drift)"""
+    r = random.Random(seed); c = V(center); m = emit_mat(name + "_m", (0.95, 0.97, 1.0), 1.2)
+    fps = rk.SC.render.fps; fall = top / speed
+    for k in range(n):
+        p = c + V((r.uniform(-size[0] / 2, size[0] / 2), r.uniform(-size[1] / 2, size[1] / 2), 0))
+        d = ball(r.uniform(0.025, 0.05), p + V((0, 0, top)), m, name=name, seg=6)
+        ph = r.uniform(0, fall); dx = r.uniform(-1.2, 1.2)
+        d.location = p + V((0, 0, top)); d.keyframe_insert("location", frame=-ph * fps)
+        d.location = p + V((dx, 0, 0)); d.keyframe_insert("location", frame=(fall - ph) * fps)
+        for fc in [f for f in _fcurves(d.animation_data.action) if f.data_path == "location"]:
+            for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+            try: fc.modifiers.new("CYCLES")
+            except Exception: pass
+    return m
+
+
+def snow_ground(at, size=(300, 200), col="#e8edf3", name="snowground"):
+    """packed snow with soft bumps (bright, slightly blue)"""
+    return box((size[0], size[1], 0.05), V(at) + V((0, 0, -0.05)), M(col, rough=0.6, spec=0.5), bevel=0.0, name=name)
+
+
+def snowbank(at, l=8.0, w=1.6, h=0.8, seed=1, name="bank"):
+    r = random.Random(seed); o = V(at); P = []
+    for k in range(int(l / 1.2) + 1):
+        P.append(ball(r.uniform(0.7, 1.0) * w / 2, o + V((-l / 2 + k * 1.2, r.uniform(-0.2, 0.2), 0)), M("#f2f5f9", rough=0.7),
+                      scale=(1.3, 1.0, h / (w / 2) * 0.6), name=name, seg=16))
+    return P
+
+
+def exhaust(at, t0=0.0, t1=None, rate=3.0, rise=2.6, name="puff", seed=3):
+    """idling exhaust: grey puffs that rise, grow and fade out of a stack tip, from t0 to t1 (s)"""
+    t1 = rk.SC.frame_end / rk.SC.render.fps if t1 is None else t1
+    r = random.Random(seed); o = V(at); P = []
+    m = bpy.data.materials.get("puff_mat")
+    if m is None:
+        m = bpy.data.materials.new("puff_mat"); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Base Color"].default_value = (0.82, 0.84, 0.88, 1); b.inputs["Roughness"].default_value = 1.0
+        b.inputs["Alpha"].default_value = 0.35
+        try: m.surface_render_method = "BLENDED"
+        except Exception: pass
+    n = max(1, int((t1 - t0) * rate))
+    for k in range(min(n, 160)):
+        ts = t0 + k / rate + r.uniform(0, 0.2)
+        b = ball(0.12, o, m, name=name, seg=10)
+        key(b, -1, loc=o, scale=0.01); key(b, ts, loc=o, scale=0.15)
+        key(b, ts + 1.6, loc=o + V((r.uniform(-0.6, 0.6), r.uniform(-0.3, 0.3), rise)), scale=r.uniform(1.6, 2.4))
+        key(b, ts + 1.7, scale=0.01)
+        P.append(b)
+    return P
+
+
+def diner_booth(at, yaw=0.0, col="#c8352f", name="booth"):
+    """a diner booth: table with napkin holder, two red bench seats with tall backs (table along X)"""
+    o = V(at); S = M(col, rough=0.35, spec=0.6); P = []
+    P.append(box((1.4, 0.8, 0.05), o + V((0, 0, 0.74)), M("#e9e5dc", rough=0.3), bevel=0.02, name=name + "_top"))
+    P.append(cyl(0.06, 0.74, o, CHROME, seg=16, name=name + "_post"))
+    for sy in (-1, 1):
+        P.append(box((1.4, 0.55, 0.42), o + V((0, sy * 0.85, 0)), S, bevel=0.06, name=name + "_seat"))
+        P.append(box((1.4, 0.18, 0.75), o + V((0, sy * 1.12, 0.42)), S, bevel=0.06, name=name + "_back"))
+    P.append(box((0.12, 0.08, 0.12), o + V((0.5, 0.25, 0.79)), CHROME, bevel=0.01, name=name + "_napkins"))
+    P.append(cyl(0.035, 0.15, o + V((0.38, 0.28, 0.79)), M("#c8352f", rough=0.3), seg=12, name=name + "_ketchup"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def diner(at, w=14.0, d=9.0, h=3.6, name="diner"):
+    """diner interior: checker floor, counter with stools, pie case, booths along a window wall (window wall at y=+d/2)"""
+    o = V(at); P = []
+    for i in range(int(w / 0.6)):
+        for j in range(int(d / 0.6)):
+            P.append(box((0.6, 0.6, 0.02), o + V((-w / 2 + 0.3 + i * 0.6, -d / 2 + 0.3 + j * 0.6, -0.02)),
+                         M("#f2efe8" if (i + j) % 2 else "#24262b", rough=0.4), bevel=0.0, name=name + "_tile"))
+    P.append(box((w, 0.2, h), o + V((0, d / 2, 0)), M("#e8ddc8", rough=0.7), bevel=0.0, name=name + "_wallN"))
+    P.append(box((0.2, d, h), o + V((-w / 2, 0, 0)), M("#e8ddc8", rough=0.7), bevel=0.0, name=name + "_wallW"))
+    P.append(box((0.2, d, h), o + V((w / 2, 0, 0)), M("#e8ddc8", rough=0.7), bevel=0.0, name=name + "_wallE"))
+    P.append(box((w, d, 0.1), o + V((0, 0, h)), M("#f4f2ec", rough=0.8), bevel=0.0, name=name + "_ceiling"))
+    night = emit_mat(name + "_night", (0.12, 0.17, 0.32), 1.2)
+    for k in range(4):
+        P.append(box((2.6, 0.05, 1.4), o + V((-w / 2 + 2.2 + k * 3.3, d / 2 - 0.12, 1.0)), night, bevel=0.0, name=name + "_win"))
+    P.append(box((w - 1, 0.25, 0.12), o + V((0, d / 2 - 0.2, 0.86)), M("#c8352f", rough=0.4), bevel=0.02, name=name + "_stripe"))
+    P.append(box((7.0, 0.7, 1.05), o + V((1.5, -d / 2 + 2.0, 0)), M("#c8352f", rough=0.4), bevel=0.04, name=name + "_counter"))
+    P.append(box((7.2, 0.8, 0.06), o + V((1.5, -d / 2 + 2.0, 1.05)), M("#e9e5dc", rough=0.3), bevel=0.02, name=name + "_countertop"))
+    for k in range(7):
+        x = o.x - 1.5 + k * 1.0
+        P.append(cyl(0.04, 0.7, V((x, o.y - d / 2 + 2.75, o.z)), CHROME, seg=12, name=name + "_stoolpost"))
+        P.append(cyl(0.2, 0.08, V((x, o.y - d / 2 + 2.75, o.z + 0.7)), M("#c8352f", rough=0.35), seg=20, name=name + "_stool"))
+    P.append(box((1.2, 0.5, 0.5), o + V((4.2, -d / 2 + 2.0, 1.11)), GLASS_CLEAR, bevel=0.02, name=name + "_piecase"))
+    for k in range(3):
+        P.append(cyl(0.16, 0.06, o + V((3.85 + k * 0.35, -d / 2 + 2.0, 1.2)), M("#d9a050", rough=0.6), seg=16, name=name + "_pie"))
+    for k in range(4):
+        lt = emit_mat(name + "_pend", (1.0, 0.85, 0.6), 6.0)
+        P.append(cyl(0.22, 0.25, o + V((-w / 2 + 2.2 + k * 3.3, d / 2 - 1.3, h - 0.9)), M("#c8352f", rough=0.4), seg=20, r2=0.06, name=name + "_shade"))
+        P.append(ball(0.08, o + V((-w / 2 + 2.2 + k * 3.3, d / 2 - 1.3, h - 0.95)), lt, name=name + "_bulb", seg=12))
+        light("POINT", o + V((-w / 2 + 2.2 + k * 3.3, d / 2 - 1.3, h - 1.1)), 120, col=(1.0, 0.82, 0.6), size=0.2, name=name + "_lamp")
+    light("AREA", o + V((0, 0, h - 0.15)), 900, col=(1.0, 0.92, 0.8), size=w * 0.7, rot=(0, 0, 0), name=name + "_fill")
+    return P
+
+
+def bunk(at, yaw=0.0, name="bunk"):
+    """a sleeper berth: mattress with blanket and pillow, back wall, curtain, small shelf and reading light (bed along X)"""
+    o = V(at); P = []
+    P.append(box((2.1, 1.0, 0.55), o, M("#3a3d44", rough=0.6), bevel=0.04, name=name + "_base"))
+    P.append(box((2.0, 0.95, 0.16), o + V((0, 0, 0.55)), M("#dfe3ea", rough=0.8), bevel=0.06, name=name + "_mattress"))
+    P.append(box((1.3, 0.97, 0.08), o + V((0.3, 0, 0.7)), M("#2f5d8a", rough=0.85), bevel=0.05, name=name + "_blanket"))
+    P.append(box((0.45, 0.6, 0.14), o + V((-0.72, 0, 0.71)), M("#f4f4f0", rough=0.8), bevel=0.06, name=name + "_pillow"))
+    P.append(box((2.4, 0.1, 2.1), o + V((0, 0.6, 0)), M("#5b4a3c", rough=0.7), bevel=0.02, name=name + "_wall"))
+    P.append(box((2.4, 1.3, 0.1), o + V((0, 0.0, 2.05)), M("#4a4d55", rough=0.7), bevel=0.02, name=name + "_roof"))
+    P.append(box((0.08, 1.2, 2.1), o + V((-1.2, 0, 0)), M("#4a4d55", rough=0.7), bevel=0.0, name=name + "_endA"))
+    P.append(box((0.9, 0.25, 0.05), o + V((0.4, 0.45, 1.45)), M("#6b4a32", rough=0.6), bevel=0.01, name=name + "_shelf"))
+    for k in range(5): P.append(box((0.05, 0.04, 0.6), o + V((1.15, -0.55 + k * 0.025, 0.7)), M("#8a2a2a", rough=0.9), bevel=0.0, rot=(0, 0, 0), name=name + "_curtain"))
+    rl = emit_mat(name + "_rl", (1.0, 0.85, 0.6), 4.0)
+    P.append(cyl(0.05, 0.05, o + V((-0.9, 0.5, 1.6)), rl, seg=12, rot=(90, 0, 0), name=name + "_readlamp"))
+    light("POINT", o + V((-0.6, 0.2, 1.6)), 25, col=(1.0, 0.82, 0.6), size=0.1, name=name + "_rlight")
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def fuel_gauge(at, yaw=0.0, t_drop=None, name="gauge", v0=0.75, v1=0.72):
+    """a round dash gauge (E..F) whose needle goes from v0 to v1 (0 = E, 1 = F) between t_drop=(t0, t1); faces -Y"""
+    o = V(at); P = [cyl(0.32, 0.06, o, M("#16181c", rough=0.4), seg=40, rot=(90, 0, 0), name=name + "_bezel"),
+                    cyl(0.28, 0.02, o + V((0, -0.035, 0)), emit_mat(name + "_face", (0.95, 0.95, 0.9), 0.8), seg=40, rot=(90, 0, 0), name=name + "_face")]
+    for k in range(9):
+        a = math.radians(-120 + k * 30)
+        P.append(box((0.012, 0.01, 0.06 if k % 2 == 0 else 0.035), o + V((math.sin(a) * 0.23, -0.05, math.cos(a) * 0.23)), M("#1b1d22", rough=0.5),
+                     bevel=0.0, rot=(0, math.degrees(a), 0), name=name + "_tick", origin="center"))
+    P.append(text("E", o + V((-0.17, -0.05, -0.12)), 0.07, M("#c8352f", rough=0.5), font=FONT, name=name + "_E"))
+    P.append(text("F", o + V((0.17, -0.05, -0.12)), 0.07, M("#1b1d22", rough=0.5), font=FONT, name=name + "_F"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    nd = box((0.014, 0.012, 0.22), V((0, 0, 0)), M("#e0401f", rough=0.3, emit=0.6), bevel=0.0, name=name + "_needle")
+    piv = _link_empty(name + "_pivot", o + V((0, -0.06, 0)))
+    nd.parent = piv; nd.location = (0, 0, 0)
+    ang = lambda v: -120 + v * 240
+    key(piv, -1, rot=(0, ang(v0), yaw)); 
+    if t_drop: key(piv, t_drop[0], rot=(0, ang(v0), yaw)); key(piv, t_drop[1], rot=(0, ang(v1), yaw))
+    return g, piv
+
+
+def _link_empty(name, at):
+    e = bpy.data.objects.new(name, None); rk.SC.collection.objects.link(e); e.location = at; return e
+
+
+def bunk_heater(at, yaw=0.0, name="heater"):
+    """a small diesel air heater: black box with a ducted outlet and a little controller dial"""
+    o = V(at); P = [box((0.38, 0.16, 0.14), o, M("#1b1d22", rough=0.45), bevel=0.02, name=name),
+                    cyl(0.04, 0.16, o + V((0.21, 0, 0.07)), M("#8a8f96", rough=0.4, metal=0.7), seg=12, rot=(0, 90, 0), name=name + "_duct"),
+                    box((0.1, 0.02, 0.06), o + V((-0.1, -0.09, 0.05)), emit_mat(name + "_led", (1.0, 0.45, 0.1), 3.0), bevel=0.0, name=name + "_led")]
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def drum(at, col="#2f5d8a", name="drum"):
+    """a 55-gallon steel drum"""
+    o = V(at); P = [cyl(0.29, 0.88, o, M(col, rough=0.4, metal=0.4), seg=28, name=name)]
+    for z in (0.29, 0.59): P.append(torus(0.295, 0.012, o + V((0, 0, z)), M(col, rough=0.35, metal=0.5), name=name + "_ring"))
+    return P
