@@ -1,6 +1,6 @@
-# Hand-off: ChatGPT renders → Claude reviews → posts
+# Hand-off: Claude writes the brief → ChatGPT animates → Claude reviews → posts
 
-ChatGPT (or Codex) drops each video here; Claude reviews, improves and posts it.
+Workflow (owner, Dec 18): Claude does research, concept, hook, script, dialogue and creative direction in `briefs/truloader/<id>/` (script.json, direction.md, sources.md, post.json). ChatGPT reads the brief, makes the video (Three.js animation, acting, camera, ElevenLabs voices, sound, render) and drops it here. Claude reviews, improves (it may add Three.js or Blender shots) and posts it.
 
 ## What ChatGPT commits (one folder per video)
 `incoming/truloader/<id>/` (TruLoader only for now, owner Dec 18; id = short-slug, never reused)

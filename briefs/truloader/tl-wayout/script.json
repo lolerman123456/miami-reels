@@ -1,0 +1,72 @@
+{
+  "id": "tl-wayout",
+  "title": "Same Road, Different Money",
+  "brand": "truloader",
+  "hook": "SAME MILES. WAY DIFFERENT MONEY.",
+  "label": "TRUCKERS ONLY",
+  "target_seconds": 60,
+  "voices": {
+    "narrator": "warm, relaxed American male, mid 30s, sounds like a driver telling a story at the fuel island. Not a radio announcer.",
+    "marcus": "younger, upbeat, a little cocky at first",
+    "ray": "older, dry, tired, Southern"
+  },
+  "lines": [
+    {
+      "who": "narrator",
+      "text": "Same road. Same miles. Way different money."
+    },
+    {
+      "who": "narrator",
+      "text": "Marcus is running Atlanta down to Miami. Say it pays three bucks a mile."
+    },
+    {
+      "who": "narrator",
+      "text": "Ray's coming the other way. A dollar eighty, and he was glad to get it."
+    },
+    {
+      "who": "narrator",
+      "text": "They pass near Ocala and Marcus hits the horn like he won something."
+    },
+    {
+      "who": "narrator",
+      "text": "Thing is, Florida takes in way more freight than it ships out."
+    },
+    {
+      "who": "narrator",
+      "text": "In 2011, a hundred forty-six million tons came in. Eighty-five million left."
+    },
+    {
+      "who": "narrator",
+      "text": "And in 2022, Florida's DOT found about forty-two percent of big rigs leaving on its main interstates were empty."
+    },
+    {
+      "who": "ray",
+      "text": "Forty trucks on the board and maybe six loads. Good luck, kid."
+    },
+    {
+      "who": "narrator",
+      "text": "Wednesday, Marcus unloads in Miami and opens his phone."
+    },
+    {
+      "who": "marcus",
+      "text": "A dollar eighty? Seriously?"
+    },
+    {
+      "who": "narrator",
+      "text": "Yep. That three dollar load was only half the trip."
+    },
+    {
+      "who": "narrator",
+      "text": "So before you grab a big rate into Florida, check what the way out pays. Or line it up before you leave."
+    },
+    {
+      "who": "narrator",
+      "text": "Find loads both ways on TruLoader. Link in bio."
+    }
+  ],
+  "notes": [
+    "$3.00 and $1.80 a mile are an example, said as 'say it pays'. Never show them on screen as averages or real market data.",
+    "The two real numbers (146M vs 85M tons in 2011; 41.9% of Class 9 trucks leaving empty on I-95/I-10/I-75 in 2022) are in sources.md. On screen: '146M TONS IN / 85M OUT (2011)' and '~42% LEAVE EMPTY (2022)' with 'Source: Florida DOT' small.",
+    "No em dashes, no 'it's not X, it's Y', no 'game changer'. Read it the way a person talks."
+  ]
+}
