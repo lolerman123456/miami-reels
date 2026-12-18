@@ -1,0 +1,30 @@
+name: GPU cleanup (Vast)
+# Dec 18: destroy the rented machines listed in requests/vast-clean.json {"ids": [...]} (earlier runs whose destroy step
+# never confirmed the y/N prompt), then print what is still on the account.
+on:
+  push:
+    branches: [main]
+    paths: [requests/vast-clean.json]
+  workflow_dispatch:
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    env:
+      VAST_API_KEY: ${{ secrets.VAST_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q vastai
+          vastai set api-key "$VAST_API_KEY" >/dev/null
+          vastai show instances --raw > before.json 2>/dev/null || echo "[]" > before.json
+          python3 -c "import json;[print('on account:', i['id'], i.get('gpu_name'), i.get('actual_status'), i.get('dph_total')) for i in json.load(open('before.json'))]"
+          for ID in $(jq -r '.ids[]' requests/vast-clean.json); do
+            python3 -c "import json,sys;sys.exit(0 if $ID in [i['id'] for i in json.load(open('before.json'))] else 1)" || { echo "$ID already gone"; continue; }
+            for k in 1 2 3; do
+              echo y | vastai destroy instance $ID >/dev/null 2>&1; sleep 6
+              vastai show instances --raw > now.json 2>/dev/null || echo "[]" > now.json
+              python3 -c "import json,sys;sys.exit(1 if $ID in [i['id'] for i in json.load(open('now.json'))] else 0)" && { echo "destroyed $ID"; break; }
+            done
+          done
+          vastai show instances --raw > now.json 2>/dev/null || echo "[]" > now.json
+          python3 -c "import json;print('still on account:', [(i['id'], i.get('actual_status')) for i in json.load(open('now.json'))])"

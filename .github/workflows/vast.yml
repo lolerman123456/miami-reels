@@ -53,7 +53,14 @@ jobs:
       - name: Destroy the machine
         if: always()
         run: |
-          [ -n "${{ steps.rent.outputs.id }}" ] && vastai destroy instance ${{ steps.rent.outputs.id }} && echo destroyed || true
+          # Dec 18: `vastai destroy` asks "are you sure? [y/N]" -> answer y for THIS run's machine, then check it is gone
+          ID="${{ steps.rent.outputs.id }}"; [ -n "$ID" ] || exit 0
+          for k in 1 2 3; do
+            echo y | vastai destroy instance $ID >/dev/null 2>&1; sleep 6
+            vastai show instances --raw > now.json 2>/dev/null || echo "[]" > now.json
+            python3 -c "import json,sys;sys.exit(1 if $ID in [i['id'] for i in json.load(open('now.json'))] else 0)" && { echo "destroyed $ID"; break; }
+          done
+          echo "instances still on the account (should be none): $(python3 -c "import json;print([i['id'] for i in json.load(open('now.json'))])")"
       - name: Deliver
         run: |
           J=requests/vast.json

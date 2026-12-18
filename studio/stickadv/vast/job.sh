@@ -36,13 +36,15 @@ fi
 echo "$G" | grep -qi llvmpipe && { echo "error: Blender is drawing on the CPU, not the GPU" | tee -a /out/gpu.txt; echo error > /out/status.txt; sleep 3600; exit 1; }
 ( while true; do n=$(ls /w/frames 2>/dev/null | grep -c '^f'); echo "$n frames $(date -u +%H:%M)" > /out/progress.txt; sleep 30; done ) &
 echo rendering > /out/status.txt
+PIDS=""
 if [ "$KIND" = study ]; then
   S=/w/repo/studio/stickadv/study/$TARGET
   PY=python3 bash $S/assets.sh | tail -2
   N=$(python3 -c "print(int(round(61.25*30)))"); P=${PROCS:-3}; STEP=$(( (N + P - 1) / P ))
   for k in $(seq 0 $((P-1))); do a=$((k*STEP)); b=$(( (k+1)*STEP-1 )); [ $b -ge $N ] && b=$((N-1))
     RK_RES=$RES RK_SAMPLES=$SAMPLES $BL -b --factory-startup --python $S/render.py -- --frames $a-$b --out /w/frames > /out/blender$k.txt 2>&1 &
-  done; wait
+    PIDS="$PIDS $!"
+  done; wait $PIDS
   ls /w/frames | wc -l
   python3 $S/blend.py /w/frames && python3 $S/burn.py $S/ref_timing.json /w/frames /usr/share/fonts/opentype/inter/Inter-ExtraBold.otf
   AUD=""; [ -d $S/vo ] && FFMPEG=$FF python3 $S/align.py $S && AUD="-i $S/voice_aligned.wav -map 0:v -map 1:a -c:a aac -b:a 192k -shortest"
@@ -55,12 +57,15 @@ else
   N=$(python3 -c "import json;print(json.load(open('$S/edit.json'))['frames'])"); P=${PROCS:-3}; STEP=$(( (N + P - 1) / P ))
   for k in $(seq 0 $((P-1))); do a=$((k*STEP+1)); b=$(( (k+1)*STEP )); [ $b -gt $N ] && b=$N
     STUDIO_RES=$RES STUDIO_SAMPLES=$SAMPLES RK_SAMPLES=$SAMPLES $BL -b --factory-startup --python kit/render.py -- $S --frames $a-$b --v3b > /out/blender$k.txt 2>&1 &
-  done; wait
+    PIDS="$PIDS $!"
+  done; wait $PIDS; PIDS=""
   for k in $(seq 0 $((P-1))); do a=$((k*STEP+1)); b=$(( (k+1)*STEP )); [ $b -gt $N ] && b=$N
     STUDIO_RES=$RES STUDIO_SAMPLES=$SAMPLES RK_SAMPLES=$SAMPLES $BL -b --factory-startup --python kit/render.py -- $S --handles --frames $a-$b --v3b > /out/handles$k.txt 2>&1 &
-  done; wait
+    PIDS="$PIDS $!"
+  done; wait $PIDS
   ls $S/frames | wc -l; ls $S/frames_h 2>/dev/null | wc -l
   python3 kit/finish.py $S && cp $S/final.mp4 /out/final.mp4
 fi
+echo finishing > /out/status.txt; ls /out
 [ -s /out/final.mp4 ] && echo done > /out/status.txt || echo error > /out/status.txt
 sleep 7200
