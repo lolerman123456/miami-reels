@@ -119,7 +119,7 @@ def wheel(at, r=0.52, w=0.32, name="wheel", hub=RIM):
     return objs
 
 
-def semi(at, yaw=0.0, cab="#c8352f", trailer="#ecebe6", tape=True, length=14.6, name="semi", logo=None, lights_on=True):
+def semi(at, yaw=0.0, cab="#c8352f", trailer="#ecebe6", tape=True, length=14.6, name="semi", logo=None, lights_on=True, tractor=True):
     """a day-cab tractor + 53 ft dry van. Front of the cab points +X at yaw 0. Returns dict(root, tapeR, tapeW, head, parts,
     trailer_len, cab_x). tapeR/tapeW are the conspicuity tape materials (kmat them to make the tape flare in headlights)."""
     P = []; o = V(at)
@@ -162,6 +162,10 @@ def semi(at, yaw=0.0, cab="#c8352f", trailer="#ecebe6", tape=True, length=14.6, 
         P.append(board(V(((tx0 + tx1) / 2, o.y - wt / 2 - 0.04, o.z + zt + 0.75)), 5.5, 1.3, [logo], bg=trailer, fg="#1769ff", depth=0.01, frame=trailer, name=name + "_logo"))
     # tractor: frame, fifth wheel, cab, hood, grille, bumper, stacks, tanks, mirrors, lights
     cx = o.x + 1.0
+    if not tractor:      # a dropped trailer standing on its landing gear (Dec 18, tl-dock)
+        for sy in (-0.9, 0.9): P.append(box((0.35, 0.3, 0.06), V((tx1 - 3.6, o.y + sy, o.z + 0.14)), DARK, bevel=0.0, name=name + "_pad"))
+        root = group(name, [p for p in P if p is not None], at=o); root.rotation_euler.z = math.radians(yaw)
+        return dict(root=root, tapeR=tR, tapeW=tW, head=None, tail=tl, trailer_len=length, cab_x=cx - o.x)
     P.append(box((6.2, 1.1, 0.35), V((cx + 1.8, o.y, o.z + 0.75)), DARK, bevel=0.01, name=name + "_frame"))
     P.append(cyl(0.55, 0.1, V((cx - 0.2, o.y, o.z + 1.0)), M("#2a2c30", rough=0.4, metal=0.6), seg=32, name=name + "_5th"))
     P.append(box((2.0, 2.45, 2.25), V((cx + 2.3, o.y, o.z + 1.05)), CAB, bevel=0.12, name=name + "_cab", seg=4))
@@ -776,3 +780,67 @@ def traffic_light(at, yaw=0.0, arm=5.0, state="green", name="tlight"):
     for k, c in enumerate(("red", "yellow", "green")):
         P.append(ball(0.11, o + V((arm - 0.3, -0.21, 5.2 - k * 0.3)), emit_mat(f"{name}_{c}", cols[c], 9.0 if c == state else 0.3), name=name + "_lamp", seg=12))
     g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+# ------------------------------------------------------------------------------------------------ rain + docks (Dec 18, tl-dock)
+def rain(center, size=(60, 40), n=260, top=14.0, speed=18.0, seed=5, name="rain"):
+    """falling rain streaks (thin emissive bars that loop forever via a CYCLES modifier)"""
+    r = random.Random(seed); c = V(center); m = emit_mat(name + "_m", (0.75, 0.85, 1.0), 1.4)
+    fps = rk.SC.render.fps; fall = top / speed
+    for k in range(n):
+        p = c + V((r.uniform(-size[0] / 2, size[0] / 2), r.uniform(-size[1] / 2, size[1] / 2), 0))
+        d = box((0.012, 0.012, 0.55), p + V((0, 0, top)), m, bevel=0.0, rot=(4, 0, 0), name=name)
+        ph = r.uniform(0, fall)
+        d.location = p + V((0, 0, top)); d.keyframe_insert("location", index=2, frame=-ph * fps)
+        d.location = p; d.keyframe_insert("location", index=2, frame=(fall - ph) * fps)
+        fc = d.animation_data.action and [f for f in _fcurves(d.animation_data.action) if f.data_path == "location"][0]
+        if fc:
+            for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+            try: fc.modifiers.new("CYCLES")
+            except Exception: pass
+    return m
+
+
+def wet_ground(at, size=(200, 120), col="#26292e", name="wet"):
+    """glossy wet asphalt (sharp reflections of lights) with a puddle noise in the roughness"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rk._hex(col), 1)
+    ns = nt.nodes.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 0.08
+    cr = nt.nodes.new("ShaderNodeValToRGB"); cr.color_ramp.elements[0].position = 0.45; cr.color_ramp.elements[0].color = (0.03, 0.03, 0.03, 1)
+    cr.color_ramp.elements[1].position = 0.6; cr.color_ramp.elements[1].color = (0.35, 0.35, 0.35, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
+    nt.links.new(ns.outputs["Fac"], cr.inputs["Fac"]); nt.links.new(cr.outputs["Color"], b.inputs["Roughness"])
+    return box((size[0], size[1], 0.05), V(at) + V((0, 0, -0.05)), m, bevel=0.0, name=name)
+
+
+def dock_face(at, n=12, spacing=3.8, h=9.0, col="#8a8f96", lit=True, open_door=None, name="dock"):
+    """a warehouse wall facing -Y with n dock doors (bumpers, lamps, numbers); open_door = index left open (dark)"""
+    o = V(at); P = [box((n * spacing + 20, 30, h), o + V((0, 15, 0)), M(col, rough=0.75), bevel=0.05, name=name)]
+    lampm = emit_mat(name + "_lamp", (1.0, 0.8, 0.5), 9.0 if lit else 0.3)
+    for i in range(n):
+        x = o.x + (i - (n - 1) / 2) * spacing
+        door_open = (open_door == i)
+        P.append(box((3.0, 0.1, 3.2), V((x, o.y - 0.05, o.z + 1.2)), M("#1b1d22" if door_open else "#5a6068", rough=0.5, metal=0.4), bevel=0.0, name=name + "_door"))
+        for sx in (-1, 1): P.append(box((0.25, 0.3, 0.5), V((x + sx * 1.3, o.y - 0.2, o.z + 1.0)), RUBBER, bevel=0.03, name=name + "_bumper"))
+        P.append(box((0.25, 0.25, 0.18), V((x, o.y - 0.15, o.z + 4.9)), lampm, bevel=0.02, name=name + "_lamp"))
+        P.append(text(str(i + 1), V((x, o.y - 0.12, o.z + 5.6)), 0.55, M("#f2c230", rough=0.4, emit=0.6), font=FONT, name=name + "_num"))
+        if lit: P.append(light("SPOT", V((x, o.y - 0.6, o.z + 4.8)), 380, col=(1.0, 0.8, 0.5), size=0.2, rot=(30, 0, 0), name=name + "_spot", spot=70))
+    P.append(box((n * spacing + 20, 1.5, 1.2), o + V((0, -0.75, 0)), CONCRETE, bevel=0.02, name=name + "_ledge"))
+    return P
+
+
+def forklift(at, yaw=0.0, col="#f2b632", lights=False, name="fork"):
+    """a forklift (forks toward +X): body, cage, mast, forks, counterweight"""
+    o = V(at); C = PAINT(col); P = [box((2.2, 1.2, 1.0), o + V((0, 0, 0.3)), C, bevel=0.08, name=name + "_body"),
+                                     box((0.6, 1.15, 0.9), o + V((-0.9, 0, 0.4)), M("#2a2c30", rough=0.5), bevel=0.06, name=name + "_cw")]
+    for sx in (-0.5, 0.5):
+        for sy in (-0.55, 0.55): P.append(box((0.05, 0.05, 1.2), o + V((sx, sy, 1.3)), DARK, bevel=0.0, name=name + "_cage"))
+    P.append(box((1.2, 1.2, 0.06), o + V((0, 0, 2.5)), DARK, bevel=0.0, name=name + "_roof"))
+    for sy in (-0.35, 0.35):
+        P.append(box((0.1, 0.1, 2.6), o + V((1.2, sy, 0.1)), DARK, bevel=0.0, name=name + "_mast"))
+        P.append(box((1.2, 0.12, 0.05), o + V((1.85, sy, 0.15)), M("#8a8f96", rough=0.4, metal=0.8), bevel=0.0, name=name + "_fork"))
+    for ax in (0.6, -0.6):
+        for sy in (-1, 1): P += wheel(o + V((ax, sy * 0.55, 0.3)), r=0.3, w=0.2, name=name + "_w")
+    hl = emit_mat(name + "_hl", (1.0, 0.95, 0.8), 8.0 if lights else 0.0)
+    P.append(box((0.05, 0.2, 0.12), o + V((1.15, 0.45, 2.3)), hl, bevel=0.0, name=name + "_lamp"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return dict(root=g, lamp=hl)
