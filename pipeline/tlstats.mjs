@@ -13,7 +13,7 @@ const days = Number(process.argv[2] || 30), since = Date.now() - days * 86400e3;
 async function graph(p, params = {}) {
   const u = new URL(`${GRAPH}/${p}`); for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
   const j = await (await fetch(u)).json().catch(() => ({}));
-  if (j.error) throw new Error(`${p}: ${j.error.message}`.slice(0, 300));
+  if (j.error) throw new Error(`${p.split('?')[0].replace(/^https?:\/\/[^/]+\/v[\d.]+\//, '')}: ${j.error.message}`.replace(/access_token=[^&\s]+/g, 'access_token=***').slice(0, 300));
   return j;
 }
 const user = process.env.TRULOADER_FB_TOKEN; if (!user) throw new Error('TRULOADER_FB_TOKEN missing');
@@ -45,7 +45,7 @@ const ins = async (id, tok, metric) => {
 const fb = [];
 try {
   for (let url = null, n = 0; n < 4; n++) {
-    const j = await graph(url || `${PAGE_ID}/video_reels`, url ? {} : { fields: 'id,description,created_time,permalink_url', limit: '50', access_token: ptoken });
+    const j = await graph(`${PAGE_ID}/video_reels`, { fields: 'id,description,created_time,permalink_url', limit: '50', access_token: ptoken, ...(url ? { after: url.slice(6) } : {}) });
     for (const v of j.data || []) {
       if (Date.parse(v.created_time) < since) continue;
       const m = await ins(v.id, ptoken);
@@ -54,9 +54,9 @@ try {
                 avg_ms: m.post_video_avg_time_watched ?? null, total_ms: m.post_video_view_time ?? null, raw: m });
     }
     if (!j.paging?.next || (j.data || []).some(v => Date.parse(v.created_time) < since)) break;
-    url = j.paging.next.replace(GRAPH + '/', '');
+    url = j.paging.cursors?.after ? `after:${j.paging.cursors.after}` : null; if (!url) break;
   }
-} catch (e) { console.log('Facebook reels:', e.message); }
+} catch (e) { console.log('Facebook reels:', String(e.message).replace(/access_token=[^&\s]+/g, 'access_token=***').replace(/EAA[A-Za-z0-9]+/g, '***')); }
 
 const ig = [];
 const igAcc = (pages.data || []).map(p => p.instagram_business_account).find(a => a?.username === 'truloader');
@@ -69,7 +69,7 @@ if (igAcc) {
       ig.push({ id: m.id, at: m.timestamp, url: m.permalink, cap: (m.caption || '').split('\n')[0].slice(0, 90), likes: m.like_count, comments: m.comments_count,
                 views: x.views ?? null, reach: x.reach ?? null, shares: x.shares ?? null, saves: x.saved ?? null, avg_ms: x.ig_reels_avg_watch_time ?? null });
     }
-  } catch (e) { console.log('Instagram:', e.message); }
+  } catch (e) { console.log('Instagram:', String(e.message).replace(/access_token=[^&\s]+/g, 'access_token=***').replace(/EAA[A-Za-z0-9]+/g, '***')); }
 } else console.log('Instagram @truloader not visible to the token');
 
 for (const r of [...fb, ...ig]) { const o = match(r.cap); if (o) Object.assign(r, { video: o.id, hook: o.hook, first: o.first, voice: o.voice }); }

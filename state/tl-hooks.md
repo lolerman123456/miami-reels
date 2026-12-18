@@ -1,0 +1,37 @@
+# TruLoader hook playbook (owner, Dec 18: "don't keep doing 'Picture this', test new hooks every video, check the page, see what gets views, adjust")
+
+Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @truloader views/reach/watch time per video; Facebook plays need the read_insights permission on the token, not granted yet) BEFORE writing a new script. Pick the opening style that has been used least lately among the ones performing well, and add a row to the log when the video is built.
+
+## What the numbers say so far (Instagram @truloader, Dec 8–18; young videos, small samples)
+- 3D story videos hold viewers about 30 s on average vs ~10–15 s for meme clips.
+- Best on-screen hooks name an OBJECT + a SURPRISING PAYOFF or a SPECIFIC NUMBER: "THIS LITTLE STICKER SAVES HOURS" (1,690), "THE SCALE SAID ONE THOUSAND OVER" (1,565), "THIS NUMBER TELLS FIREFIGHTERS EVERYTHING" (1,357), "HE SKIPPED ONE STEP AT 5 AM" (1,357).
+- Weakest: vague or flat ones: "HE COULDN'T SEE THE CAR" (160), "NO CHAINS? THAT'S $1,000" (138), "A car cuts you off at 65 mph. Now what?" (162).
+- 11 of the first 13 3D videos opened with "Picture this." That opening is now retired: at most 1 video in 6, never twice in a row.
+
+## Opening styles to rotate (spoken first line; the on-screen hook can differ)
+1. Sound / sense cue: "Hear that low rumble outside every truck stop at two in the morning?" (tl-idle)
+2. Direct question to the driver: "Ever wonder why your fuel card got declined in Ohio?"
+3. Bold number first: "Eight thousand dollars. That's what one habit costs a trucker every year."
+4. You-POV, mid-action: "You're forty miles out, the check engine light comes on, and dispatch isn't answering."
+5. Myth bust: "Most drivers think the scale only cares about gross weight. It doesn't."
+6. Cold open on the payoff, then rewind: "He saved the load by doing the one thing nobody does. Here's how it started."
+7. Overheard line / dialogue first: "'Just drop it at door four,' the guard says. Door four doesn't exist."
+8. Challenge / quiz: "Bet you can't name what this little yellow sign on the trailer means."
+
+## Log (newest last): video · on-screen hook · opening style · IG views after 48 h
+| video | hook | style | views 48h |
+|---|---|---|---|
+| tl-decal | THIS LITTLE STICKER SAVES HOURS | picture-this | 1,690 |
+| tl-weighstation | THE SCALE SAID ONE THOUSAND OVER | picture-this (you) | 1,565 |
+| tl-tugtest | HE SKIPPED ONE STEP AT 5 AM | picture-a-place | 1,357 |
+| tl-parking | THE NIGHT NO LOT HAD ROOM | picture-this (true story) | 1,312 |
+| tl-gators | A TIRE CHUNK FLEW AT HER WINDSHIELD | picture-this | 1,290 |
+| tl-bridge | THIS BRIDGE EATS TRUCKS | picture-this | 1,191 |
+| tl-jackknife | HE SLAMMED THE BRAKES ON ICE | picture-this | 753 |
+| tl-nozone | HE COULDN'T SEE THE CAR | picture-a-place | 160 |
+| tl-chains | NO CHAINS? THAT'S $1,000 | picture-this | 138 |
+| tl-placard | THIS NUMBER TELLS FIREFIGHTERS EVERYTHING | picture-this | (posted Dec 18) |
+| tl-tape | THIS TAPE STOPS CARS FROM HITTING YOU | picture-this | (posted Dec 18) |
+| tl-liftaxle | WHY ARE THOSE TRUCK WHEELS IN THE AIR | picture-this | (posted Dec 18) |
+| tl-box | A TRUCKER GOT BORED AND CHANGED THE WORLD | picture-this (history) | (posted Dec 18) |
+| tl-idle | THIS SOUND COSTS YOU $8,000 A YEAR | sound cue | (rendering) |
