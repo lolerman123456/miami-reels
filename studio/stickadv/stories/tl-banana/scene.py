@@ -55,6 +55,7 @@ container_stack(A + V((40, 30, 0)), nx=4, ny=3, nz=2, seed=7, name="a_stack2")
 for k in range(6): container(A + V((-22 + k * 3.0, 18, 0)), yaw=90, col="#e8e8e2", length=12.2, name=f"a_reefbox{k}", detail=False)
 rig = semi(A + V((8, -2, 0)), yaw=0, cab="#c8352f", trailer="#f2f2ee", name="marco", lights_on=True)
 reefer_unit(A + V((8 + 1.2, -2, 2.0)), yaw=0, temp="57°F", name="a_reefer")
+board(A + V((8 + 0.2, -3.36, 2.9)), 1.3, 0.62, ["57°F"], bg="#0d1220", fg="#5ff07a", emit=2.2, depth=0.04, name="a_bigdisp")
 board(A + V((8 - 6.3, -3.33, 2.1)), 4.6, 0.9, ["FRESH PRODUCE"], bg="#2f8a52", fg="#ffffff", depth=0.01, frame="#2f8a52", name="a_vanlogo")
 for (x, y) in ((-30, -14), (0, -16), (30, -14), (-12, 8), (22, 8)):
     utility_pole(A + V((x, y, 0)), h=9)
@@ -199,7 +200,7 @@ light("SUN", F + V((0, 0, 20)), 0.6, col=(1.0, 0.95, 0.9), size=3, rot=(-50, 0, 
 
 # ============================================================== cameras
 RX = lambda tt: -120 + 22 * tt          # Marco's rig x on the highway
-fly(0.0, t("It's"), [A + V((24, -16, 6.0)), A + V((16, -9, 4.6)), A + V((12.6, -6.2, 4.2))], [A + V((9.5, -2.4, 3.0)), A + V((9.5, -2.5, 3.0)), A + V((9.5, -2.55, 3.0))], lens=[22, 26, 32], ease="snap")
+fly(0.0, t("It's"), [A + V((22, -20, 6.0)), A + V((13, -12, 4.2)), A + V((9.6, -8.2, 3.4))], [A + V((8.6, -3.4, 3.1)), A + V((8.4, -3.4, 3.2)), A + V((8.2, -3.4, 3.2))], lens=[22, 26, 30], ease="snap")
 fly(t("It's"), t("They"), [B + V((-1.2, 0, 1.9)), B + V((4, 0, 2.1)), B + V((8.5, 0, 2.2))], [B + V((6, 0, 1.6)), B + V((10, 0, 1.4)), B + V((13.5, 0, 1.5))], lens=22, into="cut")
 fly(t("They"), t("Now"), [A + V((-50, -30, 40)), A + V((-20, -20, 26)), A + V((4, -14, 12))], [A + V((-10, 60, 8)), A + V((0, 50, 6)), A + V((8, 0, 2.5))], lens=[20, 20, 22], into="cut")
 _hk = [t("Now") + k * (t("Not") - t("Now")) / 3 for k in range(4)]
@@ -212,4 +213,4 @@ orbit(t("Workers"), t("Bananas", 1, W("gas")), D + V((0, 0, 0)), 3.6, 200, 150, 
 fly(t("Bananas", 1, W("gas")), t("Over"), [D + V((-1.6, -3.0, 2.2)), D + V((-1.0, -2.8, 2.4))], [D + V((-1.2, -1.8, 1.75)), D + V((-0.6, -1.4, 1.9))], lens=24)
 fly(t("Over"), t("Then"), [D + V((3.0, -3.2, 1.6)), D + V((2.0, -2.0, 3.6)), D + V((0.0, -1.0, 4.4))], [D + V((0.5, 0, 1.4)), D + V((0, 0, 1.2)), D + V((0, 0.5, 1.0))], lens=[22, 20, 20])
 fly(t("Then"), t("So", 1, W("store")), [E + V((8, -10, 4.5)), E + V((-6, -4, 4.5)), E + V((-8.5, 4, 3.2))], [E + V((-3, 6, 2.0)), E + V((-6, 10.6, 2.0)), E + V((-6, 11.2, 2.0))], lens=22, into="cut")
-orbit(t("So", 1, W("store")), DUR, F + V((0.6, 1.0, 0)), 3.2, -25, 25, h0=1.7, h1=2.2, look_z=1.2, lens=24, r1=4.2, into="cut")
+orbit(t("So", 1, W("store")), DUR, F + V((0.6, 1.0, 0)), 4.6, -25, 25, h0=1.8, h1=2.4, look_z=1.2, lens=22, r1=5.6, into="cut")

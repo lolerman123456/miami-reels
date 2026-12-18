@@ -37,3 +37,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-liftaxle | WHY ARE THOSE TRUCK WHEELS IN THE AIR | picture-this | (posted Dec 18) |
 | tl-box | A TRUCKER GOT BORED AND CHANGED THE WORLD | picture-this (history) | (posted Dec 18) |
 | tl-idle | THIS SOUND COSTS YOU $8,000 A YEAR | sound cue · Identity call + loss aversion · integration L3 | (rendering) |
+| tl-banana | THIS REEFER KEEPS BANANAS WARM | contrarian strike (prediction error) · Contrarian strike · integration L1 (TruLoader on the phone only) | (rendering) |

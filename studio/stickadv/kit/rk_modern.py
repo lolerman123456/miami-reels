@@ -1029,7 +1029,7 @@ def banana_bunch(at, m, n=6, yaw=0.0, size=1.0, name="bunch"):
         pts = [o + V((0, 0, z0)) + d * 0.02 * k, o + V((0, 0, z0 + 0.02 * k)) + d * 0.11 * k, o + V((0, 0, z0 + 0.075 * k)) + d * 0.19 * k,
                o + V((0, 0, z0 + 0.15 * k)) + d * 0.22 * k]
         P.append(tube(pts, 0.021 * k, m, name=name + "_finger"))
-        P.append(ball(0.009 * k, pts[-1] + V((0, 0, 0.004 * k)), M("#2a1e14", rough=0.8), name=name + "_tip", seg=6))
+        P.append(ball(0.006 * k, pts[-1] + V((0, 0, 0.003 * k)), M("#4a3a22", rough=0.8), name=name + "_tip", seg=6))
     g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
 
 
