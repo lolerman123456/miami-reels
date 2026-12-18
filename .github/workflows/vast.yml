@@ -44,7 +44,13 @@ jobs:
             if [ -n "$IP" ] && [ -n "$PORT" ]; then
               S=$(curl -s -m 10 http://$IP:$PORT/status.txt || true)
               [ $((i % 6)) = 0 ] && echo "$(date -u +%H:%M) $S | $(curl -s -m 10 http://$IP:$PORT/gpu.txt | tail -1) | $(curl -s -m 10 http://$IP:$PORT/progress.txt)"
-              if [ "$S" = done ]; then curl -s -m 600 -o final.mp4 http://$IP:$PORT/final.mp4; ls -la final.mp4; break; fi
+              if [ "$S" = done ]; then   # Dec 18: a cut transfer (curl 18) lost tl-box -> retry until the size matches the server's
+                for k in 1 2 3 4 5 6; do
+                  curl -s -m 900 -o final.mp4 http://$IP:$PORT/final.mp4 || true
+                  want=$(curl -sI -m 20 http://$IP:$PORT/final.mp4 | awk -F': ' 'tolower($1)=="content-length"{print $2+0}')
+                  have=$(stat -c %s final.mp4 2>/dev/null || echo 0); echo "download $k: $have / $want"
+                  [ -n "$want" ] && [ "$have" = "$want" ] && [ "$have" -gt 0 ] && break; sleep 10
+                done; ls -la final.mp4; break; fi
               if [ "$S" = error ]; then curl -s http://$IP:$PORT/gpu.txt; curl -s http://$IP:$PORT/log.txt | tail -60; for f in blender0 blender1 blender2; do curl -s http://$IP:$PORT/$f.txt | grep -v EGL | tail -15; done; exit 1; fi
             fi
             sleep 30
