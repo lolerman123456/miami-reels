@@ -5,6 +5,8 @@ from mathutils import Vector as V, Matrix
 from rk import *
 import rk
 from char3d import Person
+import char3d
+char3d.TEMPO = 1.6; char3d.BOUNCE = 0.6      # owner Dec 18: "Valf is the speed I want: characters move fast, everything faster and more playful"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TM = json.load(open(os.path.join(HERE, "timing.json")))
@@ -20,7 +22,7 @@ DUR = round(TM["video_end"], 2)
 setup(dur=DUR)
 from rk_modern import *
 night_sky(1.1, tint=(0.05, 0.07, 0.14))
-rk.CAM_ENERGY = 14.0; rk.CAM_EASE = "flow"      # owner Dec 18: constant motion, never parked
+rk.CAM_ENERGY = 24.0; rk.CAM_EASE = "flow"      # owner Dec 18: constant motion, never parked
 t = W
 
 def vis(ob, windows, kids=True):
@@ -81,7 +83,7 @@ def truck_stop(O, night=True, tag="a"):
     q = Person(f"{tag}_scraper", at=O + V((XS[6] + 1.6, 1.0, 0)), yaw=-90, outfit="#7a4fd0", hair="#1b1b1b", hat="cap", hat_color="#7a4fd0", seed=55, patches=())
     q.pose(0, "reach", dur=0.01); q.expr(0, "determined"); P.append(q)
     q = Person(f"{tag}_dogwalk", at=O + V((22, -8, 0)), yaw=90, outfit="#c9a227", hair="#7a7a7a", hat="flatcap", hat_color="#5a4a3a", seed=56, patches=())
-    q.walk(0, 30, O + V((-4, -8, 0)), hz=1.3); P.append(q)
+    q.walk(14, 40, O + V((-4, -8, 0)), hz=1.3); P.append(q)
     if night:
         light("SUN", O + V((0, 0, 30)), 2.2, col=(0.5, 0.62, 1.0), size=2, rot=(-38, 18, 160), name=f"{tag}_moon")
         light("AREA", O + V((0, -40, 25)), 9000, col=(0.45, 0.55, 1.0), size=70, rot=(50, 0, 0), name=f"{tag}_fill")
@@ -238,6 +240,10 @@ board(G + V((0.55, -0.06, 1.18)), 0.42, 0.2, ["ENGINE OFF"], bg="#0d0f14", fg="#
 box((1.8, 0.05, 1.0), G + V((0, 0.65, 1.6)), GLASS_CLEAR, bevel=0.0, name="g_ws")
 box((8, 0.05, 4), G + V((0, 4, 0.6)), emit_mat("g_dawn", (1.0, 0.6, 0.3), 1.6), bevel=0.0, name="g_dawn")
 light("AREA", G + V((0, -1.4, 1.8)), 80, col=(1.0, 0.8, 0.6), size=1.0, rot=(70, 0, 0), name="g_sunrise")
+
+for p in char3d.PEOPLE:          # background crowd never stands still
+    if p.name.startswith(("a_fueler", "a_chat", "a_scraper", "f_fueler", "f_chat", "f_scraper", "c_d", "d_w", "a_walker", "f_walker")):
+        p.liven(0, DUR, every=1.1)
 
 # ============================================================== cameras (fluid moves)
 LT = A + V((LX, 8, 0))

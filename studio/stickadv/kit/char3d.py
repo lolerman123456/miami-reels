@@ -255,8 +255,19 @@ POSES = {   # hand targets (char frame) for (+x side, -x side); None = rest
 }
 
 
+# Dec 18 (owner: "Valf is the type of speed I want: camera fast, characters move fast, everything faster and more playful").
+# Stories set these after import: TEMPO speeds up every gesture / look / turn (durations / TEMPO), quicker walk steps and idle;
+# BOUNCE adds playful life: idle bopping, bigger walk bob, squash on gestures, overshoot ("pop") on every eased move.
+TEMPO = 1.0
+BOUNCE = 0.0
+
+
 def _ease(u):
-    u = min(1, max(0, u)); return u * u * (3 - 2 * u)
+    u = min(1, max(0, u))
+    if BOUNCE > 0 and 0 < u < 1:      # easeOutBack: lands with a small overshoot, then settles
+        c = 1.0 + 1.6 * BOUNCE; v = u - 1
+        return 1 + (c + 1) * v * v * v + c * v * v
+    return u * u * (3 - 2 * u)
 
 
 class Track:
@@ -318,7 +329,7 @@ class Person:
         self.pos = Track(V(at)); self.yaw = Track(float(yaw)); self.lean = Track(V((0, 0, 0)))
         self.headrot = Track(V((0, 0, 0))); self.hand = {"L": Track(None), "R": Track(None)}
         self.pose_name = Track("rest"); self.float_amt = Track(0.0); self.z_off = Track(0.0)
-        self.walks, self.talks, self.waves, self.shakes = [], [], [], []
+        self.walks, self.talks, self.waves, self.shakes, self.pops = [], [], [], [], []
         self.faces, self.expr_keys = {}, [(-1e9, "neutral")]
         self.blink_off = self.rnd.uniform(0, 3)
         self.vis = [(-1e9, True)]
@@ -423,7 +434,8 @@ class Person:
 
     def pose(self, t, kind, side=1, dur=0.32):
         """a gesture: hand targets eased in over dur. side=1 uses the +x hand for one-handed poses, -1 the -x hand"""
-        a, b = POSES[kind]
+        dur = dur / TEMPO; a, b = POSES[kind]
+        if BOUNCE > 0 and t > 0: self.pops.append(t)
         A, B = ("L", "R") if side > 0 else ("R", "L")
         def mir(p): return None if p is None else V((p[0] * side, p[1], p[2]))
         self.hand[A].set(t, mir(a), dur)
@@ -433,15 +445,26 @@ class Person:
 
     def hand_to(self, t, s, p, dur=0.3):
         """move one hand ('L' = +x side, 'R' = -x side) to a char-frame point (None = rest)"""
-        self.hand[s].set(t, None if p is None else V(p), dur)
+        self.hand[s].set(t, None if p is None else V(p), dur / TEMPO)
 
     def look(self, t, yaw=0.0, pitch=0.0, roll=0.0, dur=0.35):
-        self.headrot.set(t, V((math.radians(pitch), math.radians(roll), math.radians(yaw))), dur)
+        self.headrot.set(t, V((math.radians(pitch), math.radians(roll), math.radians(yaw))), dur / TEMPO)
 
     def lean_to(self, t, pitch=0.0, roll=0.0, dur=0.4):
-        self.lean.set(t, V((math.radians(pitch), math.radians(roll), 0)), dur)
+        self.lean.set(t, V((math.radians(pitch), math.radians(roll), 0)), dur / TEMPO)
 
-    def turn(self, t, yaw, dur=0.35): self.yaw.set(t, float(yaw), dur)
+    def turn(self, t, yaw, dur=0.35): self.yaw.set(t, float(yaw), dur / TEMPO)
+
+    def liven(self, t0, t1, every=1.3, seed=None, poses=("raise", "point", "shrug", "hips", "wave", "chin", "cross", "rest", "fist"),
+              faces=("happy", "talk", "grin", "smug", "shocked", "laugh", "neutral")):
+        """keep a background person busy and playful: a new gesture, face and head turn every ~`every` s (owner Dec 18: everything faster)"""
+        r = random.Random(seed if seed is not None else hash(self.name) & 0xffff)
+        t = t0 + r.uniform(0, every)
+        while t < t1:
+            self.pose(t, r.choice(poses), side=r.choice((1, -1)))
+            self.expr(t, r.choice(faces)); self.look(t, yaw=r.uniform(-40, 40), pitch=r.uniform(-8, 8))
+            if r.random() < 0.45: self.say(t, t + r.uniform(0.6, 1.4))
+            t += every * r.uniform(0.6, 1.3) / TEMPO
 
     def walk(self, t0, t1, to, hz=1.6, face=True):
         p0 = self.pos.at(t0)
@@ -482,29 +505,34 @@ class Person:
         fl = self.float_amt.at(t); zo = self.z_off.at(t)
         walking = None
         for (a, b, hz) in self.walks:
-            if a <= t <= b: walking = (t - a, hz)
-        breath = math.sin(t * 2 * math.pi * 0.35 + self.blink_off)
+            if a <= t <= b: walking = (t - a, hz * (TEMPO ** 0.5))
+        breath = math.sin(t * 2 * math.pi * 0.35 * TEMPO + self.blink_off)
         bob = 0.0; stride = 0.0; ph = 0.0
         if walking:
             ph = walking[0] * walking[1] * 2 * math.pi
-            bob = abs(math.sin(ph)) * 0.035 * self.k; stride = 1.0
+            bob = abs(math.sin(ph)) * 0.035 * (1 + 1.5 * BOUNCE) * self.k; stride = 1.0
+        elif BOUNCE > 0:                     # playful idle bop (each person on their own beat)
+            bob = BOUNCE * 0.022 * self.k * abs(math.sin(t * 2 * math.pi * 0.9 * TEMPO + self.blink_off * 2.1))
         z_float = fl * (0.12 * math.sin(t * 1.3 + self.blink_off) + 0.25)
         return dict(pos=pos, yaw=yaw, lean=lean, fl=fl, zo=zo + z_float, bob=bob, stride=stride, ph=ph, breath=breath)
 
     def _bake_frame(self, f, t):
         s = self._state(t); k = self.k
         self.root.location = s["pos"] + V((0, 0, s["zo"] + s["bob"])); self.root.rotation_euler = (0, 0, s["yaw"])
-        sway = 0.025 * math.sin(t * 1.1 + self.blink_off) * (1 - 0.6 * s["stride"])
+        sway = 0.025 * (1 + BOUNCE) * math.sin(t * 1.1 * TEMPO + self.blink_off) * (1 - 0.6 * s["stride"])
         tw = 0.0
         for (a, b, amp) in self.shakes:
             if a <= t <= b: tw += math.radians(amp) * math.sin((t - a) * 40) * (1 - (t - a) / (b - a))
         lean = s["lean"]
         self.body.location = (0, 0, self.hip_z - 0.04 * k)
         self.body.rotation_euler = (lean.x + 0.03 * s["stride"] + 0.04 * s["fl"] * math.sin(t * 0.9), lean.y + sway * 0.5 + tw, sway * 0.4)
-        sq = 1 + 0.012 * s["breath"]; self.body.scale = (1 / math.sqrt(sq), 1 / math.sqrt(sq), sq)
+        sq = 1 + 0.012 * s["breath"]
+        for tp in self.pops:                 # squash-and-stretch pop on every gesture
+            if tp <= t <= tp + 0.35: sq += 0.07 * BOUNCE * math.sin((t - tp) / 0.35 * math.pi) * math.cos((t - tp) / 0.35 * math.pi * 2)
+        self.body.scale = (1 / math.sqrt(sq), 1 / math.sqrt(sq), sq)
         hr = V(self.headrot.at(t))
         talk = any(a <= t <= b for (a, b) in self.talks)
-        nod = 0.05 * math.sin(t * 7.0) if talk else 0.0
+        nod = 0.05 * (1 + BOUNCE) * math.sin(t * 7.0 * TEMPO) if talk else 0.0
         self.head.rotation_euler = (hr.x + nod + 0.03 * math.sin(t * 0.8 + 1), hr.y + 0.04 * math.sin(t * 0.6 + self.blink_off), hr.z + 0.05 * math.sin(t * 0.5))
         for ob in (self.root, self.body, self.head):
             ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_euler", frame=f)
