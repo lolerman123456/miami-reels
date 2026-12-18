@@ -1,0 +1,56 @@
+name: 3D preview stills
+
+# Quick, free check of a 3D story after an edit (owner Dec 18: "make changes myself, using ChatGPT"): renders one low-res still
+# per shot (or at given times) on GitHub and uploads ONE labelled contact sheet to the "previews" release.
+# Commit requests/preview.json → {"story": "tl-idle", "stills": "auto" | "4.5,12.0", "res": 25, "samples": 6, "blend": false, "at": "<ISO>"}
+# Result: https://github.com/lolerman123456/miami-reels/releases/download/previews/<story>-sheet.jpg
+# "blend": true also uploads <story>.blend (open it in Blender 5.2 on a computer to scrub/fly around the scene).
+on:
+  push:
+    branches: [main]
+    paths: ['requests/preview.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.2-v1 }
+      - name: Blender + software GL
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          if [ ! -x ~/blender/blender ]; then
+            F=$(curl -s https://download.blender.org/release/Blender5.2/ | grep -o 'blender-5\.2\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1)
+            mkdir -p ~/blender && curl -sL https://download.blender.org/release/Blender5.2/$F | tar -xJ -C ~/blender --strip-components=1
+          fi
+          echo "{\"blender\": \"$HOME/blender/blender\", \"python\": \"python3\"}" > studio/stickadv/kit/env.json
+          pip install -q pillow
+      - name: Stills
+        id: s
+        run: |
+          R=requests/preview.json
+          ID=$(jq -r .story $R); S=$PWD/studio/stickadv/stories/$ID
+          [ -f "$S/scene.py" ] || { echo "no story $ID"; exit 1; }
+          echo "id=$ID" >> $GITHUB_OUTPUT
+          cd studio/stickadv
+          export RK_RES=$(jq -r '.res // 25' $GITHUB_WORKSPACE/$R) RK_SAMPLES=$(jq -r '.samples // 6' $GITHUB_WORKSPACE/$R)
+          ~/blender/blender -b --factory-startup --python kit/render.py -- $S --stills "$(jq -r '.stills // "auto"' $GITHUB_WORKSPACE/$R)" --out /tmp/stills 2>&1 | grep -E "still |STILLS|Error|Traceback|File \"|SCENE FAILED|KeyError|NameError|TypeError|AttributeError" | tail -60
+          ls /tmp/stills/*.jpg >/dev/null 2>&1 || { echo "::error::the scene failed to build: see the lines above"; exit 1; }
+          python3 kit/sheet.py $S /tmp/stills /tmp/$ID-sheet.jpg
+          if [ "$(jq -r '.blend // false' $GITHUB_WORKSPACE/$R)" = "true" ]; then
+            ~/blender/blender -b --factory-startup --python kit/render.py -- $S --blend /tmp/$ID.blend 2>&1 | grep -E "BLEND SAVED|Error" | tail -5
+          fi
+      - name: Upload to the previews release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ID=${{ steps.s.outputs.id }}
+          gh release view previews >/dev/null 2>&1 || gh release create previews --title "3D previews" --notes "Contact sheets of 3D stories in progress (not posted)."
+          gh release upload previews /tmp/$ID-sheet.jpg --clobber
+          [ -f /tmp/$ID.blend ] && gh release upload previews /tmp/$ID.blend --clobber || true
+          U=https://github.com/${{ github.repository }}/releases/download/previews/$ID-sheet.jpg
+          echo "▶ $U" | tee -a $GITHUB_STEP_SUMMARY
+          [ -f /tmp/$ID.blend ] && echo "▶ https://github.com/${{ github.repository }}/releases/download/previews/$ID.blend" | tee -a $GITHUB_STEP_SUMMARY || true
