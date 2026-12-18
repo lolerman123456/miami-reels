@@ -1,4 +1,3 @@
 near near-laughalone
-truloader tl-placard
 truloader tl-box
 truloader tl-blade
