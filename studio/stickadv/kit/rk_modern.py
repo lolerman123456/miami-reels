@@ -1019,16 +1019,17 @@ def banana_mat(name="banana", col=GREEN_BANANA, turn=None, to=YELLOW_BANANA):
 
 
 def banana_bunch(at, m, n=6, yaw=0.0, size=1.0, name="bunch"):
-    """a hand of bananas: n curved fingers fanned from a stem (each finger = an elongated, bent ball)"""
-    o = V(at); P = []; k = size
-    stem = cyl(0.018 * k, 0.07 * k, o + V((0, 0, 0.04 * k)), M("#5a4a2a", rough=0.8), seg=8, rot=(0, 70, 0), name=name + "_stem"); P.append(stem)
+    """a hand of bananas: n curved fingers (tubes) fanned from a crown, curving up at the tips, dark tips + stem"""
+    o = V(at); k = size; P = []
+    crown = ball(0.03 * k, o + V((0, 0, 0.03 * k)), M("#6a5a2a", rough=0.8), scale=(1.4, 1.0, 0.8), name=name + "_crown", seg=10); P.append(crown)
+    P.append(cyl(0.014 * k, 0.06 * k, o + V((-0.03 * k, 0, 0.04 * k)), M("#5a4a2a", rough=0.8), seg=8, rot=(0, -70, 0), name=name + "_stem"))
     for i in range(n):
-        a = (i - (n - 1) / 2) * 13
-        f = ball(0.024 * k, o + V((0.11 * k, 0, 0.03 * k)), m, scale=(4.4, 1.0, 1.0), name=name + "_finger", seg=12)
-        f.rotation_euler = (math.radians(a * 0.6), math.radians(-20 - abs(a) * 0.4), math.radians(a))
-        P.append(f)
-        tip = ball(0.008 * k, o + V((0.21 * k, 0, 0.06 * k)), M("#3a2a1a", rough=0.8), name=name + "_tip", seg=6); tip.rotation_euler = f.rotation_euler
-        tip.location = o + Matrix.Rotation(math.radians(a), 4, "Z") @ V((0.215 * k, 0, 0.055 * k)); P.append(tip)
+        a = math.radians((i - (n - 1) / 2) * 16); row = 1 if i % 2 else 0
+        d = V((math.cos(a), math.sin(a), 0)); z0 = 0.03 * k + row * 0.025 * k
+        pts = [o + V((0, 0, z0)) + d * 0.02 * k, o + V((0, 0, z0 + 0.02 * k)) + d * 0.11 * k, o + V((0, 0, z0 + 0.075 * k)) + d * 0.19 * k,
+               o + V((0, 0, z0 + 0.15 * k)) + d * 0.22 * k]
+        P.append(tube(pts, 0.021 * k, m, name=name + "_finger"))
+        P.append(ball(0.009 * k, pts[-1] + V((0, 0, 0.004 * k)), M("#2a1e14", rough=0.8), name=name + "_tip", seg=6))
     g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
 
 
@@ -1066,7 +1067,7 @@ def trailer_interior(at, length=14.0, w=2.5, h=2.7, name="vanin"):
     for k in range(int(length / 0.6)):
         for sy in (-1, 1): P.append(box((0.05, 0.04, h - 0.1), o + V((0.3 + k * 0.6, sy * (w / 2 - 0.04), 0.05)), M("#cfd6dc", rough=0.4, metal=0.4), bevel=0.0, name=name + "_rib"))
     P.append(box((length - 0.4, 0.5, 0.05), o + V((length / 2, 0, h - 0.08)), M("#c9d2da", rough=0.6), bevel=0.0, name=name + "_chute"))
-    for k in range(4): light("AREA", o + V((1.5 + k * 3.4, 0, h - 0.15)), 140, col=(0.75, 0.88, 1.0), size=1.4, rot=(180, 0, 0), name=name + "_lamp")
+    for k in range(4): light("AREA", o + V((1.5 + k * 3.4, 0, h - 0.15)), 45, col=(0.75, 0.88, 1.0), size=1.4, rot=(180, 0, 0), name=name + "_lamp")
     return P
 
 

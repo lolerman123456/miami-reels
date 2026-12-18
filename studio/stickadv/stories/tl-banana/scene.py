@@ -100,8 +100,8 @@ sun(R + V((0, 0, 40)), energy=3.4, rot=(-35, 10, 130), col=(1.0, 0.92, 0.8), nam
 C = V((1000, 1000, 0))
 box((40, 40, 0.05), C + V((0, 0, -0.05)), M("#101826", rough=0.3, spec=0.7), bevel=0.0, name="c_floor")
 for k in range(11): box((0.03, 40, 0.004), C + V((-20 + k * 4, 0, 0)), emit_mat("c_grid", (0.2, 0.55, 1.0), 1.0), bevel=0.0, name="c_grid")
-box((1.2, 1.2, 0.9), C + V((0, 0, 0)), M("#f4f2ec", rough=0.5), bevel=0.05, name="c_plinth")
-banana_bunch(C + V((-0.15, 0, 0.92)), CHILL, n=7, size=3.2, name="c_hero")
+box((1.2, 1.2, 0.9), C + V((0, 0, 0)), M("#2a3a5a", rough=0.5), bevel=0.05, name="c_plinth")
+banana_bunch(C + V((-0.25, 0, 0.92)), CHILL, n=7, size=4.0, name="c_hero")
 th57 = board(C + V((1.6, 1.6, 0)), 1.9, 1.0, ["57°F", "SAFE"], bg="#1d2a44", fg="#5ff07a", emit=1.0, post=1.6, name="c_57")
 th54 = board(C + V((1.6, 1.6, 0)), 1.9, 1.0, ["54°F", "TOO COLD"], bg="#3a0f14", fg="#ff6a5a", emit=1.0, post=1.6, name="c_54")
 vis(th57, [(-1, W("Below"))]); vis(th54, [(W("Below"), DUR + 1)])
@@ -114,7 +114,7 @@ for k in range(18):    # cold breath across the bunch when it drops below 56
 luC = Person("marcoC", at=C + V((1.4, -0.7, 0)), yaw=-30, **MARCO)
 luC.pose(0, "hold", dur=0.01); luC.expr(0, "neutral"); luC.expr(W("Below"), "worried"); luC.pose(W("chilling"), "point", side=-1)
 luC.expr(W("dull"), "shocked"); luC.pose(W("dull"), "facepalm"); luC.shake(W("sell"), W("sell") + 0.5, 3)
-aim(light("SPOT", C + V((0, -4, 6)), 3500, col=(1.0, 0.96, 0.9), size=0.4, name="c_key", spot=55), C + V((0, 0, 1)))
+aim(light("SPOT", C + V((0, -4, 6)), 1400, col=(1.0, 0.96, 0.9), size=0.4, name="c_key", spot=55), C + V((0, 0, 1)))
 light("AREA", C + V((0, -6, 4)), 1800, col=(0.55, 0.7, 1.0), size=8, rot=(60, 0, 0), name="c_fill")
 light("SUN", C + V((0, 0, 20)), 0.4, col=(0.6, 0.7, 1.0), size=3, rot=(-45, 0, 30), name="c_sun")
 
@@ -194,22 +194,22 @@ sh.pose(0, "hold", dur=0.01); sh.expr(0, "happy"); sh.pose(W("banana") - 0.1, "r
 for i in range(3):
     q = Person(f"f_s{i}", at=F + V((-4 + i * 3.6, -2.6, 0)), yaw=180 + i * 25, outfit=["#3f5f8a", "#c8352f", "#2f8a52"][i], hair="#3a2a1e", seed=90 + i, patches=())
     q.liven(0, DUR, every=1.2)
-light("AREA", F + V((0, 0, 3.8)), 1400, col=(1.0, 0.96, 0.9), size=9, name="f_lights")
-light("SUN", F + V((0, 0, 20)), 1.2, col=(1.0, 0.95, 0.9), size=3, rot=(-50, 0, 30), name="f_sun")
+light("AREA", F + V((0, 0, 3.8)), 500, col=(1.0, 0.96, 0.9), size=9, name="f_lights")
+light("SUN", F + V((0, 0, 20)), 0.6, col=(1.0, 0.95, 0.9), size=3, rot=(-50, 0, 30), name="f_sun")
 
 # ============================================================== cameras
 RX = lambda tt: -120 + 22 * tt          # Marco's rig x on the highway
-fly(0.0, t("It's"), [A + V((18, -9, 3.2)), A + V((12.5, -5.2, 3.0)), A + V((11.0, -3.8, 3.0))], [A + V((9.5, -2.5, 3.0)), A + V((9.5, -2.6, 3.0)), A + V((9.5, -2.55, 3.05))], lens=[22, 26, 30], ease="snap")
+fly(0.0, t("It's"), [A + V((24, -16, 6.0)), A + V((16, -9, 4.6)), A + V((12.6, -6.2, 4.2))], [A + V((9.5, -2.4, 3.0)), A + V((9.5, -2.5, 3.0)), A + V((9.5, -2.55, 3.0))], lens=[22, 26, 32], ease="snap")
 fly(t("It's"), t("They"), [B + V((-1.2, 0, 1.9)), B + V((4, 0, 2.1)), B + V((8.5, 0, 2.2))], [B + V((6, 0, 1.6)), B + V((10, 0, 1.4)), B + V((13.5, 0, 1.5))], lens=22, into="cut")
 fly(t("They"), t("Now"), [A + V((-50, -30, 40)), A + V((-20, -20, 26)), A + V((4, -14, 12))], [A + V((-10, 60, 8)), A + V((0, 50, 6)), A + V((8, 0, 2.5))], lens=[20, 20, 22], into="cut")
 _hk = [t("Now") + k * (t("Not") - t("Now")) / 3 for k in range(4)]
-fly(_hk[0], _hk[-1], [R + V((RX(tt) + [-4, 2, 8, 12][k], [-9, -8, -6.5, -5][k], [2.2, 3.0, 4.0, 3.2][k])) for k, tt in enumerate(_hk)],
-    [R + V((RX(tt) + 2, -1.9, 2.2)) for tt in _hk], lens=22, ease="linear", into="cut")
-orbit(t("Not"), t("So"), C + V((0, 0, 0)), 4.2, -30, 25, h0=1.7, h1=1.5, look_z=1.25, lens=24, r1=3.4, into="cut")
+fly(_hk[0], _hk[-1], [R + V((RX(tt) + [-10, -2, 8, 16][k], [-13, -12, -11, -9][k], [3.0, 4.2, 5.0, 4.0][k])) for k, tt in enumerate(_hk)],
+    [R + V((RX(tt) + 1, -1.9, 2.0)) for tt in _hk], lens=22, ease="linear", into="cut")
+orbit(t("Not"), t("So"), C + V((0, 0.6, 0)), 5.2, -30, 25, h0=2.0, h1=1.7, look_z=1.5, lens=22, r1=4.4, into="cut")
 fly(t("So"), t("At"), [K + V((0.3, -1.0, 1.65)), K + V((0.4, -0.8, 1.55))], [K + V((0.92, -0.4, 1.3)), K + V((0.9, -0.5, 1.3))], lens=26, into="cut")
 fly(t("At"), t("Workers"), [D + V((3, -16, 3.2)), D + V((1.5, -10, 2.6)), D + V((0.5, -6.2, 2.4))], [D + V((0, -4, 2.0)), D + V((0, -2, 1.8)), D + V((0, 0, 1.6))], lens=22, into="cut")
-orbit(t("Workers"), t("Bananas", 1, W("gas")), D + V((0, 0, 0)), 3.6, 200, 150, h0=2.6, h1=2.2, look_z=1.6, lens=20, r1=3.2, into="cut")
+orbit(t("Workers"), t("Bananas", 1, W("gas")), D + V((0, 0, 0)), 3.6, 200, 150, h0=3.4, h1=3.0, look_z=1.4, lens=20, r1=3.2, into="cut")
 fly(t("Bananas", 1, W("gas")), t("Over"), [D + V((-1.6, -3.0, 2.2)), D + V((-1.0, -2.8, 2.4))], [D + V((-1.2, -1.8, 1.75)), D + V((-0.6, -1.4, 1.9))], lens=24)
 fly(t("Over"), t("Then"), [D + V((3.0, -3.2, 1.6)), D + V((2.0, -2.0, 3.6)), D + V((0.0, -1.0, 4.4))], [D + V((0.5, 0, 1.4)), D + V((0, 0, 1.2)), D + V((0, 0.5, 1.0))], lens=[22, 20, 20])
 fly(t("Then"), t("So", 1, W("store")), [E + V((8, -10, 4.5)), E + V((-6, -4, 4.5)), E + V((-8.5, 4, 3.2))], [E + V((-3, 6, 2.0)), E + V((-6, 10.6, 2.0)), E + V((-6, 11.2, 2.0))], lens=22, into="cut")
-orbit(t("So", 1, W("store")), DUR, F + V((0.6, 0.6, 0)), 4.0, -25, 25, h0=1.8, h1=2.4, look_z=1.3, lens=22, r1=5.0, into="cut")
+orbit(t("So", 1, W("store")), DUR, F + V((0.6, 1.0, 0)), 3.2, -25, 25, h0=1.7, h1=2.2, look_z=1.2, lens=24, r1=4.2, into="cut")
