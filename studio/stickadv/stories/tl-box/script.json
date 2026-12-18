@@ -1,0 +1,17 @@
+{"title": "The Trucker Who Invented the Box", "engine": "openai", "oa_voice": "echo", "oa_speed": 1.12, "pause": 0.25,
+ "hook": "A TRUCKER GOT BORED AND CHANGED THE WORLD", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. It's 1937. A young trucker named Malcom McLean is stuck at a dock in New Jersey."},
+  {"text": "His truck is full of cotton bales. And he waits. All day."},
+  {"text": "Dockworkers carry every bale off his truck and onto the ship, one by one, by hand."},
+  {"text": "And Malcom thinks. Why not just lift the whole box onto the ship?"},
+  {"text": "It takes him almost twenty years to try it."},
+  {"text": "In April 1956, an old tanker called the Ideal X leaves Newark with fifty eight metal boxes on its deck."},
+  {"text": "Five days later, it docks in Houston."},
+  {"text": "Fifty eight trucks are waiting. They hook up the boxes and drive straight off."},
+  {"text": "Here's the crazy part. Loading a ship the old way cost about five dollars and eighty three cents a ton."},
+  {"text": "With his boxes, it cost sixteen cents."},
+  {"text": "That box is the shipping container. Today it carries goods to every corner of the world."},
+  {"text": "All because one trucker got tired of waiting at a dock."},
+  {"text": "Tired of waiting too? Find loads that keep you moving on TruLoader, link in bio."}
+ ]}
