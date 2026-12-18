@@ -499,3 +499,113 @@ def gull(at, name="gull"):
     o = V(at); W = M("#f4f4f0", rough=0.6)
     return [ball(0.12, o, W, scale=(1.6, 0.8, 0.7), name=name), box((0.5, 0.06, 0.02), o + V((0, -0.25, 0.05)), W, bevel=0.0, rot=(18, 0, 0), name=name + "_wingL"),
             box((0.5, 0.06, 0.02), o + V((0, 0.25, 0.05)), W, bevel=0.0, rot=(-18, 0, 0), name=name + "_wingR")]
+
+
+# ------------------------------------------------------------------------------------------------ hazmat + responders (Dec 18, tl-placard)
+def placard(at, yaw=0.0, cls="3", col="#d62b20", word="FLAMMABLE", size=0.7, name="placard"):
+    """a hazmat diamond (red, class number, word) facing -Y at yaw 0"""
+    o = V(at); P = [box((size, 0.02, size), o, M(col, rough=0.45, emit=0.15), bevel=0.0, rot=(0, 45, 0), name=name, origin="center"),
+                    box((size * 1.06, 0.015, size * 1.06), o + V((0, 0.006, 0)), M("#f4f2ec", rough=0.5), bevel=0.0, rot=(0, 45, 0), name=name + "_rim", origin="center")]
+    P.append(text(word, o + V((0, -0.02, 0.0)), size * 0.14, M("#ffffff", rough=0.4, emit=0.4), font=FONT, name=name + "_w"))
+    P.append(text(cls, o + V((0, -0.02, -size * 0.42)), size * 0.2, M("#ffffff", rough=0.4, emit=0.4), font=FONT, name=name + "_n"))
+    for k, (dx, dz) in enumerate(((-0.08, 0.18), (0.0, 0.26), (0.08, 0.18))):   # a little flame
+        P.append(ball(size * 0.07, o + V((dx * size, -0.02, dz * size)), M("#ffffff", rough=0.4, emit=0.4), scale=(0.7, 0.3, 1.4), name=name + "_f"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def un_panel(at, number="1203", yaw=0.0, w=0.8, h=0.36, name="unpanel"):
+    """the orange UN number panel (black border, black digits)"""
+    return board(at, w, h, [number], yaw=yaw, bg="#ff7a12", fg="#111111", frame="#111111", depth=0.02, name=name)
+
+
+def tanker(at, yaw=0.0, cab="#2f5d8a", length=12.5, name="tanker", lights_on=True, placards=True, roll=0.0):
+    """a day cab + a polished stainless fuel tank trailer (oval tank on a frame) with hazmat placards (front +X).
+    roll: degrees the whole rig lies over (a rollover)."""
+    P = []; o = V(at)
+    STEEL = M("#d8dde3", rough=0.12, metal=1.0); CAB = PAINT(cab)
+    tx0, tx1 = o.x - length + 1.0, o.x + 1.0
+    tank = cyl(1.12, length - 0.6, V((tx0 + 0.3, o.y, o.z + 2.05)), STEEL, rot=(0, 90, 0), seg=48, name=name + "_tank")
+    tank.scale = (1.0, 1.18, 1.0); P.append(tank)
+    for k in range(5): P.append(cyl(1.16, 0.08, V((tx0 + 1.2 + k * (length - 2.4) / 4, o.y, o.z + 2.05)), M("#aab0b8", rough=0.2, metal=1.0), rot=(0, 90, 0), seg=48, name=name + "_ring"))
+    P.append(box((length - 1.5, 0.5, 0.12), V(((tx0 + tx1) / 2, o.y, o.z + 3.3)), M("#3a3d44", rough=0.4, metal=0.6), bevel=0.0, name=name + "_walk"))
+    P.append(box((length - 0.4, 1.0, 0.3), V(((tx0 + tx1) / 2, o.y, o.z + 0.85)), DARK, bevel=0.0, name=name + "_frame"))
+    for ax in (tx0 + 1.5, tx0 + 2.8):
+        for sy in (-1, 1): P += wheel(V((ax, o.y + sy * 1.0, o.z + 0.52)), name=name + "_tw")
+    tl = emit_mat(name + "_tail", (1.0, 0.05, 0.03), 5.0 if lights_on else 0.4)
+    for sy in (-0.9, 0.9): P.append(box((0.05, 0.25, 0.14), V((tx0 - 0.02, o.y + sy, o.z + 1.0)), tl, bevel=0.0, name=name + "_taillight"))
+    if placards:
+        P.append(placard(V((tx0 - 0.05, o.y, o.z + 2.2)), yaw=90, name=name + "_plR"))
+        P.append(un_panel(V((tx0 - 0.07, o.y, o.z + 1.25)), yaw=90, name=name + "_unR"))
+        for sy in (-1, 1):
+            P.append(placard(V((o.x - length * 0.45, o.y + sy * 1.34, o.z + 2.05)), yaw=0 if sy < 0 else 180, name=name + "_plS"))
+    cx = o.x + 1.0
+    P.append(box((6.2, 1.1, 0.35), V((cx + 1.8, o.y, o.z + 0.75)), DARK, bevel=0.01, name=name + "_tframe"))
+    P.append(box((2.0, 2.45, 2.25), V((cx + 2.3, o.y, o.z + 1.05)), CAB, bevel=0.12, name=name + "_cab", seg=4))
+    P.append(box((1.9, 2.1, 1.25), V((cx + 4.15, o.y, o.z + 1.0)), CAB, bevel=0.18, name=name + "_hood", seg=4))
+    P.append(box((0.08, 1.3, 1.05), V((cx + 5.12, o.y, o.z + 1.08)), CHROME, bevel=0.03, name=name + "_grille"))
+    P.append(box((0.35, 2.4, 0.35), V((cx + 5.2, o.y, o.z + 0.55)), CHROME, bevel=0.06, name=name + "_bumper"))
+    P.append(box((0.05, 2.1, 0.95), V((cx + 3.31, o.y, o.z + 2.05)), GLASS, bevel=0.0, rot=(0, -12, 0), name=name + "_windshield"))
+    for sy in (-1, 1):
+        P.append(cyl(0.11, 2.6, V((cx + 1.15, o.y + sy * 1.0, o.z + 1.7)), CHROME, seg=20, name=name + "_stack"))
+        P.append(cyl(0.34, 1.3, V((cx + 1.9, o.y + sy * 1.05, o.z + 0.62)), CHROME, rot=(0, 90, 0), seg=32, name=name + "_ftank"))
+        for ax in (cx + 4.3, cx - 0.3, cx + 0.95): P += wheel(V((ax, o.y + sy * 1.02, o.z + 0.52)), name=name + "_cw")
+    root = group(name, P, at=o); root.rotation_euler = (math.radians(roll), 0, math.radians(yaw))
+    return dict(root=root, tail=tl)
+
+
+def fire_engine(at, yaw=0.0, name="engine", lights=True):
+    """a red pumper: cab, body with compartments, ladder on top, chrome, light bar (key the light bar emission to flash)"""
+    o = V(at); R = PAINT("#c81e1e"); P = []
+    P.append(box((9.0, 2.5, 2.3), o + V((-0.8, 0, 0.9)), R, bevel=0.08, name=name + "_body", seg=3))
+    P.append(box((2.4, 2.5, 2.4), o + V((3.6, 0, 0.9)), R, bevel=0.14, name=name + "_cab", seg=4))
+    P.append(box((0.05, 2.2, 1.0), o + V((4.82, 0, 2.0)), GLASS, bevel=0.0, name=name + "_ws"))
+    for sy in (-1, 1):
+        for k in range(4): P.append(box((1.6, 0.03, 1.4), o + V((-4.4 + k * 2.0, sy * 1.26, 1.15)), CHROME, bevel=0.0, name=name + "_door"))
+        P.append(box((9.0, 0.05, 0.14), o + V((-0.8, sy * 1.27, 1.0)), M("#f4f2ec", rough=0.4, emit=0.2), bevel=0.0, name=name + "_stripe"))
+        for ax in (3.4, -2.6, -4.0): P += wheel(o + V((ax, sy * 1.05, 0.52)), name=name + "_w")
+    P.append(box((7.8, 0.5, 0.18), o + V((-0.8, 0, 3.3)), CHROME, bevel=0.0, name=name + "_ladder"))
+    for k in range(14): P.append(box((0.05, 0.55, 0.05), o + V((-4.6 + k * 0.55, 0, 3.42)), CHROME, bevel=0.0, name=name + "_rung"))
+    bar = emit_mat(name + "_bar", (1.0, 0.08, 0.05), 12.0 if lights else 0.5)
+    P.append(box((0.4, 2.0, 0.18), o + V((3.6, 0, 3.3)), bar, bevel=0.03, name=name + "_lightbar"))
+    P.append(box((0.3, 2.4, 0.35), o + V((4.9, 0, 0.55)), CHROME, bevel=0.06, name=name + "_bumper"))
+    P.append(text("RESCUE 7", o + V((-0.8, -1.3, 1.9)), 0.42, M("#f2c230", rough=0.4, emit=0.3), font=FONT, name=name + "_name"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return dict(root=g, bar=bar)
+
+
+def police_car(at, yaw=0.0, name="cop"):
+    o = V(at); P = []; W_ = PAINT("#f4f4f0"); B = PAINT("#1b1d22")
+    P.append(box((4.8, 1.85, 0.7), o + V((0, 0, 0.45)), B, bevel=0.15, name=name + "_body", seg=4))
+    P.append(box((2.4, 1.7, 0.6), o + V((-0.2, 0, 1.1)), W_, bevel=0.18, name=name + "_cabin", seg=4))
+    for sy in (-1, 1): P.append(box((4.5, 0.02, 0.4), o + V((0, sy * 0.93, 0.55)), W_, bevel=0.0, name=name + "_door"))
+    bl = emit_mat(name + "_blue", (0.1, 0.3, 1.0), 14.0); rd = emit_mat(name + "_red", (1.0, 0.05, 0.05), 14.0)
+    P.append(box((0.3, 0.6, 0.14), o + V((-0.2, -0.32, 1.72)), bl, bevel=0.02, name=name + "_lb"))
+    P.append(box((0.3, 0.6, 0.14), o + V((-0.2, 0.32, 1.72)), rd, bevel=0.02, name=name + "_lr"))
+    for ax in (1.5, -1.5):
+        for sy in (-1, 1): P += wheel(o + V((ax, sy * 0.9, 0.4)), r=0.38, w=0.24, name=name + "_w")
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return dict(root=g, blue=bl, red=rd)
+
+
+def puddle(at, rx=3.0, ry=2.0, col="#6a5a2a", name="puddle"):
+    """a glossy spreading spill (key its scale to grow)"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rk._hex(col), 1); b.inputs["Roughness"].default_value = 0.03
+    b.inputs["Alpha"].default_value = 0.75
+    try: m.surface_render_method = "BLENDED"
+    except Exception: pass
+    return ball(1.0, V(at), m, scale=(rx, ry, 0.01), name=name, seg=48)
+
+
+def book(at=V((0, 0, 0)), col="#ff7a12", title="ERG", name="book", open_=False):
+    """a paperback guidebook (closed, or open with a lit page)"""
+    o = V(at); P = []
+    if not open_:
+        P.append(box((0.15, 0.025, 0.21), o, M(col, rough=0.6), bevel=0.004, name=name, origin="center"))
+        P.append(text(title, o + V((0, -0.014, 0.03)), 0.035, M("#111111", rough=0.5), font=FONT, name=name + "_t"))
+    else:
+        for sx in (-1, 1):
+            P.append(box((0.15, 0.01, 0.21), o + V((sx * 0.076, 0, 0)), M("#f6f1e2", rough=0.7), bevel=0.003, rot=(0, sx * 8, 0), name=name + "_page", origin="center"))
+        P.append(text(title, o + V((0.076, -0.012, 0.05)), 0.03, M("#c81e1e", rough=0.5), font=FONT, name=name + "_t"))
+        for k in range(6): P.append(box((0.11, 0.002, 0.008), o + V((0.076, -0.008, 0.01 - k * 0.022)), M("#444444", rough=0.6), bevel=0.0, name=name + "_line", origin="center"))
+    return group(name, P, at=o)
