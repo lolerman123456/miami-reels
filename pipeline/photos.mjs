@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './util.mjs';
+import { imageModels, generate } from './imagemodels.mjs';
 
 const UA = 'getnearapp-bot/1.0 (https://github.com/lolerman123456/miami-reels)';
 const OK_LICENSE = /^(CC0|Public domain|PD|CC BY(-SA)?( [0-9.]+)?)/i;
@@ -130,7 +131,6 @@ export async function aiImage(description, dir, name, raw = false, opts = {}) { 
 // owner, Oct 29: "the AI images look so bad and no effort, they gotta be crazier" → nightlife/social images are shot like
 // high-end flash/neon party photography, high quality; covers (hq) use the full model
 const NIGHTLIFE = 'Shot like a viral high-end party photo by a Miami nightlife photographer: hard on-camera flash mixed with neon, laser and LED light, haze and light beams, motion-blur light trails, confetti or sparkler bottles when it fits, bold wide-angle low or high angle, deep saturated magenta, electric blue and gold, rich blacks, sharp focus on attractive, stylish invented people in their 20s with big real expressions (laughing, shocked, side-eyeing, mid-dance), packed crowd behind them, a Miami club, rooftop, yacht, pool party or Ocean Drive setting. It must look like a real photo (real skin texture, real hands, natural faces), never CGI, cartoon or illustration, no floating icons or emoji. Invented people only: no celebrities, public figures or real identifiable people. No text, no captions, no logos, no watermarks.';
-const HQ_MODELS = [process.env.OPENAI_IMAGE_MODEL_HQ || 'gpt-image-1.5', 'gpt-image-1'];
 
 async function aiPhoto(description, dir, name, raw = false, { hq = false } = {}) {
   if (!process.env.OPENAI_API_KEY) return null;
@@ -141,17 +141,11 @@ async function aiPhoto(description, dir, name, raw = false, { hq = false } = {})
     'No text, no readable numbers, no price signs or price displays, no logos, no watermarks. No identifiable real people or public figures; faces turned away, blurred or out of frame.';
   // cheap first (owner: mini model, ~4-5x cheaper), full model only if the mini one fails; covers + shareslop: full model first
   const best = hq || raw === 'people', high = best || raw === 'nightlife';
-  for (const model of [...new Set([...(best ? HQ_MODELS : []), process.env.OPENAI_IMAGE_MODEL || 'gpt-image-1-mini', 'gpt-image-1'])]) {
-    const res = await fetch('https://api.openai.com/v1/images/generations', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, prompt, size: '1024x1536', quality: high ? 'high' : 'medium', n: 1 }), // shareslop: high (owner, Oct 6: "make the images a little better")
-    });
-    if (!res.ok) { console.log(`  (image model ${model}: ${res.status} ${(await res.text()).slice(0, 200).replace(/\s+/g, ' ')})`); continue; }
-    const b64 = (await res.json()).data?.[0]?.b64_json;
-    if (!b64) continue;
+  for (const model of await imageModels({ hq: best })) {
+    const r = await generate(model, prompt, { quality: high ? 'high' : 'medium' }); // shareslop: high (owner, Oct 6: "make the images a little better")
+    if (r.error) { console.log(`  (image model ${model}: ${r.error})`); continue; }
     const file = path.join(dir, `${name}.png`);
-    fs.writeFileSync(file, Buffer.from(b64, 'base64'));
+    fs.writeFileSync(file, r.buf);
     fs.mkdirSync(path.dirname(BUDGET_FILE), { recursive: true });
     fs.appendFileSync(BUDGET_FILE, `${new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })}\t${name}\n`);
     aiThisPost++;

@@ -3,6 +3,7 @@
 // Generated once per episode into <episode>/images/scene-<i>.png; focus spots are found by a vision pass (normalized x/y/zoom).
 import fs from 'node:fs';
 import path from 'node:path';
+import { imageModels, generate } from './imagemodels.mjs';
 
 const KEY = () => process.env.OPENAI_API_KEY;
 
@@ -28,14 +29,10 @@ export async function ensureImages(epDir, episode) {
 
 async function render(prompt) {
   const full = `${prompt}. Clean 3D architectural render, soft studio lighting, pure white seamless background, no text, no logos, no people, no watermark.`;
-  for (const model of [process.env.OPENAI_IMAGE_MODEL || 'gpt-image-1-mini', 'gpt-image-1']) {
-    const res = await fetch('https://api.openai.com/v1/images/generations', {
-      method: 'POST', headers: { Authorization: `Bearer ${KEY()}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, prompt: full, size: '1024x1536', quality: 'high', n: 1 }),
-    });
-    if (!res.ok) { console.log(`  (image model ${model}: ${res.status} ${(await res.text()).slice(0, 200)})`); continue; }
-    const b64 = (await res.json()).data?.[0]?.b64_json;
-    if (b64) return Buffer.from(b64, 'base64');
+  for (const model of await imageModels()) {
+    const r = await generate(model, full, { quality: 'high' });
+    if (r.error) { console.log(`  (image model ${model}: ${r.error})`); continue; }
+    return r.buf;
   }
   throw new Error('image generation failed');
 }
