@@ -1,0 +1,84 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "A BROWARD",
+    "main": "HIT-AND-RUN LED TO",
+    "highlight": "23 CHARGES",
+    "bottom": "AFTER A DOG DIED",
+    "blur": false,
+    "photo": {
+      "query": "Broward County crash scene at night damaged vehicles police lights",
+      "prompt": "Dramatic Broward County crash scene at night with multiple damaged vehicles, flashing police lights, wet asphalt and no visible victims or identifiable faces"
+    },
+    "emojis": [
+      "🚨",
+      "🐕",
+      "🚔"
+    ],
+    "logos": [],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: Local 10",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "A detective and officer ran after Marrero",
+      "highlight": "ran after",
+      "body": "Police say a detective and a police officer chased Orlando Marrero on foot after the Broward crash on Thursday.",
+      "place": "Broward County",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "police foot chase night Florida patrol car lights",
+        "prompt": "A police officer running near flashing cruiser lights on a dark South Florida road after a crash, with no identifiable faces"
+      },
+      "emoji": "🏃",
+      "chip": "FOOT CHASE",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Police say the crash involved several vehicles",
+      "highlight": "several vehicles",
+      "body": "The chase came after a multi-vehicle crash in Broward County, according to police.",
+      "place": "Broward County",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "multi vehicle crash Florida police lights night",
+        "prompt": "Several damaged vehicles on a Broward roadway at night behind police tape, with patrol lights reflecting on the street"
+      },
+      "emoji": "🚗",
+      "chip": "MULTI-VEHICLE",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Police say a dog died in the crash",
+      "highlight": "dog died",
+      "body": "Police say the Thursday crash killed a dog before the case became a hit-and-run investigation.",
+      "place": "Broward County",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "dog leash asphalt police lights crash scene",
+        "prompt": "A dog leash lying on asphalt near blurred police lights at a crash scene, somber lighting, no animal shown"
+      },
+      "emoji": "🐕",
+      "chip": "DOG KILLED",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10"
+    }
+  ],
+  "caption": "23 charges after a Broward crash that killed a dog and led to a foot chase",
+  "hashtags": [
+    "#BrowardCounty",
+    "#SouthFloridaNews"
+  ],
+  "collaborators": [],
+  "igCaption": "23 charges after a Broward crash that killed a dog and led to a foot chase\n\n📰 Sources: WPLG Local 10\n\n#BrowardCounty #SouthFloridaNews #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-18",
+  "id": "2026-12-18-news-18"
+}
