@@ -4,6 +4,7 @@ kit/rk.py + kit/char3d.py (true-3D people, real hands, Eevee raytracing, bloom) 
 kit/render.py hands such a story here (it spots `from rk import` in scene.py). Same command line and the same files out
 as the studio route, so stickadv.yml, vast/job.sh and kit/finish.py work unchanged:
   --stills auto|t1,t2   -> STORY/stills/shotNN.jpg | tNNN.NN.jpg
+  --blend out.blend     -> a self-contained .blend (all frames baked, voice on the timeline, textures packed) to open in Blender
   --frames a-b          -> STORY/frames/NNNN.jpg      (file number = Blender frame + 1, like the studio route)
   --handles [--frames a-b] -> STORY/frames_h/NNNN.jpg (the other side of every dissolve, for finish.py's cross-fade)
 and STORY/edit.json (fps, frames, edits, handles, shots, "engine": "rk") on every run, so commit it after the stills.
@@ -55,6 +56,25 @@ def run(STORY, argv):
         a, b = (int(x) for x in fr.split("-")); return max(1, a), min(N, b)
 
     SC.render.use_overwrite = True
+    if opt("--blend"):
+        # Dec 18 (owner: "make changes live myself"): a self-contained .blend to open in Blender and scrub/fly around in real time.
+        # Every frame is baked (people, camera, lights), the voice is on the timeline, textures are packed into the file.
+        char3d.FRAMES = None
+        rk.finish_scene()
+        try:
+            SC.sequence_editor_create()
+            wav = os.path.join(STORY, "voice.wav")
+            if os.path.exists(wav):
+                try: SC.sequence_editor.strips.new_sound("voice", wav, 1, 0)
+                except AttributeError: SC.sequence_editor.sequences.new_sound("voice", wav, 1, 0)
+        except Exception as e: print("voice strip skipped:", e)
+        SC.frame_current = 0
+        try: bpy.ops.file.pack_all()
+        except Exception as e: print("pack_all skipped:", e)
+        out = opt("--blend"); out = out if os.path.isabs(out) else os.path.join(STORY, out)
+        bpy.ops.wm.save_as_mainfile(filepath=out, compress=True)
+        print("BLEND SAVED:", out, f"{os.path.getsize(out) / 1e6:.1f} MB", flush=True)
+        sys.stdout.flush(); return
     if opt("--stills"):
         out = opt("--out") or "stills"; out = out if os.path.isabs(out) else os.path.join(STORY, out); os.makedirs(out, exist_ok=True)
         if opt("--stills") == "auto": todo = [((s["t0"] + s["t1"]) / 2, "shot%02d" % s["i"]) for s in slist]
