@@ -1,0 +1,201 @@
+{
+  "title": "Florida weekend guide: free first, easy plans after",
+  "sources": [
+    "Florida Times-Union",
+    "104.5 WOKV",
+    "Miami New Times",
+    "Eater Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Start with the easy plans, then pick the drive. Dec. 18-21, Florida.\n\nSources: Florida Times-Union, 104.5 WOKV, Miami New Times, Eater Miami\n\n#FloridaWeekend #JacksonvilleFL #StAugustine #HollywoodFL",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Florida weekend plan. Start with the easy stops and keep the drive short.",
+      "overlay": [
+        "WEEKEND GUIDE",
+        "FREE FIRST"
+      ],
+      "emojis": [
+        "📍",
+        "🎪",
+        "🏀",
+        "🍝"
+      ],
+      "location": {
+        "name": "Downtown Jacksonville",
+        "lat": 30.3322,
+        "lon": -81.6557,
+        "h": 90
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1700,
+        "pitch": -34,
+        "heading": 210
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start in Jacksonville. The Florida Times-Union has its top five things to do for December eighteenth through twenty-first. That gives you a full weekend window.",
+      "caption": "Start in Jacksonville. The Florida Times-Union has its top 5 things to do for Dec. 18-21. That gives you a full weekend window.",
+      "overlay": "JACKSONVILLE",
+      "badge": "DEC 18-21",
+      "sub": "Top 5 weekend list",
+      "emoji": "📌",
+      "stats": [
+        {
+          "value": "5",
+          "label": "things to do"
+        },
+        {
+          "value": "DEC 18-21",
+          "label": "weekend dates"
+        }
+      ],
+      "source": "Florida Times-Union",
+      "location": {
+        "name": "Downtown Jacksonville",
+        "lat": 30.3322,
+        "lon": -81.6557,
+        "h": 90
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1500,
+        "pitch": -32,
+        "heading": 40,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For a friend-friendly plan, St. Augustine has Vendaros Circus back this week. WOKV listed it with the Jacksonville Hoops Showdown on December fourteenth, so this is the north Florida lane for one drive and two options. If you’re bouncing between both, NEAR shows who’s at each spot too.",
+      "caption": "For a friend-friendly plan, St. Augustine has Vendaros Circus back this week. WOKV listed it with the Jacksonville Hoops Showdown on Dec. 14, so this is one drive and two options. If you’re bouncing between both, NEAR shows who’s at each spot too.",
+      "overlay": "ST. AUGUSTINE",
+      "badge": "CIRCUS BACK",
+      "sub": "Listed this week",
+      "emoji": "🎪",
+      "stats": [
+        {
+          "value": "DEC 14",
+          "label": "listed date"
+        },
+        {
+          "value": "2",
+          "label": "event options"
+        }
+      ],
+      "source": "104.5 WOKV",
+      "location": {
+        "name": "St. Augustine Historic District",
+        "lat": 29.8947,
+        "lon": -81.3132,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 125,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "If you want food instead of tickets, Hollywood has a new Italian spot at the Guitar Hotel. Ristorante Caruso opened December eighteenth in the Oculus. Major Food Group named it for opera singer Enrico Caruso, and the cellar holds four thousand bottles. If you’re dining there, open NEAR and see who else was at Caruso.",
+      "caption": "If you want food instead of tickets, Hollywood has a new Italian spot at the Guitar Hotel. Ristorante Caruso opened Dec. 18 in the Oculus. Major Food Group named it for opera singer Enrico Caruso, and the cellar holds 4,000 bottles. If you’re dining there, open NEAR and see who else was at Caruso.",
+      "overlay": "HOLLYWOOD",
+      "badge": "4,000 BOTTLES",
+      "sub": "Caruso now open",
+      "emoji": "🍝",
+      "stats": [
+        {
+          "value": "DEC 18",
+          "label": "opened"
+        },
+        {
+          "value": "4,000",
+          "label": "bottle cellar"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Seminole Hard Rock Hotel & Casino Hollywood",
+        "lat": 26.0513,
+        "lon": -80.2115,
+        "h": 80
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1200,
+        "pitch": -32,
+        "heading": 265,
+        "degrees": 75,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Coconut Grove works for dinner. Eater updated its Grove restaurant guide on December tenth. El Carajo sits inside a Mobil station with more than six hundred wines. If you're at El Carajo, NEAR can show who else grabbed wine there.",
+      "caption": "Coconut Grove works for dinner. Eater updated its Grove restaurant guide on Dec. 10. El Carajo sits inside a Mobil station with more than 600 wines. If you're at El Carajo, NEAR can show who else grabbed wine there.",
+      "overlay": "COCONUT GROVE",
+      "badge": "600+ WINES",
+      "sub": "Inside a Mobil",
+      "emoji": "🍷",
+      "stats": [
+        {
+          "value": "DEC 10",
+          "label": "guide update"
+        },
+        {
+          "value": "600+",
+          "label": "wines"
+        }
+      ],
+      "source": "Eater Miami",
+      "location": {
+        "name": "El Carajo International Tapas & Wines",
+        "lat": 25.7507,
+        "lon": -80.2235,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 700,
+        "pitch": -28,
+        "heading": 315,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Pick Jacksonville, St. If you spot someone all weekend and never get their name, NEAR shows you who walked past you, so get NEAR before you go out tonight. Augustine, Hollywood, or Coconut Grove for the weekend.",
+      "overlay": "PICK ONE 👇",
+      "sub": "Easy plans first",
+      "location": {
+        "name": "Downtown Jacksonville",
+        "lat": 30.3322,
+        "lon": -81.6557,
+        "h": 90
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2200,
+        "pitch": -35,
+        "heading": 180
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "211-florida-weekend-guide-free-first-easy-pl"
+}
