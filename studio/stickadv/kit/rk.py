@@ -263,11 +263,20 @@ def cam_shot(t0, t1, keys, roll=0.0, into="dissolve"):
 INTO = {}
 
 
+def joins_as_dissolve(i, sh=None):
+    """Dec 18 (tl-tape review): a dissolve between two framings of the SAME subject shows a ghost double of the person
+    for 8 frames, so joins whose look-at points are within 2.5 m of each other become hard cuts automatically."""
+    sh = sh or sorted(SHOTS, key=lambda s: s[0])
+    if INTO.get(sh[i][0], "dissolve") != "dissolve": return False
+    a = V(sh[i - 1][2][-1][2]); b = V(sh[i][2][0][2])
+    return (a - b).length > 2.5
+
+
 def cuts():
     """[(cut_frame, outgoing_shot_index)] for every dissolve join"""
     fps = SC.render.fps; sh = sorted(SHOTS, key=lambda s: s[0]); out = []
     for i in range(1, len(sh)):
-        if INTO.get(sh[i][0], "dissolve") == "dissolve": out.append((int(round(sh[i][0] * fps)), i - 1))
+        if joins_as_dissolve(i, sh): out.append((int(round(sh[i][0] * fps)), i - 1))
     return out
 
 

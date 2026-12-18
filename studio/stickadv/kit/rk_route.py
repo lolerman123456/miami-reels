@@ -38,7 +38,7 @@ def run(STORY, argv):
         slist.append({"i": i, "t0": round(t0, 3), "t1": round(t1, 3), "kind": "rk", "name": "s%02d" % i})
         if i == 0: continue
         E = int(round(t0 * fps)) + 1
-        if rk.INTO.get(t0, "dissolve") == "dissolve":
+        if rk.joins_as_dissolve(i, shots):
             n = rk.DISSOLVE; pre = n // 2
             edits.append({"edit": E, "frm": i - 1, "to": i, "frames": n, "kind": "dissolve", "t": round(t0, 3)})
             handles += [E - pre + k for k in range(n)]
