@@ -279,6 +279,9 @@ def main():
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out]
     blend = dissolve_plan(story) if "--no-dissolves" not in argv else {}
     gk = 0.0 if "--no-grade" in argv else float(opt("--grade", 1.0))
+    try:      # Dec 18: the rk 3D route has its own bloom + raytraced light in the render: no second grade/glow on top
+        if json.load(open(os.path.join(story, "edit.json"))).get("engine") == "rk" and "--grade" not in argv: gk = 0.0
+    except Exception: pass
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     ci = 0; _prev_pic = None
     for i, fp in enumerate(frames):

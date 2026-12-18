@@ -1,0 +1,17 @@
+{"title": "The Tape That Lights Up", "engine": "openai", "oa_voice": "echo", "oa_speed": 1.12, "pause": 0.25,
+ "hook": "THIS TAPE STOPS CARS FROM HITTING YOU", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. Midnight, on a dark country road. Marco is swinging his trailer across both lanes."},
+  {"text": "A pickup comes over the hill at fifty five."},
+  {"text": "From the side, a dark trailer at night is almost invisible. Just a black wall."},
+  {"text": "And for years, that's exactly how drivers slammed right into them."},
+  {"text": "So in 1993, the rules changed. Every new trailer had to wear red and white reflective tape."},
+  {"text": "Truckers call it conspicuity tape. It bounces headlights straight back at the driver."},
+  {"text": "Then the government checked if it actually worked."},
+  {"text": "In the dark, side and rear crashes into trailers dropped by twenty nine percent."},
+  {"text": "And on unlit roads, the crashes that hurt or killed people fell by forty four percent."},
+  {"text": "The pickup's headlights hit Marco's trailer. It lights up like a runway. The driver brakes."},
+  {"text": "One more thing. The study found clean tape worked better than dirty tape."},
+  {"text": "So at every stop, Marco wipes it down. Ten seconds with a rag."},
+  {"text": "Want loads that keep you rolling at night? Find them on TruLoader, link in bio."}
+ ]}

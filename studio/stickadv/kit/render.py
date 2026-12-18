@@ -30,6 +30,14 @@ if "--preview" in argv or (opt("--stills") == "auto"):
 sys.path.insert(0, KIT)
 t_start = time.time()
 
+import rk_route      # Dec 18: scene.py built with kit/rk.py + kit/char3d.py (the astronaut-clone 3D look) -> kit/rk_route.py
+if rk_route.is_rk(STORY):
+    try:
+        rk_route.run(STORY, argv)
+    except Exception:
+        traceback.print_exc(); print("SCENE FAILED: fix story/scene.py (the error is above)"); sys.stdout.flush(); os._exit(2)
+    os._exit(0)
+
 import bpy
 import studio
 
