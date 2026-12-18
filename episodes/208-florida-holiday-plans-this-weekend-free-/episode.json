@@ -1,0 +1,186 @@
+{
+  "title": "Florida holiday plans this weekend, free stuff first",
+  "sources": [
+    "That's So Tampa",
+    "Axios",
+    "Mainstreet Daily News Gainesville",
+    "Florida Atlantic University",
+    "The Palm Beach Post"
+  ],
+  "collaborators": [],
+  "igCaption": "Holiday weekend plans in Florida start with Tampa, Gainesville, Boca Raton, and Palm Beach County. 🎄\n\nSources: That's So Tampa, Axios, Mainstreet Daily News Gainesville, Florida Atlantic University, The Palm Beach Post\n\n#FloridaWeekend #HolidayEvents #Tampa #BocaRaton",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Holiday weekend plans in Florida start with Tampa, Gainesville, Boca Raton, and Palm Beach County.",
+      "overlay": [
+        "WEEKEND PLANS",
+        "HOLIDAY PICKS"
+      ],
+      "emojis": [
+        "🎄",
+        "🎺",
+        "🛥️",
+        "🎁"
+      ],
+      "location": {
+        "name": "Tampa, Florida",
+        "lat": 27.945,
+        "lon": -82.45833333,
+        "h": 60
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 205
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tampa has boat parades and Christmas markets on the weekend list. That's So Tampa also put out a Tampa weekend guide this week.",
+      "caption": "Tampa has boat parades and Christmas markets on the weekend list. That's So Tampa also put out a Tampa weekend guide this week.",
+      "overlay": "TAMPA",
+      "badge": "WEEKEND GUIDE",
+      "sub": "Boat parades and markets",
+      "emoji": "🛥️",
+      "stats": [
+        {
+          "value": "DEC 16",
+          "label": "weekend roundup"
+        }
+      ],
+      "source": "Axios",
+      "location": {
+        "name": "Tampa, Florida",
+        "lat": 27.945,
+        "lon": -82.45833333,
+        "h": 60
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1500,
+        "pitch": -34,
+        "heading": 120,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Gainesville has the Tacachale Christmas tree lighting. The community gathering is in the holiday lineup for Gainesville. If you go, peek on NEAR and see who was there too.",
+      "caption": "Gainesville has the Tacachale Christmas tree lighting. The community gathering is in the holiday lineup for Gainesville. If you go, peek on NEAR and see who was there too.",
+      "overlay": "GAINESVILLE",
+      "badge": "TREE LIGHTING",
+      "sub": "Tacachale event",
+      "emoji": "🎄",
+      "stats": [
+        {
+          "value": "DEC 17",
+          "label": "coverage date"
+        }
+      ],
+      "source": "Mainstreet Daily News Gainesville",
+      "location": {
+        "name": "Gainesville, Florida",
+        "lat": 29.65194444,
+        "lon": -82.325,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 45,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Boca Raton has Tuba Christmas with FAU. The event sits on the holiday calendar for December 13. If you go, check NEAR to see who else was at Tuba Christmas.",
+      "caption": "Boca Raton has Tuba Christmas with FAU. The event sits on the holiday calendar for Dec. 13. If you go, check NEAR to see who else was at Tuba Christmas.",
+      "overlay": "BOCA RATON",
+      "badge": "FAU",
+      "sub": "Tuba Christmas",
+      "emoji": "🎺",
+      "stats": [
+        {
+          "value": "DEC 13",
+          "label": "FAU post"
+        }
+      ],
+      "source": "Florida Atlantic University",
+      "location": {
+        "name": "Boca Raton, Florida",
+        "lat": 26.37777778,
+        "lon": -80.11388889,
+        "h": 30
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 300,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Palm Beach County has a Holiday Toy Drive Happy Hour with Community Partners of South Florida. The Palm Beach Post covered the event in its holiday guide. If you go, check NEAR later for who showed up too.",
+      "caption": "Palm Beach County has a Holiday Toy Drive Happy Hour with Community Partners of South Florida. The Palm Beach Post covered the event in its holiday guide. If you go, check NEAR later for who showed up too.",
+      "overlay": "PALM BEACH CO.",
+      "badge": "TOY DRIVE",
+      "sub": "Happy hour fundraiser",
+      "emoji": "🎁",
+      "stats": [
+        {
+          "value": "DEC 16",
+          "label": "Post coverage"
+        }
+      ],
+      "source": "The Palm Beach Post",
+      "location": {
+        "name": "Palm Beach County, Florida",
+        "lat": 26.71,
+        "lon": -80.05,
+        "h": 40
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1400,
+        "pitch": -33,
+        "heading": 170,
+        "degrees": 65,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "If you want one easy pick, start with the closest one. If you want one easy pick, start with the closest one, and use NEAR to see who you passed all day without talking, then get it free on the App Store.",
+      "overlay": "WHAT'S YOUR PICK? 🎄",
+      "sub": "Tell us where to go next",
+      "location": {
+        "name": "Palm Beach County, Florida",
+        "lat": 26.71,
+        "lon": -80.05,
+        "h": 40
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2200,
+        "pitch": -32,
+        "heading": 210
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "208-florida-holiday-plans-this-weekend-free-"
+}
