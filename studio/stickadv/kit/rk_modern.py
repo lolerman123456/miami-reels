@@ -1000,3 +1000,112 @@ def drum(at, col="#2f5d8a", name="drum"):
     o = V(at); P = [cyl(0.29, 0.88, o, M(col, rough=0.4, metal=0.4), seg=28, name=name)]
     for z in (0.29, 0.59): P.append(torus(0.295, 0.012, o + V((0, 0, z)), M(col, rough=0.35, metal=0.5), name=name + "_ring"))
     return P
+
+
+# ------------------------------------------------------------------------------------------------ bananas & reefers (Dec 18, tl-banana)
+GREEN_BANANA = (0.33, 0.55, 0.16); YELLOW_BANANA = (0.98, 0.82, 0.18); CHILLED_BANANA = (0.36, 0.33, 0.22)
+
+
+def banana_mat(name="banana", col=GREEN_BANANA, turn=None, to=YELLOW_BANANA):
+    """a banana peel material; turn=(t0, t1) changes its colour from col to `to` on cue (green -> yellow, or -> chilled grey)"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.45
+    inp = b.inputs["Base Color"]; inp.default_value = (*col, 1)
+    if turn:
+        fps = rk.SC.render.fps
+        inp.keyframe_insert("default_value", frame=turn[0] * fps)
+        inp.default_value = (*to, 1); inp.keyframe_insert("default_value", frame=turn[1] * fps)
+    return m
+
+
+def banana_bunch(at, m, n=6, yaw=0.0, size=1.0, name="bunch"):
+    """a hand of bananas: n curved fingers fanned from a stem (each finger = an elongated, bent ball)"""
+    o = V(at); P = []; k = size
+    stem = cyl(0.018 * k, 0.07 * k, o + V((0, 0, 0.04 * k)), M("#5a4a2a", rough=0.8), seg=8, rot=(0, 70, 0), name=name + "_stem"); P.append(stem)
+    for i in range(n):
+        a = (i - (n - 1) / 2) * 13
+        f = ball(0.024 * k, o + V((0.11 * k, 0, 0.03 * k)), m, scale=(4.4, 1.0, 1.0), name=name + "_finger", seg=12)
+        f.rotation_euler = (math.radians(a * 0.6), math.radians(-20 - abs(a) * 0.4), math.radians(a))
+        P.append(f)
+        tip = ball(0.008 * k, o + V((0.21 * k, 0, 0.06 * k)), M("#3a2a1a", rough=0.8), name=name + "_tip", seg=6); tip.rotation_euler = f.rotation_euler
+        tip.location = o + Matrix.Rotation(math.radians(a), 4, "Z") @ V((0.215 * k, 0, 0.055 * k)); P.append(tip)
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def banana_pallet(at, m, layers=6, top=True, name="bpallet", yaw=0.0):
+    """a pallet of banana boxes (cardboard, open tops on the top layer show bunches)"""
+    o = V(at); P = [box((1.2, 1.0, 0.14), o, M("#a88a5a", rough=0.8), bevel=0.01, name=name + "_pallet")]
+    CB = M("#c9a46a", rough=0.85)
+    for L in range(layers):
+        for ix in range(2):
+            for iy in range(2):
+                P.append(box((0.56, 0.47, 0.24), o + V((-0.29 + ix * 0.58, -0.245 + iy * 0.49, 0.15 + L * 0.25)), CB, bevel=0.01, name=name + "_box"))
+    if top:
+        z = 0.15 + layers * 0.25
+        for ix in range(2):
+            for iy in range(2):
+                P.append(banana_bunch(o + V((-0.35 + ix * 0.58, -0.25 + iy * 0.49, z - 0.02)), m, n=5, yaw=ix * 180 + iy * 25, size=1.3, name=name + "_bn"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def reefer_unit(at, yaw=0.0, temp="57°F", name="reefer"):
+    """the refrigeration unit on a trailer's front wall, with a lit temperature display (faces -X of its own frame at yaw 0... i.e. it mounts on the front of a semi() trailer)"""
+    o = V(at); P = [box((0.55, 2.3, 1.7), o, M("#e8e8e2", rough=0.5), bevel=0.06, name=name)]
+    for k in range(6): P.append(box((0.02, 1.9, 0.05), o + V((0.28, 0, 0.35 + k * 0.17)), DARK, bevel=0.0, name=name + "_grille"))
+    P.append(board(o + V((0.3, -0.55, 1.0)), 0.6, 0.32, [temp], bg="#0d1220", fg="#5ff07a", emit=1.6, depth=0.03, yaw=90, name=name + "_disp"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def trailer_interior(at, length=14.0, w=2.5, h=2.7, name="vanin"):
+    """inside a reefer trailer (open at the -X end so a camera can look down it): ribbed white walls, a cold-air chute, blue light"""
+    o = V(at); W = M("#e9eef2", rough=0.4, spec=0.5); P = []
+    P.append(box((length, w, 0.06), o + V((length / 2, 0, -0.06)), M("#8a9096", rough=0.5, metal=0.4), bevel=0.0, name=name + "_floor"))
+    for sy in (-1, 1): P.append(box((length, 0.06, h), o + V((length / 2, sy * w / 2, 0)), W, bevel=0.0, name=name + "_wall"))
+    P.append(box((length, w, 0.06), o + V((length / 2, 0, h)), W, bevel=0.0, name=name + "_roof"))
+    P.append(box((0.06, w, h), o + V((length, 0, 0)), W, bevel=0.0, name=name + "_front"))
+    for k in range(int(length / 0.6)):
+        for sy in (-1, 1): P.append(box((0.05, 0.04, h - 0.1), o + V((0.3 + k * 0.6, sy * (w / 2 - 0.04), 0.05)), M("#cfd6dc", rough=0.4, metal=0.4), bevel=0.0, name=name + "_rib"))
+    P.append(box((length - 0.4, 0.5, 0.05), o + V((length / 2, 0, h - 0.08)), M("#c9d2da", rough=0.6), bevel=0.0, name=name + "_chute"))
+    for k in range(4): light("AREA", o + V((1.5 + k * 3.4, 0, h - 0.15)), 140, col=(0.75, 0.88, 1.0), size=1.4, rot=(180, 0, 0), name=name + "_lamp")
+    return P
+
+
+def ripening_room(at, w=12.0, d=8.0, h=5.0, name="ripe"):
+    """a sealed banana ripening room: insulated white walls, a roll-up door (at y=-d/2), ethylene pipe with nozzles, a wall display"""
+    o = V(at); W = M("#dfe4e8", rough=0.6); P = []
+    P.append(box((w, d, 0.05), o + V((0, 0, -0.05)), M("#9a9fa4", rough=0.6), bevel=0.0, name=name + "_floor"))
+    P.append(box((w, 0.2, h), o + V((0, d / 2, 0)), W, bevel=0.0, name=name + "_back"))
+    for sx in (-1, 1): P.append(box((0.2, d, h), o + V((sx * w / 2, 0, 0)), W, bevel=0.0, name=name + "_side"))
+    P.append(box((w, d, 0.15), o + V((0, 0, h)), W, bevel=0.0, name=name + "_roof"))
+    for sx in (-1, 1): P.append(box((w / 2 - 2.0, 0.2, h), o + V((sx * (w / 4 + 1.0), -d / 2, 0)), W, bevel=0.0, name=name + "_frontwall"))
+    P.append(box((4.0, 0.2, 1.0), o + V((0, -d / 2, h - 1.0)), W, bevel=0.0, name=name + "_lintel"))
+    pipe = M("#b8bec4", rough=0.3, metal=0.8)
+    P.append(cyl(0.06, w - 1, o + V((-(w - 1) / 2, d / 2 - 0.6, h - 0.5)), pipe, seg=12, rot=(0, 90, 0), name=name + "_pipe"))
+    nozzles = []
+    for k in range(5):
+        x = -w / 2 + 1.5 + k * (w - 3) / 4
+        P.append(cyl(0.03, 0.2, o + V((x, d / 2 - 0.6, h - 0.72)), pipe, seg=8, name=name + "_nozzle")); nozzles.append(o + V((x, d / 2 - 0.6, h - 0.75)))
+    for k in range(6):
+        lt = box((2.2, 0.3, 0.06), o + V((-w / 2 + 1.6 + (k % 3) * (w - 3.2) / 2, -d / 4 + (k // 3) * d / 2, h - 0.12)), emit_mat(name + "_lt", (1.0, 0.95, 0.85), 6.0), bevel=0.0, name=name + "_light")
+        P.append(lt)
+        light("AREA", o + V((-w / 2 + 1.6 + (k % 3) * (w - 3.2) / 2, -d / 4 + (k // 3) * d / 2, h - 0.2)), 260, col=(1.0, 0.95, 0.88), size=2.2, rot=(180, 0, 0), name=name + "_lamp")
+    return P, nozzles
+
+
+def roll_door(at, w=4.0, h=4.0, t_close=None, name="rolldoor"):
+    """a roll-up door that comes down between t_close=(t0, t1) (faces -Y)"""
+    o = V(at); d = box((w, 0.08, h), o + V((0, 0, h)), M("#c8ccd0", rough=0.45, metal=0.5), bevel=0.0, name=name)
+    for k in range(10): sl = box((w, 0.1, 0.03), o + V((0, -0.05, h + 0.2 + k * h / 10)), DARK, bevel=0.0, name=name + "_slat"); sl.parent = d; sl.matrix_parent_inverse = Matrix.Translation(d.location).inverted()
+    if t_close:
+        key(d, -1, loc=o + V((0, 0, h))); key(d, t_close[0], loc=o + V((0, 0, h))); key(d, t_close[1], loc=o + V((0, 0, 0)))
+    return d
+
+
+def produce_stand(at, m, w=2.4, name="produce"):
+    """a supermarket produce table piled with bananas (material m) + a price sign"""
+    o = V(at); P = [box((w, 1.1, 0.8), o, M("#6b4a32", rough=0.6), bevel=0.04, name=name),
+                    box((w + 0.1, 1.2, 0.08), o + V((0, 0, 0.8)), M("#3a2a1e", rough=0.6), bevel=0.02, name=name + "_top")]
+    for i in range(int(w / 0.3)):
+        for j in range(3):
+            P.append(banana_bunch(o + V((-w / 2 + 0.2 + i * 0.3, -0.35 + j * 0.35, 0.9 + (j % 2) * 0.04)), m, n=5, yaw=i * 37 + j * 71, size=1.4, name=name + "_bn"))
+    g = group(name, P, at=o); return g

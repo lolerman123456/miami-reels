@@ -1,0 +1,17 @@
+{"title": "The Trailer That Keeps Bananas Warm", "engine": "eleven", "el_voice": "nNXPmxHfg9PtGzFxr9Zd", "el_speed": 1.15, "pause": 0.12,
+ "el_settings": {"stability": 0.3, "similarity_boost": 0.8, "style": 0.55, "use_speaker_boost": true},
+ "hook": "THIS REEFER KEEPS BANANAS WARM", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "This trailer is refrigerated. But its real job is keeping the cargo from getting too cold."},
+  {"text": "It's packed wall to wall with bananas, and every single one is green."},
+  {"text": "They were picked that way in the tropics and came north on a refrigerated ship."},
+  {"text": "Now Marco's hauling them inland with the reefer set to fifty-seven degrees."},
+  {"text": "Not colder. Below fifty-six, bananas can get chilling injury in a couple of hours. The peel goes dull, and the load is hard to sell."},
+  {"text": "So Marco keeps one eye on that temperature the whole way."},
+  {"text": "At the warehouse, the bananas roll into a sealed room."},
+  {"text": "Workers warm it up to around sixty degrees and add a little ethylene gas."},
+  {"text": "Bananas actually make that gas on their own. The room just gives them a head start."},
+  {"text": "Over the next few days, green turns to yellow."},
+  {"text": "Then it's onto another truck and off to the store."},
+  {"text": "So that banana on your counter? It was green the entire time it was on the road."}
+ ]}
