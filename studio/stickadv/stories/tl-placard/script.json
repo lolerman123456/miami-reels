@@ -1,0 +1,16 @@
+{"title": "The Numbers on a Tanker", "engine": "openai", "oa_voice": "echo", "oa_speed": 1.12, "pause": 0.25,
+ "hook": "THIS NUMBER TELLS FIREFIGHTERS EVERYTHING", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. A tanker rolls over on the interstate. Fuel is leaking everywhere."},
+  {"text": "The first firefighter on scene has one question. What is in that truck?"},
+  {"text": "He doesn't open the tank. He doesn't call the company. He just reads the back of the trailer."},
+  {"text": "That red diamond with the flame means flammable liquid."},
+  {"text": "And that orange panel with four numbers? That's the answer."},
+  {"text": "Twelve oh three. That number means gasoline."},
+  {"text": "Every one of those numbers points to a page in one little orange book."},
+  {"text": "It's called the Emergency Response Guidebook. The government wants one in every emergency vehicle in the country."},
+  {"text": "He flips to guide one twenty eight. Flammable liquids. Keep sparks away. Move the crowd back."},
+  {"text": "Minutes later, the leak is under control. Nobody gets hurt."},
+  {"text": "So next time you pass a tanker, look at the numbers. They're there to save lives."},
+  {"text": "Want loads worth hauling? Find them on TruLoader, link in bio."}
+ ]}
