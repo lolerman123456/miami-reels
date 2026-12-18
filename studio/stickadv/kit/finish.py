@@ -93,9 +93,9 @@ def hook_layer(story):
     if not hook: _HOOK = False; return None
     rows = []
     for w_ in hook.split():
-        if rows and len(rows[-1] + " " + w_) <= 16: rows[-1] += " " + w_
+        if rows and len(rows[-1] + " " + w_) <= 17: rows[-1] += " " + w_
         else: rows.append(w_)
-    rows = rows[:3]
+    rows = rows[:4]     # Dec 18: 3 rows cut the last word of 8-word hooks ("...CHANGED THE" lost "WORLD")
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     y = 250
     if label:
