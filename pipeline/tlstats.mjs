@@ -4,7 +4,8 @@
 //   node pipeline/tlstats.mjs [days=30]
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT } from './util.mjs';
+import { fileURLToPath } from 'node:url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const GRAPH = 'https://graph.facebook.com/v23.0';
 const PAGE_ID = process.env.TRULOADER_FB_PAGE_ID || '605976209261182';
