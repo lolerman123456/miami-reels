@@ -89,3 +89,4 @@ buying her a lil treat boosts your	Treat Economy Science	2026-11-11-263646
 carrying her groceries boosts your metabolism study	grocery hero science	2026-11-11-242265
 letting her nap on you saves your	nap tax science	2026-11-12-850880
 complimenting her outfit fixes your posture doctors	compliment posture science	2026-12-17-413354
+texting her back fast fixes your hairline	Reply Faster Science	2026-12-18-643985
