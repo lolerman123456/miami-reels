@@ -1,0 +1,163 @@
+{
+  "sector": "DEALS",
+  "cover": {
+    "top": "KRISPY KREME",
+    "main": "OFFERS A",
+    "highlight": "FREE DOUGHNUT",
+    "bottom": "TODAY FOR UGLY SWEATER DAY",
+    "blur": false,
+    "photo": {
+      "query": "Wikimedia Commons Krispy Kreme doughnuts box",
+      "prompt": "A close-up of glazed doughnuts in a Krispy Kreme box with a bright ugly holiday sweater sleeve reaching in"
+    },
+    "emojis": [
+      "🍩",
+      "🎄"
+    ],
+    "logos": [
+      "krispykreme.com",
+      "dunkindonuts.com",
+      "potbelly.com",
+      "tacobell.com",
+      "jamba.com",
+      "subway.com"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": [
+      "logo-c0.png",
+      "logo-c1.png",
+      "logo-c2.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "DEALS",
+      "headline": "Krispy Kreme: Free doughnut on Dec. 18",
+      "highlight": "Free doughnut",
+      "body": "Wear an ugly holiday sweater to a participating Krispy Kreme today, Dec. 18, and get one free Original Glazed or Classic Assorted Ring Doughnut. No purchase needed.",
+      "place": "all locations",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Wikimedia Commons Krispy Kreme doughnuts",
+        "prompt": "A dramatic close-up of a Krispy Kreme glazed doughnut on a counter with an ugly Christmas sweater in the background"
+      },
+      "color": "#009343",
+      "emoji": "🍩",
+      "chip": "FREE TODAY",
+      "logo": "krispykreme.com",
+      "photoFile": "photo-1.jpg",
+      "credit": "Photo: RuinDig/Yuki Uchida / CC BY 4.0",
+      "logoFile": "logo-1.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Dunkin': Free holiday tote on Dec. 18",
+      "highlight": "Free tote",
+      "body": "Buy a half dozen doughnuts or more at Dunkin' today, Dec. 18, and get a free limited-edition holiday tote bag while supplies last.",
+      "place": "all locations",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Wikimedia Commons Dunkin Donuts store doughnuts",
+        "prompt": "A Dunkin counter with a half dozen doughnuts box and a holiday tote bag beside it"
+      },
+      "color": "#FF671F",
+      "emoji": "🛍️",
+      "chip": "BUY 6",
+      "logo": "dunkindonuts.com",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-2.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Potbelly: Free sandwich or wrap through Dec. 18",
+      "highlight": "Free sandwich",
+      "body": "Potbelly Perks members can get one free Original Sandwich or Wrap from Dec. 14 through Dec. 18. Use the Perks offer in the app.",
+      "place": "in the app",
+      "source": "Totally The Bomb",
+      "photo": {
+        "query": "Wikimedia Commons sandwich shop counter",
+        "prompt": "A toasted sandwich wrapped on a Potbelly-style counter with a phone showing a rewards app offer"
+      },
+      "emoji": "🥪",
+      "chip": "ENDS TODAY",
+      "logo": "potbelly.com",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-3.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Taco Bell: Free Nacho Fries through Dec. 21",
+      "highlight": "Free Nacho Fries",
+      "body": "New Taco Bell Rewards members can get free Nacho Fries at sign-up through Dec. 21. The offer is in the Taco Bell app.",
+      "place": "in the app",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Wikimedia Commons Taco Bell restaurant",
+        "prompt": "A Taco Bell bag with Nacho Fries and a phone showing a rewards app"
+      },
+      "color": "#702082",
+      "emoji": "🍟",
+      "chip": "THRU 12/21",
+      "logo": "tacobell.com",
+      "photoFile": "photo-4.jpg",
+      "credit": "Photo: Chris Woodrich / CC BY-SA 4.0",
+      "logoFile": null
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Jamba: $5 bowls on Dec. 21",
+      "highlight": "$5 bowls",
+      "body": "Jamba has regular-size Smoothie Bowls, Fusion Bowls or Waffle Bowls for $5 on Dec. 21. One day only.",
+      "place": "all locations",
+      "source": "Totally The Bomb",
+      "photo": {
+        "query": "Wikimedia Commons smoothie bowl fruit",
+        "prompt": "A bright fruit smoothie bowl with granola and berries on a counter, shot from above"
+      },
+      "color": "#F58220",
+      "emoji": "🥣",
+      "chip": "$5",
+      "logo": "jamba.com",
+      "photoFile": "photo-5.jpg",
+      "credit": "Photo: Sannidhishetty / CC BY-SA 4.0",
+      "logoFile": null
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Subway: Free Footlong with $50 gift card",
+      "highlight": "Free Footlong",
+      "body": "Buy $50 in Subway gift cards through Dec. 31 and get one free Footlong by email within 48 hours. Limit 4 free Footlongs per order.",
+      "place": "online and app",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Wikimedia Commons Subway sandwich restaurant",
+        "prompt": "A Subway Footlong sandwich on a table with a gift card and phone beside it"
+      },
+      "color": "#008938",
+      "emoji": "🥖",
+      "chip": "$50 CARD",
+      "logo": "subway.com",
+      "photoFile": "photo-6.jpg",
+      "credit": "Photo: Missvain / CC BY 4.0",
+      "logoFile": null
+    }
+  ],
+  "caption": "Free doughnuts, fries and a tote before Christmas, send this to someone who needs it",
+  "hashtags": [
+    "#SouthFloridaDeals",
+    "#FreeFood"
+  ],
+  "collaborators": [
+    "krispykreme",
+    "dunkin",
+    "tacobell"
+  ],
+  "igCaption": "Free doughnuts, fries and a tote before Christmas, send this to someone who needs it\n\n📰 Sources: Hip2Save, Totally The Bomb\n\n#SouthFloridaDeals #FreeFood #miami #southflorida",
+  "kind": "deals",
+  "kicker": "FREE & CHEAP IN SOUTH FLORIDA 🍔",
+  "date": "2026-12-18",
+  "id": "2026-12-18-deals"
+}
