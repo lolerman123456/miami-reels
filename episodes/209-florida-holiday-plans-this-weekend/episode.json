@@ -1,0 +1,195 @@
+{
+  "title": "Florida holiday plans this weekend",
+  "sources": [
+    "Miami New Times",
+    "Secret Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Free beach music, foam snow, salsa, and a Nutcracker weekend. 🎄\n\nSources: Miami New Times, Secret Miami\n\n#Miami #SouthFlorida #MiamiEvents #HolidayWeekend",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this weekend? Start with the free ones, then save the stage show for last.",
+      "overlay": [
+        "HOLIDAY",
+        "WEEKEND"
+      ],
+      "emojis": [
+        "🎄",
+        "🎶",
+        "❄️",
+        "🩰"
+      ],
+      "location": {
+        "name": "Miami Beach 21st Street",
+        "lat": 25.7965,
+        "lon": -80.1276,
+        "h": 10
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 110
+      }
+    },
+    {
+      "kind": "item",
+      "text": "On Miami Beach, Orchestra Miami closes out the year at 21st Street. The night starts at 8 p.m. with a string quartet, then Afrobeta joins the orchestra before midnight fireworks over the Atlantic. Admission is free.",
+      "caption": "On Miami Beach, Orchestra Miami closes out the year at 21st Street. The night starts at 8 p.m. with a string quartet, then Afrobeta joins the orchestra before midnight fireworks over the Atlantic. Admission is free.",
+      "overlay": "MIAMI BEACH",
+      "badge": "FREE",
+      "sub": "21st Street concert",
+      "emoji": "🎻",
+      "stats": [
+        {
+          "value": "8 PM",
+          "label": "start time"
+        },
+        {
+          "value": "FREE",
+          "label": "admission"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "21st Street, Miami Beach",
+        "lat": 25.7965,
+        "lon": -80.1276,
+        "h": 10
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 900,
+        "pitch": -32,
+        "heading": 95,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "In Little Havana, Ball & Chain runs a free New Year's Eve party from 8 p.m. to 2 a.m. The venue opened in 1935, and the old policy still holds: no cover, no minimum. If you’re there, open NEAR and see who else is at Ball & Chain.",
+      "caption": "In Little Havana, Ball & Chain runs a free New Year's Eve party from 8 p.m. to 2 a.m. The venue opened in 1935, and the old policy still holds: no cover, no minimum. If you’re there, open NEAR and see who else is at Ball & Chain.",
+      "overlay": "LITTLE HAVANA",
+      "badge": "1935",
+      "sub": "Ball & Chain",
+      "emoji": "💃",
+      "stats": [
+        {
+          "value": "1935",
+          "label": "opened"
+        },
+        {
+          "value": "8 PM",
+          "label": "party starts"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Ball & Chain",
+        "lat": 25.7651,
+        "lon": -80.2196,
+        "h": 8
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 700,
+        "pitch": -30,
+        "heading": 250,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For kids, Miami Children's Museum runs Winter Mess Fest from December 26 through January 3. The daily 1 p.m. foam snow gives Miami kids a winter fix, and sand snowman building is part of it. If you’re there, check NEAR to see who’s at the foam snow.",
+      "caption": "For kids, Miami Children's Museum runs Winter Mess Fest from Dec. 26 through Jan. 3. The daily 1 p.m. foam snow gives Miami kids a winter fix, and sand snowman building is part of it. If you’re there, check NEAR to see who’s at the foam snow.",
+      "overlay": "MUSEUM PARK",
+      "badge": "DEC 26",
+      "sub": "Winter Mess Fest",
+      "emoji": "❄️",
+      "stats": [
+        {
+          "value": "DEC 26",
+          "label": "opens"
+        },
+        {
+          "value": "1 PM",
+          "label": "foam snow"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Miami Children's Museum",
+        "lat": 25.7849,
+        "lon": -80.1762,
+        "h": 12
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 190,
+        "degrees": 65,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Miami City Ballet brings The Nutcracker to the Arsht Center this month. If you go, peek on NEAR to see who else was there.",
+      "caption": "Miami City Ballet brings The Nutcracker to the Arsht Center this month. If you go, peek on NEAR to see who else was there.",
+      "overlay": "ARSHT CENTER",
+      "badge": "THIS MONTH",
+      "sub": "Miami City Ballet",
+      "emoji": "🩰",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "holiday season"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Adrienne Arsht Center",
+        "lat": 25.7877,
+        "lon": -80.1898,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -34,
+        "heading": 320,
+        "degrees": 75,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one would you actually do this weekend? If you saw someone on your holiday weekend and never got their name, NEAR shows you the people who walked past you, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 🎄",
+      "sub": "Free first, stage show last",
+      "location": {
+        "name": "Downtown Miami",
+        "lat": 25.784,
+        "lon": -80.1937,
+        "h": 80
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -35,
+        "heading": 140
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "209-florida-holiday-plans-this-weekend"
+}
