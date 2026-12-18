@@ -1,0 +1,101 @@
+{
+  "sector": "TRAFFIC",
+  "cover": {
+    "top": "MIAMI OVERNIGHT",
+    "main": "FREIGHT TRAIN HITS CAR",
+    "highlight": "DRIVER",
+    "bottom": "CRITICAL",
+    "blur": false,
+    "photo": {
+      "query": "Miami freight train crashed into car overnight emergency lights railroad crossing",
+      "prompt": "a dramatic Miami railroad crossing at night with a freight train stopped after hitting a car, flashing police and ambulance lights, damaged vehicle visible, wet pavement before dawn",
+      "mark": "arrow"
+    },
+    "emojis": [
+      "🚆",
+      "🚗",
+      "🚨"
+    ],
+    "logos": [],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: WSVN 7News",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "TRAFFIC",
+      "headline": "A freight train hit a car in Miami overnight",
+      "highlight": "freight train",
+      "body": "Rescue crews took the driver to the hospital after the overnight crash in Miami. Officials said the driver was in critical condition.",
+      "place": "Miami",
+      "source": "WSVN 7News",
+      "photo": {
+        "query": "Miami railroad crossing at night damaged car and emergency lights",
+        "prompt": "a damaged car at a Miami railroad crossing at night with emergency vehicles nearby and a freight train in the background"
+      },
+      "emoji": "🚆",
+      "chip": "OVERNIGHT",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "TRAFFIC",
+      "headline": "Local 10 described the collision as a car and cargo train crash",
+      "highlight": "cargo train",
+      "body": "Local 10 reported the crash involved a car and a cargo train in Miami. The driver was hospitalized in critical condition.",
+      "place": "Miami",
+      "source": "Local 10",
+      "photo": {
+        "query": "Miami cargo train crossing before sunrise ambulance police lights",
+        "prompt": "a cargo train stopped near a Miami crossing before sunrise with police and ambulance lights illuminating the scene"
+      },
+      "emoji": "🚑",
+      "chip": "FRIDAY",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "TRAFFIC",
+      "headline": "CBS News said the train slammed into the car",
+      "highlight": "slammed into",
+      "body": "CBS News also reported that a train hit a car in Miami and left a man critically injured, according to officials.",
+      "place": "Miami",
+      "source": "CBS News",
+      "photo": {
+        "query": "railroad crossing damage night police tape train car Miami",
+        "prompt": "close-up of a damaged car near railroad tracks at night with police tape and flashing lights, focused on the crash scene"
+      },
+      "emoji": "🚨",
+      "chip": "CRITICAL",
+      "photoFile": "news-3.jpg",
+      "credit": "Photo: CBS News"
+    },
+    {
+      "tag": "TRAFFIC",
+      "headline": "The scene shut down before dawn",
+      "highlight": "before dawn",
+      "body": "The reports place the crash in Miami overnight, with rescue crews and police still on scene before sunrise.",
+      "place": "Miami",
+      "source": "WSVN 7News",
+      "photo": {
+        "query": "Miami train crash scene before dawn emergency crews railroad crossing",
+        "prompt": "emergency crews working a Miami railroad crossing before dawn with the road blocked and train cars visible in the dark"
+      },
+      "emoji": "🌙",
+      "chip": "BEFORE DAWN",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News"
+    }
+  ],
+  "caption": "A freight train hit a car in Miami overnight and the driver was rushed out in critical condition.",
+  "hashtags": [
+    "#MiamiTraffic",
+    "#MiamiNews"
+  ],
+  "collaborators": [],
+  "igCaption": "A freight train hit a car in Miami overnight and the driver was rushed out in critical condition.\n\n📰 Sources: WSVN 7News, Local 10, CBS News\n\n#MiamiTraffic #MiamiNews #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-18",
+  "id": "2026-12-18-news-07"
+}
