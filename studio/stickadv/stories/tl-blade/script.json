@@ -1,0 +1,17 @@
+{"title": "The 200 Foot Load", "engine": "openai", "oa_voice": "echo", "oa_speed": 1.12, "pause": 0.25,
+ "hook": "THIS LOAD IS LONGER THAN TWO SEMIS", "label": "TRUCKERS ONLY",
+ "lines": [
+  {"text": "Picture this. Sunrise on a two lane highway. One truck is hauling one single wind turbine blade."},
+  {"text": "Some of these blades are longer than two hundred feet. That's more than twice a normal semi."},
+  {"text": "Meet Luis. His trailer stretches out like an accordion just to carry it."},
+  {"text": "But he can't just drive. He needs a permit for this exact trip."},
+  {"text": "The permit spells out which roads, which lane, and even what hours he's allowed to move."},
+  {"text": "And he never rolls alone. Pilot cars ride in front and behind, with flashing lights and oversize load signs."},
+  {"text": "The front car calls out every low wire and tight turn on the radio."},
+  {"text": "Then comes the scary part. A small town corner."},
+  {"text": "The blade swings wide over the sidewalk, right past the traffic light."},
+  {"text": "The rear car holds traffic. Luis creeps through at walking speed."},
+  {"text": "People at the diner window start clapping."},
+  {"text": "By the weekend, the blade is at the wind farm, ready to go up on the tower."},
+  {"text": "Want loads that pay for the hard ones? Find them on TruLoader, link in bio."}
+ ]}
