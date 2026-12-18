@@ -1,0 +1,110 @@
+{
+  "sector": "NIGHTLIFE",
+  "cover": {
+    "top": "YOU SEE THESE",
+    "main": "TYPES OF PEOPLE",
+    "highlight": "AT MIAMI",
+    "bottom": "DAY PARTIES EVERY SINGLE WEEKEND",
+    "blur": false,
+    "photo": {
+      "query": "",
+      "prompt": "a packed Miami day party at a Wynwood outdoor patio, invented group of friends in sunglasses dancing around a table, blue sky turning golden, fans misting the crowd, a DJ booth in the background, confetti frozen midair"
+    },
+    "emojis": [
+      "🌴",
+      "🕶️",
+      "🍾"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "The Table Mayor",
+      "highlight": "Table Mayor",
+      "body": "Knows every server by name and somehow finds room for 6 more friends at Kiki on the River.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented woman in white sunglasses waving friends over to a packed table at Kiki on the River, servers carrying sparklers nearby, sunset on the Miami River, everyone laughing and holding phones"
+      },
+      "emoji": "👑",
+      "chip": "TYPE #1",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "The Wynwood Line Negotiator",
+      "highlight": "Line Negotiator",
+      "body": "Shows up late, says “I know someone,” then actually gets the whole group inside.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented guy in a linen shirt calmly talking to a door host outside a busy Wynwood day party, colorful murals behind them, friends waiting in sunglasses, bright afternoon light"
+      },
+      "emoji": "🤝",
+      "chip": "TYPE #2",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "The Boat Day Recruiter",
+      "highlight": "Boat Day",
+      "body": "Arrived at brunch and already has 12 people confirmed for a Biscayne Bay sunset plan.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented friend holding up a phone with a group chat open at an outdoor Brickell brunch, everyone around the table reacting excitedly, Biscayne Bay visible in the distance, sunny Miami afternoon"
+      },
+      "emoji": "🛥️",
+      "chip": "TYPE #3",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "The Rooftop Photo Director",
+      "highlight": "Photo Director",
+      "body": "Will move the whole table two feet for better Brickell skyline lighting. Worth it every time.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented woman directing four friends into a pose on a Brickell rooftop pool deck, skyline glowing behind them, golden hour light, cocktails on a table, city lights starting to turn on"
+      },
+      "emoji": "📸",
+      "chip": "TYPE #4",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "The Beach Tomorrow Friend",
+      "highlight": "Beach Tomorrow",
+      "body": "Still at the day party, already saying South Pointe at noon. Somehow everyone agrees.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented friend in a bucket hat pointing toward the ocean from a South Beach outdoor party, group of friends nodding and laughing, palm trees, pink sunset light, beach hotels in the background"
+      },
+      "emoji": "🏖️",
+      "chip": "TYPE #5",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "tag the friend who becomes one of these by 4pm 🌴",
+  "hashtags": [
+    "MiamiDayParty",
+    "WynwoodMiami"
+  ],
+  "collaborators": [],
+  "igCaption": "tag the friend who becomes one of these by 4pm 🌴\n\n#MiamiDayParty #WynwoodMiami #miami #southflorida",
+  "kind": "social",
+  "kicker": "MIAMI AFTER DARK 🪩",
+  "date": "2026-12-18",
+  "id": "2026-12-18-social-15"
+}
