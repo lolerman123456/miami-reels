@@ -1,0 +1,190 @@
+{
+  "title": "Florida Holiday Plans This Weekend",
+  "sources": [
+    "Orlando Date Night Guide",
+    "City of Orlando",
+    "Orlando Weekly",
+    "Flamingo Magazine",
+    "Local 10"
+  ],
+  "collaborators": [],
+  "igCaption": "Holiday plans in Orlando and Pembroke Pines.\nDec. 19 weekend, Orlando and Pembroke Pines\n\nSources: Orlando Date Night Guide, City of Orlando, Orlando Weekly, Flamingo Magazine, Local 10\n\n#FloridaEvents #OrlandoEvents #PembrokePines #HolidayWeekend",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need holiday plans this weekend that mix Orlando lights and exotic animals in Pembroke Pines?",
+      "overlay": [
+        "WEEKEND PLANS",
+        "FAMILY-FRIENDLY"
+      ],
+      "emojis": [
+        "🎄",
+        "✨",
+        "🦎",
+        "👨‍👩‍👧‍👦"
+      ],
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 40
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start in Orlando, because the free list is doing the work. Orlando Date Night Guide counted 30+ festive and free holiday events for 2026. That gives you options before you spend money on food or parking.",
+      "caption": "Start in Orlando, because the free list is doing the work. Orlando Date Night Guide counted 30+ festive and free holiday events for 2026. That gives you options before you spend money on food or parking.",
+      "overlay": "ORLANDO",
+      "badge": "30+ FREE",
+      "sub": "Holiday events list",
+      "emoji": "🎁",
+      "stats": [
+        {
+          "value": "30+",
+          "label": "Free events"
+        },
+        {
+          "value": "2026",
+          "label": "Holiday guide"
+        }
+      ],
+      "source": "Orlando Date Night Guide",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 40
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1500,
+        "pitch": -34,
+        "heading": 80,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "The City of Orlando also has Holiday Stroll on its 2026 calendar. That is a simple holiday plan: walk, look around, and leave when the group starts negotiating snacks. If you’re there, peek at NEAR and spot who’s strolling beside you.",
+      "caption": "The City of Orlando also has Holiday Stroll on its 2026 calendar. That is a simple holiday plan: walk, look around, and leave when the group starts negotiating snacks. If you’re there, peek at NEAR and spot who’s strolling beside you.",
+      "overlay": "HOLIDAY STROLL",
+      "badge": "2026",
+      "sub": "City calendar event",
+      "emoji": "🚶",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "City calendar"
+        }
+      ],
+      "source": "City of Orlando",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 35
+      },
+      "shot": {
+        "type": "push",
+        "range": 900,
+        "pitch": -30,
+        "heading": 145
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For lights, Orlando has volume. Orlando Weekly listed 20 places to see Christmas lights in 2026. Flamingo Magazine also picked 11 holiday light spots around Florida, so this can stay local or turn into a drive. If you’re out at those lights, NEAR shows who else was there.",
+      "caption": "For lights, Orlando has volume. Orlando Weekly listed 20 places to see Christmas lights in 2026. Flamingo Magazine also picked 11 holiday light spots around Florida, so this can stay local or turn into a drive. If you’re out at those lights, NEAR shows who else was there.",
+      "overlay": "ORLANDO LIGHTS",
+      "badge": "20 SPOTS",
+      "sub": "Christmas lights guide",
+      "emoji": "✨",
+      "stats": [
+        {
+          "value": "20",
+          "label": "Orlando spots"
+        },
+        {
+          "value": "11",
+          "label": "Florida picks"
+        }
+      ],
+      "source": "Orlando Weekly",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 45
+      },
+      "shot": {
+        "type": "zoomin",
+        "range": 1400,
+        "pitch": -36,
+        "heading": 255
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Then finish in Pembroke Pines with Repticon. Local 10 says the exotic animal show brings unusual animals up close, and it is family-friendly. If you go, check NEAR to see who else was at Repticon.",
+      "caption": "Then finish in Pembroke Pines with Repticon. Local 10 says the exotic animal show brings unusual animals up close, and it is family-friendly. If you go, check NEAR to see who else was at Repticon.",
+      "overlay": "PEMBROKE PINES",
+      "badge": "DEC. 19",
+      "sub": "Family-friendly expo",
+      "emoji": "🦎",
+      "stats": [
+        {
+          "value": "DEC. 19",
+          "label": "Local 10 report"
+        }
+      ],
+      "source": "Local 10",
+      "location": {
+        "name": "Pembroke Pines, Florida",
+        "lat": 26.00972222,
+        "lon": -80.31361111,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 120,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which stop would you hit first this weekend? See someone at a holiday market or bar and never catch their name? The NEAR app shows you who you passed by, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE",
+      "sub": "Free, lights, or reptiles",
+      "location": {
+        "name": "Pembroke Pines, Florida",
+        "lat": 26.00972222,
+        "lon": -80.31361111,
+        "h": 25
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 300
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "214-florida-holiday-plans-this-weekend"
+}
