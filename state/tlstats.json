@@ -1,8 +1,76 @@
 {
- "at": "2026-12-18T21:03:19.043Z",
+ "at": "2026-12-19T15:28:53.888Z",
  "days": 30,
  "page": "TruLoader",
  "fb": [
+  {
+   "id": "1213449777788030",
+   "at": "2026-12-19T12:44:46+0000",
+   "url": "https://www.facebook.com/reel/1213449777788030/",
+   "cap": "This reefer's real job is keeping bananas from getting too cold 🍌🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1213449777788030/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-banana",
+   "hook": "THIS REEFER KEEPS BANANAS WARM",
+   "first": "This trailer is refrigerated. But its real job is keeping the cargo from getting too cold.",
+   "voice": "eleven:nNXPmxHfg9PtGzFxr9Zd"
+  },
+  {
+   "id": "2396123134125613",
+   "at": "2026-12-19T03:51:18+0000",
+   "url": "https://www.facebook.com/reel/2396123134125613/",
+   "cap": "That rumble at the truck stop at 2am costs real money 🌨️🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2396123134125613/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-idle",
+   "hook": "THIS SOUND COSTS YOU $8,000 A YEAR",
+   "first": "Hear that low rumble outside every truck stop at two in the morning? That's money. Burning.",
+   "voice": "eleven:nNXPmxHfg9PtGzFxr9Zd"
+  },
+  {
+   "id": "1529445059103487",
+   "at": "2026-12-19T00:44:55+0000",
+   "url": "https://www.facebook.com/reel/1529445059103487/",
+   "cap": "One foot of room, at night, in the rain 🌧️🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1529445059103487/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-dock",
+   "hook": "ONE FOOT OF ROOM, IN THE RAIN",
+   "first": "Picture this. A rainy night at a busy warehouse. Jada has to back her trailer into dock nine.",
+   "voice": "echo"
+  },
+  {
+   "id": "1724034232701167",
+   "at": "2026-12-18T22:44:10+0000",
+   "url": "https://www.facebook.com/reel/1724034232701167/",
+   "cap": "This one load is longer than two semis 🌬️🚛",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1724034232701167/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   },
+   "video": "tl-blade",
+   "hook": "THIS LOAD IS LONGER THAN TWO SEMIS",
+   "first": "Picture this. Sunrise on a two lane highway. One truck is hauling one single wind turbine blade.",
+   "voice": "echo"
+  },
   {
    "id": "2240741730121572",
    "at": "2026-12-18T19:44:23+0000",
@@ -752,9 +820,1052 @@
    "raw": {
     "error": "1438489489355821/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
    }
+  },
+  {
+   "id": "3024867311206699",
+   "at": "2026-12-08T13:52:53+0000",
+   "url": "https://www.facebook.com/reel/3024867311206699/",
+   "cap": "🚛 Highest paying lanes this week (Dec 7 – Dec 13)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "3024867311206699/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1810996846825059",
+   "at": "2026-12-08T00:55:02+0000",
+   "url": "https://www.facebook.com/reel/1810996846825059/",
+   "cap": "Missed the appointment by 2 minutes. Come back tomorrow, driver.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1810996846825059/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1470778798533915",
+   "at": "2026-12-07T22:13:36+0000",
+   "url": "https://www.facebook.com/reel/1470778798533915/",
+   "cap": "⛽ Diesel by region this week (EIA, week of 11/30/26). U.S. avg $5.474/gal.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1470778798533915/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1714142900239391",
+   "at": "2026-12-07T17:55:15+0000",
+   "url": "https://www.facebook.com/reel/1714142900239391/",
+   "cap": "Chain law, lot full, pass closed. Welcome to December.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1714142900239391/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1910983296738339",
+   "at": "2026-12-07T14:14:54+0000",
+   "url": "https://www.facebook.com/reel/1910983296738339/",
+   "cap": "💰 States paying the most per mile this week (dec 7 – dec 13), and what's left after diese",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1910983296738339/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1140211772098881",
+   "at": "2026-12-07T00:54:22+0000",
+   "url": "https://www.facebook.com/reel/1140211772098881/",
+   "cap": "one brake light. forty five minutes of my clock. 💀",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1140211772098881/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "4654702968182557",
+   "at": "2026-12-06T21:53:16+0000",
+   "url": "https://www.facebook.com/reel/4654702968182557/",
+   "cap": "🚛 Highest paying lanes this week (Nov 30 – Dec 6)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "4654702968182557/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2312062446365030",
+   "at": "2026-12-06T17:53:40+0000",
+   "url": "https://www.facebook.com/reel/2312062446365030/",
+   "cap": "one brake light. forty five minutes of my clock. 💀",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2312062446365030/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1798308171257075",
+   "at": "2026-12-06T13:52:13+0000",
+   "url": "https://www.facebook.com/reel/1798308171257075/",
+   "cap": "You suck at trucking if you’re not doing these five things. Be honest, how many do you do?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1798308171257075/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2200630057209996",
+   "at": "2026-12-06T00:53:05+0000",
+   "url": "https://www.facebook.com/reel/2200630057209996/",
+   "cap": "You suck at trucking if you’re not doing these five things. Be honest, how many do you do?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2200630057209996/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1154975363782522",
+   "at": "2026-12-05T21:52:47+0000",
+   "url": "https://www.facebook.com/reel/1154975363782522/",
+   "cap": "Trucking myths that cost drivers real money. Number two is the worst.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1154975363782522/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1485627553498586",
+   "at": "2026-12-05T17:52:44+0000",
+   "url": "https://www.facebook.com/reel/1485627553498586/",
+   "cap": "Truck in the shop again? Five ways to stop bleeding money on repairs.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1485627553498586/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1692591465905907",
+   "at": "2026-12-05T13:51:50+0000",
+   "url": "https://www.facebook.com/reel/1692591465905907/",
+   "cap": "Hours running out and every lot is full? Five fixes drivers actually use.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1692591465905907/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "4301104503445286",
+   "at": "2026-12-05T00:52:25+0000",
+   "url": "https://www.facebook.com/reel/4301104503445286/",
+   "cap": "Broker offered you a dollar fifty a mile. Here’s exactly what to say.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "4301104503445286/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "29352914011032387",
+   "at": "2026-12-04T21:53:04+0000",
+   "url": "https://www.facebook.com/reel/29352914011032387/",
+   "cap": "Broker still hasn’t paid you? Do these five things, in this order.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "29352914011032387/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissi"
+   }
+  },
+  {
+   "id": "1796256131432589",
+   "at": "2026-12-04T17:52:20+0000",
+   "url": "https://www.facebook.com/reel/1796256131432589/",
+   "cap": "Winter is here. Five things to check before your next run.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1796256131432589/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2384692422297806",
+   "at": "2026-12-04T13:52:38+0000",
+   "url": "https://www.facebook.com/reel/2384692422297806/",
+   "cap": "Sitting at the dock for free? Here’s how to get paid for waiting.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2384692422297806/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "3344964429047667",
+   "at": "2026-12-04T01:03:16+0000",
+   "url": "https://www.facebook.com/reel/3344964429047667/",
+   "cap": "Most owner operators can’t answer this. What’s your cost per mile?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "3344964429047667/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1653621252296028",
+   "at": "2026-12-03T21:55:57+0000",
+   "url": "https://www.facebook.com/reel/1653621252296028/",
+   "cap": "How to get more per mile from any broker. Use number three today.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1653621252296028/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2344413422794268",
+   "at": "2026-12-03T17:52:28+0000",
+   "url": "https://www.facebook.com/reel/2344413422794268/",
+   "cap": "Rookie mistakes that cost you money. Most drivers made number two.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2344413422794268/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1527985002519003",
+   "at": "2026-12-03T13:53:35+0000",
+   "url": "https://www.facebook.com/reel/1527985002519003/",
+   "cap": "Check these five things before you book with a broker you don’t know.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1527985002519003/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1473251590835589",
+   "at": "2026-12-03T00:51:37+0000",
+   "url": "https://www.facebook.com/reel/1473251590835589/",
+   "cap": "🚛 Highest paying lanes this week (Nov 30 – Dec 6)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1473251590835589/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "4302424106641699",
+   "at": "2026-12-02T21:52:18+0000",
+   "url": "https://www.facebook.com/reel/4302424106641699/",
+   "cap": "🚛 Highest paying lanes this week (Nov 30 – Dec 6)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "4302424106641699/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2339754960213426",
+   "at": "2026-12-02T17:51:25+0000",
+   "url": "https://www.facebook.com/reel/2339754960213426/",
+   "cap": "🚛 The #1 paying lane on the load boards this week (Nov 30 – Dec 6). Would you run it?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2339754960213426/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "3647431778763377",
+   "at": "2026-12-02T13:51:46+0000",
+   "url": "https://www.facebook.com/reel/3647431778763377/",
+   "cap": "⛽ Diesel by region this week (EIA, week of 11/30/26). U.S. avg $5.474/gal.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "3647431778763377/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1094484046900973",
+   "at": "2026-12-02T00:54:01+0000",
+   "url": "https://www.facebook.com/reel/1094484046900973/",
+   "cap": "💰 States paying the most per mile this week (nov 30 – dec 6), and what's left after diese",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1094484046900973/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1163641746127132",
+   "at": "2026-12-01T21:53:26+0000",
+   "url": "https://www.facebook.com/reel/1163641746127132/",
+   "cap": "Would you deadhead 200 miles for this one? 🤔",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1163641746127132/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "29930464496546160",
+   "at": "2026-12-01T17:54:09+0000",
+   "url": "https://www.facebook.com/reel/29930464496546160/",
+   "cap": "🚛 Highest paying lanes this week (Nov 30 – Dec 6)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "29930464496546160/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissi"
+   }
+  },
+  {
+   "id": "1516162397276621",
+   "at": "2026-12-01T13:54:14+0000",
+   "url": "https://www.facebook.com/reel/1516162397276621/",
+   "cap": "Five signs that load is a scam. Number three gets drivers every week.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1516162397276621/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2895997907466416",
+   "at": "2026-12-01T00:52:42+0000",
+   "url": "https://www.facebook.com/reel/2895997907466416/",
+   "cap": "Only real truckers remember these. How many do you remember?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2895997907466416/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1564745422365485",
+   "at": "2026-11-30T21:52:56+0000",
+   "url": "https://www.facebook.com/reel/1564745422365485/",
+   "cap": "Every trucker keeps these in the cab. What’s in yours?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1564745422365485/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2562054294317285",
+   "at": "2026-11-30T17:52:27+0000",
+   "url": "https://www.facebook.com/reel/2562054294317285/",
+   "cap": "Company driver or owner operator? Here’s the honest difference.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2562054294317285/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2081082632562038",
+   "at": "2026-11-30T13:52:31+0000",
+   "url": "https://www.facebook.com/reel/2081082632562038/",
+   "cap": "Make every hour on your clock count.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2081082632562038/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1900314917793249",
+   "at": "2026-11-30T00:52:54+0000",
+   "url": "https://www.facebook.com/reel/1900314917793249/",
+   "cap": "Five health habits that actually work on the road.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1900314917793249/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2073056796700536",
+   "at": "2026-11-29T21:52:19+0000",
+   "url": "https://www.facebook.com/reel/2073056796700536/",
+   "cap": "Only a trucker’s family understands this. Send it to yours.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2073056796700536/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "29309107858750881",
+   "at": "2026-11-29T17:52:42+0000",
+   "url": "https://www.facebook.com/reel/29309107858750881/",
+   "cap": "Pre-trip checks drivers skip. Number five is the scary one.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "29309107858750881/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissi"
+   }
+  },
+  {
+   "id": "29219715547693056",
+   "at": "2026-11-29T13:52:35+0000",
+   "url": "https://www.facebook.com/reel/29219715547693056/",
+   "cap": "Ask the broker these five questions before you say yes.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "29219715547693056/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissi"
+   }
+  },
+  {
+   "id": "1155755050497713",
+   "at": "2026-11-29T00:52:17+0000",
+   "url": "https://www.facebook.com/reel/1155755050497713/",
+   "cap": "Spend less time on the load board and find better loads.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1155755050497713/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "29449224984739173",
+   "at": "2026-11-28T21:52:27+0000",
+   "url": "https://www.facebook.com/reel/29449224984739173/",
+   "cap": "Five ways to burn less fuel, starting today.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "29449224984739173/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissi"
+   }
+  },
+  {
+   "id": "1960580868237461",
+   "at": "2026-11-28T17:52:42+0000",
+   "url": "https://www.facebook.com/reel/1960580868237461/",
+   "cap": "Winter is here. Five things to check before your next run.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1960580868237461/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1899792634237136",
+   "at": "2026-11-28T13:53:40+0000",
+   "url": "https://www.facebook.com/reel/1899792634237136/",
+   "cap": "Sitting at the dock for free? Here’s how to get paid for waiting.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1899792634237136/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2372823800133232",
+   "at": "2026-11-28T00:53:01+0000",
+   "url": "https://www.facebook.com/reel/2372823800133232/",
+   "cap": "Most owner operators can’t answer this. What’s your cost per mile?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2372823800133232/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1549845857050607",
+   "at": "2026-11-27T21:53:20+0000",
+   "url": "https://www.facebook.com/reel/1549845857050607/",
+   "cap": "How to get more per mile from any broker. Use number three today.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1549845857050607/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2845787749170031",
+   "at": "2026-11-27T17:53:24+0000",
+   "url": "https://www.facebook.com/reel/2845787749170031/",
+   "cap": "Rookie mistakes that cost you money. Most drivers made number two.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2845787749170031/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2387973672033452",
+   "at": "2026-11-27T13:53:20+0000",
+   "url": "https://www.facebook.com/reel/2387973672033452/",
+   "cap": "Check these five things before you book with a broker you don’t know.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2387973672033452/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "3638029059698113",
+   "at": "2026-11-27T01:03:00+0000",
+   "url": "https://www.facebook.com/reel/3638029059698113/",
+   "cap": "Five signs that load is a scam. Number three gets drivers every week.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "3638029059698113/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2374832503369151",
+   "at": "2026-11-26T21:51:43+0000",
+   "url": "https://www.facebook.com/reel/2374832503369151/",
+   "cap": "🚛 Highest paying lanes this week (Nov 23 – Nov 29)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2374832503369151/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1857175511964977",
+   "at": "2026-11-26T17:52:36+0000",
+   "url": "https://www.facebook.com/reel/1857175511964977/",
+   "cap": "🚛 Highest paying lanes this week (Nov 23 – Nov 29)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1857175511964977/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1685249049778574",
+   "at": "2026-11-26T13:37:47+0000",
+   "url": "https://www.facebook.com/reel/1685249049778574/",
+   "cap": "🚛 The #1 paying lane on the load boards this week (Nov 23 – Nov 29). Would you run it?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1685249049778574/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1200084642348547",
+   "at": "2026-11-26T00:52:19+0000",
+   "url": "https://www.facebook.com/reel/1200084642348547/",
+   "cap": "What your trailer says about you. Number five is going to start a fight.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1200084642348547/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1574287771399150",
+   "at": "2026-11-25T22:03:51+0000",
+   "url": "https://www.facebook.com/reel/1574287771399150/",
+   "cap": "⛽ Diesel by region this week (EIA, week of 11/23/26). U.S. avg $5.695/gal.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1574287771399150/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1469251108753567",
+   "at": "2026-11-25T17:52:35+0000",
+   "url": "https://www.facebook.com/reel/1469251108753567/",
+   "cap": "Would you deadhead 200 miles for this one? 🤔",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1469251108753567/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1155361610199780",
+   "at": "2026-11-25T13:53:10+0000",
+   "url": "https://www.facebook.com/reel/1155361610199780/",
+   "cap": "🚛 Highest paying lanes this week (Nov 23 – Nov 29)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1155361610199780/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "996425820206060",
+   "at": "2026-11-25T00:52:59+0000",
+   "url": "https://www.facebook.com/reel/996425820206060/",
+   "cap": "Every trucker keeps these in the cab. What’s in yours?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "996425820206060/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permission"
+   }
+  },
+  {
+   "id": "41486940907571742",
+   "at": "2026-11-24T21:53:01+0000",
+   "url": "https://www.facebook.com/reel/41486940907571742/",
+   "cap": "Company driver or owner operator? Here’s the honest difference.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "41486940907571742/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissi"
+   }
+  },
+  {
+   "id": "1801946810916884",
+   "at": "2026-11-24T17:52:36+0000",
+   "url": "https://www.facebook.com/reel/1801946810916884/",
+   "cap": "Make every hour on your clock count.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1801946810916884/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1875689190335233",
+   "at": "2026-11-24T13:52:32+0000",
+   "url": "https://www.facebook.com/reel/1875689190335233/",
+   "cap": "Five health habits that actually work on the road.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1875689190335233/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2644714262618903",
+   "at": "2026-11-24T00:52:11+0000",
+   "url": "https://www.facebook.com/reel/2644714262618903/",
+   "cap": "Only a trucker’s family understands this. Send it to yours.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2644714262618903/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1619512446023128",
+   "at": "2026-11-23T21:52:44+0000",
+   "url": "https://www.facebook.com/reel/1619512446023128/",
+   "cap": "Pre-trip checks drivers skip. Number five is the scary one.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1619512446023128/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "979983221469018",
+   "at": "2026-11-23T17:52:09+0000",
+   "url": "https://www.facebook.com/reel/979983221469018/",
+   "cap": "Ask the broker these five questions before you say yes.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "979983221469018/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permission"
+   }
+  },
+  {
+   "id": "2220653275547241",
+   "at": "2026-11-23T13:53:59+0000",
+   "url": "https://www.facebook.com/reel/2220653275547241/",
+   "cap": "Spend less time on the load board and find better loads.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2220653275547241/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1172110528515670",
+   "at": "2026-11-23T00:52:15+0000",
+   "url": "https://www.facebook.com/reel/1172110528515670/",
+   "cap": "Five ways to burn less fuel, starting today.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1172110528515670/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1464526779159638",
+   "at": "2026-11-22T21:52:15+0000",
+   "url": "https://www.facebook.com/reel/1464526779159638/",
+   "cap": "Winter is here. Five things to check before your next run.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1464526779159638/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1184021920952026",
+   "at": "2026-11-22T17:52:01+0000",
+   "url": "https://www.facebook.com/reel/1184021920952026/",
+   "cap": "Sitting at the dock for free? Here’s how to get paid for waiting.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1184021920952026/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "2218016249093618",
+   "at": "2026-11-22T13:52:47+0000",
+   "url": "https://www.facebook.com/reel/2218016249093618/",
+   "cap": "Most owner operators can’t answer this. What’s your cost per mile?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "2218016249093618/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1688289576137854",
+   "at": "2026-11-22T00:53:25+0000",
+   "url": "https://www.facebook.com/reel/1688289576137854/",
+   "cap": "How to get more per mile from any broker. Use number three today.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1688289576137854/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1624580112132088",
+   "at": "2026-11-21T21:52:28+0000",
+   "url": "https://www.facebook.com/reel/1624580112132088/",
+   "cap": "Rookie mistakes that cost you money. Most drivers made number two.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1624580112132088/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1670444248064002",
+   "at": "2026-11-21T17:52:53+0000",
+   "url": "https://www.facebook.com/reel/1670444248064002/",
+   "cap": "Check these five things before you book with a broker you don’t know.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1670444248064002/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1818924819216958",
+   "at": "2026-11-21T00:53:27+0000",
+   "url": "https://www.facebook.com/reel/1818924819216958/",
+   "cap": "What your truck says about you. Be honest, which one are you?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1818924819216958/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1841506673705622",
+   "at": "2026-11-20T21:53:01+0000",
+   "url": "https://www.facebook.com/reel/1841506673705622/",
+   "cap": "Five signs that load is a scam. Number three gets drivers every week.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1841506673705622/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "4205641869565885",
+   "at": "2026-11-20T17:52:12+0000",
+   "url": "https://www.facebook.com/reel/4205641869565885/",
+   "cap": "🚛 Highest paying lanes this week (Nov 16 – Nov 22)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "4205641869565885/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1926766181655806",
+   "at": "2026-11-20T13:54:43+0000",
+   "url": "https://www.facebook.com/reel/1926766181655806/",
+   "cap": "🚛 Highest paying lanes this week (Nov 16 – Nov 22)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1926766181655806/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1439309081642274",
+   "at": "2026-11-20T00:51:48+0000",
+   "url": "https://www.facebook.com/reel/1439309081642274/",
+   "cap": "🚛 The #1 paying lane on the load boards this week (Nov 16 – Nov 22). Would you run it?",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1439309081642274/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "1014259838400577",
+   "at": "2026-11-19T21:52:01+0000",
+   "url": "https://www.facebook.com/reel/1014259838400577/",
+   "cap": "⛽ Diesel by region this week (EIA, week of 11/16/26). U.S. avg $5.937/gal.",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "1014259838400577/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
+  },
+  {
+   "id": "3592874494205771",
+   "at": "2026-11-19T17:55:18+0000",
+   "url": "https://www.facebook.com/reel/3592874494205771/",
+   "cap": "💰 States paying the most per mile this week (nov 16 – nov 22)",
+   "plays": null,
+   "reach": null,
+   "avg_ms": null,
+   "total_ms": null,
+   "raw": {
+    "error": "3592874494205771/video_insights: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissio"
+   }
   }
  ],
  "ig": [
+  {
+   "id": "18405378970204499",
+   "at": "2026-12-19T12:47:55+0000",
+   "url": "https://www.instagram.com/reel/DhIXCajtkSp/",
+   "cap": "This reefer's real job is keeping bananas from getting too cold 🍌🚛",
+   "likes": 22,
+   "comments": 0,
+   "views": 1250,
+   "reach": 888,
+   "shares": 0,
+   "saves": 0,
+   "avg_ms": 20488,
+   "video": "tl-banana",
+   "hook": "THIS REEFER KEEPS BANANAS WARM",
+   "first": "This trailer is refrigerated. But its real job is keeping the cargo from getting too cold.",
+   "voice": "eleven:nNXPmxHfg9PtGzFxr9Zd"
+  },
+  {
+   "id": "18230925496338652",
+   "at": "2026-12-19T03:54:14+0000",
+   "url": "https://www.instagram.com/reel/DhHZ-HHyXBx/",
+   "cap": "That rumble at the truck stop at 2am costs real money 🌨️🚛",
+   "likes": 51,
+   "comments": 0,
+   "views": 1744,
+   "reach": 1336,
+   "shares": 0,
+   "saves": 4,
+   "avg_ms": 29646,
+   "video": "tl-idle",
+   "hook": "THIS SOUND COSTS YOU $8,000 A YEAR",
+   "first": "Hear that low rumble outside every truck stop at two in the morning? That's money. Burning.",
+   "voice": "eleven:nNXPmxHfg9PtGzFxr9Zd"
+  },
+  {
+   "id": "18184497067447043",
+   "at": "2026-12-19T00:47:41+0000",
+   "url": "https://www.instagram.com/reel/DhHEpMRC5KX/",
+   "cap": "One foot of room, at night, in the rain 🌧️🚛",
+   "likes": 42,
+   "comments": 0,
+   "views": 1394,
+   "reach": 1151,
+   "shares": 0,
+   "saves": 4,
+   "avg_ms": 30426,
+   "video": "tl-dock",
+   "hook": "ONE FOOT OF ROOM, IN THE RAIN",
+   "first": "Picture this. A rainy night at a busy warehouse. Jada has to back her trailer into dock nine.",
+   "voice": "echo"
+  },
+  {
+   "id": "18206302930382651",
+   "at": "2026-12-18T22:48:10+0000",
+   "url": "https://www.instagram.com/reel/DhG20pshGZ4/",
+   "cap": "This one load is longer than two semis 🌬️🚛",
+   "likes": 38,
+   "comments": 0,
+   "views": 1421,
+   "reach": 1205,
+   "shares": 4,
+   "saves": 1,
+   "avg_ms": 27286,
+   "video": "tl-blade",
+   "hook": "THIS LOAD IS LONGER THAN TWO SEMIS",
+   "first": "Picture this. Sunrise on a two lane highway. One truck is hauling one single wind turbine blade.",
+   "voice": "echo"
+  },
   {
    "id": "18113628739945849",
    "at": "2026-12-18T19:48:13+0000",
@@ -762,11 +1873,11 @@
    "cap": "A trucker got tired of waiting, and changed the whole world 📦🚛",
    "likes": 4,
    "comments": 0,
-   "views": 144,
-   "reach": 120,
+   "views": 146,
+   "reach": 123,
    "shares": 0,
    "saves": 0,
-   "avg_ms": 25037,
+   "avg_ms": 24152,
    "video": "tl-box",
    "hook": "A TRUCKER GOT BORED AND CHANGED THE WORLD",
    "first": "Picture this. It's 1937. A young trucker named Malcom McLean is stuck at a dock in New Jersey.",
@@ -777,13 +1888,13 @@
    "at": "2026-12-18T17:46:44+0000",
    "url": "https://www.instagram.com/reel/DhGUg0ciWvx/",
    "cap": "That orange number on a tanker tells firefighters exactly what's inside 🚒🚛",
-   "likes": 70,
+   "likes": 73,
    "comments": 0,
-   "views": 1357,
-   "reach": 1133,
+   "views": 1402,
+   "reach": 1168,
    "shares": 0,
-   "saves": 6,
-   "avg_ms": 29761,
+   "saves": 5,
+   "avg_ms": 29735,
    "video": "tl-placard",
    "hook": "THIS NUMBER TELLS FIREFIGHTERS EVERYTHING",
    "first": "Picture this. A tanker rolls over on the interstate. Fuel is leaking everywhere.",
@@ -796,11 +1907,11 @@
    "cap": "This strip of tape is why that car stopped in time 🚛✨",
    "likes": 41,
    "comments": 1,
-   "views": 1309,
-   "reach": 1071,
+   "views": 1364,
+   "reach": 1110,
    "shares": 0,
    "saves": 0,
-   "avg_ms": 31613,
+   "avg_ms": 31477,
    "video": "tl-tape",
    "hook": "THIS TAPE STOPS CARS FROM HITTING YOU",
    "first": "Picture this. Midnight, on a dark country road. Marco is swinging his trailer across both lanes.",
@@ -811,13 +1922,13 @@
    "at": "2026-12-18T12:48:12+0000",
    "url": "https://www.instagram.com/reel/DhFyM4YTf1U/",
    "cap": "Why do some trucks drive around with wheels hanging in the air? 🚛",
-   "likes": 30,
+   "likes": 52,
    "comments": 0,
-   "views": 588,
-   "reach": 526,
-   "shares": 0,
+   "views": 1175,
+   "reach": 1041,
+   "shares": 1,
    "saves": 1,
-   "avg_ms": 37171,
+   "avg_ms": 39605,
    "video": "tl-liftaxle",
    "hook": "WHY ARE THOSE TRUCK WHEELS IN THE AIR",
    "first": "Picture this. A dump truck rolls past you with wheels hanging in the air.",
@@ -830,11 +1941,11 @@
    "cap": "That chunk of rubber on the interstate has a name, and it's probably not the retread's fau",
    "likes": 45,
    "comments": 0,
-   "views": 1290,
-   "reach": 1063,
+   "views": 1291,
+   "reach": 1064,
    "shares": 0,
    "saves": 0,
-   "avg_ms": 31243,
+   "avg_ms": 31217,
    "video": "tl-gators",
    "hook": "A TIRE CHUNK FLEW AT HER WINDSHIELD",
    "first": "Picture this. A trucker named Rosa is cruising the interstate at sixty five.",
@@ -847,11 +1958,11 @@
    "cap": "One hard stomp on the brakes can fold your whole rig 🚛",
    "likes": 34,
    "comments": 0,
-   "views": 753,
-   "reach": 650,
+   "views": 755,
+   "reach": 651,
    "shares": 0,
    "saves": 1,
-   "avg_ms": 23074,
+   "avg_ms": 23047,
    "video": "tl-jackknife",
    "hook": "HE SLAMMED THE BRAKES ON ICE",
    "first": "Picture this. Five in the morning. A trucker named Dale is rolling down an icy highway.",
@@ -966,11 +2077,11 @@
    "cap": "The scale said one thousand over. Here's how a driver fixed it in five minutes. 🚛⚖️",
    "likes": 49,
    "comments": 1,
-   "views": 1565,
+   "views": 1566,
    "reach": 1260,
    "shares": 2,
    "saves": 4,
-   "avg_ms": 35187,
+   "avg_ms": 35161,
    "video": "tl-weighstation",
    "hook": "THE SCALE SAID ONE THOUSAND OVER",
    "first": "Picture this. You're rolling down the interstate with a full load of canned tomatoes.",
@@ -1085,7 +2196,7 @@
    "reach": 117,
    "shares": 0,
    "saves": 2,
-   "avg_ms": 11335,
+   "avg_ms": 11283,
    "video": "stick-truck-broker-truth",
    "hook": "",
    "first": "",
@@ -1102,7 +2213,7 @@
    "reach": 124,
    "shares": 1,
    "saves": 0,
-   "avg_ms": 12469,
+   "avg_ms": 12418,
    "video": "vox-truck-i90",
    "hook": "",
    "first": "",
@@ -1158,7 +2269,7 @@
    "reach": 1586,
    "shares": 2,
    "saves": 3,
-   "avg_ms": 14595
+   "avg_ms": 14586
   },
   {
    "id": "18351116485253310",
@@ -1314,7 +2425,7 @@
    "reach": 1067,
    "shares": 12,
    "saves": 2,
-   "avg_ms": 14324
+   "avg_ms": 14335
   },
   {
    "id": "18026021762937209",
@@ -1327,7 +2438,7 @@
    "reach": 117,
    "shares": 0,
    "saves": 0,
-   "avg_ms": 12519
+   "avg_ms": 12497
   },
   {
    "id": "18008192763034897",
@@ -1340,7 +2451,7 @@
    "reach": 104,
    "shares": 0,
    "saves": 0,
-   "avg_ms": 7047
+   "avg_ms": 6987
   },
   {
    "id": "17918188632492597",
@@ -1392,7 +2503,7 @@
    "reach": 101,
    "shares": 0,
    "saves": 0,
-   "avg_ms": 4236
+   "avg_ms": 4218
   },
   {
    "id": "18116946719156556",
@@ -1436,58 +2547,6 @@
    "shares": 0,
    "saves": 1,
    "avg_ms": 7137
-  },
-  {
-   "id": "17867930433695823",
-   "at": "2026-12-08T18:03:48+0000",
-   "url": "https://www.instagram.com/reel/DgsmZWLAgTr/",
-   "cap": "14 minutes left on the clock and the lights come on",
-   "likes": 23,
-   "comments": 0,
-   "views": 1465,
-   "reach": 1068,
-   "shares": 0,
-   "saves": 0,
-   "avg_ms": 16847
-  },
-  {
-   "id": "18068832728792793",
-   "at": "2026-12-08T13:54:47+0000",
-   "url": "https://www.instagram.com/reel/DgsKEh3vV6K/",
-   "cap": "🚛 Highest paying lanes this week (Dec 7 – Dec 13)",
-   "likes": 0,
-   "comments": 0,
-   "views": 111,
-   "reach": 103,
-   "shares": 0,
-   "saves": 0,
-   "avg_ms": 6650
-  },
-  {
-   "id": "17984320620149809",
-   "at": "2026-12-08T00:59:00+0000",
-   "url": "https://www.instagram.com/reel/DgqxDynjeyE/",
-   "cap": "Missed the appointment by 2 minutes. Come back tomorrow, driver.",
-   "likes": 5,
-   "comments": 0,
-   "views": 317,
-   "reach": 264,
-   "shares": 0,
-   "saves": 0,
-   "avg_ms": 12892
-  },
-  {
-   "id": "17958487965331185",
-   "at": "2026-12-07T22:16:27+0000",
-   "url": "https://www.instagram.com/reel/Dgqektok8C6/",
-   "cap": "⛽ Diesel by region this week (EIA, week of 11/30/26). U.S. avg $5.474/gal.",
-   "likes": 0,
-   "comments": 0,
-   "views": 36,
-   "reach": 29,
-   "shares": 0,
-   "saves": 0,
-   "avg_ms": 4234
   }
  ]
 }
