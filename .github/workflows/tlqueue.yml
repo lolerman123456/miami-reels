@@ -1,0 +1,36 @@
+name: TruLoader queue poster
+
+# Owner, Dec 19: posts the oldest "truloader <id>" line of plan/stickadv-ready.txt with no Claude involved.
+# 12:42pm + 6:42pm New York (EST = UTC-5). Remove a line from the ready list to drop it.
+on:
+  schedule:
+    - cron: '42 17,23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: tlqueue
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pop the oldest TruLoader video and start its post
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ID=$(awk '$1=="truloader"{print $2; exit}' plan/stickadv-ready.txt 2>/dev/null || true)
+          if [ -z "$ID" ]; then echo "ready list has no truloader video"; exit 0; fi
+          [ -f "explainers/$ID.json" ] || { echo "missing explainers/$ID.json"; exit 1; }
+          printf '{"script":"explainers/%s.json","postRendered":true,"at":"%s"}\n' "$ID" "$(date -u +%FT%TZ)" > requests/explainer.json
+          awk -v id="$ID" '!($1=="truloader" && $2==id && !done){print; next} {done=1}' plan/stickadv-ready.txt > /tmp/r && mv /tmp/r plan/stickadv-ready.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add requests/explainer.json plan/stickadv-ready.txt
+          git commit -m "TruLoader queue: post $ID"
+          for i in 1 2 3; do git pull -q --no-rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run explainer.yml --ref main
+          echo "posting $ID"
