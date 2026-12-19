@@ -1110,3 +1110,262 @@ def produce_stand(at, m, w=2.4, name="produce"):
         for j in range(3):
             P.append(banana_bunch(o + V((-w / 2 + 0.2 + i * 0.3, -0.35 + j * 0.35, 0.9 + (j % 2) * 0.04)), m, n=5, yaw=i * 37 + j * 71, size=1.4, name=name + "_bn"))
     g = group(name, P, at=o); return g
+
+
+# ------------------------------------------------------------------------------------------------ city house move (Dec 19, tl-house)
+def prism(w, d, h, at, m, name="prism"):
+    """a gable roof block: base w (X) x d (Y) at `at` (bottom centre), ridge along Y at height h"""
+    import bmesh
+    o = V(at); bm = bmesh.new()
+    pts = [(-w / 2, -d / 2, 0), (w / 2, -d / 2, 0), (0, -d / 2, h), (-w / 2, d / 2, 0), (w / 2, d / 2, 0), (0, d / 2, h)]
+    vs = [bm.verts.new(p) for p in pts]
+    for f in ((0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)): bm.faces.new([vs[i] for i in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    ob = rk._link(bpy.data.objects.new(name, me)); ob.location = o; ob.data.materials.append(m)
+    return ob
+
+
+def _sash(at, w, h, frame, name, lit=0.0):
+    """a tall window facing -Y: white frame, dark glass (or warm lit), mullion cross, sill + crown"""
+    o = V(at); F = M(frame, rough=0.5)
+    gl = emit_mat(name + "_lit", (1.0, 0.82, 0.5), lit) if lit else GLASS
+    P = [box((w + 0.16, 0.08, h + 0.16), o + V((0, 0, -0.08)), F, bevel=0.01, name=name + "_fr"),
+         box((w, 0.04, h), o + V((0, -0.05, 0)), gl, bevel=0.0, name=name + "_gl"),
+         box((0.05, 0.03, h), o + V((0, -0.08, 0)), F, bevel=0.0, name=name + "_mv"),
+         box((w, 0.03, 0.05), o + V((0, -0.08, h * 0.55)), F, bevel=0.0, name=name + "_mh"),
+         box((w + 0.34, 0.2, 0.08), o + V((0, -0.08, -0.14)), F, bevel=0.01, name=name + "_sill"),
+         box((w + 0.4, 0.22, 0.16), o + V((0, -0.08, h + 0.08)), F, bevel=0.02, name=name + "_crown"),
+         prism(w + 0.4, 0.22, 0.22, o + V((0, -0.08, h + 0.24)), F, name=name + "_ped")]
+    return P
+
+
+def victorian(at, yaw=0.0, body="#5e8fa8", trim="#f4efe2", accent="#c8352f", roof="#3a3d44", w=7.6, d=10.0, name="vic", lit=0.0, porch=True):
+    """a two-storey San Francisco Italianate Victorian facing -Y at yaw 0: clapboard walls, a two-storey angled bay window,
+    tall sash windows with crowns, corner boards, a bracketed cornice, a gable roof with fish-scale band and finial,
+    and a front porch with columns (porch=False when it rides on a truck). Origin = bottom centre of the walls."""
+    o = V(at); P = []; B = M(body, rough=0.6); T = M(trim, rough=0.5); A = M(accent, rough=0.45); R = M(roof, rough=0.7)
+    H1, H2 = 3.3, 3.1; H = H1 + H2
+    P.append(box((w, d, H), o, B, bevel=0.02, name=name + "_walls"))
+    P.append(box((w + 0.12, d + 0.12, 0.7), o + V((0, 0, -0.7)), M("#8d8a83", rough=0.8), bevel=0.02, name=name + "_base"))
+    for k in range(int(H / 0.22)):        # clapboard shadow lines on the front + sides
+        z = o.z + 0.2 + k * 0.22
+        P.append(box((w + 0.01, 0.012, 0.025), V((o.x, o.y - d / 2 - 0.006, z)), M("#000000", rough=0.9) if False else M(body, rough=0.75, spec=0.1), bevel=0.0, name=name + "_clap"))
+        for sx in (-1, 1): P.append(box((0.012, d + 0.01, 0.025), V((o.x + sx * (w / 2 + 0.006), o.y, z)), M(body, rough=0.75, spec=0.1), bevel=0.0, name=name + "_clap"))
+    for sx in (-1, 1):                    # corner boards
+        for sy in (-1, 1): P.append(box((0.22, 0.22, H), V((o.x + sx * w / 2, o.y + sy * d / 2, o.z)), T, bevel=0.01, name=name + "_corner"))
+    P.append(box((w + 0.3, d + 0.3, 0.2), o + V((0, 0, H1 - 0.05)), T, bevel=0.02, name=name + "_belt"))
+    P.append(box((w + 0.9, d + 0.9, 0.42), o + V((0, 0, H)), T, bevel=0.03, name=name + "_cornice"))
+    for k in range(9):                    # cornice brackets
+        P.append(box((0.16, 0.36, 0.42), V((o.x - w / 2 + 0.3 + k * (w - 0.6) / 8, o.y - d / 2 - 0.25, o.z + H - 0.38)), A, bevel=0.02, name=name + "_brk"))
+    # gable roof (ridge along Y), front gable face with fish-scale band + round vent + finial
+    rh = w * 0.42
+    P.append(prism(w + 0.9, d + 0.9, rh, o + V((0, 0, H + 0.42)), R, name=name + "_roof"))
+    tri = prism(w - 0.4, 0.1, rh * 0.86, o + V((0, -d / 2 - 0.42, H + 0.42)), B, name=name + "_gable"); P.append(tri)
+    for k in range(5):
+        z = o.z + H + 0.6 + k * rh * 0.15; half = (w - 0.4) / 2 * (1 - (k * rh * 0.15 + 0.18) / (rh * 0.86))
+        for j in range(max(1, int(half * 2 / 0.3))):
+            P.append(ball(0.15, V((o.x - half + 0.15 + j * 0.3, o.y - d / 2 - 0.5, z)), A if k % 2 else T, scale=(1, 0.25, 0.8), name=name + "_scale", seg=10))
+    P.append(cyl(0.38, 0.08, o + V((0, -d / 2 - 0.5, H + 0.42 + rh * 0.45)), T, rot=(90, 0, 0), seg=24, name=name + "_vent"))
+    P.append(cyl(0.28, 0.1, o + V((0, -d / 2 - 0.53, H + 0.42 + rh * 0.45)), GLASS, rot=(90, 0, 0), seg=24, name=name + "_ventgl"))
+    P.append(cyl(0.05, 0.9, o + V((0, -d / 2 - 0.45, H + 0.42 + rh * 0.86)), A, seg=8, name=name + "_finial"))
+    P.append(ball(0.14, o + V((0, -d / 2 - 0.45, H + 0.42 + rh * 0.86 + 0.9)), M("#d8a93a", rough=0.3, metal=0.8), name=name + "_knob"))
+    # chimney
+    P.append(box((0.7, 0.9, 2.0), o + V((w * 0.22, d * 0.2, H + rh * 0.5)), M("#8a4a3a", rough=0.85), bevel=0.02, name=name + "_chim"))
+    # two-storey angled bay on the left half of the front
+    bx = o.x - w * 0.2; by = o.y - d / 2; bw = w * 0.46; bd = 0.9
+    P.append(box((bw * 0.62, bd, H - 0.3), V((bx, by - bd / 2, o.z + 0.15)), B, bevel=0.02, name=name + "_bay"))
+    for sx in (-1, 1):
+        s = box((0.95, 0.12, H - 0.3), V((bx + sx * (bw * 0.31 + 0.2), by - bd * 0.45, o.z + 0.15)), B, bevel=0.02, rot=(0, 0, sx * 45), name=name + "_bayside"); P.append(s)
+    for z0 in (0.75, H1 + 0.55):
+        P += _sash(V((bx, by - bd - 0.02, o.z + z0)), 0.95, 1.9, trim, name + "_baywin", lit)
+        for sx in (-1, 1):
+            g = _sash(V((0, 0, 0)), 0.45, 1.8, trim, name + "_bayside_w", lit)
+            grp = group(name + "_bsw", g, at=V((0, 0, 0))); grp.location = V((bx + sx * (bw * 0.31 + 0.24), by - bd * 0.45 - 0.1, o.z + z0 + 0.05)); grp.rotation_euler.z = math.radians(sx * 45); P.append(grp)
+    P.append(box((bw * 0.62 + 1.2, bd + 0.4, 0.3), V((bx, by - bd / 2, o.z + H - 0.15)), T, bevel=0.02, name=name + "_baycap"))
+    # right half: door (ground) + window (upper)
+    dx = o.x + w * 0.24
+    P.append(box((1.3, 0.1, 2.5), V((dx, by - 0.06, o.z + 0.1)), M("#6a3424", rough=0.45, spec=0.5), bevel=0.02, name=name + "_door"))
+    for k in range(2): P.append(box((0.42, 0.04, 0.8), V((dx - 0.28 + k * 0.56, by - 0.12, o.z + 1.4)), GLASS, bevel=0.0, name=name + "_doorgl"))
+    P.append(box((1.9, 0.16, 0.25), V((dx, by - 0.1, o.z + 2.65)), T, bevel=0.02, name=name + "_doorhead"))
+    P.append(box((0.9, 0.04, 0.4), V((dx, by - 0.12, o.z + 2.95)), emit_mat(name + "_transom", (1.0, 0.8, 0.45), 1.2 + lit), bevel=0.0, name=name + "_transom"))
+    P += _sash(V((dx, by - 0.02, o.z + H1 + 0.55)), 1.0, 1.9, trim, name + "_upwin", lit)
+    for k in range(3):                    # side windows
+        for z0 in (0.75, H1 + 0.55):
+            g = _sash(V((0, 0, 0)), 0.9, 1.8, trim, name + "_sidewin", lit); grp = group(name + "_sw", g, at=V((0, 0, 0)))
+            grp.location = V((o.x - w / 2 - 0.02, o.y - d / 2 + 2.2 + k * 2.6, o.z + z0)); grp.rotation_euler.z = math.radians(-90); P.append(grp)
+            g = _sash(V((0, 0, 0)), 0.9, 1.8, trim, name + "_sidewin", lit); grp = group(name + "_sw", g, at=V((0, 0, 0)))
+            grp.location = V((o.x + w / 2 + 0.02, o.y - d / 2 + 2.2 + k * 2.6, o.z + z0)); grp.rotation_euler.z = math.radians(90); P.append(grp)
+    if porch:
+        P.append(box((2.6, 1.8, 0.7), V((dx, by - 0.9, o.z - 0.7)), M("#8d8a83", rough=0.8), bevel=0.02, name=name + "_stoop"))
+        for k in range(3): P.append(box((1.6, 0.4, 0.23), V((dx, by - 2.0 - k * 0.4, o.z - 0.7 + 0.46 - k * 0.23)), T, bevel=0.01, name=name + "_step"))
+        for sx in (-1, 1): P.append(cyl(0.1, 2.7, V((dx + sx * 1.1, by - 1.6, o.z)), T, seg=16, name=name + "_col"))
+        P.append(box((2.7, 1.8, 0.25), V((dx, by - 0.9, o.z + 2.7)), T, bevel=0.02, name=name + "_porchroof"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return g
+
+
+def row_house(at, w=6.4, h=8.2, d=10.0, col="#e8d8b0", trim="#f4efe2", yaw=0.0, name="row", lit=0.0, seed=1):
+    """a flat-front San Francisco row house facing -Y: bay window column, garage door, cornice with brackets, stoop"""
+    r = random.Random(seed); o = V(at); P = []; B = M(col, rough=0.6); T = M(trim, rough=0.5)
+    P.append(box((w, d, h), o + V((0, d / 2, 0)), B, bevel=0.02, name=name))
+    P.append(box((w + 0.5, 0.7, 0.45), o + V((0, -0.2, h - 0.1)), T, bevel=0.03, name=name + "_cornice"))
+    for k in range(6): P.append(box((0.14, 0.4, 0.4), V((o.x - w / 2 + 0.4 + k * (w - 0.8) / 5, o.y - 0.25, o.z + h - 0.5)), T, bevel=0.01, name=name + "_brk"))
+    bx = o.x - w * 0.2
+    P.append(box((w * 0.45, 0.8, h - 3.4), V((bx, o.y - 0.4, o.z + 2.9)), B, bevel=0.02, name=name + "_bay"))
+    for z0 in (3.4, 5.9): P += _sash(V((bx, o.y - 0.82, o.z + z0)), 1.2, 1.7, trim, name + "_win", lit if r.random() < 0.5 else 0.0)
+    P += _sash(V((o.x + w * 0.27, o.y - 0.02, o.z + 5.9)), 0.9, 1.7, trim, name + "_win2", lit if r.random() < 0.5 else 0.0)
+    P += _sash(V((o.x + w * 0.27, o.y - 0.02, o.z + 3.4)), 0.9, 1.7, trim, name + "_win3", 0.0)
+    P.append(box((2.6, 0.1, 2.4), V((bx, o.y - 0.05, o.z)), M(r.choice(["#3a3d44", "#6a3424", "#2f4a5a"]), rough=0.5), bevel=0.02, name=name + "_garage"))
+    for k in range(5): P.append(box((2.5, 0.12, 0.03), V((bx, o.y - 0.06, o.z + 0.3 + k * 0.45)), M("#222428", rough=0.5), bevel=0.0, name=name + "_gline"))
+    P.append(box((1.1, 0.1, 2.3), V((o.x + w * 0.27, o.y - 0.05, o.z + 0.5)), M(r.choice(["#c8352f", "#1d2a44", "#2f6a4a", "#d8a93a"]), rough=0.45), bevel=0.02, name=name + "_door"))
+    for k in range(3): P.append(box((1.3, 0.35, 0.17), V((o.x + w * 0.27, o.y - 0.25 - k * 0.35, o.z + 0.34 - k * 0.17)), CONCRETE, bevel=0.01, name=name + "_step"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return g
+
+
+def sidewalk(at, length, width=3.2, axis="x", name="walk", curb=-1):
+    o = V(at); P = []
+    sz = (length, width, 0.16) if axis == "x" else (width, length, 0.16)
+    P.append(box(sz, o, M("#b9b5aa", rough=0.8), bevel=0.02, name=name))
+    n = int(length / 1.6)
+    for k in range(n):
+        off = -length / 2 + k * 1.6
+        P.append(box((0.02, width, 0.005) if axis == "x" else (width, 0.02, 0.005), o + (V((off, 0, 0.16)) if axis == "x" else V((0, off, 0.16))), M("#8f8b82", rough=0.9), bevel=0.0, name=name + "_seam"))
+    P.append(box((length, 0.22, 0.2) if axis == "x" else (0.22, length, 0.2), o + (V((0, curb * width / 2, 0)) if axis == "x" else V((curb * width / 2, 0, 0))), M("#cfccc4", rough=0.7), bevel=0.02, name=name + "_curb"))
+    return P
+
+
+def parking_meter(at, col="#3a3d44", name="meter"):
+    o = V(at); P = [cyl(0.05, 1.05, o, M("#5a5d64", rough=0.4, metal=0.7), seg=12, name=name + "_post"),
+                    box((0.26, 0.2, 0.42), o + V((0, 0, 1.05)), PAINT(col), bevel=0.05, name=name + "_head"),
+                    box((0.16, 0.02, 0.1), o + V((0, -0.105, 1.28)), emit_mat(name + "_scr", (0.4, 1.0, 0.5), 1.2), bevel=0.0, name=name + "_scr"),
+                    ball(0.13, o + V((0, 0, 1.47)), PAINT(col), scale=(1, 0.75, 0.6), name=name + "_dome")]
+    return group(name, P, at=o)
+
+
+def street_lamp(at, h=7.5, yaw=0.0, lit=False, name="lamp"):
+    """a cobra-head street light; the arm reaches +X at yaw 0"""
+    o = V(at); G = M("#6a6e76", rough=0.35, metal=0.7)
+    P = [cyl(0.12, h, o, G, seg=16, r2=0.08, name=name + "_pole"), box((2.2, 0.12, 0.12), o + V((1.1, 0, h - 0.1)), G, bevel=0.02, name=name + "_arm"),
+         box((0.8, 0.36, 0.2), o + V((2.2, 0, h - 0.25)), G, bevel=0.06, name=name + "_head"),
+         box((0.6, 0.26, 0.03), o + V((2.2, 0, h - 0.27)), emit_mat(name + "_bulb", (1.0, 0.85, 0.6), 12.0 if lit else 0.8), bevel=0.0, name=name + "_bulb")]
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return g
+
+
+def city_bus(at, yaw=0.0, col="#c8352f", sign="DETOUR", name="bus"):
+    """a 12 m city bus (front +X) with a lit destination sign"""
+    o = V(at); P = []; C = PAINT(col); W_ = PAINT("#f4f2ec")
+    P.append(box((12.0, 2.55, 2.4), o + V((0, 0, 0.45)), W_, bevel=0.18, name=name + "_body", seg=4))
+    P.append(box((12.02, 2.57, 0.7), o + V((0, 0, 0.45)), C, bevel=0.15, name=name + "_skirt", seg=4))
+    for sy in (-1, 1):
+        for k in range(7): P.append(box((1.35, 0.03, 1.0), o + V((-5.0 + k * 1.55, sy * 1.28, 1.55)), GLASS, bevel=0.0, name=name + "_win"))
+    P.append(box((0.04, 2.3, 1.3), o + V((6.0, 0, 1.4)), GLASS, bevel=0.0, name=name + "_ws"))
+    P.append(board(o + V((6.05, 0, 2.55)), 2.0, 0.32, [sign], yaw=-90, bg="#111215", fg="#ffb21a", emit=2.5, depth=0.02, name=name + "_dest"))
+    hl = emit_mat(name + "_hl", (1, 0.95, 0.85), 6.0)
+    for sy in (-0.9, 0.9): P.append(box((0.05, 0.3, 0.16), o + V((6.0, sy, 0.75)), hl, bevel=0.01, name=name + "_hl"))
+    for ax in (4.0, -3.6):
+        for sy in (-1, 1): P += wheel(o + V((ax, sy * 1.15, 0.5)), r=0.5, w=0.3, name=name + "_w")
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return g
+
+
+def dog(at, col="#c98a4a", yaw=0.0, name="dog"):
+    """a small cartoon dog facing +X; returns (root, legs) - key root to walk it, legs bob via scene"""
+    o = V(at); C = M(col, rough=0.7); P = []
+    P.append(ball(0.2, o + V((0, 0, 0.36)), C, scale=(1.6, 0.85, 0.85), name=name + "_body"))
+    P.append(ball(0.15, o + V((0.34, 0, 0.55)), C, scale=(1.1, 0.95, 1.0), name=name + "_head"))
+    P.append(ball(0.07, o + V((0.48, 0, 0.52)), M("#e8d2b0", rough=0.7), scale=(1.3, 0.9, 0.8), name=name + "_snout"))
+    P.append(ball(0.03, o + V((0.56, 0, 0.55)), M("#111111", rough=0.3), name=name + "_nose"))
+    for sy in (-1, 1):
+        P.append(ball(0.06, o + V((0.3, sy * 0.1, 0.68)), M("#5a3a22", rough=0.7), scale=(0.6, 0.6, 1.4), name=name + "_ear"))
+        P.append(ball(0.022, o + V((0.44, sy * 0.06, 0.6)), M("#111111", rough=0.2), name=name + "_eye"))
+    legs = []
+    for lx in (0.2, -0.22):
+        for sy in (-1, 1):
+            l = cyl(0.04, 0.3, o + V((lx, sy * 0.09, 0.0)), C, seg=8, name=name + "_leg"); P.append(l); legs.append(l)
+    P.append(cyl(0.025, 0.28, o + V((-0.32, 0, 0.42)), C, rot=(0, -55, 0), seg=8, name=name + "_tail"))
+    P.append(box((0.04, 0.24, 0.04), o + V((0.24, 0, 0.5)), M("#c8352f", rough=0.5), bevel=0.0, name=name + "_collar"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return g, legs
+
+
+def house_rig(at, yaw=0.0, cab="#f2c230", house=None, name="hrig"):
+    """the house-move rig: a heavy-haul tractor (front +X) towing a steel beam frame on two multi-wheel dollies.
+    The house (victorian(..., porch=False)) is parented onto the beams, its front facing -Y. Returns dict(root, house_at)."""
+    o = V(at); P = []; CAB = PAINT(cab); ST = M("#3a3d44", rough=0.4, metal=0.6); YL = M("#f2c230", rough=0.4, metal=0.3)
+    cx = o.x
+    P.append(box((6.6, 1.1, 0.4), V((cx + 1.8, o.y, o.z + 0.75)), DARK, bevel=0.01, name=name + "_frame"))
+    P.append(box((2.1, 2.5, 2.35), V((cx + 2.3, o.y, o.z + 1.05)), CAB, bevel=0.12, name=name + "_cab", seg=4))
+    P.append(box((1.3, 2.25, 0.6), V((cx + 2.3, o.y, o.z + 3.38)), CAB, bevel=0.15, name=name + "_roof", seg=4))
+    P.append(box((2.0, 2.15, 1.35), V((cx + 4.2, o.y, o.z + 1.0)), CAB, bevel=0.18, name=name + "_hood", seg=4))
+    P.append(box((0.08, 1.35, 1.1), V((cx + 5.22, o.y, o.z + 1.08)), CHROME, bevel=0.03, name=name + "_grille"))
+    for k in range(7): P.append(box((0.03, 1.25, 0.04), V((cx + 5.27, o.y, o.z + 1.18 + k * 0.13)), DARK, bevel=0.0, name=name + "_slat"))
+    P.append(box((0.4, 2.5, 0.4), V((cx + 5.35, o.y, o.z + 0.5)), CHROME, bevel=0.06, name=name + "_bumper"))
+    P.append(box((0.05, 2.15, 1.0), V((cx + 3.36, o.y, o.z + 2.05)), GLASS, bevel=0.0, rot=(0, -12, 0), name=name + "_ws"))
+    for sy in (-1, 1):
+        P.append(box((0.05, 0.02, 0.95), V((cx + 2.9, o.y + sy * 1.26, o.z + 2.0)), GLASS, bevel=0.0, name=name + "_sidewin"))
+        P.append(cyl(0.12, 2.8, V((cx + 1.1, o.y + sy * 1.0, o.z + 1.7)), CHROME, seg=20, name=name + "_stack"))
+        P.append(cyl(0.36, 1.4, V((cx + 1.9, o.y + sy * 1.08, o.z + 0.62)), CHROME, rot=(0, 90, 0), seg=32, name=name + "_tank"))
+        P.append(box((0.08, 0.05, 0.5), V((cx + 3.4, o.y + sy * 1.55, o.z + 2.1)), CHROME, bevel=0.01, name=name + "_mirror"))
+        for ax in (cx + 4.4, cx - 0.3, cx + 0.95): P += wheel(V((ax, o.y + sy * 1.04, o.z + 0.52)), name=name + "_cw")
+    amb = emit_mat(name + "_amber", (1.0, 0.55, 0.05), 8.0)
+    P.append(box((0.3, 1.8, 0.16), V((cx + 2.3, o.y, o.z + 3.98)), amb, bevel=0.03, name=name + "_bar"))
+    P.append(board(V((cx + 5.45, o.y, o.z + 1.9)), 2.4, 0.5, ["OVERSIZE LOAD"], yaw=-90, bg="#f2c230", fg="#111111", depth=0.02, name=name + "_sign"))
+    # tow bar + beam frame + dollies
+    P.append(box((2.2, 0.3, 0.3), V((cx - 1.2, o.y, o.z + 0.9)), ST, bevel=0.0, name=name + "_tow"))
+    L = 13.0; x1 = cx - 2.3; x0 = x1 - L; zb = 1.15
+    for sy in (-2.4, 2.4): P.append(box((L, 0.4, 0.55), V(((x0 + x1) / 2, o.y + sy, o.z + zb)), M("#6a3a1e", rough=0.5, metal=0.5), bevel=0.02, name=name + "_beam"))
+    for k in range(6): P.append(box((0.4, 6.0, 0.35), V((x0 + 0.8 + k * (L - 1.6) / 5, o.y, o.z + zb + 0.55)), ST, bevel=0.01, name=name + "_cross"))
+    for dxc in (x0 + 2.2, x1 - 2.2):
+        P.append(box((3.0, 5.2, 0.4), V((dxc, o.y, o.z + 0.75)), YL, bevel=0.03, name=name + "_dolly"))
+        for ax in (dxc - 0.9, dxc + 0.9):
+            for sy in (-2.2, -1.3, 1.3, 2.2): P += wheel(V((ax, o.y + sy, o.z + 0.38)), r=0.38, w=0.3, name=name + "_dw")
+        for sy in (-1.6, 1.6): P.append(cyl(0.16, 0.55, V((dxc, o.y + sy, o.z + 1.0)), CHROME, seg=16, name=name + "_ram"))
+    for sy in (-1, 1):
+        P.append(box((0.06, 0.5, 0.5), V((x0 - 0.1, o.y + sy * 2.6, o.z + 1.6)), M("#ff3b1f", rough=0.6, emit=0.4), bevel=0.0, name=name + "_flag"))
+    root = group(name, P, at=o)
+    hat = V(((x0 + x1) / 2, o.y, o.z + zb + 0.9 + 0.7))
+    if house is not None:
+        house.location = hat
+        house.parent = root; house.matrix_parent_inverse = Matrix.Translation(o).inverted()
+    root.rotation_euler.z = math.radians(yaw)
+    return dict(root=root, house_at=hat)
+
+
+def bucket_truck(at, yaw=0.0, col="#f4f2ec", boom=(0.0, 0.0), t_boom=None, name="bucket"):
+    """a utility bucket truck (front +X): the boom pivots up from boom[0] to boom[1] degrees over t_boom=(t0,t1).
+    Returns dict(root, bucket) (bucket = the basket empty to parent a worker to)"""
+    o = V(at); P = []; C = PAINT(col)
+    P.append(box((2.2, 2.3, 2.0), o + V((2.6, 0, 0.6)), C, bevel=0.12, name=name + "_cab", seg=4))
+    P.append(box((0.04, 2.0, 0.9), o + V((3.72, 0, 1.6)), GLASS, bevel=0.0, rot=(0, -10, 0), name=name + "_ws"))
+    P.append(box((5.2, 2.4, 1.2), o + V((-1.4, 0, 0.6)), C, bevel=0.06, name=name + "_bed"))
+    for k in range(4): P.append(box((1.1, 0.04, 0.9), o + V((-3.4 + k * 1.3, -1.22, 0.75)), M("#d9d6cc", rough=0.5), bevel=0.01, name=name + "_bin"))
+    P.append(box((0.3, 2.0, 0.12), o + V((2.6, 0, 2.65)), emit_mat(name + "_amb", (1.0, 0.55, 0.05), 8.0), bevel=0.02, name=name + "_bar"))
+    for ax in (2.8, -2.4):
+        for sy in (-1, 1): P += wheel(o + V((ax, sy * 1.05, 0.5)), name=name + "_w")
+    tur = cyl(0.45, 0.5, o + V((-1.0, 0, 1.8)), M("#3a3d44", rough=0.4, metal=0.6), seg=24, name=name + "_turret"); P.append(tur)
+    piv = rk._link(bpy.data.objects.new(name + "_piv", None)); piv.location = o + V((-1.0, 0, 2.3))
+    arm = box((6.5, 0.36, 0.36), V((0, 0, 0)), M("#f4f2ec", rough=0.4), bevel=0.04, name=name + "_arm"); arm.parent = piv; arm.location = (3.25, 0, -0.18)
+    bk = box((0.95, 0.95, 1.0), V((0, 0, 0)), M("#f2c230", rough=0.45), bevel=0.04, name=name + "_basket"); bk.parent = piv; bk.location = (6.6, 0, -0.5)
+    piv.rotation_mode = "XYZ"; piv.rotation_euler = (0, -math.radians(boom[0]), 0)
+    if t_boom:
+        key(piv, -1, rot=(0, -boom[0], 0)); key(piv, t_boom[0], rot=(0, -boom[0], 0)); key(piv, t_boom[1], rot=(0, -boom[1], 0))
+    P.append(piv)
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return dict(root=g, piv=piv, basket=bk)
+
+
+def paper_stack(at, n=12, col="#f4f2ec", name="papers", seed=3):
+    r = random.Random(seed); o = V(at); P = []
+    for k in range(n):
+        P.append(box((0.3, 0.4, 0.012), o + V((r.uniform(-0.02, 0.02), r.uniform(-0.02, 0.02), k * 0.013)), M(col, rough=0.8), bevel=0.0, rot=(0, 0, r.uniform(-6, 6)), name=name))
+    return P
+
+
+def stamp_mark(at, word="APPROVED", col="#c8352f", yaw=0.0, name="stampmk"):
+    """a rubber-stamp mark lying flat (text faces up); key its scale to 'stamp' it on"""
+    o = V(at)
+    t = text(word, o, 0.06, M(col, rough=0.6, emit=0.2), font=FONT, name=name, rot=(0, 0, yaw), extrude=0.001)
+    return t
