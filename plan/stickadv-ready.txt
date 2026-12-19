@@ -2,3 +2,4 @@ near near-laughalone
 truloader tl-house
 truloader tl-wind
 truloader tl-tvboard
+truloader tl-kingpin
