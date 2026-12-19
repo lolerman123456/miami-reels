@@ -1,0 +1,229 @@
+{
+  "title": "5 Florida holiday plans this weekend",
+  "sources": [
+    "Orlando Date Night Guide",
+    "Mommy Poppins",
+    "904 Happy Hour",
+    "Florida Today",
+    "WTXL ABC 27 Tallahassee News",
+    "Sun Sentinel"
+  ],
+  "collaborators": [],
+  "igCaption": "Five Florida holiday plans this weekend, starting with the free ones.\n\nSources: Orlando Date Night Guide, Mommy Poppins, 904 Happy Hour, Florida Today, WTXL ABC 27 Tallahassee News, Sun Sentinel\n\n#FloridaEvents #HolidayWeekend #ThingsToDoFlorida #SouthFlorida",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need a Florida holiday plan this weekend? Start with the free stuff, then head south.",
+      "overlay": [
+        "HOLIDAY",
+        "WEEKEND"
+      ],
+      "emojis": [
+        "🎄",
+        "🎁",
+        "✨",
+        "🚗"
+      ],
+      "location": {
+        "name": "Fort Lauderdale, Florida",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 80
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number five, Orlando has free holiday options. Orlando Date Night Guide lists 30-plus festive and free holiday events in Orlando for 2026. Mommy Poppins has 56 free holiday and Christmas events in Orlando for kids.",
+      "caption": "Number 5, Orlando has 30-plus festive and free holiday events for 2026. Mommy Poppins has 56 free holiday and Christmas events in Orlando for kids.",
+      "overlay": "FREE EVENTS",
+      "badge": "56 FREE",
+      "sub": "Orlando plans",
+      "emoji": "🎟️",
+      "stats": [
+        {
+          "value": "56",
+          "label": "free kid events"
+        },
+        {
+          "value": "30+",
+          "label": "free events"
+        }
+      ],
+      "source": "Mommy Poppins",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 90
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1700,
+        "pitch": -34,
+        "heading": 120,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number four, Jacksonville has a holiday guide for 2026. 904 Happy Hour put together holiday plans around the city, so you can stay north and still have options. If you’re out there, open NEAR and see who else showed up.",
+      "caption": "Number 4, Jacksonville has a holiday guide for 2026. 904 Happy Hour put together holiday plans around the city. If you’re out there, open NEAR and see who else showed up.",
+      "overlay": "JACKSONVILLE",
+      "badge": "2026 GUIDE",
+      "sub": "North Florida plans",
+      "emoji": "🌉",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "holiday guide"
+        }
+      ],
+      "source": "904 Happy Hour",
+      "location": {
+        "name": "Jacksonville, Florida",
+        "lat": 30.32611111,
+        "lon": -81.65805556,
+        "h": 70
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -32,
+        "heading": 40,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number three, Brevard has weekend picks in Florida Today’s Best Bets for things to do in Brevard. The community notes came out on December 16 and December 17.",
+      "caption": "Number 3, Brevard has weekend picks in Florida Today’s Best Bets for things to do in Brevard. The community notes came out on Dec. 16 and Dec. 17.",
+      "overlay": "BREVARD",
+      "badge": "DEC 16 TO 17",
+      "sub": "Space Coast picks",
+      "emoji": "🚀",
+      "stats": [
+        {
+          "value": "DEC 16 TO 17",
+          "label": "guide date"
+        }
+      ],
+      "source": "Florida Today",
+      "location": {
+        "name": "Cocoa Village, Florida",
+        "lat": 28.3544,
+        "lon": -80.7253,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 210,
+        "degrees": 55,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number two, the Big Bend calendar covers the 2026 holiday season around Tallahassee and South Georgia through December. WTXL published it on October 28. If you make it to one, open NEAR and see who else went.",
+      "caption": "Number 2, the Big Bend calendar covers the 2026 holiday season around Tallahassee and South Georgia through December. WTXL published it on Oct. 28. If you make it to one, open NEAR and see who else went.",
+      "overlay": "BIG BEND",
+      "badge": "THRU DEC",
+      "sub": "Tallahassee area",
+      "emoji": "🎶",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "holiday season"
+        },
+        {
+          "value": "OCT 28",
+          "label": "guide date"
+        }
+      ],
+      "source": "WTXL ABC 27 Tallahassee News",
+      "location": {
+        "name": "Tallahassee, Florida",
+        "lat": 30.4383,
+        "lon": -84.2807,
+        "h": 50
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1400,
+        "pitch": -33,
+        "heading": 300,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number one, South Florida has a full December holiday slate. Sun Sentinel’s guide covers festive South Florida holiday events, and Mommy Poppins has 53 Miami holiday activities for kids.",
+      "caption": "Number 1, South Florida has a full December holiday slate. Sun Sentinel’s guide covers festive South Florida holiday events, and Mommy Poppins has 53 Miami holiday activities for kids.",
+      "overlay": "SOUTH FLORIDA",
+      "badge": "53 MIAMI",
+      "sub": "Broward to Miami",
+      "emoji": "🌴",
+      "stats": [
+        {
+          "value": "53",
+          "label": "Miami activities"
+        },
+        {
+          "value": "DEC 14",
+          "label": "guide date"
+        }
+      ],
+      "source": "Sun Sentinel",
+      "location": {
+        "name": "Miami Beach, Florida",
+        "lat": 25.82555556,
+        "lon": -80.1325,
+        "h": 80
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1600,
+        "pitch": -35,
+        "heading": 155,
+        "degrees": 75,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one would you actually do this weekend? Holiday plans bring you around a lot of people you never meet, and NEAR shows you who they were after you pass them, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 🎄",
+      "sub": "Free first, then south",
+      "location": {
+        "name": "Fort Lauderdale, Florida",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 80
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 250
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "215-5-florida-holiday-plans-this-weekend"
+}
