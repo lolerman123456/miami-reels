@@ -140,7 +140,7 @@ rayB.look(W("check"), pitch=16); rayB.expr(W("check"), "smug")
 rayB.walk(W("call") - 0.1, W("call") + 1.0, B + V((4.3, 3.3, 0)), hz=2.0); rayB.hand_to(W("call") + 1.0, "R", EAR); rayB.say(W("There's"), L(5) - 0.1)
 rayB.turn(W("There's") - 0.2, 150); rayB.expr(W("Minneapolis"), "grin")
 crowdB = []
-for i, (x, y, yw) in enumerate(((0.9, 1.2, 190), (-0.4, 1.8, 175), (-3.0, 2.6, 170), (-4.6, 2.3, 200), (-5.4, -1.4, 20))):
+for i, (x, y, yw) in enumerate(((0.9, 1.2, 190), (-0.4, 1.8, 175), (-1.8, 1.6, 170), (-5.8, 0.2, 200), (-5.4, -1.4, 20))):
     q = Person(f"b_d{i}", at=B + V((x, y, 0)), yaw=yw, **FOLK70(i)); q.liven(0, W("monitor"), every=1.2)
     if i < 2: q.look(W("monitor") + 0.2, yaw=-25, pitch=14); q.expr(W("monitor") + 0.2, "shocked"); q.pose(W("monitor") + 0.4, "point")
     if i in (2, 3): q.turn(W("Instead"), 140); q.expr(W("screen", 1, W("Instead")), "happy")
@@ -207,7 +207,7 @@ box((8, 6, 0.05), E + V((0, 0, -0.05)), M("#7a7a74", rough=0.7), bevel=0.0, name
 box((8, 0.2, 3.4), E + V((0, 2.2, 0)), M("#c9d0d8", rough=0.7), bevel=0.0, name="e_wall")
 desk(E + V((0, 0.6, 0)), w=2.6, d=1.0, col="#8a8478")
 box((0.62, 0.55, 0.52), E + V((-0.5, 0.75, 0.8)), M("#d8d0b8", rough=0.5), bevel=0.05, name="e_pc")
-board(E + V((-0.5, 0.47, 0.88)), 0.46, 0.36, ["DAT", "LOADS"], bg="#05140a", fg="#5ff07a", emit=1.8, depth=0.01, frame="#d8d0b8", name="e_pcscr")
+board(E + V((-0.5, 0.47, 0.88)), 0.46, 0.36, ["LOADS", "ONLINE"], bg="#05140a", fg="#5ff07a", emit=1.8, depth=0.01, frame="#d8d0b8", name="e_pcscr")
 box((0.8, 0.25, 0.04), E + V((-0.5, 0.3, 0.8)), M("#d8d0b8", rough=0.5), bevel=0.01, name="e_kbd")
 board(E + V((1.6, 2.08, 2.0)), 0.9, 0.9, ["1997"], bg="#f4f2ec", fg="#1769ff", depth=0.02, name="e_cal")
 phE = phone(E + V((0.7, 0.3, 0.86)), screen="LOADS", name="e_phone"); phE.rotation_euler = (math.radians(-60), 0, 0); phE.scale = (3.0, 3.0, 3.0)
@@ -226,7 +226,7 @@ for k, (x, yw, nm) in enumerate(((-1.0, 18, "BOARD 1"), (0.0, 0, "BOARD 2"), (1.
     m_ = board(F + V((x, 0.7, 0.86)), 0.9, 0.56, [nm, "SEARCH..."], bg="#0d1220", fg="#9fb3d8", emit=1.4, post=0.12, yaw=yw, name=f"f_mon{k}")
     mons.append(m_)
     key(m_, -1, scale=(1, 1, 1)); key(m_, W("TruLoader") - 0.05, scale=(1, 1, 1)); key(m_, W("TruLoader") + 0.4, scale=(0.01, 0.01, 0.01))
-tl = board(F + V((0, 0.55, 0.86)), 2.6, 1.2, ["TruLoader", "ONE SEARCH.", "MULTIPLE LOAD BOARDS."], bg="#1769ff", fg="#ffffff", emit=0.6, post=0.12, name="f_tl")
+tl = board(F + V((0, 0.55, 0.86)), 1.9, 1.35, ["TruLoader", "ONE SEARCH.", "MULTIPLE", "LOAD BOARDS."], bg="#1769ff", fg="#ffffff", emit=0.6, post=0.12, name="f_tl")
 pop(tl, W("TruLoader") + 0.3, 0.3)
 nina = Person("nina", at=F + V((-1.3, -0.3, 0)), yaw=170, **NINA)
 nina.pose(0, "hold2", dur=0.01); nina.expr(0, "neutral")
@@ -267,6 +267,6 @@ orbit(L(7), L(8), E + V((0, 0.6, 0)), 2.8, -30, 25, h0=1.6, h1=1.4, look_z=1.0, 
 # 11 today: three boards, one at a time
 fly(L(8), L(9), [F + V((-1.6, -2.6, 1.6)), F + V((0.0, -2.9, 1.7)), F + V((1.6, -2.6, 1.6))], [F + V((-0.6, 0.7, 1.1)), F + V((0, 0.6, 1.1)), F + V((0.6, 0.7, 1.1))], lens=22, into="cut", energy=0)
 # 12 one search: push in on the TruLoader screen
-fly(L(9), L(10), [F + V((0.6, -2.4, 1.6)), F + V((0.3, -1.6, 1.4)), F + V((0.1, -1.2, 1.3))], [F + V((0, 0.6, 1.2)), F + V((0, 0.55, 1.25)), F + V((0, 0.55, 1.28))], lens=[22, 24, 26], energy=0)
+fly(L(9), L(10), [F + V((0.7, -3.2, 1.6)), F + V((0.4, -2.6, 1.45)), F + V((0.15, -2.2, 1.4))], [F + V((0, 0.6, 1.2)), F + V((0, 0.55, 1.3)), F + V((0, 0.55, 1.42))], lens=[20, 20, 22], energy=0)
 # 13 payoff: back on the old truck-stop TV, pulling out past the drivers
 fly(L(10), DUR, [TVP + V((0.2, -0.6, 0.0)), B + V((1.2, -1.0, 2.2)), B + V((-0.5, -3.8, 2.6))], [TVP, TVP + V((-0.4, 0, -0.2)), B + V((0.0, 2.5, 1.6))], lens=[24, 22, 18], into="cut", energy=0)
