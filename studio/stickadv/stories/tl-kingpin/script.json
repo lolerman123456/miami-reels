@@ -1,0 +1,47 @@
+{
+ "title": "The Forty-Foot Rule",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "CALIFORNIA'S 40-FOOT TRAILER RULE",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Roll into California with your trailer wheels slid all the way back, and you could be breaking the law."
+  },
+  {
+   "text": "Marisol is about to find out on I-10. Her fifty-three-foot trailer has its rear axles parked at the very back."
+  },
+  {
+   "text": "California measures something most people never notice. The distance from the kingpin to the last axle."
+  },
+  {
+   "text": "The kingpin is the steel pin up front that locks the trailer to the truck."
+  },
+  {
+   "text": "For a trailer like hers, California says that gap can't be more than forty feet. Hers is well past it."
+  },
+  {
+   "text": "So she pulls over, locks the trailer brakes, pulls the slider pins, and eases the truck back. The axles slide forward under the trailer."
+  },
+  {
+   "text": "Pins locked, tape out. Forty feet."
+  },
+  {
+   "text": "Why does the state care? The longer that gap, the more the back wheels cut across the corner on every turn."
+  },
+  {
+   "text": "And some cities go even tighter, down to thirty-eight feet."
+  },
+  {
+   "text": "Same truck, same load. A few feet of axle is the difference between legal and a ticket."
+  }
+ ]
+}
