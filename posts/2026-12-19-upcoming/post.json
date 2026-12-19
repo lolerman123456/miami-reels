@@ -1,0 +1,124 @@
+{
+  "sector": "EVENTS",
+  "cover": {
+    "top": "SAVE THIS LIST OF",
+    "main": "EVERY BIG SOUTH FLORIDA EVENT",
+    "highlight": "BIG SOUTH FLORIDA",
+    "bottom": "THIS WEEK",
+    "blur": false,
+    "photo": {
+      "query": "South Florida event crowd holiday lights football game and city night scene",
+      "prompt": "a dramatic South Florida night scene with a packed event crowd, bright holiday lights, palm trees, and a stadium or plaza entrance"
+    },
+    "emojis": [
+      "👀",
+      "🎶",
+      "🎄"
+    ],
+    "logos": [],
+    "mark": {
+      "type": "circle",
+      "text": "event"
+    },
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "EVENTS",
+      "headline": "Miami vs. Texas Tech CFP game",
+      "highlight": "CFP game",
+      "body": "Miami plays Texas Tech on Saturday, Dec. 19. The game is at Hard Rock Stadium in Miami Gardens.",
+      "place": "Hard Rock Stadium, Miami Gardens",
+      "source": "USA Today",
+      "photo": {
+        "query": "Hard Rock Stadium Miami Gardens football night aerial",
+        "prompt": "Hard Rock Stadium in Miami Gardens lit up at night before a college football playoff game, with fans walking toward the gates"
+      },
+      "emoji": "🏈",
+      "chip": "DEC 19",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "CityPlace holiday events",
+      "highlight": "free events",
+      "body": "CityPlace is running free holiday events in West Palm Beach. It is a walk-up holiday stop in the plaza.",
+      "place": "CityPlace, West Palm Beach",
+      "source": "WPEC",
+      "photo": {
+        "query": "CityPlace West Palm Beach holiday lights Christmas tree",
+        "prompt": "CityPlace in West Palm Beach glowing with holiday lights, a large Christmas tree and people walking through the plaza at night"
+      },
+      "emoji": "🎄",
+      "chip": "FREE",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Miami Beach Holiday Festival of Lights",
+      "highlight": "Holiday Festival of Lights",
+      "body": "Miami Beach has a Holiday Festival of Lights this week. It is a seasonal outdoor holiday event in the city.",
+      "place": "Miami Beach",
+      "source": "Time Out Worldwide",
+      "photo": {
+        "query": "Miami Beach holiday lights palm trees night",
+        "prompt": "Miami Beach palm trees wrapped in bright holiday lights at night with people walking under glowing installations"
+      },
+      "emoji": "✨",
+      "chip": "THIS WEEK",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "New World Symphony: Sounds of the Season",
+      "highlight": "Sounds of the Season",
+      "body": "New World Symphony has Sounds of the Season listed this week. It is a holiday concert in Miami Beach.",
+      "place": "New World Center, Miami Beach",
+      "source": "Time Out Worldwide",
+      "photo": {
+        "query": "New World Center Miami Beach concert hall exterior night",
+        "prompt": "the New World Center in Miami Beach glowing at night before a holiday orchestra concert, with people on the lawn"
+      },
+      "emoji": "🎻",
+      "chip": "THIS WEEK",
+      "logo": "nws.edu",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-4.png"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Ristorante Caruso opens at the Guitar Hotel",
+      "highlight": "now open",
+      "body": "Ristorante Caruso is now open at the Guitar Hotel in Hollywood. Major Food Group opened the Italian restaurant inside Seminole Hard Rock Hotel & Casino Hollywood.",
+      "place": "Seminole Hard Rock Hotel & Casino Hollywood, Hollywood",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Seminole Hard Rock Guitar Hotel Hollywood Florida night",
+        "prompt": "the Guitar Hotel at Seminole Hard Rock in Hollywood, Florida lit up at night with restaurant guests arriving at the entrance"
+      },
+      "emoji": "🍝",
+      "chip": "NOW OPEN",
+      "logo": "hardrock.com",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-5.png"
+    }
+  ],
+  "caption": "Save this before the group chat starts lying about plans. Who are you taking? tag a friend",
+  "hashtags": [
+    "#SouthFloridaEvents",
+    "#MiamiEvents"
+  ],
+  "collaborators": [],
+  "igCaption": "Save this before the group chat starts lying about plans. Who are you taking? tag a friend\n\n📰 Sources: USA Today, WPEC, Time Out Worldwide, Miami New Times\n\n#SouthFloridaEvents #MiamiEvents #miami #southflorida",
+  "kind": "upcoming",
+  "kicker": "THIS WEEK IN SOUTH FLORIDA 🎟️",
+  "date": "2026-12-19",
+  "id": "2026-12-19-upcoming"
+}
