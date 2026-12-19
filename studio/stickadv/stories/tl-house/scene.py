@@ -96,7 +96,7 @@ def street(c, length=200, rows=True, lit=0.0, seed=0, x0=-48, x1=48, near_rows=T
             prism(9.4, 10.4, 2.0, c + V((hx, hy, hz + 7.5)), M(r.choice(["#3a3d44", "#8a4a3a", "#5a4a44"]), rough=0.7), name="st_hillroof") if r.random() < 0.4 else None
         box((240, 14, k * 5.5 + 0.1), c + V((0, 26 + k * 14, 0)), M("#7d8a6a", rough=0.9), bevel=0.0, name="st_hillground")
     for x in range(-44, 48, 11):
-        for sy in (-1, 1): tree(c + V((x + 3, sy * 7.6, 0.16)), h=5.2, seed=x + sy * 31 + seed, col="#3f6a34")
+        for sy in (1,): tree(c + V((x + 3, sy * 7.6, 0.16)), h=5.2, seed=x + sy * 31 + seed, col="#3f6a34")
     ground(c, (700, 500), M("#8f8b82", rough=0.8), name="st_ground")
 
 # ============================================================== A: Franklin Street, morning (the rig, the crowd, the clock, the radar sign)
@@ -129,7 +129,7 @@ board(A + V((17.0, -7.4, 3.65)), 1.0, 0.5, ["MPH"], yaw=-90, bg="#f4f2ec", fg="#
 for k in range(8): cone(A + V((-40 + k * 10, -6.6, 0.0)), name="a_cone")
 # the crowd: far sidewalk (faces the street), near sidewalk behind and ahead of the rig, phones up on "phones"
 crowdA = []
-spots = [(x, 8.7, 0) for x in (-30, -26.5, -23, -19, 2, 5.5, 9, 12.5, 20, 23.5, 27)] + [(x, -9.0, 180) for x in (-36, -32.5, -29, 24, 27.5, 31, 34.5)]
+spots = [(x, 8.7, 0) for x in (-37, -35.2, -33.4, -31.4, -29.6, -27.8, -25.9, -24.1, -22.2, -20.4, -18.5, 2, 5.5, 9, 12.5, 20, 23.5, 27)] + [(x, -9.0, 180) for x in (-36, -32.5, -29, 24, 27.5, 31, 34.5)]
 for i, (x, y, yw) in enumerate(spots):
     q = folk(f"a_f{i}", A + V((x, y, 0.16)), yw + random.Random(i).uniform(-25, 25), i, phone_up=True)
     q.pose(L(9) + 0.05 * (i % 5), "raise"); q.expr(L(9), ["happy", "shocked", "grin", "laugh"][i % 4]); crowdA.append(q)
@@ -178,10 +178,10 @@ own.pose(0, "hips", dur=0.01); own.expr(0, "smug"); own.pose(W("apartments") - 0
 own.expr(W("tearing"), "angry"); own.pose(W("tearing"), "shrug"); own.expr(W("moved"), "grin"); own.pose(W("moved"), "point"); own.look(W("moved"), yaw=-30, pitch=10)
 own.say(L(3), L(4) - 0.1)
 crewB = []
-for i, (x, y, yw) in enumerate(((-6.0, -0.4, 30), (6.0, -0.8, -30), (-10.0, 3.0, 60), (10.5, 3.5, -70), (0.8, -2.6, 0))):
+for i, (x, y, yw) in enumerate(((-3.4, -0.4, 30), (5.0, -0.8, -30), (-10.0, 3.0, 60), (10.5, 3.5, -70), (0.8, -2.6, 0))):
     q = Person(f"b_crew{i}", at=B + V((x, y, 0.16)), yaw=yw, **CREW(i)); q.liven(0, DUR, every=1.1); crewB.append(q)
 crewB[0].pose(W("Crews"), "point"); crewB[1].pose(W("Crews"), "wave"); crewB[4].pose(W("dollies"), "raise"); crewB[4].expr(W("dollies"), "laugh")
-for k in range(4): cone(B + V((-12 + k * 8, -3.0, 0.0)), name="b_cone")
+for k in range(4): cone(B + V((-12 + k * 8, -6.4, 0.0)), name="b_cone")
 row_house(B + V((-11.0, 2.4, 0)), w=6.4, h=8.6, col="#d98c6a", name="b_rowL", seed=4)
 box((10, 10, 6.5), B + V((12.5, 7.4, 0)), M("#cdbf9f", rough=0.7), bevel=0.05, name="b_mortuary")
 for k in range(4): cyl(0.22, 4.6, B + V((8.8 + k * 2.4, 2.2, 0)), M("#f4efe2", rough=0.5), seg=16, name="b_col")
@@ -240,8 +240,8 @@ for i in range(12):
 box((14, 0.25, 5.2), D + V((0, 4.2, 0)), M("#e6dcc4", rough=0.7), bevel=0.0, name="d_wall")
 box((14, 0.3, 1.1), D + V((0, 4.0, 0)), M("#6b4a32", rough=0.5), bevel=0.02, name="d_wainscot")
 for sx in (-1, 1): box((0.25, 9, 5.2), D + V((sx * 7, 0, 0)), M("#e6dcc4", rough=0.7), bevel=0.0, name="d_side")
-box((9.0, 1.0, 1.1), D + V((0, 0.6, 0)), M("#6b4a32", rough=0.45), bevel=0.03, name="d_counter")
-box((9.2, 1.2, 0.08), D + V((0, 0.6, 1.1)), M("#2a2c31", rough=0.3, spec=0.6), bevel=0.01, name="d_countertop")
+box((9.0, 1.0, 0.8), D + V((0, 0.6, 0)), M("#6b4a32", rough=0.45), bevel=0.03, name="d_counter")
+box((9.2, 1.2, 0.08), D + V((0, 0.6, 0.8)), M("#2a2c31", rough=0.3, spec=0.6), bevel=0.01, name="d_countertop")
 AG = ["PLANNING", "PUBLIC WORKS", "TRANSIT", "POLICE", "FIRE", "BUILDING", "STREETS", "TREES", "PARKING", "LIGHTING", "HISTORIC", "TRAFFIC",
       "UTILITIES", "ENGINEERING", "PERMITS", "SIGNALS"]
 for k, nm in enumerate(AG):
@@ -250,7 +250,7 @@ for k, nm in enumerate(AG):
     tk = L(6) + 0.1 + k * (W("agencies") - L(6)) / 16.0
     key(pl, -1, scale=(0.01, 0.01, 0.01)); key(pl, tk, scale=(0.01, 0.01, 0.01)); key(pl, tk + 0.18, scale=(1, 1, 1))
 board(D + V((0, 4.0, 4.65)), 5.6, 0.62, ["15+ CITY AGENCIES"], bg="#c8352f", fg="#ffffff", emit=0.6, depth=0.03, name="d_title")
-stack = paper_stack(D + V((0.6, 0.35, 1.18)), n=1, name="d_stack")
+stack = paper_stack(D + V((0.6, 0.35, 0.88)), n=1, name="d_stack")
 st = stack[0]; key(st, -1, scale=(1, 1, 1)); key(st, L(6), scale=(1, 1, 1)); key(st, W("agencies") + 0.4, scale=(1, 1, 60))
 clerks = []
 for i, x in enumerate((-3.0, 0.0, 3.0)):
@@ -264,7 +264,7 @@ for i, x in enumerate((-3.0, 0.0, 3.0)):
         if ts < L(7) - 0.2: q.pose(ts, "press", dur=0.12); q.pose(ts + 0.2, "hold", dur=0.12)
     q.expr(L(6), ["determined", "smug", "grin"][i]); clerks.append(q)
     for j in range(4):
-        mk = stamp_mark(D + V((x - 0.25 + j * 0.16, 0.25, 1.15)), "APPROVED", yaw=180 + (j - 1.5) * 8, name=f"d_mk{i}{j}")
+        mk = stamp_mark(D + V((x - 0.25 + j * 0.16, 0.25, 0.885)), "APPROVED", yaw=180 + (j - 1.5) * 8, name=f"d_mk{i}{j}")
         tm_ = L(6) + 0.3 + i * 0.17 + j * 0.5
         key(mk, -1, scale=(0.01, 0.01, 0.01)); key(mk, tm_, scale=(0.01, 0.01, 0.01)); key(mk, tm_ + 0.06, scale=(1, 1, 1))
 movD = Person("moverD", at=D + V((0.9, -0.7, 0)), yaw=-80, **MOVER)
@@ -300,7 +300,7 @@ for tt in (-1, DUR + 1):
     key(rigE["root"], tt, loc=E + V((EX(tt), 0, ez(EX(tt)) + 0.02)), rot=(0, SL, 0))
 lin(rigE["root"])
 board(E + V((-4.0, -7.6, ez(-4.0) + 0.16)), 1.4, 1.4, ["STEEP", "GRADE"], bg="#f2c230", fg="#111111", post=1.6, yaw=0, name="e_grade")
-movE = Person("moverE", at=E + V((10.0, -6.8, ez(10.0) + 0.16)), yaw=-60, **MOVER)
+movE = Person("moverE", at=E + V((10.0, -8.4, ez(10.0) + 0.16)), yaw=-60, **MOVER)
 movE.pose(0, "hold2", dur=0.01); movE.expr(L(8), "worried"); movE.pose(W("downhill"), "shrug"); movE.say(W("mover"), L(9) - 0.2)
 movE.pose(W("hard") - 0.1, "raise"); movE.expr(W("hard"), "stare")
 for i, y in enumerate((-6.6, 6.6, -6.6)):
@@ -344,24 +344,24 @@ _dusk(L(10))
 # ============================================================== cameras (fly / orbit: fewer, longer, always moving)
 HAt = lambda tt: A + V((HX(tt), 0, 6.0))            # the moving house in set A
 # 1 hook: the house is already on the truck, rolling past the racing street clock
-fly(0.0, L(1), [A + V((-3.0, -16.0, 3.2)), A + V((-4.0, -13.5, 4.0)), A + V((-6.0, -12.6, 4.6))],
-    [A + CLK + V((0, 0, 4.0)), HAt(1.2) + V((2, 0, -0.5)), HAt(2.2)], lens=[20, 18, 18], ease="snap")
+fly(0.0, L(1), [A + V((3.5, -7.4, 2.4)), A + V((1.5, -6.6, 3.0)), A + V((-0.5, -6.0, 3.6))],
+    [A + V((-14.0, -1.0, 4.2)), A + V((-16.0, -0.5, 4.6)), HAt(2.2) + V((3, 0, 0))], lens=[18, 18, 18], ease="snap")
 # 2 a big orbit around the rig, rising to show the hill of houses behind it
 orbit(L(1), L(2), A + V((HX(4.3) + 3, 0, 0)), 24, -40, 30, h0=4.0, h1=15.0, look_z=5.5, lens=18, r1=30, into="cut")
 # 3 the old lot: fly up the walk to the plaque and the house
 fly(L(2), L(3), [B + V((-8.0, -9.0, 1.8)), B + V((-5.2, -5.0, 2.0)), B + V((-2.8, -3.2, 2.6))], [B + V((-3.6, 0.6, 1.4)), B + V((-2.0, 3.0, 2.6)), B + V((0, 7.0, 4.6))], lens=[24, 22, 20], into="cut")
 # 4 the owner and his apartments board
-orbit(L(3), W("So"), B + V((-7.2, -0.8, 0)), 4.4, -50, 0, h0=1.9, h1=1.7, look_z=1.5, lens=22, r1=3.8, into="cut")
+orbit(L(3), W("So"), B + V((-7.0, -0.6, 0)), 6.0, -35, 5, h0=1.9, h1=1.8, look_z=1.5, lens=20, r1=5.2, into="cut")
 # 5 the demolition sign gets crossed out, then the house lifts: pull back wide
-fly(W("So"), L(4), [B + V((6.4, -4.2, 1.9)), B + V((4.0, -9.0, 2.6)), B + V((0.0, -16.0, 4.0))], [B + V((7.6, 0.0, 1.8)), B + V((4.0, 3.0, 3.0)), B + V((0, 7.0, 4.0))], lens=[24, 22, 20])
+fly(W("So"), L(4), [B + V((5.6, -5.4, 1.9)), B + V((5.2, -6.4, 2.1)), B + V((1.0, -11.0, 3.0)), B + V((0.0, -16.0, 4.2))], [B + V((7.6, 0.0, 1.8)), B + V((7.4, 0.2, 1.9)), B + V((2.0, 4.0, 3.0)), B + V((0, 7.0, 4.4))], lens=[22, 22, 20, 20])
 # 6 low between the jacks as the dollies roll in
-fly(L(4), W("Then"), [B + V((-8.0, -4.2, 0.9)), B + V((-4.0, -3.2, 0.8)), B + V((0.0, -3.4, 0.9))], [B + V((-3.0, 7.0, 0.5)), B + V((0, 7.0, 0.6)), B + V((2.5, 7.0, 0.6))], lens=[18, 18, 18], into="cut")
+fly(L(4), W("Then"), [B + V((-10.0, -5.0, 1.0)), B + V((-7.0, -4.4, 0.9)), B + V((-4.0, -4.0, 1.0))], [B + V((-6.0, 7.0, 0.6)), B + V((-2.5, 7.0, 0.6)), B + V((1.0, 7.0, 0.8))], lens=[18, 18, 18], into="cut")
 # 7 crane up over the lifted house: "the city had to make room"
 fly(W("Then"), L(5), [B + V((2.0, -6.0, 2.0)), B + V((1.0, -10.0, 9.0)), B + V((0.0, -12.0, 15.0))], [B + V((0, 7.0, 3.0)), B + V((0, 7.0, 4.0)), B + V((0, 0.0, 2.0))], lens=[20, 20, 18])
 # 8 down the curb as the meters come out
-fly(L(5), W("Tree"), [C + V((-22.0, -11.6, 1.6)), C + V((-12.0, -11.8, 2.0)), C + V((-2.0, -11.6, 2.4))], [C + V((-15.0, -7.5, 1.0)), C + V((-6.0, -7.5, 1.0)), C + V((4.0, -7.0, 1.4))], lens=22, into="cut")
+fly(L(5), W("Tree"), [C + V((-19.0, -10.6, 1.5)), C + V((-12.0, -10.8, 1.7)), C + V((-5.0, -10.6, 2.0))], [C + V((-12.0, -7.3, 1.0)), C + V((-5.0, -7.3, 1.0)), C + V((2.0, -7.0, 1.4))], lens=24, into="cut")
 # 9 up with the bucket to the limb
-orbit(W("Tree"), W("Power"), C + V((8.0, -6.8, 0)), 9.0, -80, -35, h0=2.2, h1=7.5, look_z=5.0, lens=20, r1=8.0)
+orbit(W("Tree"), W("Power"), C + V((7.0, -6.6, 0)), 11.0, -25, 15, h0=2.4, h1=6.5, look_z=4.6, lens=20, r1=10.0)
 # 10 the wires drop and the street light folds down
 fly(W("Power"), W("and", 1, W("came")), [C + V((10.0, -13.0, 3.0)), C + V((14.0, -14.0, 4.5)), C + V((18.0, -14.0, 3.6))], [C + V((14.0, 0.0, 6.0)), C + V((16.0, -6.0, 4.0)), C + V((20.0, -6.0, 2.0))], lens=[18, 18, 20])
 # 11 the bus swings onto the detour
@@ -369,18 +369,18 @@ fly(W("and", 1, W("came")), L(6), [C + V((20.0, -11.0, 2.4)), C + V((24.0, -9.0,
 # 12 the permit counter: along the stamping clerks, rising to the wall of agencies
 fly(L(6), L(7), [D + V((-5.0, -3.6, 1.7)), D + V((-1.0, -4.4, 2.0)), D + V((2.5, -5.2, 2.6))], [D + V((-2.0, 1.2, 1.4)), D + V((0.0, 2.6, 2.2)), D + V((0.0, 4.0, 3.2))], lens=[22, 20, 18], into="cut")
 # 13 "top speed": the radar sign reads 1, swing to the crawling rig behind it
-fly(L(7), W("guy"), [A + V((21.0, -11.5, 2.8)), A + V((20.0, -12.5, 3.2)), A + V((18.5, -14.0, 3.8))], [A + V((17.0, -7.4, 3.3)), A + V((14.0, -5.0, 3.0)), A + V((XR(W("guy")) + 2, 0, 2.8))], lens=[24, 22, 20], into="cut")
+fly(L(7), W("guy"), [A + V((12.0, -10.6, 2.8)), A + V((10.5, -11.4, 3.0)), A + V((9.0, -12.6, 3.4))], [A + V((17.0, -7.4, 3.3)), A + V((14.0, -5.5, 3.1)), A + V((XR(W("guy")) + 2, 0, 2.8))], lens=[24, 22, 20], into="cut")
 # 14 the dog walker overtakes the cab (camera rides along with him)
 _wk = [W("guy") - 0.3 + k * (L(8) - W("guy") + 0.3) / 3 for k in range(4)]
 fly(_wk[0], _wk[-1], [A + V((XR(W("guy")) + 1.0 + 1.6 * (tt - W("guy") + 1.2) + 1.5, -12.6, 1.9)) for tt in _wk],
     [A + V((XR(W("guy")) + 1.0 + 1.6 * (tt - W("guy") + 1.2) - 0.8, -6.6, 1.2)) for tt in _wk], lens=22, ease="linear")
 # 15 downhill: fly down the grade beside the rig, then around to the worried mover
 _dh = [L(8) + k * (W("mover") - L(8)) / 3 for k in range(4)]
-fly(_dh[0], _dh[-1], [E + V((EX(tt) + [-16, -8, 2, 10][k], -14.0, ez(EX(tt)) + [9, 7, 5, 3.5][k])) for k, tt in enumerate(_dh)],
-    [E + V((EX(tt) - 8.8, 0, ez(EX(tt)) + 5.0)) for tt in _dh], lens=[18, 18, 20, 20], into="cut")
-orbit(W("mover"), L(9), E + V((10.0, -6.8, ez(10.0))), 4.2, -110, -60, h0=1.6, h1=2.2, look_z=1.5 + ez(10.0), lens=22, r1=5.0)
+fly(_dh[0], _dh[-1], [E + V((EX(tt) + [14, 18, 22, 24][k], -20.0, ez(EX(tt) + 18) + [12, 10, 8, 6.5][k])) for k, tt in enumerate(_dh)],
+    [E + V((EX(tt) - 6.0, 0, ez(EX(tt) - 6.0) + 4.0)) for tt in _dh], lens=[16, 16, 18, 18], into="cut")
+orbit(W("mover"), L(9), E + V((10.0, -8.4, ez(10.0) + 0.16)), 4.2, -60, -10, h0=1.6, h1=2.2, look_z=1.4, lens=22, r1=5.0)
 # 16 the sidewalks of phones on Franklin
-fly(L(9), L(10), [A + V((-38.0, 3.0, 2.2)), A + V((-30.0, 4.6, 2.0)), A + V((-24.0, 4.0, 3.0))], [A + V((-30.0, 8.6, 1.9)), A + V((-22.0, 8.4, 1.9)), A + V((HX(L(10)), 0, 5.5))], lens=[20, 20, 18], into="cut")
+fly(L(9), L(10), [A + V((-37.0, 5.0, 1.6)), A + V((-31.0, 5.6, 1.7)), A + V((-25.0, 5.0, 2.4))], [A + V((-33.0, 8.7, 1.7)), A + V((-27.0, 8.7, 1.8)), A + V((HX(L(10)), 0, 5.0))], lens=[20, 20, 18], into="cut")
 # 17 nightfall on Fulton: drop in from above the lamps to the parked house
 fly(L(10), L(11), [F + V((-18.0, -24.0, 16.0)), F + V((-10.0, -19.0, 9.0)), F + V((-4.0, -16.0, 4.2))], [F + V((0, 0, 2.0)), F + V((0, 0, 4.0)), F + V((-4.0, -6.0, 2.6))], lens=[18, 18, 20], into="cut")
 # 18 the bill: around the $400,000 board and the owner
