@@ -1,0 +1,110 @@
+{
+  "sector": "NIGHTLIFE",
+  "cover": {
+    "top": "HOW TO TELL",
+    "main": "THE BOUNCER",
+    "highlight": "LIKES YOU",
+    "bottom": "BEFORE YOU EVEN GET IN",
+    "blur": false,
+    "photo": {
+      "query": "",
+      "prompt": "a stylish group of four friends at the front of a velvet rope outside a packed South Beach club, the bouncer smiling and lifting the rope while neon pink and blue lights hit the sidewalk, palm trees and luxury cars in the background"
+    },
+    "emojis": [
+      "👀",
+      "🪩",
+      "🤝"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "He remembers your friend’s name",
+      "highlight": "friend’s name",
+      "body": "You barely said hi and he’s already like, “Where’s Maya?”\nThat’s door-level VIP.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a confident woman in a black dress laughing at the rope outside a South Beach club while a bouncer greets her friend by name, crowded entrance behind them, bright club lights and palm shadows"
+      },
+      "emoji": "🤝",
+      "chip": "SIGN #1",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "He points you to the short line",
+      "highlight": "short line",
+      "body": "Everyone else is wrapped around Collins.\nYou get the little side-door nod.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a group of Miami friends being quietly directed to a shorter side line outside a Collins Avenue nightclub, long crowd behind velvet ropes, blue neon glow, Friday night street scene"
+      },
+      "emoji": "🚪",
+      "chip": "SIGN #2",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "He says “you’re good” before ID",
+      "highlight": "you’re good",
+      "body": "The wallet was still in your tiny bag.\nHe already clocked the whole look.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a fashionable woman opening a tiny silver purse at a Brickell lounge entrance while the bouncer waves her group through, city skyline lights behind them, glossy rooftop elevator lobby"
+      },
+      "emoji": "💅",
+      "chip": "SIGN #3",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "He saves you from the promoter maze",
+      "highlight": "promoter maze",
+      "body": "No “who invited you?” interrogation.\nStraight to wristbands, no side quest.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "three friends getting wristbands at a crowded Wynwood party entrance while a bouncer bypasses promoter confusion, colorful mural wall, flashing red and purple lights, busy Miami night"
+      },
+      "emoji": "🎟️",
+      "chip": "SIGN #4",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "He tells you the real wait time",
+      "highlight": "real wait time",
+      "body": "Not “five minutes” fake.\nHe says 18, and somehow he’s right.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a group of friends checking the time outside a packed downtown Miami club while a bouncer leans over the rope giving them honest wait time, traffic lights, neon signs, humid late-night glow"
+      },
+      "emoji": "⏱️",
+      "chip": "SIGN #5",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "tag the friend who somehow knows every door guy 👀",
+  "hashtags": [
+    "MiamiNightlife",
+    "SouthBeachNights"
+  ],
+  "collaborators": [],
+  "igCaption": "tag the friend who somehow knows every door guy 👀\n\n#MiamiNightlife #SouthBeachNights #miami #southflorida",
+  "kind": "social",
+  "kicker": "MIAMI AFTER DARK 🪩",
+  "date": "2026-12-18",
+  "id": "2026-12-18-social-20"
+}
