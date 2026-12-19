@@ -291,7 +291,7 @@ jobs:
       group: ${{ needs.prepare.outputs.publish == 'false' && format('preview-{0}', github.run_id) || 'reel' }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 210   # Dec 19: hand-started slots can queue behind 2 posts (1-h spacing) -> a 120-min limit cancelled a finished Reel
     steps:
       - uses: actions/checkout@v4
 
