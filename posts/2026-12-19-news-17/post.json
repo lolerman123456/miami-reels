@@ -1,0 +1,117 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "WOMAN WHO WAS",
+    "main": "MISSING BEFORE FAMILY CRUISE",
+    "highlight": "FOUND DEAD",
+    "bottom": "AFTER DROWNING IN RETENTION POND",
+    "blur": false,
+    "photo": {
+      "query": "Sanford Florida retention pond police car night",
+      "prompt": "police lights reflecting across a dark Sanford retention pond at night, with a tow truck near the water and a car recovery scene on the bank",
+      "mark": "circle"
+    },
+    "emojis": [
+      "🚨",
+      "🌊",
+      "🚗"
+    ],
+    "logos": [],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "Found dead in a retention pond after going missing before the family cruise",
+      "highlight": "family cruise",
+      "body": "A Florida woman went missing before a family cruise, then police found her dead in a retention pond in Sanford.",
+      "place": "Sanford",
+      "source": "WFLA",
+      "photo": {
+        "query": "Florida cruise terminal luggage and police lights",
+        "prompt": "a Florida cruise terminal parking lot at night with luggage, a quiet entrance, and distant police lights reflecting on wet pavement"
+      },
+      "emoji": "🛳️",
+      "chip": "MISSING",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Her body was found in Sanford",
+      "highlight": "Sanford",
+      "body": "WESH reported the missing woman’s body was found in a retention pond in Sanford.",
+      "place": "Sanford",
+      "source": "WESH",
+      "photo": {
+        "query": "Sanford Florida retention pond police tape",
+        "prompt": "a Sanford retention pond beside a road under gray skies, with police tape and emergency vehicles along the grass bank"
+      },
+      "emoji": "📍",
+      "chip": "FOUND",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Police said she was found inside a car",
+      "highlight": "inside a car",
+      "body": "WFTV reported police found the woman dead inside a car in the pond.",
+      "place": "Sanford",
+      "source": "WFTV",
+      "photo": {
+        "query": "car submerged retention pond Florida police tow truck",
+        "prompt": "a tow truck pulling a car from a Florida retention pond as police stand near the wet grass and flashing lights hit the water"
+      },
+      "emoji": "🚗",
+      "chip": "CAR",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Her car was found submerged in the pond",
+      "highlight": "submerged",
+      "body": "FOX 9 reported the car was recovered from the pond during the search.",
+      "place": "Sanford",
+      "source": "FOX 9 Minneapolis-St. Paul",
+      "photo": {
+        "query": "submerged car retention pond Florida recovery",
+        "prompt": "a partially submerged vehicle in a Florida retention pond with rescue crews and a tow cable stretched from the bank"
+      },
+      "emoji": "🌊",
+      "chip": "SEARCH",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "She sent a text saying she was drowning",
+      "highlight": "I’M DROWNING",
+      "body": "People.com reported she sent her son a text saying she was drowning the day before the cruise.",
+      "place": "Florida",
+      "source": "People.com",
+      "photo": {
+        "query": "cell phone emergency text rain car",
+        "prompt": "a cellphone on a wet car seat with rain on the window and dark water visible outside, lit by blue and red police lights"
+      },
+      "emoji": "📱",
+      "chip": "TEXT",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "Found dead in a retention pond after going missing before the family cruise.",
+  "hashtags": [
+    "#SanfordFL",
+    "#FloridaNews"
+  ],
+  "collaborators": [],
+  "igCaption": "Found dead in a retention pond after going missing before the family cruise.\n\n📰 Sources: WFLA, WESH, WFTV, FOX 9 Minneapolis-St. Paul, People.com\n\n#SanfordFL #FloridaNews #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-19",
+  "id": "2026-12-19-news-17"
+}
