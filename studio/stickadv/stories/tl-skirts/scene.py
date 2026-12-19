@@ -125,15 +125,14 @@ C = V((0, 1000, 0))
 ground(C, (900, 500), GREEN, name="c_ground")
 box((300, 30, 0.04), C + V((0, 0, 0)), M("#2a2c30", rough=0.8), bevel=0.0, name="c_track")
 for y in (-7.5, 0, 7.5): box((300, 0.15, 0.01), C + V((0, y, 0.045)), M("#e8e6df", rough=0.6), bevel=0.0, name="c_lane")
-TX = lambda tt: -60 + 22 * (tt - L(4))
+TX = lambda tt: 0.0
 r1 = semi(C + V((TX(L(4)), -3.75, 0)), yaw=0, cab="#2f8a52", trailer="#f2f2ee", name="c_skirted", lights_on=False); skirts(r1, C + V((TX(L(4)), -3.75, 0)), "c_skirted")
 r2 = semi(C + V((TX(L(4)), 3.75, 0)), yaw=0, cab="#c8352f", trailer="#f2f2ee", name="c_plain", lights_on=False)
-for r_, y in ((r1, -3.75), (r2, 3.75)):
-    key(r_["root"], -1, loc=C + V((TX(L(4) - 1), y, 0))); key(r_["root"], DUR + 1, loc=C + V((TX(DUR + 1), y, 0))); lin(r_["root"])
-board(C + V((40, -14.0, 0)), 4.4, 1.6, ["EPA SMARTWAY", "VERIFIED"], bg="#1d2a44", fg="#ffffff", emit=0.6, post=2.0, name="c_epa")
-pct = board(C + V((50, -14.0, 0)), 3.6, 1.6, ["4–5%", "FUEL SAVINGS"], bg="#0f2a14", fg="#5ff07a", emit=1.4, post=2.0, name="c_pct"); pop(pct, W("four") - 0.2)
+# parked side by side on the test pad (static: the camera does the moving)
+board(C + V((-12, -9.0, 0)), 4.4, 1.6, ["EPA SMARTWAY", "VERIFIED"], bg="#1d2a44", fg="#ffffff", emit=0.6, post=2.0, name="c_epa")
+pct = board(C + V((-4, -9.0, 0)), 3.6, 1.6, ["4–5%", "FUEL SAVINGS"], bg="#0f2a14", fg="#5ff07a", emit=1.4, post=2.0, name="c_pct"); pop(pct, W("four") - 0.2)
 for i in range(4):
-    q = Person(f"c_tech{i}", at=C + V((34 + i * 3.2, -12.5, 0)), yaw=170 + i * 10, outfit=["#f4f4f0", "#1769ff", "#f4f4f0", "#2f8a52"][i], hair="#3a2a1e",
+    q = Person(f"c_tech{i}", at=C + V((-14 + i * 3.2, -7.4, 0)), yaw=170 + i * 10, outfit=["#f4f4f0", "#1769ff", "#f4f4f0", "#2f8a52"][i], hair="#3a2a1e",
                hat=[None, "cap", None, "hardhat"][i], hat_color="#f2c230", seed=800 + i, patches=("tag",), tag_text="TEST")
     q.liven(0, DUR, every=1.1)
 sun(C + V((0, 0, 40)), energy=4.0, rot=(-55, 10, 130), col=(1.0, 0.96, 0.9), name="c_sun")
@@ -190,8 +189,7 @@ fly(L(2), tsk, [B + V((14.0, -10.0, 2.0)), B + V((4.0, -9.0, 1.6)), B + V((-6.0,
 # 4 the skirts drop in, the air slides straight past
 orbit(tsk, L(4), B + V((-3.0, 0, 0)), 11.0, -35, 15, h0=1.4, h1=3.0, look_z=0.9, lens=20, r1=10.0)
 # 5 SmartWay test: two rigs side by side, 4-5%
-TM5 = (L(4) + L(5)) / 2
-fly(L(4), L(5), [C + V((TX(L(4)) - 14, -13.0, 3.0)), C + V((TX(TM5) - 12, -24.0, 5.0)), C + V((TX(L(5)) - 30, -28.0, 6.0))], [C + V((TX(L(4)) - 4, 0, 1.4)), C + V((TX(TM5) - 4, 0, 1.6)), C + V((50, -14, 2.6))], lens=[20, 20, 22], into="cut", energy=0)
+orbit(L(4), L(5), C + V((-4.0, -2.0, 0)), 20.0, -60, -15, h0=4.0, h1=5.5, look_z=1.8, lens=20, r1=16.0, into="cut")
 # 6 city stop-and-go: the savings shrink
 orbit(L(5), L(6), D + V((-6.0, -2.6, 0)), 14.0, -45, 0, h0=3.0, h1=4.0, look_z=1.8, lens=20, r1=12.0, into="cut")
 # 7 California: the inspector checks the skirts and tail fairings
