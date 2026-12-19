@@ -1,0 +1,113 @@
+{
+  "sector": "SPORTS",
+  "cover": {
+    "top": "1998 JORDAN",
+    "main": "PATCH CARD SOLD",
+    "highlight": "$5.55M",
+    "bottom": "RECORD PRICE",
+    "blur": false,
+    "photo": {
+      "query": "Wikimedia Commons search for Michael Jordan basketball card graded case auction",
+      "prompt": "dramatic close-up of a rare Michael Jordan basketball card in a clear graded case under auction lights, with a visible red jersey patch window and a dark background",
+      "mark": "stamp: SOLD OUT"
+    },
+    "emojis": [
+      "🏀",
+      "💰"
+    ],
+    "logos": [],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "SPORTS",
+      "headline": "$5.55 million. The record price paid for a single Michael Jordan patch card",
+      "highlight": "$5.55 million",
+      "body": "Miami Herald, Reuters and The New York Times reported the sale Saturday.",
+      "place": "South Florida",
+      "source": "Miami Herald",
+      "photo": {
+        "query": "Wikimedia Commons search for Michael Jordan trading card close up",
+        "prompt": "rare Michael Jordan patch card sealed in a clear protective case on a black table, lit by a focused spotlight"
+      },
+      "emoji": "🏀",
+      "chip": "RECORD",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "SPORTS",
+      "headline": "The 1998 card now holds the Jordan record",
+      "highlight": "Jordan record",
+      "body": "The sale set a record for a single Michael Jordan card.",
+      "source": "Reuters",
+      "photo": {
+        "query": "Wikimedia Commons search for sports card auction room display",
+        "prompt": "auction room display with a basketball card in a sealed case on a stand, with bidder seats and overhead lights in view"
+      },
+      "emoji": "💰",
+      "chip": "$5.55M",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "SPORTS",
+      "headline": "The card comes from Jordan’s 1998 Bulls season",
+      "highlight": "1998 Bulls season",
+      "body": "Jordan won his sixth and final NBA title with Chicago in 1998.",
+      "source": "Wikipedia",
+      "photo": {
+        "query": "Wikimedia Commons search for Chicago Bulls 1998 championship celebration",
+        "prompt": "Chicago Bulls championship scene with red and black colors, an arena backdrop and a spotlight on a championship banner"
+      },
+      "emoji": "🏆",
+      "chip": "1998",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "SPORTS",
+      "headline": "Jordan won six championships with the Bulls",
+      "highlight": "six championships",
+      "body": "Wikipedia lists six NBA championships, five MVP awards and 14 All-Star selections for Jordan.",
+      "source": "Wikipedia",
+      "photo": {
+        "query": "Wikimedia Commons search for Michael Jordan statue arena exterior",
+        "prompt": "bronze Michael Jordan statue outside an arena at night, shot from a low angle with city lights behind it"
+      },
+      "emoji": "📚",
+      "chip": "6 TITLES",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "SPORTS",
+      "headline": "The sale is now the number to beat for Jordan cards",
+      "highlight": "number to beat",
+      "body": "Any future Michael Jordan card sale has to top $5.55 million.",
+      "place": "South Florida",
+      "source": "The New York Times",
+      "photo": {
+        "query": "Wikimedia Commons search for sports card display case empty center slot",
+        "prompt": "glass display case for sports cards with one lit center slot and surrounding graded cards, shot head-on"
+      },
+      "emoji": "📈",
+      "chip": "NEXT MARK",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "$5.55 million for one Michael Jordan patch card.",
+  "hashtags": [
+    "#MichaelJordan",
+    "#SportsCards"
+  ],
+  "collaborators": [],
+  "igCaption": "$5.55 million for one Michael Jordan patch card.\n\n📰 Sources: Miami Herald, Reuters, Wikipedia, The New York Times\n\n#MichaelJordan #SportsCards #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-19",
+  "id": "2026-12-19-news-18"
+}
