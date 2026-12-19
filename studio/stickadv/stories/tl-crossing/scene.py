@@ -76,8 +76,8 @@ maya.pose(0,'hold',side=-1,dur=.01);maya.expr(0,'worried')
 maya.hold('R',phone(screen='CALL',col='#097263'),offset=(0,-.049,.065))
 maya.say(0,L(1)-.18);maya.look(L(2),yaw=31);maya.pose(cue(2,'well'),'point',side=1)
 maya.pose(L(5),'hold',side=-1);maya.look(L(6),pitch=-15)
-maya.pose(cue(6,'emergency'),'headset',side=-1);maya.expr(L(6),'determined')
-maya.look(cue(6,'reads'),yaw=25);maya.say(cue(6,'reads'),L(7)-.12)
+maya.hand_to(cue(6,'emergency'),'R',(-.404,-.16,1.24));maya.expr(L(6),'determined')
+maya.look(cue(6,'reads'),yaw=-8);maya.say(cue(6,'reads'),L(7)-.12)
 D=loc(1000,0)
 ground(D,size=(42,42),m=M('#33556b'))
 block(D+loc(0,6),(26,.25,6),M('#143155'))
@@ -106,6 +106,42 @@ block(B+loc(0,-.155,.98),(4,.04,.13),white)
 dot=emit_mat('pin','#ff3620',.24)
 ball(.188,B+loc(-1.15,-.27,1.04),dot)
 for k in range(7):kmat(dot,L(7)+k*.29,4 if k%2 else .5)
+# A separate stretch of line, well upstream from the crossing.
+T=loc(0,1000)
+ground(T,m=M('#808c46'))
+sun(T+loc(0,0,30),energy=2.5,rot=(-32,-22,30))
+for j in range(-44,45):
+    block(T+loc(0,j*.9),(3.2,.29,.095),M('#644933'))
+    if j%3==0:
+        for side in [-1,1]:pine(T+loc(side*(8+j%5),j),h=6+j%4)
+for side in [-1,1]:block(T+loc(.72*side,0,.095),(.13,98,.11),steel)
+parts=[]
+def unit(x,y,z,w,d,h,m):parts.append(block(T+loc(x,y,z),(w,d,h),m))
+gold=M('#ffad16')
+for j in range(4):
+    y=j*11
+    unit(0,y,.98,3,10.95,.44,navy)
+    for ky in [-4,-2.8,2.8,4]:
+        for dx in [-1,1]:parts.append(cyl(.51,.48,T+loc(dx*.72,y+ky,.71),navy,rot=(0,90*dx,0)))
+    if j:
+        unit(0,y,1.42,2.9,10.5,3.2,[gold,red,steel,navy][j])
+        for dx in [-1,1]:
+            for k in range(-9,10):unit(1.46*dx,y+.52*k,1.48,.08,.09,3,steel)
+    else:
+        unit(0,0,1.42,2.84,10.4,1.46,gold)
+        unit(0,-2.4,2.87,3,3,1.81,gold)
+        unit(0,-2.4,4.68,3.22,3.36,.19,navy)
+        unit(0,1.98,2.86,2.44,6,1.37,navy)
+        unit(0,-5.24,1.55,2.9,.14,.38,red)
+        for dx in [-1,1]:
+            unit(dx*.71,-3.92,3.31,1.22,.08,.93,navy)
+            parts.append(cyl(.21,.19,T+loc(dx*.93,-5.2,2.24),emit_mat('beam','#ffe9ac',6),rot=(90,0,0)))
+train=group('westbound',parts,T)
+ta,tb=cue(8,'trains'),cue(8,'then')
+key(train,ta,loc=T+loc(0,8));key(train,tb,loc=T+loc(0,-6))
+for fc in rk._fcurves(train.animation_data.action):
+    for k in fc.keyframe_points:k.interpolation='LINEAR'
+
 # Camera moves start on transcript words. The office is a separate set.
 def push(a,b,p,q,target,lens=21):
     fly(a,b,[p,q],target,lens=lens,into='cut',energy=0)
@@ -116,7 +152,7 @@ arc(0,cue(0,'tracks'),S,5,10,2.5,5,2.18,12,-23)
 arc(cue(0,'tracks'),L(1),P,3.5,2.25,1.65,1.42,1.21,35,2)
 arc(L(1),L(2),D,2.9,2.05,1.6,1.46,1.29)
 arc(L(2),cue(2,'but'),P,3,5.8,1.51,2.6,1.12,-21,34)
-push(cue(2,'but'),L(3),loc(19,-19,48),loc(17,-12,33),loc(18,0,0),18)
+push(cue(2,'but'),L(3),loc(20,-24,83),loc(17,-13,68),loc(18,0,0),18)
 arc(L(3),cue(3,'and'),S,3.7,5.7,3,2.1,2.87,-24,23)
 arc(cue(3,'and'),L(4),loc(36,0),20,14,12,6,2,-46,-16)
 push(L(4),cue(4,'look'),S+loc(2,-8,4.4),S+loc(.1,-4.5,2.25),S+loc(0,-.19,1.96))
@@ -124,11 +160,11 @@ push(cue(4,'look'),L(5),S+loc(-.53,-4.25,1.92),S+loc(0,-3.68,1.64),S+loc(0,-.2,1
 arc(L(5),cue(5,'one'),S,3.86,3.55,1.54,1.7,1.7,-11,9)
 arc(cue(5,'one'),L(6),S+loc(36,0),5.6,3.7,2.26,1.53,1.69,24,-8)
 arc(L(6),cue(6,'reads'),P,4,2.24,1.7,1.47,1.27,32,-8)
-arc(cue(6,'reads'),L(7),P,2.5,1.78,1.57,1.51,1.4,-26,3)
+arc(cue(6,'reads'),L(7),P,2.5,1.78,1.57,1.51,1.32,-38,-14)
 push(L(7),L(8),D+loc(-1,-6.3,4.3),D+loc(.7,-5.2,3.5),B+loc(0,0,1.36),18)
-arc(L(8),cue(8,'trains'),D,3.6,2.15,2,1.46,1.32,33,-18)
-arc(cue(8,'trains'),cue(8,'then'),A,23,16,15,8,1.7,38,12)
-arc(cue(8,'then'),L(9),D,2.25,4.9,1.49,2.12,1.42,-17,31)
+arc(L(8),cue(8,'trains'),D,3.6,2.15,2,1.46,1.32,21,-7)
+fly(ta,tb,[T+loc(7,-12,6),T+loc(1,-21,2.4)],[T+loc(0,4,2.5),T+loc(0,-10,2.5)],lens=20,into='cut',energy=0)
+arc(cue(8,'then'),L(9),D,2.25,4.9,1.49,2.12,1.42,-9,15)
 arc(L(9),cue(9,'see'),loc(36,0),17,9,10,5,1.4,-38,21)
 push(cue(9,'see'),L(10),S+loc(-4,-8,3.2),S+loc(.16,-4.2,2),S+loc(0,-.2,1.83))
 arc(L(10),DUR,S,3.79,4.36,1.55,1.87,1.72,6,-12)
