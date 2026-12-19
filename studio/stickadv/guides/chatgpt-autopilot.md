@@ -21,3 +21,9 @@ Paste this to ChatGPT/Codex (it needs push access to lolerman123456/miami-reels,
 
 That's it. When the render lands, the workflow adds `truloader <id>` to `plan/stickadv-ready.txt` by itself, and
 `.github/workflows/tlqueue.yml` posts the oldest ready video at 12:42pm and 6:42pm New York. Never commit secrets.
+
+## While Claude is out (owner, Dec 19)
+ChatGPT runs TruLoader alone. First job: once the "GPU render (Vast)" run for tl-skirts (started Dec 19 ~20:21 UTC) has
+finished with success and `https://github.com/lolerman123456/miami-reels/releases/download/videos/explainer-tl-skirts.mp4`
+plays, add the line `truloader tl-skirts` to the end of `plan/stickadv-ready.txt` and commit it (that render predates the auto-queue).
+Then keep making videos with the steps above, one render at a time, so the ready list never runs empty (2 posts a day).
