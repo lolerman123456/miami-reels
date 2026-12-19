@@ -41,11 +41,11 @@ def lin(ob):
         for fc in rk._fcurves(ad.action):
             for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
 
-def xray_mat(name):
+def xray_mat(name, col=(0.55, 0.8, 1.0)):
     m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.55, 0.8, 1.0, 1); b.inputs["Roughness"].default_value = 0.15; b.inputs["Alpha"].default_value = 0.2
+    b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = 0.15; b.inputs["Alpha"].default_value = 0.2
     for nm in ("Emission Color", "Emission"):
-        if nm in b.inputs: b.inputs[nm].default_value = (0.3, 0.6, 1.0, 1)
+        if nm in b.inputs: b.inputs[nm].default_value = (*col, 1)
     if "Emission Strength" in b.inputs: b.inputs["Emission Strength"].default_value = 0.25
     try: m.surface_render_method = "BLENDED"
     except Exception: pass
@@ -55,7 +55,7 @@ def xray(rig, m):
     for o in rig["root"].children_recursive:
         if o.type == "MESH" and (o.name.endswith("_van") or "_doors" in o.name or "_van." in o.name): o.data.materials.clear(); o.data.materials.append(m)
 
-KAYLA = dict(outfit="#7a4fd0", hair="#2a1a12", hair_style="bun", hat="cap", hat_color="#f2c230", seed=41, patches=("tag",), tag_text="KAYLA", trim="#1d2a44")
+KAYLA = dict(outfit="#7a4fd0", hair="#2a1a12", hair_style="bun", hat=None, hat_color="#f2c230", seed=41, patches=("tag",), tag_text="KAYLA", trim="#1d2a44")
 DRV = lambda i: dict(outfit=["#3f5f8a", "#c8352f", "#2f8a52", "#e07a2e", "#1d2a44", "#8a6a52"][i % 6], hair=["#3a2a1e", "#7a4a2a", "#5a5a5a"][i % 3],
                      hat=["cap", "flatcap", None, "cap", "fedora", None][i % 6], hat_color=["#c8352f", "#1d2a44", "#f2c230"][i % 3], seed=200 + i, patches=())
 PLAINS = M("#b59a68", rough=0.95)
@@ -93,7 +93,7 @@ vms = vms_gantry(A + V((GX, -6.0, 0)), span=14.0, lines=("CLOSED TO", "LIGHT TRU
 face2 = board(A + V((GX - 0.98, -6.0, 5.65)), 7.0, 2.1, ["WHEN IN DOUBT", "WAIT IT OUT"], yaw=-90, bg="#07080a", fg="#ffb21a", emit=3.2, depth=0.03, frame="#1b1d22", name="a_vms2")
 vis(vms["face"], [(-1, L(10))]); vis(face2, [(L(10), DUR + 1)])
 board(A + V((GX - 60, -11.4, 0)), 2.6, 1.4, ["HIGH WIND", "WARNING"], bg="#f2c230", fg="#111111", post=2.0, yaw=-90, name="a_warn")
-KX = lambda tt: -40 + 20 * tt                             # Kayla eastbound, right lane
+KX = lambda tt: 0 + 20 * tt                             # Kayla eastbound, right lane
 rigK = semi(A + V((KX(0), -7.6, 0)), yaw=0, cab="#2f8a8a", trailer="#f2f2ee", name="kayla", lights_on=True)
 key(rigK["root"], -1, loc=A + V((KX(-1), -7.6, 0))); key(rigK["root"], L(8), loc=A + V((KX(L(8)), -7.6, 0))); lin(rigK["root"])
 vis(rigK["root"], [(-1, L(8))])
@@ -134,16 +134,16 @@ XF, XE = -9.0, 9.0                                           # loaded and empty 
 full = semi(B + V((XF + 6.3, 0, 0)), yaw=0, cab="#1769ff", trailer="#f2f2ee", name="b_full", lights_on=False, tractor=False); xray(full, XM)
 freight_load(B + V((XF, 0, 1.28)), length=13.0, name="b_load", seed=4)
 pivE = rk._link(bpy.data.objects.new("b_tipiv", None)); pivE.location = B + V((XE, -1.3, 0.0)); pivE.rotation_mode = "XYZ"
-emp = semi(B + V((XE + 6.3, 0, 0)), yaw=0, cab="#2f8a8a", trailer="#f2f2ee", name="b_empty", lights_on=False, tractor=False); xray(emp, XM)
+emp = semi(B + V((XE + 6.3, 0, 0)), yaw=0, cab="#2f8a8a", trailer="#f2f2ee", name="b_empty", lights_on=False, tractor=False); xray(emp, xray_mat("b_xrayE", (1.0, 0.45, 0.4)))
 emp["root"].parent = pivE; emp["root"].matrix_parent_inverse = Matrix.Translation(pivE.location).inverted()
 tg = W("gust"); tp = W("tip")
 key(pivE, -1, rot=(0, 0, 0)); key(pivE, tg - 0.3, rot=(0, 0, 0)); key(pivE, tg + 0.15, rot=(9, 0, 0)); key(pivE, tg + 0.45, rot=(3, 0, 0))
 key(pivE, tp - 0.05, rot=(14, 0, 0)); key(pivE, tp + 0.7, rot=(90, 0, 0)); key(pivE, tp + 0.85, rot=(84, 0, 0)); key(pivE, tp + 1.0, rot=(90, 0, 0))
-board(B + V((XF, 0.0, 5.0)), 3.0, 0.7, ["LOADED"], bg="#1d2a44", fg="#5ff07a", emit=1.2, depth=0.03, name="b_lblF")
-lblE = board(B + V((XE, 0.0, 5.0)), 3.0, 0.7, ["EMPTY"], bg="#3a0f14", fg="#ff6a5a", emit=1.2, depth=0.03, name="b_lblE")
+board(B + V((XF, 0.0, 5.0)), 3.0, 0.7, ["LOADED"], yaw=180, bg="#1d2a44", fg="#5ff07a", emit=1.2, depth=0.03, name="b_lblF")
+lblE = board(B + V((XE, 0.0, 5.0)), 3.0, 0.7, ["EMPTY"], yaw=180, bg="#3a0f14", fg="#ff6a5a", emit=1.2, depth=0.03, name="b_lblE")
 vis(lblE, [(-1, tp + 0.2)])
 for k in range(5):                                           # weight arrows holding the loaded one down
-    ar = wind_arrow(B + V((XF - 5 + k * 2.5, 0, 6.6)), length=1.6, col=(0.4, 1.0, 0.5), name=f"b_wt{k}", emit=2.6); ar.rotation_euler.y = math.radians(90)
+    ar = wind_arrow(B + V((XF - 5 + k * 2.5, 0, 6.6)), length=1.6, col=(0.4, 1.0, 0.5), name=f"b_wt{k}", emit=1.1); ar.rotation_euler.y = math.radians(90)
     key(ar, -1, scale=(0.01, 0.01, 0.01)); key(ar, W("holding") - 0.2, scale=(0.01, 0.01, 0.01)); key(ar, W("holding") + 0.25, scale=(1, 1, 1))
     key(ar, W("Freight", 1, W("trip")) - 0.2, scale=(1, 1, 1)); key(ar, W("Freight", 1, W("trip")), scale=(1.25, 1.25, 1.25)); key(ar, W("wheels"), scale=(1, 1, 1))
 for tr, xc in ((0, XF), (1, XE)):                            # wind streaming from the north (+Y) into each wall
@@ -161,19 +161,21 @@ light("SUN", B + V((0, 0, 20)), 0.4, col=(0.6, 0.7, 1.0), size=3, rot=(-45, 0, 3
 
 # ============================================================== C: the aftermath (a rig on its side in the ditch; the numbers on the shoulder)
 C = V((0, 1000, 0))
-plains(C, seed=5); interstate(C)
+plains(C, seed=5, fences=False); interstate(C)
+for x in (-150, -30, 90, 210): snow_fence(C + V((x, 34, 0)), length=110, h=3.6, name="c_fence")
 down = semi(C + V((6.0, -15.0, 1.3)), yaw=0, cab="#e07a2e", trailer="#f2f2ee", name="c_down", lights_on=False)
 down["root"].rotation_euler = (math.radians(90), 0, math.radians(-6))
 for k in range(4): cone(C + V((-6 + k * 3.5, -11.2, 0)), name="c_cone")
 cop = police_car(C + V((-30.0, -10.4, 0)), yaw=0, name="c_cop")
 light("POINT", C + V((-30.2, -10.4, 2.2)), 600, col=(0.2, 0.4, 1.0), size=0.2, name="c_bluelt")
-drvC = Person("c_driver", at=C + V((-1.0, -13.4, 0)), yaw=-30, **DRV(4)); drvC.pose(0, "facepalm", dur=0.01); drvC.expr(0, "worried"); drvC.pose(W("Most") - 0.2, "shrug"); drvC.expr(W("straight"), "sad")
-trp = Person("c_trooper", at=C + V((-9.5, -13.2, 0)), yaw=40, outfit="#5a4a2a", hair="#3a2a1e", hat="police_cap", hat_color="#3a2a1e", seed=230, patches=("tag",), tag_text="WHP")
+drvC = Person("c_driver", at=C + V((-2.0, -21.4, 0)), yaw=-30, **DRV(4)); drvC.pose(0, "facepalm", dur=0.01); drvC.expr(0, "worried"); drvC.pose(W("Most") - 0.2, "shrug"); drvC.expr(W("straight"), "sad")
+trp = Person("c_trooper", at=C + V((-10.0, -21.0, 0)), yaw=40, outfit="#5a4a2a", hair="#3a2a1e", hat="police_cap", hat_color="#3a2a1e", seed=230, patches=("tag",), tag_text="WHP")
 trp.pose(0, "hold", dur=0.01); trp.liven(0, DUR, every=1.3); trp.expr(L(5), "determined")
 nums = [(L(5), ["157 BLOW-OVERS", "IN 2022"], "#c8352f", -22.0), (L(6), ["98% TRUCKS", "MOSTLY EMPTY"], "#1d2a44", -14.0),
         (W("dry"), ["73% ON", "DRY PAVEMENT"], "#2f5d8a", -6.0), (W("straight") - 0.3, ["84% DRIVING", "STRAIGHT"], "#2f8a52", 2.0)]
+NY = -24.0
 for k, (tn, lines, col, x) in enumerate(nums):
-    bd = board(C + V((x, -11.8, 0)), 3.6, 1.5, lines, bg=col, fg="#ffffff", emit=0.5, post=1.4, name=f"c_num{k}")
+    bd = board(C + V((x, NY, 0)), 3.6, 1.5, lines, bg=col, fg="#ffffff", emit=0.5, post=1.4, name=f"c_num{k}")
     key(bd, -1, scale=(0.01, 0.01, 0.01)); key(bd, tn - 0.1, scale=(0.01, 0.01, 0.01)); key(bd, tn + 0.25, scale=(1, 1, 1))
 sun(C + V((0, 0, 40)), energy=1.9, rot=(-48, 6, 140), col=(0.95, 0.95, 1.0), name="c_sun")
 light("AREA", C + V((0, -60, 40)), 30000, col=(0.92, 0.94, 1.0), size=120, rot=(45, 0, 0), name="c_fill")
@@ -242,8 +244,8 @@ mK.expr(W("load", 1, W("lines")), "smug"); mK.pose(W("trip") , "hold2"); mK.expr
 # ============================================================== cameras (fly / orbit: fewer, longer, always moving)
 KP = lambda tt: A + V((KX(tt), -7.6, 0))
 # 1 hook: under the sign, Kayla's empty rig rocks toward it while a loaded rig rolls by westbound
-fly(0.0, L(1), [A + V((GX + 26, -15.0, 2.2)), A + V((GX + 16, -13.0, 3.4)), A + V((GX + 8, -12.4, 5.0))],
-    [A + V((GX, -6.0, 5.4)), A + V((GX - 4, -6.0, 5.0)), KP(3.6) + V((2, 0, 2.4))], lens=[20, 20, 18], ease="snap")
+fly(0.0, L(1), [A + V((-18.0, -10.6, 3.2)), A + V((4.0, -10.8, 4.0)), A + V((22.0, -12.0, 5.0))],
+    [A + V((GX, -6.0, 5.6)), A + V((GX, -6.0, 5.0)), KP(L(1)) + V((0, 0, 2.5))], lens=[20, 20, 20], ease="linear", energy=0)
 # 2 Kayla running empty: chase alongside, rising to the plains, the fences and turbines
 _k = [L(1) + k * (L(2) - L(1)) / 4 for k in range(5)]
 fly(_k[0], _k[-1], [KP(tt) + V(([-18, -12, -4, 4, 10][k], [-10, -13, -15, -16, -15][k], [3.2, 4.4, 6.0, 7.4, 8.0][k])) for k, tt in enumerate(_k)],
@@ -253,11 +255,11 @@ fly(L(2), L(3), [B + V((XE - 8.0, 17.0, 3.4)), B + V((XE - 2.0, 16.0, 4.2)), B +
 # 4 loaded vs empty: orbit over the x-ray trailers (weight arrows on the full one, then hers)
 orbit(L(3), L(4), B + V((0, 0, 0)), 24.0, 215, 165, h0=10.0, h1=7.0, look_z=2.2, lens=20, r1=22.0)
 # 5 the tip: end-on from behind, low
-fly(L(4), L(5), [B + V((XE + 18.0, -7.0, 2.4)), B + V((XE + 16.0, -6.0, 2.6))], [B + V((XE, -2.0, 1.8)), B + V((XE, -3.0, 1.4))], lens=[22, 24], into="cut")
+fly(L(4), L(5), [B + V((XE + 24.0, -16.0, 5.0)), B + V((XE + 21.0, -14.0, 4.6))], [B + V((XE, -2.0, 1.8)), B + V((XE, -3.0, 1.4))], lens=[20, 22], into="cut")
 # 6 the numbers on the shoulder next to the rig on its side
-fly(L(5), L(6), [C + V((-30.0, -16.0, 2.4)), C + V((-24.0, -17.5, 3.0)), C + V((-18.0, -18.0, 3.4))], [C + V((-22.0, -11.8, 2.2)), C + V((-14.0, -12.5, 2.0)), C + V((2.0, -15.0, 2.0))], lens=[22, 22, 20], into="cut")
-orbit(L(6), L(7), C + V((-10.0, -13.5, 0)), 9.0, -40, 0, h0=2.6, h1=3.4, look_z=1.8, lens=20, r1=8.0)
-fly(L(7), L(8), [C + V((-8.0, -24.0, 3.4)), C + V((-2.0, -26.0, 4.4)), C + V((6.0, -28.0, 7.0))], [C + V((-6.0, -11.8, 2.2)), C + V((2.0, -11.8, 2.2)), C + V((4.0, -16.0, 1.6))], lens=[22, 22, 18])
+fly(L(5), L(6), [C + V((-4.0, -52.0, 14.0)), C + V((-14.0, -40.0, 6.0)), C + V((-22.0, -32.0, 2.6))], [C + V((0.0, -16.0, 1.5)), C + V((-12.0, -20.0, 2.0)), C + V((-22.0, NY, 2.2))], lens=[18, 20, 22], into="cut")
+fly(L(6), L(7), [C + V((-20.0, -31.5, 2.4)), C + V((-15.0, -32.0, 2.6)), C + V((-10.0, -32.0, 2.8))], [C + V((-17.0, NY, 2.2)), C + V((-14.0, NY, 2.2)), C + V((-9.0, NY, 2.2))], lens=22)
+fly(L(7), L(8), [C + V((-9.0, -32.0, 2.8)), C + V((-5.0, -32.5, 2.9)), C + V((0.0, -33.0, 3.0)), C + V((8.0, -38.0, 7.0))], [C + V((-6.0, NY, 2.2)), C + V((-5.0, NY, 2.2)), C + V((2.0, NY, 2.2)), C + V((4.0, -17.0, 1.6))], lens=[22, 22, 22, 18])
 # 7 the sign lights up
 fly(L(8), W("When"), [A + V((GX - 22, -9.0, 3.0)), A + V((GX - 14, -8.0, 4.4)), A + V((GX - 9, -7.0, 5.0))], [A + V((GX, -6.0, 5.6)), A + V((GX, -6.0, 5.7)), A + V((GX, -6.0, 5.6))], lens=[22, 24, 26], into="cut")
 # 8 Rawlins: over the lot full of trucks waiting it out
@@ -265,7 +267,7 @@ fly(W("When"), L(9), [E + V((-40.0, -40.0, 22.0)), E + V((-20.0, -26.0, 13.0)), 
 # 9 in the cab: she lines up a load
 fly(L(9), W("Freight", 1, W("trip")), [K + V((0.3, -1.0, 1.65)), K + V((0.45, -0.75, 1.55))], [K + V((0.0, 0.3, 1.4)), K + V((-0.05, 0.42, 1.3))], lens=24, into="cut")
 # 10 freight = weight on the wheels (back to the tunnel: the loaded trailer planted)
-orbit(W("Freight", 1, W("trip")), L(10), B + V((XF, 0, 0)), 13.0, 205, 160, h0=1.8, h1=3.4, look_z=1.6, lens=20, r1=12.0, into="cut")
+orbit(W("Freight", 1, W("trip")), L(10), B + V((XF, 0, 0)), 16.0, 210, 165, h0=4.0, h1=5.5, look_z=1.8, lens=20, r1=15.0, into="cut")
 # 11 the sign's advice
 fly(L(10), L(11), [A + V((GX - 18, -13.0, 2.6)), A + V((GX - 12, -12.0, 4.0)), A + V((GX - 7, -10.0, 5.2))], [A + V((GX, -6.0, 5.4)), A + V((GX, -6.0, 5.6)), A + V((GX, -6.0, 5.6))], lens=[20, 22, 24], into="cut")
 # 12 payoff: crane up and back over I-80 as Kayla's loaded rig rolls steady under the sign
