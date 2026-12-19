@@ -71,7 +71,7 @@ def folk(name, at, yaw, i, phone_up=False, live=True, until=None):
     q = Person(name, at=at, yaw=yaw, outfit=FOLK[i % len(FOLK)], hair=HAIR[i % len(HAIR)], hair_style=["short", "bun", "spiky", "short"][i % 4],
                hat=[None, "cap", None, "flatcap", None, "fedora"][i % 6], hat_color=FOLK[(i + 3) % len(FOLK)], seed=100 + i, patches=())
     if phone_up:
-        ph = phone(V((0, 0, 0)), screen="REC", col="#c8352f", name=f"{name}_ph"); q.hold("R", ph, offset=(0, -0.06, 0.02))
+        ph = phone(V((0, 0, 0)), screen="REC", col="#c8352f", name=f"{name}_ph"); ph.scale = (1.7, 1.7, 1.7); q.hold("R", ph, offset=(0, -0.06, 0.02))
     if live: q.liven(0, until or DUR, every=1.1 + r.uniform(0, 0.4), seed=i)
     return q
 
@@ -111,20 +111,22 @@ cop = police_car(A + V((XR(0) + 30, 0.5, 0)), name="copA")
 key(cop["root"], -1, loc=A + V((XR(-1) + 30, 0.5, 0))); key(cop["root"], DUR + 1, loc=A + V((XR(DUR + 1) + 30, 0.5, 0))); lin(cop["root"])
 board(A + V((6.0, -7.9, 0.16)), 1.9, 0.42, ["FRANKLIN ST"], bg="#1f6a3a", fg="#ffffff", post=2.6, name="a_streetsign")
 # street clock (hands race through six hours during the hook)
-CLK = V((-3.0, -8.0, 0.16))
+CLK = V((-3.0, -8.0, 0.16))          # the face points +X (toward the oncoming hook camera)
 cyl(0.14, 3.6, A + CLK, M("#1d2a44", rough=0.4, metal=0.5), seg=16, name="a_clkpole")
-cyl(0.62, 0.22, A + CLK + V((0, 0.1, 4.2)), M("#1d2a44", rough=0.4, metal=0.5), rot=(90, 0, 0), seg=40, name="a_clkcase")
-cyl(0.54, 0.04, A + CLK + V((0, -0.03, 4.2)), emit_mat("a_clkface", (1.0, 0.97, 0.9), 1.2), rot=(90, 0, 0), seg=40, name="a_clkface")
+cyl(0.62, 0.22, A + CLK + V((-0.1, 0, 4.2)), M("#1d2a44", rough=0.4, metal=0.5), rot=(0, 90, 0), seg=40, name="a_clkcase")
+cyl(0.54, 0.04, A + CLK + V((0.13, 0, 4.2)), emit_mat("a_clkface", (1.0, 0.97, 0.9), 1.2), rot=(0, 90, 0), seg=40, name="a_clkface")
 for k in range(12):
     a_ = math.radians(k * 30)
-    box((0.05, 0.02, 0.12 if k % 3 == 0 else 0.07), A + CLK + V((math.sin(a_) * 0.44, -0.06, 4.2 + math.cos(a_) * 0.44)), M("#1b1d22"), bevel=0.0, rot=(0, k * 30, 0), name="a_clktick", origin="center")
+    box((0.02, 0.05, 0.12 if k % 3 == 0 else 0.07), A + CLK + V((0.18, math.sin(a_) * 0.44, 4.2 + math.cos(a_) * 0.44)), M("#1b1d22"), bevel=0.0, rot=(-k * 30, 0, 0), name="a_clktick", origin="center")
 for nm, ln, wd, turns in (("a_clkmin", 0.42, 0.035, 6.0), ("a_clkhr", 0.28, 0.05, 0.5)):
-    piv = rk._link(bpy.data.objects.new(nm + "_piv", None)); piv.location = A + CLK + V((0, -0.08, 4.2)); piv.rotation_mode = "XYZ"
-    h_ = box((wd, 0.015, ln), V((0, 0, 0)), M("#c8352f" if nm.endswith("min") else "#1b1d22", rough=0.4), bevel=0.0, name=nm); h_.parent = piv; h_.location = (0, 0, 0)
-    key(piv, -1, rot=(0, 0, 0)); key(piv, 0.0, rot=(0, 60 if nm.endswith("hr") else 0, 0)); key(piv, L(1), rot=(0, 60 + 360 * turns if nm.endswith("min") else 60 + 180, 0)); lin(piv)
-board(A + V((-3.0, -7.85, 4.95)), 1.2, 0.3, ["6 HOURS"], bg="#f4f2ec", fg="#c8352f", depth=0.02, name="a_clklabel")
+    piv = rk._link(bpy.data.objects.new(nm + "_piv", None)); piv.location = A + CLK + V((0.2, 0, 4.2)); piv.rotation_mode = "XYZ"
+    h_ = box((0.015, wd, ln), V((0, 0, 0)), M("#c8352f" if nm.endswith("min") else "#1b1d22", rough=0.4), bevel=0.0, name=nm); h_.parent = piv; h_.location = (0, 0, 0)
+    a0 = -60 if nm.endswith("hr") else 0
+    key(piv, -1, rot=(a0, 0, 0)); key(piv, 0.0, rot=(a0, 0, 0)); key(piv, L(1), rot=(a0 - 360 * turns if nm.endswith("min") else a0 - 180, 0, 0)); lin(piv)
+board(A + V((-2.95, -8.0, 4.95)), 1.2, 0.3, ["6 HOURS"], yaw=90, bg="#f4f2ec", fg="#c8352f", depth=0.02, name="a_clklabel")
 # radar speed sign facing the rig (it reads 1)
-board(A + V((17.0, -7.4, 0.16)), 1.3, 1.1, ["YOUR SPEED", "1"], yaw=-90, bg="#0d0f14", fg="#f2c230", emit=2.4, post=2.3, name="a_radar")
+board(A + V((17.0, -7.4, 0.16)), 1.3, 1.1, ["1"], yaw=-90, bg="#0d0f14", fg="#f2c230", emit=2.4, post=2.3, size=0.85, name="a_radar")
+board(A + V((17.0, -7.4, 2.0)), 1.3, 0.32, ["YOUR SPEED"], yaw=-90, bg="#0d0f14", fg="#ffffff", emit=1.2, depth=0.03, name="a_radartop")
 board(A + V((17.0, -7.4, 3.65)), 1.0, 0.5, ["MPH"], yaw=-90, bg="#f4f2ec", fg="#111111", depth=0.02, name="a_radarmph")
 for k in range(8): cone(A + V((-40 + k * 10, -6.6, 0.0)), name="a_cone")
 # the crowd: far sidewalk (faces the street), near sidewalk behind and ahead of the rig, phones up on "phones"
@@ -132,7 +134,7 @@ crowdA = []
 spots = [(x, 8.7, 0) for x in (-37, -35.2, -33.4, -31.4, -29.6, -27.8, -25.9, -24.1, -22.2, -20.4, -18.5, 2, 5.5, 9, 12.5, 20, 23.5, 27)] + [(x, -9.0, 180) for x in (-36, -32.5, -29, 24, 27.5, 31, 34.5)]
 for i, (x, y, yw) in enumerate(spots):
     q = folk(f"a_f{i}", A + V((x, y, 0.16)), yw + random.Random(i).uniform(-25, 25), i, phone_up=True, until=L(9) - 0.4)
-    q.pose(L(9) + 0.05 * (i % 5), "raise"); q.expr(L(9), ["happy", "shocked", "grin", "laugh"][i % 4]); crowdA.append(q)
+    q.hand_to(L(9) + 0.05 * (i % 5), "R", V((-0.16, -0.42, 1.38))); q.expr(L(9), ["happy", "shocked", "grin", "laugh"][i % 4]); crowdA.append(q)
 # the guy walking his dog (passes the cab at walking pace on "guy")
 walker = Person("a_walker", at=A + V((XR(W("guy")) + 1.0, -8.6, 0.16)), yaw=90, outfit="#2f8a52", hair="#c8a060", hair_style="short", hat="cap", hat_color="#1d2a44", seed=55, patches=())
 walker.hide(-1); walker.show(W("guy") - 1.2)
@@ -336,7 +338,7 @@ crowdF = []
 for i, x in enumerate((-22, -18.5, -15, -9, 14, 17.5, 21, 24.5, -24, -19, 16, 21.5)):
     far = i >= 8
     q = folk(f"f_f{i}", F + V((x, 8.7 if far else -9.0, 0.16)), (0 if far else 180) + random.Random(i + 50).uniform(-35, 35), 80 + i, phone_up=(i % 2 == 1), until=W("Fulton") - 0.3)
-    q.pose(W("Fulton") + 0.05 * i, ["raise", "wave", "fist", "raise"][i % 4]); q.expr(W("Fulton"), ["laugh", "happy", "grin", "shocked"][i % 4]); crowdF.append(q)
+    (q.hand_to(W("Fulton") + 0.05 * i, "R", V((-0.16, -0.42, 1.38))) if i % 2 == 1 else q.pose(W("Fulton") + 0.05 * i, ["raise", "wave", "fist", "raise"][i % 4], side=-1)); q.expr(W("Fulton"), ["laugh", "happy", "grin", "shocked"][i % 4]); crowdF.append(q)
 movF = Person("moverF", at=F + V((3.2, -6.4, 0)), yaw=-30, **MOVER)
 movF.pose(L(10), "hips", dur=0.2); movF.expr(L(10), "happy"); movF.pose(W("four"), "shrug"); movF.expr(W("four"), "shocked"); movF.pose(W("1974"), "raise"); movF.expr(W("1974"), "laugh")
 ownF = Person("ownerF", at=F + V((4.4, -6.7, 0)), yaw=-10, **OWNER)
