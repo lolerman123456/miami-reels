@@ -1,0 +1,143 @@
+{
+  "sector": "DEALS",
+  "cover": {
+    "top": "SOUTH FLORIDA",
+    "main": "THIS WEEK HAS",
+    "highlight": "FREE FOOD",
+    "bottom": "DEALS AND FREEBIES",
+    "blur": false,
+    "photo": {
+      "query": "assorted fast food and takeout deals on a table with holiday lights",
+      "prompt": "A close-up of a fast-food spread with doughnuts, a burger combo, and a smoothie bowl on a table with bright holiday lights in the background"
+    },
+    "emojis": [
+      "🍩",
+      "🍔",
+      "🥤"
+    ],
+    "logos": [
+      "dunkindonuts.com",
+      "burgerking.com",
+      "wendys.com",
+      "jamba.com"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": [
+      "logo-c0.png",
+      "logo-c1.png",
+      "logo-c2.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "DEALS",
+      "headline": "Dunkin': Free donut on Dec. 21",
+      "highlight": "FREE donut",
+      "body": "Dunkin’ has a free donut on Dec. 21, plus a new Rewards offer every day through Christmas Eve.",
+      "place": "all locations",
+      "source": "Totally The Bomb",
+      "photo": {
+        "query": "Dunkin donuts and coffee counter holiday lights",
+        "prompt": "A single glazed doughnut beside an iced coffee on a bright orange counter"
+      },
+      "color": "#FF671F",
+      "emoji": "🍩",
+      "chip": "DEC. 21",
+      "logo": "dunkindonuts.com",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-1.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Jamba: $5 bowls for one day",
+      "highlight": "$5 bowls",
+      "body": "Jamba has regular-size smoothie, Fusion or waffle bowls for $5 on Dec. 21 only.",
+      "place": "all locations",
+      "source": "Totally The Bomb",
+      "photo": {
+        "query": "Jamba smoothie bowl with fruit and granola",
+        "prompt": "A colorful smoothie bowl topped with fruit and granola on a clean cafe table"
+      },
+      "emoji": "🥣",
+      "chip": "$5",
+      "logo": "jamba.com",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration",
+      "logoFile": null
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Burger King: Free burgers and $1 treats",
+      "highlight": "FREE burgers",
+      "body": "Burger King is giving away free burgers and $1 treats all week long.",
+      "place": "all locations",
+      "source": "NewsBreak: Local News & Alerts",
+      "photo": {
+        "query": "Burger King meal on tray fries drink",
+        "prompt": "A burger combo with fries and a drink on a red tray at the counter"
+      },
+      "color": "#D62300",
+      "emoji": "🍔",
+      "chip": "ALL WEEK",
+      "logo": "burgerking.com",
+      "photoFile": "photo-3.jpg",
+      "credit": "Photo: user Siqbal / Public domain",
+      "logoFile": "logo-3.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Wendy's: Dave's Double combo is $9.99",
+      "highlight": "$9.99 combo",
+      "body": "Wendy’s added a $9.99 Dave’s Double combo on Dec. 17 with fries and a drink.",
+      "place": "all locations",
+      "source": "NewsBreak: Local News & Alerts",
+      "photo": {
+        "query": "Wendys burger combo fries drink",
+        "prompt": "A burger combo with fries and a drink on a tray at the counter"
+      },
+      "color": "#E2203D",
+      "emoji": "🍟",
+      "chip": "DEC. 17",
+      "logo": "wendys.com",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-4.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "McDonald's: Home Alone holiday meal",
+      "highlight": "Holiday meal",
+      "body": "McDonald’s has a Home Alone holiday meal with collectible socks and pizza-flavored fries.",
+      "place": "all locations",
+      "source": "Mashable",
+      "photo": {
+        "query": "McDonalds holiday meal fries burger box",
+        "prompt": "A McDonald’s meal box with fries and a wrapped burger on a table beside a pair of socks"
+      },
+      "color": "#FFC72C",
+      "emoji": "🍟",
+      "chip": "HOLIDAY",
+      "logo": "mcdonalds.com",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-5.png"
+    }
+  ],
+  "caption": "Free donuts, $5 bowls and burger deals this week. send this to someone who needs it",
+  "hashtags": [
+    "#SouthFloridaDeals",
+    "#DEALS"
+  ],
+  "collaborators": [
+    "dunkin",
+    "burgerking",
+    "mcdonalds"
+  ],
+  "igCaption": "Free donuts, $5 bowls and burger deals this week. send this to someone who needs it\n\n📰 Sources: Totally The Bomb, NewsBreak: Local News & Alerts, Mashable\n\n#SouthFloridaDeals #DEALS #miami #southflorida",
+  "kind": "deals",
+  "kicker": "FREE & CHEAP IN SOUTH FLORIDA 🍔",
+  "date": "2026-12-19",
+  "id": "2026-12-19-deals"
+}
