@@ -374,10 +374,10 @@ Create original stories first. Integrate TruLoader second. Continuously develop 
 
 ## House notes for our pipeline (how this guide maps onto the 3D route)
 
-- **Length:** the guide's architecture is 25–45 s of narration. With Valf at 1.15x that's about 90–150 words. Aim for 130–160 words (about 40–48 s); go longer only when the story genuinely needs it.
+- **Length:** the guide's architecture is 25–45 s of narration. With Jett at 1.15x that's about 90–150 words. Aim for 130–160 words (about 40–48 s); go longer only when the story genuinely needs it.
 - **Workflow per video:** write the concept card from §21 into `stories/<id>/concept.md` (5+ structurally different hooks, the chosen one, mechanism, payoff, opening visual, integration method + level, factual status, editorial score ≥ 80, sources) before the script. Log the hook family, mechanism and integration level in `state/tl-hooks.md`.
 - **Integration level drives the caption and the plug:** Level 0–1 videos say nothing about TruLoader in the narration (the end card / account identity is enough; the caption can end with a soft "More trucking stories on TruLoader"). Level 3+ mentions it once, where the story needs it, using the verified positioning "One Search. Multiple Load Boards." Never "link in bio" as a reflex; keep "link in bio" only for Level 3–5.
 - **Rotate integration levels** roughly per §11 across the week and record which level each video used, so `state/tlstats.md` can compare retention by level.
 - **Product claims:** only what TruLoader verifiably does (unified search across supported load boards; users keep their own load-board subscriptions). No fabricated stats, testimonials or features. The TruLoader phone/screen prop (`phone(screen="TruLoader")` in `kit/rk_modern.py`) is the on-screen interface; show search, never a fake feature.
 - **First frame:** the opening shot must already show the hook's contradiction (§14).
-- **Pace:** keep the Dec 18 settings (Valf voice, `char3d.TEMPO = 1.6`, `BOUNCE = 0.6`, `rk.CAM_ENERGY = 24`, `liven()` crowds). The guide's "avoid unnecessary camera movement" means every move must serve the story; constant motion stays.
+- **Pace:** keep the Dec 18 settings (Jett voice, `char3d.TEMPO = 1.6`, `BOUNCE = 0.6`, `rk.CAM_ENERGY = 24`, `liven()` crowds). The guide's "avoid unnecessary camera movement" means every move must serve the story; constant motion stays.

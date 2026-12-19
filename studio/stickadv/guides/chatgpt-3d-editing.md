@@ -8,7 +8,7 @@ Read `studio/stickadv/guides/truloader-engine.md` (the story rules) before chang
 
 ```
 studio/stickadv/stories/<id>/
-  script.json    narration lines, hook box text, label, voice settings (ElevenLabs Valf)
+  script.json    narration lines, hook box text, label, voice settings (ElevenLabs Jett)
   voice.wav      the voice (made by Claude; don't edit by hand)
   timing.json    start time of every spoken word (made with the voice; don't edit)
   scene.py       THE VIDEO: sets, characters, props, lights, camera moves, all timed to words
