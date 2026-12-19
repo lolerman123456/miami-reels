@@ -82,6 +82,15 @@ jobs:
           if [ "$(jq -r .kind $J)" = story ]; then
             ID=$(jq -r .id $J); cp final.mp4 stickadv-$ID.mp4; cp final.mp4 explainer-$ID.mp4
             gh release upload videos stickadv-$ID.mp4 explainer-$ID.mp4 --clobber
+            # Dec 19: auto-queue for tlqueue.yml when the caption exists ("queue": false in vast.json opts out)
+            B=$(jq -r '.brand // empty' explainers/$ID.json 2>/dev/null || true)
+            if [ "$(jq -r '.queue // true' $J)" = true ] && [ -n "$B" ] && ! grep -qs " $ID\$" plan/stickadv-ready.txt; then
+              [ "$B" = near ] || B=truloader
+              git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              for i in 1 2 3; do git pull -q --no-rebase origin main; grep -qs " $ID\$" plan/stickadv-ready.txt && break
+                echo "$B $ID" >> plan/stickadv-ready.txt; git add plan/stickadv-ready.txt; git commit -qm "Ready list: $B $ID (rendered)"
+                git push -q origin HEAD:main && break; git reset -q --hard origin/main; sleep 5; done
+            fi
           else mkdir -p result && mv final.mp4 result/study.mp4; fi
       - uses: actions/upload-artifact@v4
         if: always()
