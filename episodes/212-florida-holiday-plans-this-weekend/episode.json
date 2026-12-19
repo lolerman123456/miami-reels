@@ -1,0 +1,223 @@
+{
+  "title": "Florida holiday plans this weekend",
+  "sources": [
+    "Axios",
+    "Creative Loafing Tampa Bay",
+    "WUSF",
+    "Tampa Bay Date Night Guide",
+    "Gainesville Sun",
+    "Observer Local News",
+    "The Palm Beach Post",
+    "Flamingo Magazine"
+  ],
+  "collaborators": [],
+  "igCaption": "Start free, then save the family plans.\nDec. 18 to 20, across Florida, price varies\n\nSources: Axios, Creative Loafing Tampa Bay, WUSF, Tampa Bay Date Night Guide, Gainesville Sun, Observer Local News, The Palm Beach Post, Flamingo Magazine\n\n#FloridaEvents #HolidayWeekend #ThingsToDoFlorida #FloridaFamilies",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this weekend? Start with the free stuff, then save the family picks for last.",
+      "overlay": [
+        "THIS WEEKEND",
+        "HOLIDAY PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🚤",
+        "🎁",
+        "👨‍👩‍👧‍👦"
+      ],
+      "location": {
+        "name": "Tampa Riverwalk",
+        "lat": 27.9475,
+        "lon": -82.4584,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tampa has boat parades, Christmas markets, and more. Creative Loafing points to Tampa's lighted boat parade, and WUSF adds holiday lights, festive felines, and football.",
+      "caption": "Tampa has boat parades, Christmas markets, and more. Creative Loafing points to Tampa's lighted boat parade, and WUSF adds holiday lights, festive felines, and football.",
+      "overlay": "TAMPA",
+      "badge": "DEC 18-20",
+      "sub": "Boats, markets, lights",
+      "emoji": "🚤",
+      "stats": [
+        {
+          "value": "40+",
+          "label": "Tampa picks"
+        },
+        {
+          "value": "DEC 18-20",
+          "label": "weekend"
+        }
+      ],
+      "source": "Axios, WUSF",
+      "location": {
+        "name": "Tampa Riverwalk",
+        "lat": 27.9475,
+        "lon": -82.4584,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1400,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tampa Bay Date Night Guide lists more than forty things to do this month across Tampa Bay, including Clearwater and St. Pete celebrations. If you head out, check NEAR to spot who’s at the same event.",
+      "caption": "Tampa Bay Date Night Guide lists more than 40 things to do this month across Tampa Bay, including Clearwater and St. Pete celebrations. If you head out, check NEAR to spot who’s at the same event.",
+      "overlay": "ST. PETE",
+      "badge": "40+ PICKS",
+      "sub": "Clearwater and St. Pete",
+      "emoji": "🌴",
+      "stats": [
+        {
+          "value": "40+",
+          "label": "things to do"
+        }
+      ],
+      "source": "Tampa Bay Date Night Guide",
+      "location": {
+        "name": "St. Petersburg Pier",
+        "lat": 27.7731,
+        "lon": -82.6209,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -30,
+        "heading": 55,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For a college-town option, Gainesville Sun points to Frozen and flying Santa. That gives Gainesville a theater plan and a holiday spectacle in the same weekend window.",
+      "caption": "For a college-town option, Gainesville Sun points to Frozen and flying Santa. That gives Gainesville a theater plan and a holiday spectacle in the same weekend window.",
+      "overlay": "GAINESVILLE",
+      "badge": "FROZEN",
+      "sub": "Plus flying Santa",
+      "emoji": "❄️",
+      "stats": [
+        {
+          "value": "2",
+          "label": "holiday picks"
+        }
+      ],
+      "source": "Gainesville Sun",
+      "location": {
+        "name": "Downtown Gainesville",
+        "lat": 29.6516,
+        "lon": -82.3248,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 25,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Observer Local News points to Christmas parades in Ormond Beach and Palm Coast. Show up early and bring chairs. If you go early, open NEAR and see who else claimed a chair.",
+      "caption": "Observer Local News points to Christmas parades in Ormond Beach and Palm Coast. Show up early and bring chairs. If you go early, open NEAR and see who else claimed a chair.",
+      "overlay": "PALM COAST",
+      "badge": "PARADES",
+      "sub": "Ormond and Palm Coast",
+      "emoji": "🎅",
+      "stats": [
+        {
+          "value": "2",
+          "label": "parade cities"
+        }
+      ],
+      "source": "Observer Local News",
+      "location": {
+        "name": "Central Park at Town Center",
+        "lat": 29.4851,
+        "lon": -81.2078,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -30,
+        "heading": 310,
+        "degrees": 75,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Flamingo Magazine lists eleven places to see holiday lights in Florida. The Palm Beach Post also has a Holiday Toy Drive Happy Hour with Community Partners of South Florida.",
+      "caption": "Flamingo Magazine lists 11 places to see holiday lights in Florida. The Palm Beach Post also has a Holiday Toy Drive Happy Hour with Community Partners of South Florida.",
+      "overlay": "PALM BEACH",
+      "badge": "11 LIGHTS",
+      "sub": "Toy drive plus lights",
+      "emoji": "🎁",
+      "stats": [
+        {
+          "value": "11",
+          "label": "light spots"
+        }
+      ],
+      "source": "Flamingo Magazine",
+      "location": {
+        "name": "Downtown West Palm Beach",
+        "lat": 26.7134,
+        "lon": -80.0567,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1100,
+        "pitch": -32,
+        "heading": 120,
+        "degrees": 90,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which Florida holiday plan would you actually do this weekend? Which Florida holiday plan would you actually do this weekend? NEAR shows you who you passed by and never met, so get NEAR before you go out tonight.",
+      "overlay": "WHAT'S YOUR PICK? 🎄",
+      "sub": "Free first, family last",
+      "location": {
+        "name": "Downtown West Palm Beach",
+        "lat": 26.7134,
+        "lon": -80.0567,
+        "h": 25
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -35,
+        "heading": 160
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "212-florida-holiday-plans-this-weekend"
+}
