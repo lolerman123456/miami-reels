@@ -40,3 +40,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-banana | THIS REEFER KEEPS BANANAS WARM | contrarian strike (prediction error) · Contrarian strike · integration L1 (TruLoader on the phone only) | (rendering) |
 | tl-house | SIX HOURS TO DRIVE SIX BLOCKS | results first (number pair) · Results first + open loop · integration L0 · voice Jett | (rendering) |
 | tl-wind | 157 TRUCKS BLOWN OVER IN ONE YEAR | direct question (spoken) + number box · Direct question · integration L2 (TruLoader on Kayla's phone, not named) · voice Jett | (rendering) |
+| tl-tvboard | THE FIRST LOAD BOARD WAS A TV | open loop / prediction error (app vs TV) · history · integration L4 (named once, Method D) · voice Jett | (rendering) |

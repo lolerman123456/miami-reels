@@ -1,0 +1,50 @@
+{
+ "title": "The Load Board That Was a TV",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "THE FIRST LOAD BOARD WAS A TV",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "The first electronic load board wasn't an app. It was a TV screen in a truck stop."
+  },
+  {
+   "text": "Before that, loads went up on index cards pinned to a bulletin board. That's where the name load board comes from."
+  },
+  {
+   "text": "Then in 1978, the Jubitz truck stop in Portland, Oregon hung up a monitor called Dial-A-Truck."
+  },
+  {
+   "text": "Instead of reading handwritten notes, drivers read the loads right off the screen."
+  },
+  {
+   "text": "A driver would stop for fuel, check the monitor, and call his dispatcher. There's a load going to Minneapolis. Want it?"
+  },
+  {
+   "text": "The dispatcher called the number on the screen and tried to make a deal."
+  },
+  {
+   "text": "Within seven years, those monitors were in more than two hundred truck stops in forty-two states."
+  },
+  {
+   "text": "Later the boards moved to office computers, then to phones."
+  },
+  {
+   "text": "Today there isn't just one board. There are several, and dispatchers often search them one at a time."
+  },
+  {
+   "text": "TruLoader puts those searches in one place. One search across the load boards you already use."
+  },
+  {
+   "text": "Not bad for an idea that started on a truck stop TV."
+  }
+ ]
+}
