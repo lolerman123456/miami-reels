@@ -1,0 +1,18 @@
+{
+ "title":"Which Crossing on Mill Road?",
+ "engine":"openai","oa_voice":"echo","oa_speed":1.12,"pause":0.25,
+ "hook":"ONE ROAD. TWO CROSSINGS. WHICH ONE?","label":"TRUCKERS ONLY",
+ "lines":[
+ {"text":"My trailer's stuck on the tracks. I'm on Mill Road."},
+ {"text":"Okay. Which crossing?"},
+ {"text":"Maya's already out of the cab, well clear of the tracks. But Mill Road crosses the railroad twice."},
+ {"text":"Both crossings have red lights. Both have gates. And there's a cornfield on either side."},
+ {"text":"See that little blue sign under the flashing lights? Look at the bottom."},
+ {"text":"That's the crossing's I D. The one down the road has its own."},
+ {"text":"Maya calls the emergency number on the sign and reads off the crossing number."},
+ {"text":"Now the railroad knows exactly where that trailer is."},
+ {"text":"The dispatcher has to get word to the trains authorized through that crossing, then contact local law enforcement."},
+ {"text":"So next time you're waiting for a freight train, see if you can spot that blue sign."},
+ {"text":"It's the address of the tracks."}
+ ]
+}
