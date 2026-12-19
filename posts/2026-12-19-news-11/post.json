@@ -1,0 +1,131 @@
+{
+  "sector": "TRANSIT",
+  "cover": {
+    "top": "MIAMI INTERNATIONAL AIRPORT",
+    "main": "IS BACKED UP WITH",
+    "highlight": "LONG LINES",
+    "bottom": "DUE TO DELAYS AND CANCELLATIONS AFTER SEVERE WEATHER RECOVERY",
+    "blur": false,
+    "photo": {
+      "query": "Miami International Airport long lines travelers baggage claim departure board delays cancellations holiday rush",
+      "prompt": "A crowded Miami International Airport terminal with long lines, travelers holding luggage, and a departures board showing delays and cancellations during holiday travel",
+      "mark": "stamp: DELAYED"
+    },
+    "emojis": [
+      "✈️",
+      "🧳",
+      "⏱️"
+    ],
+    "logos": [
+      "miami-airport.com",
+      "aa.com"
+    ],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: CBS News",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "TRANSIT",
+      "headline": "MIA operations were disrupted by a network outage",
+      "highlight": "network outage",
+      "body": "NBC 6 reported a network outage at Miami International Airport disrupted operations, including baggage handling, during the holiday travel rush.",
+      "place": "Miami International Airport",
+      "source": "Facebook",
+      "photo": {
+        "query": "Miami International Airport baggage claim crowded travelers luggage belts terminal",
+        "prompt": "A crowded MIA baggage claim hall with packed luggage belts, travelers waiting, and airport monitors overhead"
+      },
+      "emoji": "🛄",
+      "chip": "BAGGAGE",
+      "logo": "miami-airport.com",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Sun Sentinel",
+      "logoFile": null
+    },
+    {
+      "tag": "TRANSIT",
+      "headline": "American Airlines said its baggage claim system was affected",
+      "highlight": "American Airlines",
+      "body": "American Airlines confirmed its baggage claim system was affected and said it was restored around noon.",
+      "place": "Miami International Airport",
+      "source": "Facebook",
+      "photo": {
+        "query": "American Airlines check-in counters Miami International Airport long line travelers luggage",
+        "prompt": "American Airlines check-in counters at Miami International Airport with a long line of travelers and bags in the foreground"
+      },
+      "emoji": "✈️",
+      "chip": "NOON",
+      "color": "#0078D2",
+      "logo": "aa.com",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: WSVN 7News",
+      "logoFile": null
+    },
+    {
+      "tag": "TRANSIT",
+      "headline": "Travelers were left with long lines and delays",
+      "highlight": "long lines",
+      "body": "WSVN reported travelers dealt with long lines as flights were delayed and canceled at MIA after severe weather recovery.",
+      "place": "Miami International Airport",
+      "source": "WSVN 7News",
+      "photo": {
+        "query": "Miami International Airport departures board delayed canceled flights travelers standing below",
+        "prompt": "A close view of a Miami airport departures board with delayed and canceled flights while travelers stand below with carry-on bags"
+      },
+      "emoji": "⛈️",
+      "chip": "DEC 19",
+      "logo": "miami-airport.com",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: CBS News",
+      "logoFile": null
+    },
+    {
+      "tag": "TRANSIT",
+      "headline": "Rain and flooding threats hit South Florida airports",
+      "highlight": "rain and flooding",
+      "body": "The Sun Sentinel said rain and flooding threats caused cancellations and delays at South Florida airports on Friday.",
+      "place": "South Florida",
+      "source": "Sun Sentinel",
+      "photo": {
+        "query": "South Florida airport rain wet tarmac terminal aircraft in bad weather",
+        "prompt": "A South Florida airport terminal seen through heavy rain with a wet tarmac, aircraft lights, and travelers inside looking out"
+      },
+      "emoji": "🌧️",
+      "chip": "FRI",
+      "logo": "sun-sentinel.com",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Sun Sentinel",
+      "logoFile": "logo-4.png"
+    },
+    {
+      "tag": "TRANSIT",
+      "headline": "Officials urged passengers to allow extra time",
+      "highlight": "extra time",
+      "body": "Airport officials told passengers to allow extra time as holiday travel continued at MIA.",
+      "place": "Miami International Airport",
+      "source": "Facebook",
+      "photo": {
+        "query": "Miami International Airport security line travelers holiday rush inside terminal",
+        "prompt": "A long security line inside Miami International Airport with travelers holding bags under bright terminal lights"
+      },
+      "emoji": "⏱️",
+      "chip": "HOLIDAY",
+      "logo": "miami-airport.com",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: WSVN 7News",
+      "logoFile": null
+    }
+  ],
+  "caption": "MIA is dealing with long lines, baggage delays, and flight disruptions during holiday travel.",
+  "hashtags": [
+    "#MiamiInternationalAirport",
+    "#MiamiTravel"
+  ],
+  "collaborators": [],
+  "igCaption": "MIA is dealing with long lines, baggage delays, and flight disruptions during holiday travel.\n\n📰 Sources: Facebook, WSVN 7News, Sun Sentinel\n\n#MiamiInternationalAirport #MiamiTravel #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-19",
+  "id": "2026-12-19-news-11"
+}
