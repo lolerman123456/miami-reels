@@ -1,0 +1,47 @@
+{
+ "title": "The Tax Follows The Miles",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "CHEAP-TAX FUEL DOESN'T SAVE THE TAX",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Fill up in a low-tax state and you skip the high-tax state's fuel tax, right? Not in a big truck."
+  },
+  {
+   "text": "Andre's semi crosses five states this week, and he buys most of his diesel in the one with the lowest tax."
+  },
+  {
+   "text": "But trucks like his file a fuel tax return every quarter, under an agreement called IFTA."
+  },
+  {
+   "text": "It covers the forty-eight lower states and ten Canadian provinces."
+  },
+  {
+   "text": "Andre reports how many miles he drove in each state, and how many gallons he bought."
+  },
+  {
+   "text": "The miles decide how much fuel he burned in each state. That's the fuel each state gets to tax."
+  },
+  {
+   "text": "Tax he already paid at the pump counts as a credit."
+  },
+  {
+   "text": "So the cheap state sends him a credit for the extra fuel he bought there, and the expensive state sends a bill for the miles he drove."
+  },
+  {
+   "text": "In the end, he pays each state's tax on the fuel he burned there."
+  },
+  {
+   "text": "A cheap pump price can still save money. The tax just follows the miles."
+  }
+ ]
+}

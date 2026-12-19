@@ -43,3 +43,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-tvboard | THE FIRST LOAD BOARD WAS A TV | open loop / prediction error (app vs TV) · history · integration L4 (named once, Method D) · voice Jett | (rendering) |
 | tl-kingpin | CALIFORNIA'S 40-FOOT TRAILER RULE | mistake warning (loss aversion) · Mistake warning · integration L1 (TruLoader on the dash phone) · voice Jett | (rendering) |
 | tl-roofice | THIS ROOF SNOW CAN COST $1,500 | identity call / POV (directed attention) + money number · seasonal · integration L0 · voice Jett | (rendering) |
+| tl-ifta | CHEAP-TAX FUEL DOESN'T SAVE THE TAX | contrarian / myth bust (belief stated, then denied) · integration L1 (TruLoader on the office laptop) · voice Jett | (rendering) |
