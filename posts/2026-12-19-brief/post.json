@@ -1,0 +1,116 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "OVERNIGHT GUNFIRE",
+    "main": "LEFT ONE MAN DEAD IN",
+    "highlight": "ONE MAN",
+    "bottom": "NORTHWEST MIAMI-DADE",
+    "blur": false,
+    "photo": {
+      "query": "Wikimedia Commons Miami-Dade sheriff crime scene night tape flashing lights",
+      "prompt": "Dramatic nighttime crime scene in northwest Miami-Dade with sheriff vehicles, red and blue lights, yellow tape across a dark road, no victim visible"
+    },
+    "emojis": [
+      "🚨",
+      "🌙",
+      "🚔"
+    ],
+    "logos": [],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: WPLG Local 10",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "Overnight shooting left one man dead",
+      "highlight": "one man dead",
+      "body": "Deputies say a man was shot overnight in northwest Miami-Dade and later died at the hospital.",
+      "place": "Northwest Miami-Dade",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Wikimedia Commons Miami-Dade police crime scene tape night",
+        "prompt": "Close shot of yellow crime scene tape stretched across a dark northwest Miami-Dade street with sheriff lights flashing behind it"
+      },
+      "emoji": "🚨",
+      "chip": "1 DEAD",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Deputies opened a deadly shooting investigation",
+      "highlight": "shooting investigation",
+      "body": "Miami-Dade deputies are investigating the overnight shooting. The case was reported Saturday, Dec. 19.",
+      "place": "Northwest Miami-Dade",
+      "source": "CBS News",
+      "photo": {
+        "query": "Wikimedia Commons police investigators crime scene night evidence markers",
+        "prompt": "Investigators working behind crime scene tape at night with evidence markers on pavement and patrol lights in the background"
+      },
+      "emoji": "🔎",
+      "chip": "DEC 19",
+      "photoFile": "news-2.jpg",
+      "credit": "Photo: CBS News"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "What led to the gunfire is still unclear",
+      "highlight": "still unclear",
+      "body": "Officials have not said what led to the shooting in northwest Miami-Dade.",
+      "place": "Northwest Miami-Dade",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Wikimedia Commons police car flashing lights dark street Miami-Dade night",
+        "prompt": "Empty dark roadway in northwest Miami-Dade blocked by a sheriff vehicle with flashing lights and no people in the foreground"
+      },
+      "emoji": "🚔",
+      "chip": "CAUSE UNKNOWN",
+      "photoFile": "news-3.jpg",
+      "credit": "Photo: CBS News"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "No arrest was reported Saturday",
+      "highlight": "No arrest",
+      "body": "The latest reports did not name a suspect or say anyone had been arrested.",
+      "place": "Northwest Miami-Dade",
+      "source": "CBS News",
+      "photo": {
+        "query": "Wikimedia Commons Miami-Dade sheriff police vehicle night lights",
+        "prompt": "Sheriff SUV parked near crime scene tape at night on a quiet northwest Miami-Dade road, emergency lights reflecting on pavement"
+      },
+      "emoji": "⏳",
+      "chip": "NO ARREST",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WPLG Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Deputies are still piecing together the case",
+      "highlight": "the case",
+      "body": "For now, the confirmed details are limited to one man shot overnight in northwest Miami-Dade and a death at the hospital.",
+      "place": "Northwest Miami-Dade",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Wikimedia Commons Miami-Dade County night police lights street",
+        "prompt": "Wide nighttime scene in northwest Miami-Dade with patrol lights, yellow tape and a quiet residential street after deputies cleared space"
+      },
+      "emoji": "📍",
+      "chip": "ONGOING",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10"
+    }
+  ],
+  "caption": "Overnight gunfire in northwest Miami-Dade left one man dead",
+  "hashtags": [
+    "#MiamiDade",
+    "#NorthwestMiamiDade"
+  ],
+  "collaborators": [],
+  "igCaption": "Overnight gunfire in northwest Miami-Dade left one man dead\n\n📰 Sources: WPLG Local 10, CBS News\n\n#MiamiDade #NorthwestMiamiDade #miami #southflorida",
+  "kind": "brief",
+  "kicker": "THE DADE BRIEF ☕",
+  "date": "2026-12-19",
+  "id": "2026-12-19-brief"
+}
