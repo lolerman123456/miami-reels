@@ -1,0 +1,132 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "BROWARD CLERK EMPLOYEE",
+    "main": "BOOKED ON",
+    "highlight": "BURGLARY CHARGES",
+    "bottom": "JAIL RECORDS SHOW",
+    "blur": false,
+    "photo": {
+      "query": "Broward County jail Fort Lauderdale night police lights Wikimedia Commons",
+      "prompt": "dramatic exterior of a Broward County jail at night with a patrol car parked outside and flashing lights reflecting on the building",
+      "mark": "stamp: ARRESTED"
+    },
+    "emojis": [
+      "🚔",
+      "🏛️",
+      "📄"
+    ],
+    "logos": [
+      "local10.com",
+      "browardclerk.org"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": [
+      "logo-c0.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "Broward Clerk employee booked on burglary charges",
+      "highlight": "booked on burglary charges",
+      "body": "A Broward Clerk of Court employee was arrested and accused of burglary, according to WPLG Local 10.",
+      "place": "Broward County",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Broward County courthouse Fort Lauderdale police lights Wikimedia Commons",
+        "prompt": "close-up of the Broward County courthouse entrance in Fort Lauderdale with a sheriff car in front and night lighting"
+      },
+      "emoji": "🚔",
+      "chip": "BURGLARY",
+      "logo": "browardclerk.org",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration",
+      "logoFile": null
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Jail records show the arrest",
+      "highlight": "jail records",
+      "body": "WPLG Local 10 said jail records show the employee was taken into custody.",
+      "place": "Broward County",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Broward County jail booking area Florida Wikimedia Commons",
+        "prompt": "booking desk or jail intake area in Broward County with empty chairs and fluorescent lights"
+      },
+      "emoji": "📄",
+      "chip": "BOOKING",
+      "logo": "local10.com",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-2.png"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "The headline names burglary only",
+      "highlight": "burglary only",
+      "body": "The headline names burglary as the charge.",
+      "place": "Broward County",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "courthouse records counter Florida Wikimedia Commons",
+        "prompt": "courthouse records counter with folders and a blurred badge in the foreground"
+      },
+      "emoji": "⚖️",
+      "chip": "1 CHARGE",
+      "logo": "local10.com",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-3.png"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "The employee worked for the county clerk office",
+      "highlight": "county clerk office",
+      "body": "The report ties the arrest to the Broward Clerk of Court office.",
+      "place": "Broward County",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Broward County Clerk of Court office Fort Lauderdale Wikimedia Commons",
+        "prompt": "exterior of a government office building in Fort Lauderdale with the clerk office sign visible"
+      },
+      "emoji": "🏛️",
+      "chip": "CLERK OFFICE",
+      "logo": "browardclerk.org",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration",
+      "logoFile": null
+    },
+    {
+      "tag": "CRIME",
+      "headline": "The report was published Saturday, Dec. 19",
+      "highlight": "Saturday, Dec. 19",
+      "body": "WPLG Local 10 published the arrest report on Saturday, Dec. 19.",
+      "place": "South Florida",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "local TV news camera courthouse Fort Lauderdale Wikimedia Commons",
+        "prompt": "TV news camera on a tripod outside a courthouse in Fort Lauderdale with a reporter microphone in the foreground"
+      },
+      "emoji": "📰",
+      "chip": "DEC 19",
+      "logo": "local10.com",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-5.png"
+    }
+  ],
+  "caption": "A Broward Clerk of Court employee was booked on burglary charges, and jail records put the arrest on the record.",
+  "hashtags": [
+    "#BrowardCounty",
+    "#BrowardCourt"
+  ],
+  "collaborators": [],
+  "igCaption": "A Broward Clerk of Court employee was booked on burglary charges, and jail records put the arrest on the record.\n\n📰 Sources: WPLG Local 10\n\n#BrowardCounty #BrowardCourt #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-19",
+  "id": "2026-12-19-news-08"
+}
