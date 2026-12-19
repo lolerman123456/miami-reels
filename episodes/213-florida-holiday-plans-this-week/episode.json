@@ -1,0 +1,228 @@
+{
+  "title": "Florida holiday plans this week",
+  "sources": [
+    "Secret Miami",
+    "WSVN",
+    "deeparrival.com",
+    "Miami New Times",
+    "Secret Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Free plans first, late-night plans last. Four ways to do the holiday week in South Florida. 🎄\n\nSources: Secret Miami, WSVN, deeparrival.com, Miami New Times, Secret Miami\n\n#MiamiEvents #SouthFlorida #HolidayPlans #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this week without starting at a cover charge? Start free, then go later.",
+      "overlay": [
+        "HOLIDAY",
+        "PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🎶",
+        "🚤",
+        "🌙"
+      ],
+      "location": {
+        "name": "Ball & Chain",
+        "lat": 25.765047,
+        "lon": -80.219739,
+        "h": 18
+      },
+      "shot": {
+        "type": "dive",
+        "range": 900,
+        "pitch": -32,
+        "heading": 105
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start with Ball and Chain in Little Havana. The venue opened in 1935, and since the 1950s its policy has been no cover, no minimum. For New Year's Eve, RSVP is completely free.",
+      "caption": "Start with Ball & Chain in Little Havana. The venue opened in 1935, and since the 1950s its policy has been no cover, no minimum. For New Year's Eve, RSVP is completely free.",
+      "overlay": "BALL & CHAIN",
+      "badge": "FREE RSVP",
+      "sub": "Little Havana venue",
+      "emoji": "🎺",
+      "stats": [
+        {
+          "value": "1935",
+          "label": "opened"
+        },
+        {
+          "value": "FREE",
+          "label": "RSVP"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Ball & Chain",
+        "lat": 25.765047,
+        "lon": -80.219739,
+        "h": 18
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 650,
+        "pitch": -30,
+        "heading": 140,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Zoo Miami has a holiday event with themed nights and a Santa meet-and-greet. If you go, open NEAR and see who else met Santa there.",
+      "caption": "Zoo Miami has a holiday event with themed nights and a Santa meet-and-greet. If you go, open NEAR and see who else met Santa there.",
+      "overlay": "ZOO MIAMI",
+      "badge": "SANTA MEET",
+      "sub": "Themed holiday nights",
+      "emoji": "🦒",
+      "stats": [
+        {
+          "value": "NOV 30",
+          "label": "reported"
+        }
+      ],
+      "source": "WSVN",
+      "location": {
+        "name": "Zoo Miami",
+        "lat": 25.610494,
+        "lon": -80.399992,
+        "h": 16
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -28,
+        "heading": 210,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Fort Lauderdale Water Taxi started a Holiday Lights Cruise on December 4. The ticket price is $49.",
+      "caption": "Fort Lauderdale Water Taxi started a Holiday Lights Cruise on Dec. 4. The ticket price is $49.",
+      "overlay": "WATER TAXI",
+      "badge": "$49",
+      "sub": "Holiday Lights Cruise",
+      "emoji": "🚤",
+      "stats": [
+        {
+          "value": "$49",
+          "label": "ticket"
+        },
+        {
+          "value": "DEC 4",
+          "label": "started"
+        }
+      ],
+      "source": "deeparrival.com",
+      "location": {
+        "name": "Fort Lauderdale Water Taxi",
+        "lat": 26.118756,
+        "lon": -80.10762,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 850,
+        "pitch": -32,
+        "heading": 18,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Doral restaurants are still recovering after the G20 Summit. The summit ran December 14 and 15 at Trump National Doral Miami, and road closures kept customers away. If you’re there, check NEAR and see who else was at Doral.",
+      "caption": "Doral restaurants are still recovering after the G20 Summit. The summit ran Dec. 14 and 15 at Trump National Doral Miami, and road closures kept customers away. If you’re there, check NEAR and see who else was at Doral.",
+      "overlay": "DORAL",
+      "badge": "DEC 14-15",
+      "sub": "Restaurants recovering",
+      "emoji": "🍽️",
+      "stats": [
+        {
+          "value": "DEC 14-15",
+          "label": "G20 dates"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Trump National Doral Miami",
+        "lat": 25.812364,
+        "lon": -80.338248,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1200,
+        "pitch": -30,
+        "heading": 285,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "End late back at Ball and Chain. The New Year's Eve party runs Thursday, December 31, from 8 p.m. to 2 a.m., with Leslie Cartaya, DJ Danis LaClave, and DJ Mandy.",
+      "caption": "End late back at Ball & Chain. The New Year's Eve party runs Thursday, Dec. 31, from 8 p.m. to 2 a.m., with Leslie Cartaya, DJ Danis LaClave, and DJ Mandy.",
+      "overlay": "LITTLE HAVANA",
+      "badge": "8 PM TO 2 AM",
+      "sub": "Live salsa and DJs",
+      "emoji": "🌙",
+      "stats": [
+        {
+          "value": "8 PM-2 AM",
+          "label": "party time"
+        },
+        {
+          "value": "DEC 31",
+          "label": "date"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Ball & Chain",
+        "lat": 25.765047,
+        "lon": -80.219739,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 650,
+        "pitch": -32,
+        "heading": 95,
+        "degrees": 90,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which one are you doing first, the free plan or the late one? Which one are you doing first, the free plan or the late one? NEAR shows you who you crossed paths with today, so get NEAR before you go out tonight.",
+      "overlay": "WHAT'S FIRST? 🎄",
+      "sub": "Free, lights, dinner, late",
+      "location": {
+        "name": "Ball & Chain",
+        "lat": 25.765047,
+        "lon": -80.219739,
+        "h": 18
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1200,
+        "pitch": -28,
+        "heading": 125
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "213-florida-holiday-plans-this-week"
+}
