@@ -1369,3 +1369,83 @@ def stamp_mark(at, word="APPROVED", col="#c8352f", yaw=0.0, name="stampmk"):
     o = V(at)
     t = text(word, o, 0.06, M(col, rough=0.6, emit=0.2), font=FONT, name=name, rot=(0, 0, yaw), extrude=0.001)
     return t
+
+
+# ------------------------------------------------------------------------------------------------ high plains wind (Dec 19, tl-wind)
+def snow_fence(at, length=60.0, h=3.0, yaw=0.0, name="sfence"):
+    """a Wyoming snow fence: tall leaning timber frames with horizontal slats (faces -Y at yaw 0)"""
+    o = V(at); W = M("#6a5038", rough=0.9); P = []
+    n = int(length / 4)
+    for k in range(n + 1):
+        x = -length / 2 + k * 4
+        P.append(box((0.12, 0.12, h * 1.05), o + V((x, 0, 0)), W, bevel=0.0, rot=(-12, 0, 0), name=name + "_post"))
+        P.append(box((0.1, 0.1, h * 0.9), o + V((x, 0.9, 0)), W, bevel=0.0, rot=(30, 0, 0), name=name + "_brace"))
+    for j in range(8):
+        z = 0.5 + j * (h - 0.6) / 7
+        P.append(box((length, 0.04, 0.16), o + V((0, -math.sin(math.radians(12)) * z, z)), M("#7a5c40", rough=0.9), bevel=0.0, rot=(-12, 0, 0), name=name + "_slat"))
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw); return g
+
+
+def vms_gantry(at, span=16.0, lines=("CLOSED TO", "LIGHT TRUCKS"), yaw=0.0, name="vms", lit=True):
+    """an overhead electronic message sign on a truss across the road (faces -Y at yaw 0); returns dict(root, face)"""
+    o = V(at); G = M("#8a8f96", rough=0.4, metal=0.8); P = []
+    for sx in (-1, 1):
+        P.append(cyl(0.22, 7.2, o + V((sx * span / 2, 0, 0)), G, seg=16, name=name + "_leg"))
+    for dz in (6.2, 7.0):
+        for dy in (-0.3, 0.3): P.append(box((span, 0.12, 0.12), o + V((0, dy, dz)), G, bevel=0.0, name=name + "_chord"))
+    for k in range(16):
+        P.append(box((0.06, 0.06, 1.1), o + V((-span / 2 + k * span / 15, -0.3, 6.15)), G, bevel=0.0, rot=(0, 35 if k % 2 else -35, 0), name=name + "_web"))
+    P.append(box((7.4, 0.5, 2.4), o + V((0, -0.7, 5.6)), M("#1b1d22", rough=0.4), bevel=0.04, name=name + "_box"))
+    face = board(o + V((0, -0.98, 5.65)), 7.0, 2.1, list(lines), bg="#07080a", fg="#ffb21a", emit=3.2 if lit else 0.0, depth=0.02, frame="#1b1d22", name=name + "_face")
+    P.append(face)
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return dict(root=g, face=face)
+
+
+def tumbleweed(at, r=0.5, name="tumble", seed=1):
+    rr = random.Random(seed); o = V(at); m = M("#a8875a", rough=0.95); P = []
+    for k in range(9):
+        a = rr.uniform(0, math.pi); b = rr.uniform(0, 2 * math.pi)
+        P.append(torus(r * rr.uniform(0.7, 1.0), 0.025, o + V((0, 0, r)), m, rot=(math.degrees(a), 0, math.degrees(b)), name=name + "_ring"))
+    return group(name, P, at=o + V((0, 0, r)))
+
+
+def wind_arrow(at, length=3.0, col=(0.75, 0.9, 1.0), name="windarrow", emit=2.2):
+    """a glowing arrow pointing +X (key its location to stream it)"""
+    o = V(at); m = emit_mat(name + "_m", col, emit)
+    P = [cyl(0.06, length, o, m, rot=(0, 90, 0), seg=10, name=name + "_shaft"),
+         cyl(0.2, 0.5, o + V((length, 0, 0)), m, r2=0.0, rot=(0, 90, 0), seg=14, name=name + "_head")]
+    return group(name, P, at=o)
+
+
+def mesa(at, w=120.0, d=60.0, h=25.0, col="#b07a50", name="mesa", seed=1):
+    """a far flat-topped butte (layered bands)"""
+    rr = random.Random(seed); o = V(at); P = []
+    for k in range(4):
+        P.append(box((w * (1 - k * 0.06), d * (1 - k * 0.06), h / 4 + 0.1), o + V((0, 0, k * h / 4)), M(["#a86f48", "#c08a5c", "#9a6440", "#b98256"][(k + seed) % 4], rough=0.95), bevel=1.5, name=name))
+    return P
+
+
+def flag_pole(at, col="#c8352f", t0=0.0, t1=60.0, name="flag"):
+    """a pole with a flag snapping in the wind (keyed flutter)"""
+    o = V(at); P = [cyl(0.06, 8.0, o, M("#c9ccd2", rough=0.3, metal=0.8), seg=10, name=name + "_pole")]
+    piv = rk._link(bpy.data.objects.new(name + "_piv", None)); piv.location = o + V((0, 0, 7.4)); piv.rotation_mode = "XYZ"
+    f = box((1.8, 0.03, 1.0), V((0, 0, 0)), M(col, rough=0.6, emit=0.1), bevel=0.0, name=name + "_cloth", origin="center"); f.parent = piv; f.location = (0.9, 0, 0)
+    k = 0; t = t0
+    while t < t1:
+        key(piv, t, rot=(0, (6 if k % 2 else -6), (14 if k % 2 else -10))); t += 0.18; k += 1
+    P.append(piv)
+    return group(name, P, at=o)
+
+
+def freight_load(at, length=13.0, name="load", seed=2):
+    """pallets of boxed freight filling a trailer floor (local +X along the trailer)"""
+    rr = random.Random(seed); o = V(at); P = []
+    n = int(length / 1.3)
+    for k in range(n):
+        for sy in (-0.55, 0.55):
+            hgt = rr.uniform(1.4, 1.9)
+            P.append(box((1.1, 1.0, 0.14), o + V((-length / 2 + 0.65 + k * 1.3, sy, 0)), M("#8a6440", rough=0.8), bevel=0.0, name=name + "_pal"))
+            P.append(box((1.08, 0.98, hgt), o + V((-length / 2 + 0.65 + k * 1.3, sy, 0.14)), M(rr.choice(["#c9a774", "#b8945e", "#d4b483"]), rough=0.8), bevel=0.02, name=name + "_box"))
+            P.append(box((1.1, 1.0, 0.03), o + V((-length / 2 + 0.65 + k * 1.3, sy, 0.14 + hgt * 0.6)), M("#3f5f8a", rough=0.6), bevel=0.0, name=name + "_strap"))
+    return P

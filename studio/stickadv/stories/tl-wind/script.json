@@ -1,0 +1,53 @@
+{
+ "title": "The Empty Truck Problem",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "157 TRUCKS BLOWN OVER IN ONE YEAR",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Why would Wyoming close the interstate to empty trucks, but let the full ones keep going?"
+  },
+  {
+   "text": "Kayla finds out on I-80. She's running empty, and the wind is howling across the plains."
+  },
+  {
+   "text": "The side of her trailer is one giant flat wall, and the wind leans on all of it."
+  },
+  {
+   "text": "A loaded trailer has tons of freight holding it down. Hers has nothing."
+  },
+  {
+   "text": "So a strong enough gust can tip it right onto its side."
+  },
+  {
+   "text": "In 2022, Wyoming counted a hundred and fifty-seven blow-over crashes."
+  },
+  {
+   "text": "Almost all were trucks, mostly empty or hauling general freight."
+  },
+  {
+   "text": "Most happened on dry pavement, with the driver just going straight."
+  },
+  {
+   "text": "That's why the signs light up. When it gets bad, light trucks get held in towns like Laramie and Rawlins."
+  },
+  {
+   "text": "Kayla parks in Rawlins and lines up a load for the trip out. Freight in the trailer means weight on the wheels."
+  },
+  {
+   "text": "The state's advice is short. When in doubt, wait it out."
+  },
+  {
+   "text": "Out here, the heavy truck isn't the one that tips. The empty one is."
+  }
+ ]
+}
