@@ -66,13 +66,13 @@ CREW = lambda i: dict(outfit=["#f2c230", "#e07a2e", "#3f5f8a", "#2f8a52"][i % 4]
 FOLK = ["#c8352f", "#3f5f8a", "#2f8a52", "#7a4fd0", "#e07a2e", "#f2c230", "#1d2a44", "#d24a7a", "#4aa3a0", "#8a6a52"]
 HAIR = ["#3a2a1e", "#7a4a2a", "#1b1410", "#c8a060", "#a86b34", "#5a5a5a"]
 
-def folk(name, at, yaw, i, phone_up=False, live=True):
+def folk(name, at, yaw, i, phone_up=False, live=True, until=None):
     r = random.Random(i * 7 + 3)
     q = Person(name, at=at, yaw=yaw, outfit=FOLK[i % len(FOLK)], hair=HAIR[i % len(HAIR)], hair_style=["short", "bun", "spiky", "short"][i % 4],
                hat=[None, "cap", None, "flatcap", None, "fedora"][i % 6], hat_color=FOLK[(i + 3) % len(FOLK)], seed=100 + i, patches=())
     if phone_up:
         ph = phone(V((0, 0, 0)), screen="REC", col="#c8352f", name=f"{name}_ph"); q.hold("R", ph, offset=(0, -0.06, 0.02))
-    if live: q.liven(0, DUR, every=1.1 + r.uniform(0, 0.4), seed=i)
+    if live: q.liven(0, until or DUR, every=1.1 + r.uniform(0, 0.4), seed=i)
     return q
 
 def street(c, length=200, rows=True, lit=0.0, seed=0, x0=-48, x1=48, near_rows=True, gap=None):
@@ -107,8 +107,8 @@ vicA = victorian(A, porch=False, name="vicA", **HOUSE)
 rigA = house_rig(A + V((XR(0), 0, 0)), cab="#f2c230", house=vicA, name="rigA")
 key(rigA["root"], -1, loc=A + V((XR(-1), 0, 0))); key(rigA["root"], DUR + 1, loc=A + V((XR(DUR + 1), 0, 0))); lin(rigA["root"])
 HX = lambda tt: XR(tt) - 8.8                          # house centre x
-cop = police_car(A + V((XR(0) + 16, 0.5, 0)), name="copA")
-key(cop["root"], -1, loc=A + V((XR(-1) + 16, 0.5, 0))); key(cop["root"], DUR + 1, loc=A + V((XR(DUR + 1) + 16, 0.5, 0))); lin(cop["root"])
+cop = police_car(A + V((XR(0) + 30, 0.5, 0)), name="copA")
+key(cop["root"], -1, loc=A + V((XR(-1) + 30, 0.5, 0))); key(cop["root"], DUR + 1, loc=A + V((XR(DUR + 1) + 30, 0.5, 0))); lin(cop["root"])
 board(A + V((6.0, -7.9, 0.16)), 1.9, 0.42, ["FRANKLIN ST"], bg="#1f6a3a", fg="#ffffff", post=2.6, name="a_streetsign")
 # street clock (hands race through six hours during the hook)
 CLK = V((-3.0, -8.0, 0.16))
@@ -131,20 +131,24 @@ for k in range(8): cone(A + V((-40 + k * 10, -6.6, 0.0)), name="a_cone")
 crowdA = []
 spots = [(x, 8.7, 0) for x in (-37, -35.2, -33.4, -31.4, -29.6, -27.8, -25.9, -24.1, -22.2, -20.4, -18.5, 2, 5.5, 9, 12.5, 20, 23.5, 27)] + [(x, -9.0, 180) for x in (-36, -32.5, -29, 24, 27.5, 31, 34.5)]
 for i, (x, y, yw) in enumerate(spots):
-    q = folk(f"a_f{i}", A + V((x, y, 0.16)), yw + random.Random(i).uniform(-25, 25), i, phone_up=True)
+    q = folk(f"a_f{i}", A + V((x, y, 0.16)), yw + random.Random(i).uniform(-25, 25), i, phone_up=True, until=L(9) - 0.4)
     q.pose(L(9) + 0.05 * (i % 5), "raise"); q.expr(L(9), ["happy", "shocked", "grin", "laugh"][i % 4]); crowdA.append(q)
 # the guy walking his dog (passes the cab at walking pace on "guy")
 walker = Person("a_walker", at=A + V((XR(W("guy")) + 1.0, -8.6, 0.16)), yaw=90, outfit="#2f8a52", hair="#c8a060", hair_style="short", hat="cap", hat_color="#1d2a44", seed=55, patches=())
 walker.hide(-1); walker.show(W("guy") - 1.2)
-walker.walk(W("guy") - 1.2, DUR, A + V((XR(W("guy")) + 1.0 + 1.6 * (DUR - W("guy") + 1.2), -8.6, 0.16)), hz=1.9)
+WK0, WK1 = W("guy") - 1.2, L(8) + 0.6
+walker.walk(WK0, WK1, A + V((XR(W("guy")) + 1.0 + 1.6 * (WK1 - WK0), -8.6, 0.16)), hz=1.9)
 walker.expr(W("guy"), "smug"); walker.look(W("pass"), yaw=-50, pitch=0)
 pup, legs = dog(A + V((0, 0, 0)), name="a_dog")
-d0 = A + V((XR(W("guy")) + 2.0, -8.0, 0.16)); d1 = d0 + V((1.6 * (DUR - W("guy") + 1.2), 0, 0))
-key(pup, -1, loc=d0); key(pup, W("guy") - 1.2, loc=d0); key(pup, DUR, loc=d1); lin(pup)
+WPOS = lambda tt: V(walker.pos.at(tt))
+key(pup, -1, loc=WPOS(WK0) + V((1.0, 0.6, 0)))
+for j in range(int((WK1 - WK0) / 0.1) + 2):
+    tt = WK0 + j * 0.1; key(pup, tt, loc=WPOS(tt) + V((1.0, 0.6, 0)))
+lin(pup)
 vis(pup, [(W("guy") - 1.2, DUR + 1)])
 for k, lg in enumerate(legs):
     for j in range(int(DUR * 4)):
-        tt = j * 0.25; key(lg, tt, rot=(0, (18 if (j + k) % 2 else -18), 0))
+        tt = j * 0.25; key(lg, tt, rot=(0, (10 if (j + k) % 2 else -10), 0))
 sun(A + V((0, 0, 40)), energy=3.6, rot=(-38, 12, 125), col=(1.0, 0.9, 0.75), name="a_sun")
 light("AREA", A + V((0, -40, 25)), 14000, col=(0.9, 0.9, 1.0), size=80, rot=(50, 0, 0), name="a_fill")
 
@@ -178,7 +182,7 @@ own.pose(0, "hips", dur=0.01); own.expr(0, "smug"); own.pose(W("apartments") - 0
 own.expr(W("tearing"), "angry"); own.pose(W("tearing"), "shrug"); own.expr(W("moved"), "grin"); own.pose(W("moved"), "point"); own.look(W("moved"), yaw=-30, pitch=10)
 own.say(L(3), L(4) - 0.1)
 crewB = []
-for i, (x, y, yw) in enumerate(((-3.4, -0.4, 30), (5.0, -0.8, -30), (-10.0, 3.0, 60), (10.5, 3.5, -70), (0.8, -2.6, 0))):
+for i, (x, y, yw) in enumerate(((-1.0, -2.2, 30), (5.0, -0.8, -30), (-10.0, 3.0, 60), (10.5, 3.5, -70), (0.8, -2.6, 0))):
     q = Person(f"b_crew{i}", at=B + V((x, y, 0.16)), yaw=yw, **CREW(i)); q.liven(0, DUR, every=1.1); crewB.append(q)
 crewB[0].pose(W("Crews"), "point"); crewB[1].pose(W("Crews"), "wave"); crewB[4].pose(W("dollies"), "raise"); crewB[4].expr(W("dollies"), "laugh")
 for k in range(4): cone(B + V((-12 + k * 8, -6.4, 0.0)), name="b_cone")
@@ -225,7 +229,7 @@ key(bus, b0 + (b1 - b0) * 0.55, loc=C + V((22, 2.6, 0)), rot=(0, 0, 0)); key(bus
 key(bus, b1 + 2, loc=C + V((32.5, 20, 0)), rot=(0, 0, 90))
 vis(bus, [(b0 - 0.01, b1 + 2)])
 crewC = []
-for i, (x, y, yw) in enumerate(((-14, -9.2, 10), (-4, -9.2, -20), (6.0, -6.2, 200), (18.0, -9.4, 30), (24.0, -6.4, 160), (-24, 8.6, 0), (12, 8.6, 0))):
+for i, (x, y, yw) in enumerate(((-14, -9.2, 10), (-4, -9.2, -20), (6.0, -6.2, 200), (18.0, -9.4, 30), (26.5, -9.8, 160), (-24, 8.6, 0), (12, 8.6, 0))):
     q = Person(f"c_crew{i}", at=C + V((x, y, 0.16)), yaw=yw, **CREW(i + 2)); q.liven(0, DUR, every=1.1); crewC.append(q)
 crewC[0].pose(W("ripped") - 0.2, "fist"); crewC[0].expr(W("ripped"), "grin"); crewC[1].pose(W("ripped"), "point")
 crewC[2].pose(W("Tree"), "point"); crewC[2].look(W("Tree"), pitch=30); crewC[2].expr(W("cut"), "shocked")
@@ -331,11 +335,11 @@ for k, x in enumerate((-30, -16, -2, 12, 26)):
 crowdF = []
 for i, x in enumerate((-22, -18.5, -15, -9, 14, 17.5, 21, 24.5, -24, -19, 16, 21.5)):
     far = i >= 8
-    q = folk(f"f_f{i}", F + V((x, 8.7 if far else -9.0, 0.16)), (0 if far else 180) + random.Random(i + 50).uniform(-35, 35), 80 + i, phone_up=(i % 2 == 1))
+    q = folk(f"f_f{i}", F + V((x, 8.7 if far else -9.0, 0.16)), (0 if far else 180) + random.Random(i + 50).uniform(-35, 35), 80 + i, phone_up=(i % 2 == 1), until=W("Fulton") - 0.3)
     q.pose(W("Fulton") + 0.05 * i, ["raise", "wave", "fist", "raise"][i % 4]); q.expr(W("Fulton"), ["laugh", "happy", "grin", "shocked"][i % 4]); crowdF.append(q)
-movF = Person("moverF", at=F + V((-6.5, -5.6, 0)), yaw=-40, **MOVER)
+movF = Person("moverF", at=F + V((3.2, -6.4, 0)), yaw=-30, **MOVER)
 movF.pose(L(10), "hips", dur=0.2); movF.expr(L(10), "happy"); movF.pose(W("four"), "shrug"); movF.expr(W("four"), "shocked"); movF.pose(W("1974"), "raise"); movF.expr(W("1974"), "laugh")
-ownF = Person("ownerF", at=F + V((-4.8, -6.0, 0)), yaw=-120, **OWNER)
+ownF = Person("ownerF", at=F + V((4.4, -6.7, 0)), yaw=-10, **OWNER)
 ownF.pose(L(10), "wave"); ownF.expr(L(10), "grin"); ownF.expr(W("four"), "worried"); ownF.pose(W("four") + 0.1, "facepalm"); ownF.expr(W("1974"), "smug")
 sun(F + V((0, 0, 40)), energy=1.3, rot=(-8, 0, 100), col=(1.0, 0.55, 0.3), name="f_sun")
 light("AREA", F + V((0, -40, 25)), 7000, col=(0.45, 0.5, 1.0), size=80, rot=(50, 0, 0), name="f_fill")
@@ -355,25 +359,24 @@ orbit(L(3), W("So"), B + V((-7.0, -0.6, 0)), 6.0, -35, 5, h0=1.9, h1=1.8, look_z
 # 5 the demolition sign gets crossed out, then the house lifts: pull back wide
 fly(W("So"), L(4), [B + V((5.6, -5.4, 1.9)), B + V((5.2, -6.4, 2.1)), B + V((1.0, -11.0, 3.0)), B + V((0.0, -16.0, 4.2))], [B + V((7.6, 0.0, 1.8)), B + V((7.4, 0.2, 1.9)), B + V((2.0, 4.0, 3.0)), B + V((0, 7.0, 4.4))], lens=[22, 22, 20, 20])
 # 6 low between the jacks as the dollies roll in
-fly(L(4), W("Then"), [B + V((-10.0, -5.0, 1.0)), B + V((-7.0, -4.4, 0.9)), B + V((-4.0, -4.0, 1.0))], [B + V((-6.0, 7.0, 0.6)), B + V((-2.5, 7.0, 0.6)), B + V((1.0, 7.0, 0.8))], lens=[18, 18, 18], into="cut")
+fly(L(4), W("Then"), [B + V((10.0, -5.0, 1.0)), B + V((7.0, -4.2, 0.9)), B + V((4.0, -4.0, 1.0))], [B + V((6.0, 7.0, 0.6)), B + V((2.5, 7.0, 0.6)), B + V((-1.0, 7.0, 0.8))], lens=[18, 18, 18], into="cut")
 # 7 crane up over the lifted house: "the city had to make room"
 fly(W("Then"), L(5), [B + V((2.0, -6.0, 2.0)), B + V((1.0, -10.0, 9.0)), B + V((0.0, -12.0, 15.0))], [B + V((0, 7.0, 3.0)), B + V((0, 7.0, 4.0)), B + V((0, 0.0, 2.0))], lens=[20, 20, 18])
 # 8 down the curb as the meters come out
-fly(L(5), W("Tree"), [C + V((-19.0, -10.6, 1.5)), C + V((-12.0, -10.8, 1.7)), C + V((-5.0, -10.6, 2.0))], [C + V((-12.0, -7.3, 1.0)), C + V((-5.0, -7.3, 1.0)), C + V((2.0, -7.0, 1.4))], lens=24, into="cut")
+fly(L(5), W("Tree"), [C + V((-18.0, -9.8, 1.2)), C + V((-12.0, -9.9, 1.3)), C + V((-6.0, -9.8, 1.6))], [C + V((-13.0, -7.4, 0.9)), C + V((-7.0, -7.4, 0.9)), C + V((0.0, -7.0, 1.2))], lens=22, into="cut")
 # 9 up with the bucket to the limb
 orbit(W("Tree"), W("Power"), C + V((7.0, -6.6, 0)), 11.0, -25, 15, h0=2.4, h1=6.5, look_z=4.6, lens=20, r1=10.0)
 # 10 the wires drop and the street light folds down
-fly(W("Power"), W("and", 1, W("came")), [C + V((10.0, -13.0, 3.0)), C + V((14.0, -14.0, 4.5)), C + V((18.0, -14.0, 3.6))], [C + V((14.0, 0.0, 6.0)), C + V((16.0, -6.0, 4.0)), C + V((20.0, -6.0, 2.0))], lens=[18, 18, 20])
+fly(W("Power"), W("and", 1, W("came")), [C + V((4.0, -12.0, 2.5)), C + V((9.0, -13.0, 3.0)), C + V((13.0, -14.0, 3.0))], [C + V((14.0, 0.0, 6.0)), C + V((18.0, -5.0, 4.0)), C + V((21.0, -7.0, 2.0))], lens=[18, 18, 20])
 # 11 the bus swings onto the detour
 fly(W("and", 1, W("came")), L(6), [C + V((20.0, -11.0, 2.4)), C + V((24.0, -9.0, 3.2)), C + V((22.0, -5.0, 4.6))], [C + V((14.0, 2.6, 2.0)), C + V((26.0, 6.0, 2.0)), C + V((31.0, 14.0, 2.0))], lens=[20, 20, 22])
 # 12 the permit counter: along the stamping clerks, rising to the wall of agencies
 fly(L(6), L(7), [D + V((-5.0, -3.6, 1.7)), D + V((-1.0, -4.4, 2.0)), D + V((2.5, -5.2, 2.6))], [D + V((-2.0, 1.2, 1.4)), D + V((0.0, 2.6, 2.2)), D + V((0.0, 4.0, 3.2))], lens=[22, 20, 18], into="cut")
 # 13 "top speed": the radar sign reads 1, swing to the crawling rig behind it
-fly(L(7), W("guy"), [A + V((12.0, -10.6, 2.8)), A + V((10.5, -11.4, 3.0)), A + V((9.0, -12.6, 3.4))], [A + V((17.0, -7.4, 3.3)), A + V((14.0, -5.5, 3.1)), A + V((XR(W("guy")) + 2, 0, 2.8))], lens=[24, 22, 20], into="cut")
+fly(L(7), W("guy"), [A + V((13.0, -11.0, 3.0)), A + V((12.0, -11.6, 3.1)), A + V((10.0, -12.6, 3.4))], [A + V((17.0, -7.4, 3.2)), A + V((16.8, -7.2, 3.2)), A + V((XR(W("guy")) + 2, 0, 2.8))], lens=[26, 24, 20], into="cut")
 # 14 the dog walker overtakes the cab (camera rides along with him)
-_wk = [W("guy") - 0.3 + k * (L(8) - W("guy") + 0.3) / 3 for k in range(4)]
-fly(_wk[0], _wk[-1], [A + V((XR(W("guy")) + 1.0 + 1.6 * (tt - W("guy") + 1.2) + 1.5, -12.6, 1.9)) for tt in _wk],
-    [A + V((XR(W("guy")) + 1.0 + 1.6 * (tt - W("guy") + 1.2) - 0.8, -6.6, 1.2)) for tt in _wk], lens=22, ease="linear")
+_wk = [W("guy") - 0.3 + k * (L(8) - W("guy") + 0.3) / 4 for k in range(5)]
+fly(_wk[0], _wk[-1], [WPOS(tt) + V((2.4, -4.4, 1.8)) for tt in _wk], [WPOS(tt) + V((-1.2, 1.6, 1.0)) for tt in _wk], lens=22, ease="linear")
 # 15 downhill: fly down the grade beside the rig, then around to the worried mover
 _dh = [L(8) + k * (W("mover") - L(8)) / 3 for k in range(4)]
 fly(_dh[0], _dh[-1], [E + V((EX(tt) + [14, 18, 22, 24][k], -20.0, ez(EX(tt) + 18) + [12, 10, 8, 6.5][k])) for k, tt in enumerate(_dh)],
@@ -384,6 +387,6 @@ fly(L(9), L(10), [A + V((-37.0, 5.0, 1.6)), A + V((-31.0, 5.6, 1.7)), A + V((-25
 # 17 nightfall on Fulton: drop in from above the lamps to the parked house
 fly(L(10), L(11), [F + V((-18.0, -24.0, 16.0)), F + V((-10.0, -19.0, 9.0)), F + V((-4.0, -16.0, 4.2))], [F + V((0, 0, 2.0)), F + V((0, 0, 4.0)), F + V((-4.0, -6.0, 2.6))], lens=[18, 18, 20], into="cut")
 # 18 the bill: around the $400,000 board and the owner
-orbit(L(11), L(12), F + V((2.0, -7.0, 0)), 7.0, -70, -20, h0=2.2, h1=2.8, look_z=1.9, lens=22, r1=6.0)
+orbit(L(11), L(12), F + V((5.0, -7.2, 0)), 6.0, -35, 5, h0=2.0, h1=2.6, look_z=1.7, lens=22, r1=5.2)
 # 19 first since 1974: past the sign, rising and pulling back over the lit street
 fly(L(12), DUR, [F + V((-8.0, -13.0, 2.4)), F + V((-2.0, -22.0, 8.0)), F + V((4.0, -32.0, 16.0))], [F + V((-5.0, -7.7, 2.2)), F + V((-2.0, -2.0, 4.0)), F + V((0, 2.0, 5.0))], lens=[22, 20, 18])
