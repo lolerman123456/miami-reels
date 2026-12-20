@@ -1,9 +1,14 @@
-# TruLoader performance (last 30 days, pulled 2026-12-19T15:28Z)
+# TruLoader performance (last 30 days, pulled 2026-12-20T15:42Z)
 
 ## Facebook Page Reels (sorted by plays)
 
 | date | video | plays | reach | avg watch | hook | first line |
 |---|---|---|---|---|---|---|
+| 2026-12-20 | tl-roofice | ? | ? | ? | THIS ROOF SNOW CAN COST $1,500 | Look at the roof of that trailer. In New Jersey, the snow up there can |
+| 2026-12-20 | tl-kingpin | ? | ? | ? | CALIFORNIA'S 40-FOOT TRAILER RULE | Roll into California with your trailer wheels slid all the way back, a |
+| 2026-12-19 | tl-tvboard | ? | ? | ? | THE FIRST LOAD BOARD WAS A TV | The first electronic load board wasn't an app. It was a TV screen in a |
+| 2026-12-19 | tl-wind | ? | ? | ? | 157 TRUCKS BLOWN OVER IN ONE YEAR | Why would Wyoming close the interstate to empty trucks, but let the fu |
+| 2026-12-19 | tl-house | ? | ? | ? | SIX HOURS TO DRIVE SIX BLOCKS | A truck spent six hours driving six blocks. |
 | 2026-12-19 | tl-banana | ? | ? | ? | THIS REEFER KEEPS BANANAS WARM | This trailer is refrigerated. But its real job is keeping the cargo fr |
 | 2026-12-19 | tl-idle | ? | ? | ? | THIS SOUND COSTS YOU $8,000 A YEAR | Hear that low rumble outside every truck stop at two in the morning? T |
 | 2026-12-19 | tl-dock | ? | ? | ? | ONE FOOT OF ROOM, IN THE RAIN | Picture this. A rainy night at a busy warehouse. Jada has to back her  |
@@ -129,62 +134,58 @@
 | 2026-11-21 | ? | ? | ? | ? |  | What your truck says about you. Be honest, which one are you? |
 | 2026-11-20 | ? | ? | ? | ? |  | Five signs that load is a scam. Number three gets drivers every week. |
 | 2026-11-20 | ? | ? | ? | ? |  | 🚛 Highest paying lanes this week (Nov 16 – Nov 22) |
-| 2026-11-20 | ? | ? | ? | ? |  | 🚛 Highest paying lanes this week (Nov 16 – Nov 22) |
-| 2026-11-20 | ? | ? | ? | ? |  | 🚛 The #1 paying lane on the load boards this week (Nov 16 – Nov 22).  |
-| 2026-11-19 | ? | ? | ? | ? |  | ⛽ Diesel by region this week (EIA, week of 11/16/26). U.S. avg $5.937/ |
-| 2026-11-19 | ? | ? | ? | ? |  | 💰 States paying the most per mile this week (nov 16 – nov 22) |
 
 ## Instagram @truloader (sorted by views)
 
 | date | video | views | reach | likes | shares | saves | avg watch | hook |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-13 | ? | 1937 | 1586 | 16 | 2 | 3 | 14.6s | $22 for a jug of DEF inside the store |
-| 2026-12-19 | tl-idle | 1744 | 1336 | 51 | 0 | 4 | 29.6s | THIS SOUND COSTS YOU $8,000 A YEAR |
+| 2026-12-20 | tl-kingpin | 9583 | 6640 | 188 | 11 | 31 | 32.4s | CALIFORNIA'S 40-FOOT TRAILER RULE |
+| 2026-12-20 | tl-roofice | 2976 | 2116 | 57 | 1 | 1 | 32.2s | THIS ROOF SNOW CAN COST $1,500 |
+| 2026-12-13 | ? | 1937 | 1587 | 16 | 2 | 3 | 14.6s | $22 for a jug of DEF inside the store |
+| 2026-12-19 | tl-idle | 1758 | 1341 | 52 | 0 | 4 | 29.5s | THIS SOUND COSTS YOU $8,000 A YEAR |
 | 2026-12-16 | tl-decal | 1690 | 1277 | 78 | 0 | 3 | 35.5s | THIS LITTLE STICKER SAVES HOURS |
-| 2026-12-16 | tl-weighstation | 1566 | 1260 | 49 | 2 | 4 | 35.2s | THE SCALE SAID ONE THOUSAND OVER |
-| 2026-12-18 | tl-blade | 1421 | 1205 | 38 | 4 | 1 | 27.3s | THIS LOAD IS LONGER THAN TWO SEMIS |
-| 2026-12-18 | tl-placard | 1402 | 1168 | 73 | 0 | 5 | 29.7s | THIS NUMBER TELLS FIREFIGHTERS EVERYTHING |
-| 2026-12-19 | tl-dock | 1394 | 1151 | 42 | 0 | 4 | 30.4s | ONE FOOT OF ROOM, IN THE RAIN |
-| 2026-12-18 | tl-tape | 1364 | 1110 | 41 | 0 | 0 | 31.5s | THIS TAPE STOPS CARS FROM HITTING YOU |
-| 2026-12-16 | tl-tugtest | 1357 | 1119 | 73 | 1 | 2 | 31.9s | HE SKIPPED ONE STEP AT 5 AM |
-| 2026-12-17 | tl-parking | 1312 | 1110 | 58 | 1 | 4 | 28.1s | THE NIGHT NO LOT HAD ROOM |
+| 2026-12-16 | tl-weighstation | 1570 | 1262 | 49 | 2 | 4 | 35.1s | THE SCALE SAID ONE THOUSAND OVER |
+| 2026-12-19 | tl-wind | 1510 | 1088 | 24 | 1 | 0 | 25.8s | 157 TRUCKS BLOWN OVER IN ONE YEAR |
+| 2026-12-19 | tl-banana | 1442 | 1090 | 29 | 0 | 0 | 20.2s | THIS REEFER KEEPS BANANAS WARM |
+| 2026-12-18 | tl-blade | 1425 | 1209 | 38 | 4 | 1 | 27.3s | THIS LOAD IS LONGER THAN TWO SEMIS |
+| 2026-12-18 | tl-placard | 1418 | 1177 | 74 | 0 | 5 | 29.6s | THIS NUMBER TELLS FIREFIGHTERS EVERYTHING |
+| 2026-12-19 | tl-dock | 1407 | 1158 | 43 | 0 | 4 | 30.5s | ONE FOOT OF ROOM, IN THE RAIN |
+| 2026-12-18 | tl-tape | 1371 | 1119 | 41 | 0 | 0 | 31.6s | THIS TAPE STOPS CARS FROM HITTING YOU |
+| 2026-12-16 | tl-tugtest | 1358 | 1121 | 73 | 1 | 2 | 31.9s | HE SKIPPED ONE STEP AT 5 AM |
+| 2026-12-17 | tl-parking | 1314 | 1112 | 58 | 1 | 4 | 28.1s | THE NIGHT NO LOT HAD ROOM |
 | 2026-12-13 | ? | 1312 | 1028 | 19 | 0 | 0 | 14.9s | Two a.m. quick question from dispatch |
 | 2026-12-10 | ? | 1312 | 1067 | 28 | 12 | 2 | 14.3s | Three a.m. hits different when you still have 70 m |
 | 2026-12-14 | ? | 1300 | 1014 | 21 | 1 | 1 | 15.4s | 3am reefer alarm hits different |
-| 2026-12-15 | zack-truck-air-brakes | 1294 | 1034 | 42 | 0 | 1 | 18.7s | If a semi loses all its air, the brakes don't fail |
-| 2026-12-17 | tl-gators | 1291 | 1064 | 45 | 0 | 0 | 31.2s | A TIRE CHUNK FLEW AT HER WINDSHIELD |
-| 2026-12-19 | tl-banana | 1250 | 888 | 22 | 0 | 0 | 20.5s | THIS REEFER KEEPS BANANAS WARM |
+| 2026-12-15 | zack-truck-air-brakes | 1295 | 1034 | 42 | 0 | 1 | 18.7s | If a semi loses all its air, the brakes don't fail |
+| 2026-12-17 | tl-gators | 1293 | 1064 | 45 | 0 | 0 | 31.2s | A TIRE CHUNK FLEW AT HER WINDSHIELD |
+| 2026-12-19 | tl-tvboard | 1213 | 1056 | 15 | 1 | 1 | 20.4s | THE FIRST LOAD BOARD WAS A TV |
 | 2026-12-14 | ? | 1204 | 1040 | 11 | 1 | 0 | 9.5s | Breakfast at 11pm and nobody blinks |
-| 2026-12-16 | tl-bridge | 1191 | 1024 | 46 | 0 | 1 | 28.9s | THIS BRIDGE EATS TRUCKS |
-| 2026-12-18 | tl-liftaxle | 1175 | 1041 | 52 | 1 | 1 | 39.6s | WHY ARE THOSE TRUCK WHEELS IN THE AIR |
-| 2026-12-17 | tl-jackknife | 755 | 651 | 34 | 0 | 1 | 23.0s | HE SLAMMED THE BRAKES ON ICE |
-| 2026-12-12 | ? | 737 | 651 | 6 | 0 | 0 | 8.1s | One warning light, three days off the road |
-| 2026-12-15 | zack-truck-jake-brake | 592 | 483 | 8 | 0 | 0 | 21.0s | That loud BRRRAP on the highway? Here's what a jak |
-| 2026-12-15 | vox-truck-62-days | 564 | 433 | 6 | 0 | 0 | 33.5s | 62 days to cross America. Today a trucker does it  |
+| 2026-12-16 | tl-bridge | 1193 | 1026 | 46 | 0 | 1 | 28.8s | THIS BRIDGE EATS TRUCKS |
+| 2026-12-18 | tl-liftaxle | 1179 | 1044 | 52 | 1 | 1 | 39.5s | WHY ARE THOSE TRUCK WHEELS IN THE AIR |
+| 2026-12-17 | tl-jackknife | 756 | 651 | 34 | 0 | 1 | 23.0s | HE SLAMMED THE BRAKES ON ICE |
+| 2026-12-12 | ? | 739 | 651 | 6 | 0 | 0 | 8.1s | One warning light, three days off the road |
+| 2026-12-15 | zack-truck-jake-brake | 593 | 484 | 8 | 0 | 0 | 20.9s | That loud BRRRAP on the highway? Here's what a jak |
+| 2026-12-15 | vox-truck-62-days | 565 | 434 | 6 | 0 | 0 | 33.4s | 62 days to cross America. Today a trucker does it  |
 | 2026-12-13 | ? | 559 | 431 | 8 | 0 | 0 | 13.1s | 400 lbs over on the drives, legal by 20 |
-| 2026-12-12 | ? | 543 | 430 | 5 | 0 | 0 | 10.8s | 6 hours waiting, 20 minutes unloading |
-| 2026-12-15 | ? | 473 | 327 | 11 | 0 | 0 | 18.8s | Appointment at 8. Still at the dock at noon. Deten |
+| 2026-12-12 | ? | 546 | 431 | 5 | 0 | 0 | 10.9s | 6 hours waiting, 20 minutes unloading |
+| 2026-12-15 | ? | 474 | 328 | 11 | 0 | 0 | 18.8s | Appointment at 8. Still at the dock at noon. Deten |
 | 2026-12-11 | ? | 371 | 286 | 3 | 0 | 1 | 13.8s | Year ten driver had one piece of advice for the ro |
-| 2026-12-09 | ? | 257 | 210 | 5 | 0 | 1 | 9.8s | First hot meal in 3 days and dispatch calls with a |
 | 2026-12-10 | ? | 186 | 161 | 1 | 0 | 0 | 10.8s | Found out at the scale my load was double brokered |
+| 2026-12-19 | tl-house | 184 | 132 | 6 | 0 | 0 | 20.6s | SIX HOURS TO DRIVE SIX BLOCKS |
 | 2026-12-09 | ? | 181 | 153 | 0 | 0 | 1 | 10.7s | $4,800 for a turbo and 2 days down. Trucking. |
-| 2026-12-12 | ? | 179 | 132 | 0 | 0 | 0 | 82.6s | He really took the last spot and said nice truck |
-| 2026-12-15 | tl-stopping | 162 | 120 | 2 | 0 | 0 | 11.7s | A car cuts you off at 65 mph. Now what? 🚛💨 |
-| 2026-12-09 | ? | 161 | 125 | 0 | 0 | 0 | 10.6s | Diesel jumped 40 cents overnight and the broker st |
+| 2026-12-12 | ? | 180 | 132 | 0 | 0 | 0 | 82.0s | He really took the last spot and said nice truck |
+| 2026-12-15 | tl-stopping | 163 | 121 | 2 | 0 | 0 | 11.6s | A car cuts you off at 65 mph. Now what? 🚛💨 |
 | 2026-12-16 | tl-nozone | 160 | 150 | 2 | 0 | 0 | 11.9s | HE COULDN'T SEE THE CAR |
-| 2026-12-11 | ? | 154 | 124 | 0 | 0 | 0 | 9.4s | Fifteen minutes waiting on a hot dog run |
-| 2026-12-15 | vox-truck-i90 | 153 | 124 | 0 | 1 | 0 | 12.4s | America's longest interstate is over 3,000 miles.  |
-| 2026-12-15 | tl-72percent | 150 | 127 | 1 | 0 | 0 | 7.9s | Look around any grocery store. Almost everything i |
-| 2026-12-11 | ? | 148 | 126 | 0 | 0 | 0 | 11.7s | $1.40 all in and he said it was a good deal |
-| 2026-12-18 | tl-box | 146 | 123 | 4 | 0 | 0 | 24.2s | A TRUCKER GOT BORED AND CHANGED THE WORLD |
+| 2026-12-11 | ? | 155 | 125 | 0 | 0 | 0 | 9.4s | Fifteen minutes waiting on a hot dog run |
+| 2026-12-15 | vox-truck-i90 | 154 | 125 | 0 | 1 | 0 | 12.3s | America's longest interstate is over 3,000 miles.  |
+| 2026-12-15 | tl-72percent | 151 | 128 | 1 | 0 | 0 | 7.9s | Look around any grocery store. Almost everything i |
+| 2026-12-11 | ? | 151 | 128 | 0 | 0 | 0 | 11.9s | $1.40 all in and he said it was a good deal |
+| 2026-12-18 | tl-box | 149 | 126 | 4 | 0 | 0 | 23.9s | A TRUCKER GOT BORED AND CHANGED THE WORLD |
 | 2026-12-10 | ? | 143 | 117 | 0 | 0 | 0 | 12.5s | No touch freight they said. $300 lumper they meant |
-| 2026-12-17 | tl-chains | 138 | 131 | 1 | 0 | 0 | 16.5s | NO CHAINS? THAT'S $1,000 |
-| 2026-12-15 | stick-truck-broker-truth | 134 | 117 | 0 | 0 | 2 | 11.3s | What if you could hear what your broker REALLY thi |
-| 2026-12-09 | ? | 121 | 101 | 0 | 0 | 0 | 4.2s | 🚛 The #1 paying lane on the load boards this week |
+| 2026-12-17 | tl-chains | 139 | 132 | 1 | 0 | 0 | 16.4s | NO CHAINS? THAT'S $1,000 |
+| 2026-12-15 | stick-truck-broker-truth | 135 | 118 | 0 | 0 | 2 | 11.2s | What if you could hear what your broker REALLY thi |
 | 2026-12-11 | ? | 119 | 106 | 0 | 0 | 0 | 6.0s | 🚛 Highest paying lanes this week (Dec 7 – Dec 13) |
 | 2026-12-10 | ? | 119 | 104 | 0 | 0 | 0 | 7.0s | 🚛 Highest paying lanes this week (Dec 7 – Dec 13) |
-| 2026-12-12 | ? | 117 | 100 | 1 | 0 | 1 | 8.3s | 💰 States paying the most per mile this week (dec  |
-| 2026-12-08 | ? | 117 | 106 | 1 | 0 | 1 | 7.1s | Would you deadhead 200 miles for this one? 🤔 |
+| 2026-12-12 | ? | 118 | 101 | 1 | 0 | 1 | 8.8s | 💰 States paying the most per mile this week (dec  |
 | 2026-12-13 | ? | 116 | 105 | 1 | 0 | 1 | 5.4s | ⛽ Diesel by region this week (EIA, week of 12/07/2 |
 | 2026-12-14 | ? | 112 | 106 | 1 | 0 | 1 | 4.5s | 💰 States paying the most per mile this week (dec  |
-| 2026-12-09 | truloader-never-asleep-doc | 48 | 40 | 1 | 0 | 0 | 8.3s | Why truckers fall asleep, and the method pros use  |
