@@ -1,0 +1,185 @@
+{
+  "title": "Florida holiday plans this week need better source details",
+  "sources": [
+    "The Palm Beach Post",
+    "www.tampabaybeacons.com",
+    "Yahoo",
+    "AllEvents"
+  ],
+  "collaborators": [],
+  "igCaption": "I still need the event details before I send you across Florida.\n\nSources: The Palm Beach Post, www.tampabaybeacons.com, Yahoo, AllEvents\n\n#FloridaEvents #HolidayPlans #FloridaWeekend #LocalGuide",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "I can’t build this guide cleanly yet. The material here gives headline-level holiday listings, but not enough details for a full Florida plan.",
+      "overlay": [
+        "NEED DETAILS",
+        "FOR THIS GUIDE"
+      ],
+      "emojis": [
+        "📍",
+        "🎄",
+        "🗓️",
+        "🔎"
+      ],
+      "location": {
+        "name": "Florida State Capitol",
+        "lat": 30.438118,
+        "lon": -84.281296,
+        "h": 30
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For Miami, I only have broad holiday and weekend guides, including Miami art and culture events, best things to do in Miami this weekend, and things to do with kids in Miami this weekend. I do not have one verified event with a time, venue, and price.",
+      "caption": "For Miami, I only have broad holiday and weekend guides. I do not have one verified event with a time, venue, and price.",
+      "overlay": "MIAMI",
+      "badge": "GUIDE ONLY",
+      "sub": "No single verified event",
+      "emoji": "📍",
+      "stats": [
+        {
+          "value": "3",
+          "label": "Miami guides"
+        }
+      ],
+      "source": "Provided sources",
+      "location": {
+        "name": "Florida State Capitol",
+        "lat": 30.438118,
+        "lon": -84.281296,
+        "h": 30
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 800,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Orlando has holiday roundups too, including the 20 best places to see Christmas lights in Orlando in 2026, Orlando Holiday Events Guide 2026, and 30 best things to do with kids in Orlando in December 2026. That still leaves the exact event details out. At the light displays, open NEAR and see who else showed up.",
+      "caption": "Orlando has holiday roundups too, including Christmas lights, a holiday events guide, and kids' December picks. The exact event details are still missing. At the light displays, open NEAR and see who else showed up.",
+      "overlay": "ORLANDO",
+      "badge": "ROUNDUP ONLY",
+      "sub": "No date or ticket info",
+      "emoji": "🗓️",
+      "stats": [
+        {
+          "value": "3",
+          "label": "Orlando guides"
+        }
+      ],
+      "source": "Provided sources",
+      "location": {
+        "name": "Bo Diddley Plaza",
+        "lat": 29.651634,
+        "lon": -82.324826,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 60,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tampa also shows up with broad listings like Things To Do In Tampa This Weekend and Holiday Happenings around Tampa Bay. I still need a specific event name, venue, hours, and price before I can send anyone there. If you end up at Tampa holiday stuff, check NEAR for who’s there.",
+      "caption": "Tampa also shows up with broad listings like Things To Do In Tampa This Weekend and Holiday Happenings around Tampa Bay. I still need a specific event name, venue, hours, and price. If you end up at Tampa holiday stuff, check NEAR for who’s there.",
+      "overlay": "TAMPA",
+      "badge": "ROUNDUP ONLY",
+      "sub": "Needs a specific listing",
+      "emoji": "🎄",
+      "stats": [
+        {
+          "value": "2",
+          "label": "Tampa guides"
+        }
+      ],
+      "source": "www.tampabaybeacons.com",
+      "location": {
+        "name": "St. Petersburg Pier",
+        "lat": 27.773056,
+        "lon": -82.621111,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 215,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "West Palm Beach has a named event, Holiday Toy Drive Happy Hour with Community Partners of South Florida. The headline gives the name, but not the venue, time, or ticket price. If you go, open NEAR and see who’s at the toy drive too.",
+      "caption": "West Palm Beach has a named event, Holiday Toy Drive Happy Hour with Community Partners of South Florida. The headline gives the name, but not the venue, time, or ticket price. If you go, open NEAR and see who’s at the toy drive too.",
+      "overlay": "WEST PALM",
+      "badge": "NAMED EVENT",
+      "sub": "Details still missing",
+      "emoji": "🎁",
+      "stats": [
+        {
+          "value": "1",
+          "label": "named event"
+        }
+      ],
+      "source": "The Palm Beach Post",
+      "location": {
+        "name": "Downtown West Palm Beach",
+        "lat": 26.713382,
+        "lon": -80.053375,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 120,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Send the event links, and I’ll turn this into a clean Florida guide with the missing details. If you spotted someone at the event but never got their name, NEAR shows you who walked past you, so get NEAR before your next holiday night out.",
+      "overlay": "SEND LINKS 🔎",
+      "sub": "Need names, dates, venues",
+      "location": {
+        "name": "Downtown West Palm Beach",
+        "lat": 26.713382,
+        "lon": -80.053375,
+        "h": 25
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 180
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "217-florida-holiday-plans-this-week-need-bet"
+}
