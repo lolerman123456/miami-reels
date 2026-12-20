@@ -1,0 +1,100 @@
+{
+  "sector": "WORLD",
+  "cover": {
+    "top": "TALKS OF",
+    "main": "MILITARY ACTION",
+    "highlight": "HUNDREDS OF TROOPS",
+    "bottom": "TO A U.S. BASE IN CUBA",
+    "blur": false,
+    "photo": {
+      "query": "Guantanamo Bay Naval Base Cuba aerial Wikimedia Commons",
+      "prompt": "dramatic aerial view of a U.S. military base on the Cuban coast, with the sea, runway and perimeter visible under heavy clouds"
+    },
+    "emojis": [
+      "🇺🇸",
+      "🇨🇺",
+      "⚠️"
+    ],
+    "logos": [],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: WSVN 7News",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "WORLD",
+      "headline": "Talks of military action now center on troops",
+      "highlight": "military action",
+      "body": "The SOFX Report said Pentagon plans call for sending hundreds of troops to a U.S. base in Cuba.",
+      "place": "Cuba",
+      "source": "The SOFX Report",
+      "photo": {
+        "query": "United States military transport aircraft troops Wikimedia Commons",
+        "prompt": "dramatic photo of U.S. military transport aircraft on a runway at dusk, with troops and equipment nearby"
+      },
+      "emoji": "🪖",
+      "chip": "HUNDREDS",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Hoodline"
+    },
+    {
+      "tag": "WORLD",
+      "headline": "High-level planning is reportedly underway",
+      "highlight": "planning",
+      "body": "Scripps News said high-level military planning is underway for a potential U.S. operation in Cuba.",
+      "place": "Washington and Cuba",
+      "source": "Scripps News",
+      "photo": {
+        "query": "Pentagon building aerial Wikimedia Commons",
+        "prompt": "dramatic exterior photo of the Pentagon at dusk with storm clouds over Washington"
+      },
+      "emoji": "🏛️",
+      "chip": "DEC 19",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News"
+    },
+    {
+      "tag": "WORLD",
+      "headline": "Trump pressure on Havana is mounting",
+      "highlight": "pressure",
+      "body": "Firstpost said the U.S. is preparing for possible military action as Trump’s pressure on Havana mounts. Military.com said the administration is weighing action to oust Cuba’s leaders.",
+      "place": "Havana",
+      "source": "Firstpost",
+      "photo": {
+        "query": "Havana Cuba Capitolio flags Wikimedia Commons",
+        "prompt": "street-level photo of Havana near government buildings with Cuban flags and dark clouds"
+      },
+      "emoji": "🇨🇺",
+      "chip": "HAVANA",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Hoodline"
+    },
+    {
+      "tag": "WORLD",
+      "headline": "Cuba is readying defenses against an attack",
+      "highlight": "defenses",
+      "body": "Latin America Reports said Cuba is readying defenses against a possible U.S. attack. Al Jazeera also reported Cuba is strengthening defenses as pressure mounts.",
+      "place": "Cuba",
+      "source": "Latin America Reports",
+      "photo": {
+        "query": "Cuban military parade Havana tanks Wikimedia Commons",
+        "prompt": "dramatic photo of Cuban military vehicles during a parade in Havana, with soldiers and flags visible"
+      },
+      "emoji": "🛡️",
+      "chip": "DEFENSES",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News"
+    }
+  ],
+  "caption": "Talks of military action in Cuba hit South Florida hard.",
+  "hashtags": [
+    "#CubaNews",
+    "#LittleHavana"
+  ],
+  "collaborators": [],
+  "igCaption": "Talks of military action in Cuba hit South Florida hard.\n\n📰 Sources: The SOFX Report, Scripps News, Firstpost, Latin America Reports, WSVN\n\n#CubaNews #LittleHavana #miami #southflorida",
+  "kind": "brief",
+  "kicker": "THE DADE BRIEF ☕",
+  "date": "2026-12-20",
+  "id": "2026-12-20-brief"
+}
