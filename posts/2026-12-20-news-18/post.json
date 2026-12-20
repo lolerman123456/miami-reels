@@ -1,0 +1,118 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "POLICE SAY",
+    "main": "FLORIDA MAN ARRESTED AFTER",
+    "highlight": "THREATS",
+    "bottom": "TARGETED JEWISH + BLACK PEOPLE",
+    "blur": false,
+    "photo": {
+      "query": "St. Petersburg Florida police cruiser at night dramatic newsroom style",
+      "prompt": "dramatic St. Petersburg police cruiser with flashing lights outside a street at night, empty scene, sharp details, no people visible",
+      "mark": "stamp: ARRESTED"
+    },
+    "emojis": [
+      "🚨",
+      "📱",
+      "✡️",
+      "🔎"
+    ],
+    "logos": [],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "Police say threats targeted Jewish and Black people",
+      "highlight": "Jewish and Black",
+      "body": "FOX 13 Tampa Bay reported a St. Pete man was accused of plotting a mass shooting targeting Jewish and African American residents.",
+      "place": "St. Petersburg",
+      "source": "FOX 13 Tampa Bay",
+      "photo": {
+        "query": "St Petersburg police lights downtown night no people",
+        "prompt": "police lights on an empty St. Petersburg street at night, downtown buildings in the background, no people visible"
+      },
+      "emoji": "🚨",
+      "chip": "ST. PETE",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Police say the threats surfaced in an online neo-Nazi group",
+      "highlight": "online neo-Nazi group",
+      "body": "wtsp.com reported police said the threats to kill Black and Jewish people were made in a neo-Nazi group online.",
+      "place": "St. Petersburg",
+      "source": "wtsp.com",
+      "photo": {
+        "query": "phone screen dark chat app no readable text police lights",
+        "prompt": "close-up of a phone showing a generic dark chat app, no readable messages, no names, police lights reflected nearby"
+      },
+      "emoji": "📱",
+      "chip": "ONLINE",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "The arrest followed alleged Telegram threats",
+      "highlight": "Telegram",
+      "body": "The Jerusalem Post reported Florida police arrested the man over antisemitic Telegram threats of a mass shooting.",
+      "place": "Florida",
+      "source": "The Jerusalem Post",
+      "photo": {
+        "query": "smartphone messaging app dark table no readable text",
+        "prompt": "smartphone on a table with a generic messaging app glow, dark background, no private information visible"
+      },
+      "emoji": "✡️",
+      "chip": "TELEGRAM",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Police also said they seized an AK-style rifle",
+      "highlight": "AK-style rifle",
+      "body": "Fox News reported police said an AK-style rifle was seized after the alleged online threats.",
+      "place": "Florida",
+      "source": "Fox News",
+      "photo": {
+        "query": "police evidence rifle case dramatic lighting",
+        "prompt": "police evidence table with a rifle secured in a case, dramatic lighting, no people visible, no readable case files"
+      },
+      "emoji": "🔎",
+      "chip": "RIFLE",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "WPEC reported the Florida arrest on Dec. 20",
+      "highlight": "Dec. 20",
+      "body": "WPEC reported the Florida man was arrested over alleged mass shooting threats targeting Jewish and Black people.",
+      "place": "Florida",
+      "source": "WPEC",
+      "photo": {
+        "query": "Florida police vehicle flashing lights night road",
+        "prompt": "Florida police SUV with flashing lights at night outside a blocked street, no people visible"
+      },
+      "emoji": "📰",
+      "chip": "DEC 20",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "Police say the threats targeted Jewish and Black people, and an AK-style rifle was seized",
+  "hashtags": [
+    "#StPetersburg",
+    "#FloridaCrime"
+  ],
+  "collaborators": [],
+  "igCaption": "Police say the threats targeted Jewish and Black people, and an AK-style rifle was seized\n\n📰 Sources: FOX 13 Tampa Bay, wtsp.com, The Jerusalem Post, Fox News, WPEC\n\n#StPetersburg #FloridaCrime #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-20",
+  "id": "2026-12-20-news-18"
+}
