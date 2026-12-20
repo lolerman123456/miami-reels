@@ -1,0 +1,110 @@
+{
+  "sector": "NIGHTLIFE",
+  "cover": {
+    "top": "THINGS EVERY GIRL",
+    "main": "DOES BEFORE",
+    "highlight": "A MIAMI",
+    "bottom": "NIGHT OUT",
+    "blur": false,
+    "photo": {
+      "query": "",
+      "prompt": "four invented Miami friends in sparkly outfits crowding around a bathroom mirror in a Brickell high-rise apartment, one holding a phone with a group chat open, sunset skyline glowing pink through the window, makeup bags and heels everywhere, cinematic flash photo"
+    },
+    "emojis": [
+      "💄",
+      "🌴",
+      "✨"
+    ],
+    "photoFile": "photo-cover.jpg",
+    "credit": "Photo: Steve Jurvetson from Los Altos, USA / CC BY 2.0",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You say 8:30 like it’s real",
+      "highlight": "8:30 like",
+      "body": "The reservation is in Brickell. The curling iron is still heating up at 9:12.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented woman in a satin top checking the time while curling her hair in a downtown Miami apartment, friends behind her picking outfits, Brickell skyline outside at dusk, chaotic glam prep, warm bathroom lighting"
+      },
+      "emoji": "⏰",
+      "chip": "STEP 1",
+      "photoFile": "photo-cover.jpg",
+      "credit": "Photo: Steve Jurvetson from Los Altos, USA / CC BY 2.0"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You send 14 outfit pics",
+      "highlight": "14 outfit",
+      "body": "Same mirror, different heels. The group chat is basically your personal stylist.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented Miami girl taking mirror selfies in a sleek black outfit while three outfit options hang on a door, phone showing a busy group chat, Wynwood loft bedroom, neon art on the wall, flash photography"
+      },
+      "emoji": "👗",
+      "chip": "THE POLL",
+      "photoFile": "photo-cover.jpg",
+      "credit": "Photo: Steve Jurvetson from Los Altos, USA / CC BY 2.0"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You book the Uber too early",
+      "highlight": "Uber too",
+      "body": "Now everyone’s yelling “two minutes” while the driver circles Mary Brickell Village.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "four invented friends rushing out of a Brickell apartment lobby in heels while one points at an Uber app on her phone, black car waiting outside near Mary Brickell Village, city lights, humid Miami night"
+      },
+      "emoji": "🚗",
+      "chip": "PANIC MODE",
+      "photoFile": "photo-cover.jpg",
+      "credit": "Photo: Steve Jurvetson from Los Altos, USA / CC BY 2.0"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You fix makeup in the club line",
+      "highlight": "club line",
+      "body": "South Beach wind said no. Your compact said relax, I got you.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented group of women touching up lip gloss and hair in a busy South Beach club line, velvet rope, palm trees, bright club lights spilling onto the sidewalk, ocean breeze movement, candid flash"
+      },
+      "emoji": "💋",
+      "chip": "LAST LOOK",
+      "photoFile": "photo-cover.jpg",
+      "credit": "Photo: Steve Jurvetson from Los Altos, USA / CC BY 2.0"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "You plan tomorrow before tonight starts",
+      "highlight": "tomorrow before",
+      "body": "One friend says beach. Another says brunch. You’re already checking both.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "invented Miami friends in a rideshare heading toward Wynwood at night, one looking up brunch spots on her phone and another showing South Beach weather, street murals passing outside, colorful neon reflections"
+      },
+      "emoji": "🌊",
+      "chip": "NEXT MOVE",
+      "photoFile": "photo-cover.jpg",
+      "credit": "Photo: Steve Jurvetson from Los Altos, USA / CC BY 2.0"
+    }
+  ],
+  "caption": "tag the friend who starts getting ready before the plans are even real 💄",
+  "hashtags": [
+    "#MiamiNightOut",
+    "#BrickellGirls"
+  ],
+  "collaborators": [],
+  "igCaption": "tag the friend who starts getting ready before the plans are even real 💄\n\n#MiamiNightOut #BrickellGirls #miami #southflorida",
+  "kind": "social",
+  "kicker": "MIAMI AFTER DARK 🪩",
+  "date": "2026-12-19",
+  "id": "2026-12-19-social-21"
+}
