@@ -1,0 +1,222 @@
+{
+  "title": "Florida holiday plans this week, from dinner to New Year's Eve",
+  "sources": [
+    "Eater Miami",
+    "Miami New Times",
+    "Secret Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Five Miami plans for the holiday week.\n\nSources: Eater Miami, Miami New Times, Secret Miami",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need a holiday plan this week that ends with a free New Year's Eve party at Ball & Chain?",
+      "overlay": [
+        "HOLIDAY",
+        "PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🍽️",
+        "🎶",
+        "💃"
+      ],
+      "location": {
+        "name": "Ball & Chain",
+        "lat": 25.7651,
+        "lon": -80.2197,
+        "h": 12
+      },
+      "shot": {
+        "type": "dive",
+        "range": 900,
+        "pitch": -32,
+        "heading": 105
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start at The Original Daily Bread Marketplace in Coconut Grove. The Mazzawi family has run it since 1975, with Middle Eastern and Greek products, plus shawarma, falafel, hummus, gyros, and baklava.",
+      "caption": "Start at The Original Daily Bread Marketplace in Coconut Grove. The Mazzawi family has run it since 1975, with Middle Eastern and Greek products, plus shawarma, falafel, hummus, gyros, and baklava.",
+      "overlay": "DAILY BREAD",
+      "badge": "SINCE 1975",
+      "sub": "Coconut Grove",
+      "emoji": "🥙",
+      "stats": [
+        {
+          "value": "1975",
+          "label": "family run"
+        }
+      ],
+      "source": "Eater Miami",
+      "location": {
+        "name": "The Original Daily Bread Marketplace",
+        "lat": 25.7408,
+        "lon": -80.2373,
+        "h": 10
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 700,
+        "pitch": -32,
+        "heading": 40,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Next is El Carajo on Southwest Seventeenth Avenue. It sits inside a Coconut Grove Mobil station, and the family-run restaurant, bakery, and wine shop carries more than 600 wines from around the world. If you stop in, open NEAR and see who else grabbed wine.",
+      "caption": "Next is El Carajo on SW 17th Ave. It sits inside a Coconut Grove Mobil station, and the family-run restaurant, bakery, and wine shop carries more than 600 wines from around the world. If you stop in, open NEAR and see who else grabbed wine.",
+      "overlay": "EL CARAJO",
+      "badge": "600+ WINES",
+      "sub": "Tapas inside a Mobil",
+      "emoji": "🍷",
+      "stats": [
+        {
+          "value": "600+",
+          "label": "wines"
+        }
+      ],
+      "source": "Eater Miami",
+      "location": {
+        "name": "El Carajo",
+        "lat": 25.7456,
+        "lon": -80.2232,
+        "h": 10
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 650,
+        "pitch": -32,
+        "heading": 155,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For a newer dinner, Anako is at 8222 NE Second Ave in Little River. Chefs Leicel Ros and Nancy Dominguez opened their first sit-down restaurant after building a following at Sili inside 1-800-Lucky.",
+      "caption": "For a newer dinner, Anako is at 8222 NE 2nd Ave in Little River. Chefs Leicel Ros and Nancy Dominguez opened their first sit-down restaurant after building a following at Sili inside 1-800-Lucky.",
+      "overlay": "ANAKO",
+      "badge": "8222 NE 2ND",
+      "sub": "First sit-down spot",
+      "emoji": "🍲",
+      "stats": [
+        {
+          "value": "8222",
+          "label": "NE 2nd Ave"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "Anako",
+        "lat": 25.8502,
+        "lon": -80.1924,
+        "h": 10
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 700,
+        "pitch": -32,
+        "heading": 230,
+        "degrees": 55,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "La Sponda gives you a holiday dinner with Biscayne Bay views. It opened in September 2026 from the team behind Daniel's steakhouses, with chef Danny Ganem cooking regional Italian dishes and a 42-ounce Wagyu porterhouse. If you're there, open NEAR and see who else is dining too.",
+      "caption": "La Sponda gives you a holiday dinner with Biscayne Bay views. It opened in September 2026 from the team behind Daniel's steakhouses, with chef Danny Ganem cooking regional Italian dishes and a 42-ounce Wagyu porterhouse. If you're there, open NEAR and see who else is dining too.",
+      "overlay": "LA SPONDA",
+      "badge": "42 OZ",
+      "sub": "Opened September 2026",
+      "emoji": "🍝",
+      "stats": [
+        {
+          "value": "42 OZ",
+          "label": "porterhouse"
+        },
+        {
+          "value": "2026",
+          "label": "opened"
+        }
+      ],
+      "source": "Eater Miami",
+      "location": {
+        "name": "La Sponda",
+        "lat": 25.7279,
+        "lon": -80.2361,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 305,
+        "degrees": 65,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "End the week at Ball & Chain in Little Havana. The venue opened in 1935, and its New Year's Eve party runs Thursday, December 31, from 8 p.m. to 2 a.m. RSVP is free.",
+      "caption": "End the week at Ball & Chain in Little Havana. The venue opened in 1935, and its New Year's Eve party runs Thursday, December 31, from 8 p.m. to 2 a.m. RSVP is free.",
+      "overlay": "BALL & CHAIN",
+      "badge": "FREE RSVP",
+      "sub": "1513 SW 8th St",
+      "emoji": "💃",
+      "stats": [
+        {
+          "value": "1935",
+          "label": "opened"
+        },
+        {
+          "value": "8 PM",
+          "label": "start time"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "Ball & Chain",
+        "lat": 25.7651,
+        "lon": -80.2197,
+        "h": 12
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 700,
+        "pitch": -32,
+        "heading": 85,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "That gives you five Miami stops for the holiday week. That gives you five Miami stops for the holiday week, and NEAR shows you the people who passed by at each one, so get NEAR before you go out tonight.",
+      "overlay": "PICK ONE 🎄",
+      "sub": "Tell us your plan",
+      "location": {
+        "name": "Ball & Chain",
+        "lat": 25.7651,
+        "lon": -80.2197,
+        "h": 12
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1300,
+        "pitch": -32,
+        "heading": 120
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "217-florida-holiday-plans-this-week-from-din"
+}
