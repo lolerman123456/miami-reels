@@ -1,0 +1,142 @@
+{
+  "sector": "DEALS",
+  "cover": {
+    "top": "SOUTH FLORIDA DEALS",
+    "main": "START AT WALGREENS",
+    "highlight": "$1.20",
+    "bottom": "THROUGH DEC 22",
+    "blur": false,
+    "photo": {
+      "query": "Walgreens storefront holiday shopping Wikimedia Commons",
+      "prompt": "bright Walgreens storefront at night with a close-up of holiday bottle labels and gift bags in the foreground"
+    },
+    "emojis": [
+      "🎁",
+      "🍩",
+      "🍫",
+      "💸"
+    ],
+    "logos": [
+      "walgreens.com",
+      "target.com",
+      "cvs.com",
+      "jamba.com",
+      "parisbaguette.com"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": [
+      "logo-c0.png",
+      "logo-c1.png",
+      "logo-c4.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "DEALS",
+      "headline": "Walgreens. Custom bottle labels are $1.20",
+      "highlight": "$1.20",
+      "body": "Walgreens has 70% off custom bottle labels through Dec. 22. Use code BOTTLE12 at checkout, with free in-store pickup where available.",
+      "place": "all locations",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Walgreens photo counter store Wikimedia Commons",
+        "prompt": "close-up of a custom holiday bottle label on a wine bottle beside a Walgreens pickup bag"
+      },
+      "emoji": "🎁",
+      "chip": "DEC 22",
+      "logo": "walgreens.com",
+      "color": "#E31837",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-1.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "CVS. Christmas candy is buy one, get one for $1",
+      "highlight": "BOGO $1",
+      "body": "CVS has Hershey's Kisses, Reese's and M&M's in the deal through Dec. 26. Order $35+ for free same-day delivery or use in-store pickup where available.",
+      "place": "all locations",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "CVS pharmacy candy aisle Christmas Wikimedia Commons",
+        "prompt": "holiday candy bags piled in a CVS aisle with red sale signs and Christmas colors"
+      },
+      "emoji": "🍫",
+      "chip": "DEC 26",
+      "logo": "cvs.com",
+      "color": "#CC0000",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration",
+      "logoFile": null
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Target. Beauty gift sets are buy one, get one 50% off",
+      "highlight": "50% off",
+      "body": "Target has beauty gift sets buy one, get one 50% off through Dec. 24 in-store and online. Target Circle Card holders get an extra 5% off and free shipping on qualifying orders.",
+      "place": "all locations",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Target store beauty aisle Wikimedia Commons",
+        "prompt": "Target beauty aisle with holiday gift sets stacked on a red display"
+      },
+      "emoji": "💄",
+      "chip": "DEC 24",
+      "logo": "target.com",
+      "color": "#CC0000",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-3.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Jamba. Regular-size bowls are $5 on Dec. 21",
+      "highlight": "$5",
+      "body": "Jamba has regular-size smoothie, Fusion or waffle bowls for $5 on Dec. 21 only.",
+      "place": "all locations",
+      "source": "Totally The Bomb",
+      "photo": {
+        "query": "Jamba Juice store smoothie bowl Wikimedia Commons",
+        "prompt": "colorful smoothie bowl on a counter inside a Jamba shop with fruit toppings visible"
+      },
+      "emoji": "🥣",
+      "chip": "DEC 21",
+      "logo": "jamba.com",
+      "color": "#F7941D",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration",
+      "logoFile": null
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Paris Baguette. Free chocolate bar or bear with $20",
+      "highlight": "FREE",
+      "body": "Paris Baguette has a free chocolate bar, Mr. Bear or Ms. Bear with a $20 purchase on Dec. 20 only.",
+      "place": "all locations",
+      "source": "Totally The Bomb",
+      "photo": {
+        "query": "Paris Baguette bakery storefront Wikimedia Commons",
+        "prompt": "Paris Baguette pastry case with holiday chocolates and bear-shaped treats near the register"
+      },
+      "emoji": "🥐",
+      "chip": "TODAY",
+      "logo": "parisbaguette.com",
+      "color": "#003876",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-5.png"
+    }
+  ],
+  "caption": "The Walgreens label is $1.20 through Dec. 22, send this to someone who needs it",
+  "hashtags": [
+    "#SouthFloridaDeals",
+    "#DEALS"
+  ],
+  "collaborators": [],
+  "igCaption": "The Walgreens label is $1.20 through Dec. 22, send this to someone who needs it\n\n📰 Sources: Hip2Save, Totally The Bomb\n\n#SouthFloridaDeals #DEALS #miami #southflorida",
+  "kind": "deals",
+  "kicker": "FREE & CHEAP IN SOUTH FLORIDA 🍔",
+  "date": "2026-12-20",
+  "id": "2026-12-20-deals"
+}
