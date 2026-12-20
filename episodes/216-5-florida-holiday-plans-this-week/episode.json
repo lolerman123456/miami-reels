@@ -1,0 +1,233 @@
+{
+  "title": "5 Florida holiday plans this week",
+  "sources": [
+    "Flamingo Magazine",
+    "That's So Tampa",
+    "The Detroit News",
+    "Miami New Times",
+    "Eater Miami",
+    "Secret Miami"
+  ],
+  "collaborators": [],
+  "igCaption": "Five Florida holiday plans, from lights to late-night music.\n\nSources: Flamingo Magazine, That's So Tampa, The Detroit News, Miami New Times, Eater Miami, Secret Miami\n\n#FloridaEvents #MiamiFood #TampaEvents #HolidayPlans",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need a Florida holiday plan this week, starting with lights and ending with late-night music?",
+      "overlay": [
+        "FLORIDA",
+        "HOLIDAY PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🍝",
+        "🎶",
+        "🚗"
+      ],
+      "location": {
+        "name": "Florida",
+        "lat": 27.6648,
+        "lon": -81.5158,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 2000,
+        "pitch": -32,
+        "heading": 180
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number five: start with holiday lights. Flamingo Magazine put together 11 places to see holiday lights in Florida on Friday, December 11.",
+      "caption": "Number 5: start with holiday lights. Flamingo Magazine put together 11 places to see holiday lights in Florida on Friday, Dec. 11.",
+      "overlay": "HOLIDAY LIGHTS",
+      "badge": "11 PLACES",
+      "sub": "Florida light guide",
+      "emoji": "🎄",
+      "stats": [
+        {
+          "value": "11",
+          "label": "light spots"
+        },
+        {
+          "value": "DEC 11",
+          "label": "guide date"
+        }
+      ],
+      "source": "Flamingo Magazine",
+      "location": {
+        "name": "Florida",
+        "lat": 27.6648,
+        "lon": -81.5158,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1800,
+        "pitch": -30,
+        "heading": 210,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number four: Tampa has a weekend guide. That's So Tampa posted things to do in Tampa this weekend on Monday, December 14, with festivals and events. If you hit one of those Tampa events, check NEAR for familiar faces there.",
+      "caption": "Number 4: Tampa has a weekend guide. That's So Tampa posted things to do in Tampa this weekend on Monday, Dec. 14, with festivals and events. If you hit one of those Tampa events, check NEAR for familiar faces there.",
+      "overlay": "TAMPA",
+      "badge": "DEC 14",
+      "sub": "Weekend event guide",
+      "emoji": "🎟️",
+      "stats": [
+        {
+          "value": "DEC 14",
+          "label": "guide date"
+        }
+      ],
+      "source": "That's So Tampa",
+      "location": {
+        "name": "Tampa Riverwalk",
+        "lat": 27.9472,
+        "lon": -82.4584,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 135,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number three: make it barbecue and cars. The Detroit News wrote on Wednesday, December 16, that Jimmy Jam BBQ Slam and Car Show celebrates 11 years of barbecue, community, and giving back.",
+      "caption": "Number 3: make it barbecue and cars. The Detroit News wrote on Wednesday, Dec. 16, that Jimmy Jam BBQ Slam and Car Show celebrates 11 years of barbecue, community, and giving back.",
+      "overlay": "BBQ + CARS",
+      "badge": "11 YEARS",
+      "sub": "Community car show",
+      "emoji": "🚗",
+      "stats": [
+        {
+          "value": "11",
+          "label": "years"
+        },
+        {
+          "value": "DEC 16",
+          "label": "article date"
+        }
+      ],
+      "source": "The Detroit News",
+      "location": {
+        "name": "Tampa Convention Center",
+        "lat": 27.9417,
+        "lon": -82.4569,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -34,
+        "heading": 80,
+        "degrees": 55,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Number two: book the new Italian room at the Guitar Hotel. Ristorante Caruso is open in the Oculus at Seminole Hard Rock Hollywood. Major Food Group named it for opera singer Enrico Caruso. If you go, open NEAR and see who’s at Caruso too.",
+      "caption": "Number 2: book the new Italian room at the Guitar Hotel. Ristorante Caruso is open in the Oculus at Seminole Hard Rock Hollywood. Major Food Group named it for opera singer Enrico Caruso. If you go, open NEAR and see who’s at Caruso too.",
+      "overlay": "CARUSO",
+      "badge": "NOW OPEN",
+      "sub": "Guitar Hotel dining",
+      "emoji": "🍝",
+      "stats": [
+        {
+          "value": "600",
+          "label": "wine selections"
+        },
+        {
+          "value": "4,000",
+          "label": "bottle cellar"
+        }
+      ],
+      "source": "Miami New Times",
+      "location": {
+        "name": "The Guitar Hotel",
+        "lat": 26.0513,
+        "lon": -80.2117,
+        "h": 90
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -35,
+        "heading": 245,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "And number one: save the late-night music plan. Montreux Jazz Festival Miami returns to The Hangar at Regatta Grove from March 4 to 7, with late-night jam sessions curated by Jon Batiste.",
+      "caption": "And number 1: save the late-night music plan. Montreux Jazz Festival Miami returns to The Hangar at Regatta Grove from March 4 to 7, with late-night jam sessions curated by Jon Batiste.",
+      "overlay": "MONTREUX",
+      "badge": "MAR 4-7",
+      "sub": "Late-night jam sessions",
+      "emoji": "🎶",
+      "stats": [
+        {
+          "value": "4",
+          "label": "nights"
+        },
+        {
+          "value": "MAR 4-7",
+          "label": "festival dates"
+        }
+      ],
+      "source": "Secret Miami",
+      "location": {
+        "name": "The Hangar at Regatta Grove",
+        "lat": 25.7285,
+        "lon": -80.2368,
+        "h": 12
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 310,
+        "degrees": 75,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Pick one for this week. Pick one for this week, and if you spot someone at the event you never got to talk to, NEAR shows you who they were before you head out tonight.",
+      "overlay": "PICK ONE 🎄",
+      "sub": "Drop your plan",
+      "location": {
+        "name": "The Hangar at Regatta Grove",
+        "lat": 25.7285,
+        "lon": -80.2368,
+        "h": 12
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1400,
+        "pitch": -30,
+        "heading": 320
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "216-5-florida-holiday-plans-this-week"
+}
