@@ -1,0 +1,85 @@
+{
+  "sector": "HEALTH",
+  "cover": {
+    "top": "A 2-YEAR-OLD GIRL",
+    "main": "DROWNED IN A",
+    "highlight": "HOME POOL",
+    "bottom": "IN SOUTHWEST MIAMI-DADE",
+    "blur": false,
+    "photo": {
+      "query": "Southwest Miami-Dade backyard swimming pool police lights night",
+      "prompt": "Dramatic nighttime photo of a Southwest Miami-Dade home with police lights reflecting on the backyard pool area, empty scene, no people visible",
+      "mark": "circle"
+    },
+    "emojis": [
+      "💔",
+      "🏊",
+      "🚨"
+    ],
+    "logos": [],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: WSVN 7News",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "HEALTH",
+      "headline": "A 2-year-old girl died after the drowning",
+      "highlight": "2-year-old girl",
+      "body": "Local 10 reported she drowned in a pool outside a southwest Miami-Dade home. The report was published Sunday, Dec. 20.",
+      "place": "Southwest Miami-Dade",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Miami-Dade backyard swimming pool at night police lights",
+        "prompt": "An empty backyard pool behind a Miami-Dade home at night, with emergency lights reflecting across the water and patio, no people visible"
+      },
+      "emoji": "💔",
+      "chip": "AGE 2",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News"
+    },
+    {
+      "tag": "HEALTH",
+      "headline": "The pool was outside a southwest Miami-Dade home",
+      "highlight": "outside a southwest",
+      "body": "Local 10 placed the drowning at a home pool in southwest Miami-Dade.",
+      "place": "Southwest Miami-Dade",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "South Florida house backyard swimming pool evening",
+        "prompt": "A quiet South Florida home with a still backyard swimming pool at dusk, viewed from behind the fence, no people visible"
+      },
+      "emoji": "🏠",
+      "chip": "HOME POOL",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News"
+    },
+    {
+      "tag": "HEALTH",
+      "headline": "NBC 6 described it as a family pool",
+      "highlight": "family pool",
+      "body": "NBC 6 South Florida reported Saturday that a toddler girl drowned in a family pool in Southwest Miami-Dade.",
+      "place": "Southwest Miami-Dade",
+      "source": "NBC 6 South Florida",
+      "photo": {
+        "query": "empty family backyard pool Florida patio toys",
+        "prompt": "An empty family backyard pool in South Florida with small pool toys near the patio edge, no people visible"
+      },
+      "emoji": "🏊",
+      "chip": "DEC 19",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News"
+    }
+  ],
+  "caption": "A 2-year-old drowned in a pool outside a southwest Miami-Dade home",
+  "hashtags": [
+    "#MiamiDade",
+    "#SouthFlorida"
+  ],
+  "collaborators": [],
+  "igCaption": "A 2-year-old drowned in a pool outside a southwest Miami-Dade home\n\n📰 Sources: WPLG Local 10, NBC 6 South Florida, CBS News, WSVN\n\n#MiamiDade #SouthFlorida #miami #southflorida",
+  "kind": "news",
+  "kicker": "MIAMI NEWS 🚨",
+  "date": "2026-12-20",
+  "id": "2026-12-20-news-10"
+}
