@@ -168,3 +168,52 @@ arc(cue(8,'then'),L(9),D,2.25,4.9,1.49,2.12,1.42,-9,15)
 arc(L(9),cue(9,'see'),loc(36,0),17,9,10,5,1.4,-38,21)
 push(cue(9,'see'),L(10),S+loc(-4,-8,3.2),S+loc(.16,-4.2,2),S+loc(0,-.2,1.83))
 arc(L(10),DUR,S,3.79,4.36,1.55,1.87,1.72,6,-12)
+
+# Keep the silhouette stable throughout the orbit. The headset follows the
+# outside of a continuous scalp shell, and the bun exits behind the cap.
+def fit_hair(person):
+    name=person.name
+    R=person.R
+    obj=bpy.data.objects[name+'_hair']
+    mat_h=obj.data.materials[0]
+    obj.modifiers.clear()
+    obj.scale=(1,1,1)
+    verts=[(0,0,1.094*R)]
+    faces=[]
+    n=96
+    for j in range(1,25):
+        for i in range(n):
+            a=math.tau*i/n
+            edge=1.48-.62*max(0,math.cos(a))+.042*math.sin(5*a)+.025*math.sin(9*a)
+            t=edge*min(j,23)/23
+            r=R*(1.061 if j<24 else .955)
+            verts.append((r*math.sin(t)*math.sin(a),-r*.97*math.sin(t)*math.cos(a),r*1.032*math.cos(t)))
+        for i in range(n):
+            u=1+(j-1)*n+i
+            v=1+(j-1)*n+(i+1)%n
+            faces.append((0,u,v) if j==1 else (u-n,u,v,v-n))
+    mesh=bpy.data.meshes.new(name+'_smoothScalp')
+    mesh.from_pydata(verts,[],faces)
+    mesh.materials.append(mat_h)
+    for poly in mesh.polygons:poly.use_smooth=True
+    obj.data=mesh
+    for node in mat_h.node_tree.nodes:
+        if node.type=='TEX_WAVE':node.inputs['Scale'].default_value=4
+    bpy.data.objects[name+'_headmesh'].modifiers['ink'].thickness=.011
+    band=bpy.data.objects.get(name+'_headset')
+    if band:
+        curve=band.data
+        curve.splines.clear()
+        sp=curve.splines.new('POLY')
+        sp.points.add(64)
+        for i,p in enumerate(sp.points):
+            a=math.pi*(i/64-.5)
+            p.co=(1.121*R*math.sin(a),.025*R,1.16*R*math.cos(a),1)
+        curve.bevel_depth=.014
+    bun=bpy.data.objects.get(name+'_bun')
+    if bun:
+        bun.location=(0,1.095*R,.13*R)
+        bun.scale=(.93,.93,.93)
+for moment in (0,L(8)):
+    radio.hand_to(moment,'R',(-.349,-.074,1.317),dur=.07)
+for actor in char3d.PEOPLE:fit_hair(actor)
