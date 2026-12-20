@@ -1,0 +1,132 @@
+{
+  "sector": "EVENTS",
+  "cover": {
+    "top": "SAVE THIS",
+    "main": "FOR EVERY BIG EVENT",
+    "highlight": "THIS WEEK",
+    "bottom": "IN SOUTH FLORIDA",
+    "blur": false,
+    "photo": {
+      "query": "South Florida event crowd night palm trees stage lights",
+      "prompt": "A dramatic nighttime South Florida event crowd with stage lights, palm trees, and people walking into a busy outdoor venue"
+    },
+    "emojis": [
+      "👀",
+      "🎶",
+      "🍽️"
+    ],
+    "logos": [],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "EVENTS",
+      "headline": "Ristorante Caruso Opens at the Guitar Hotel",
+      "highlight": "Ristorante Caruso",
+      "body": "Open now at Seminole Hard Rock Hotel & Casino Hollywood. The Carbone team’s new Italian restaurant serves fine-dining dinner in the Guitar Hotel Oculus in Hollywood.",
+      "place": "Seminole Hard Rock Hotel & Casino Hollywood, Hollywood",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Hollywood Florida luxury Italian restaurant Guitar Hotel interior",
+        "prompt": "A dramatic interior shot of a luxe Italian dining room inside the Guitar Hotel with sculpted ceiling details, warm lighting, and a plated pasta close-up"
+      },
+      "emoji": "🍝",
+      "chip": "OPEN NOW",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "CityPlace Holiday Magic With Free Events",
+      "highlight": "CityPlace",
+      "body": "December 18, West Palm Beach. CityPlace is running free holiday events this week in the downtown plaza.",
+      "place": "CityPlace, West Palm Beach",
+      "source": "WPEC",
+      "photo": {
+        "query": "CityPlace West Palm Beach holiday lights plaza",
+        "prompt": "A striking night scene of CityPlace in West Palm Beach with holiday lights, a decorated tree, and people crossing the plaza"
+      },
+      "emoji": "✨",
+      "chip": "DEC 18",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "New World Symphony: Sounds of the Season",
+      "highlight": "Sounds of the Season",
+      "body": "December 20, Miami Beach. New World Symphony’s holiday concert is on the calendar this week.",
+      "place": "New World Symphony, Miami Beach",
+      "source": "Time Out Worldwide",
+      "photo": {
+        "query": "New World Symphony Miami Beach holiday concert hall exterior",
+        "prompt": "A dramatic concert-hall exterior in Miami Beach at night with bright lights and a crowd arriving for a holiday performance"
+      },
+      "emoji": "🎻",
+      "chip": "DEC 20",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Miami Beach Holiday Festival of Lights",
+      "highlight": "Holiday Festival of Lights",
+      "body": "December 20, Miami Beach. The holiday light festival is listed for this weekend in Miami Beach.",
+      "place": "Miami Beach",
+      "source": "Time Out Worldwide",
+      "photo": {
+        "query": "Miami Beach holiday lights festival crowd palm trees",
+        "prompt": "A bright holiday light display on a Miami Beach street with palm trees, illuminated decorations, and people walking through the scene"
+      },
+      "emoji": "💡",
+      "chip": "DEC 20",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "43rd Annual King Mango Strut: The Weird Cup",
+      "highlight": "King Mango Strut",
+      "body": "December 20, Coconut Grove. The 43rd annual parade returns to Coconut Grove this week.",
+      "place": "Coconut Grove",
+      "source": "The Palm Beach Post",
+      "photo": {
+        "query": "Coconut Grove parade costumes street crowd",
+        "prompt": "A colorful Coconut Grove street parade with costumed walkers, signs, spectators, and midday sun"
+      },
+      "emoji": "🥭",
+      "chip": "DEC 20",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Sunday Drive Las Olas",
+      "highlight": "Sunday Drive",
+      "body": "December 20, Fort Lauderdale. Las Olas is on the list for this weekend in Fort Lauderdale.",
+      "place": "Las Olas, Fort Lauderdale",
+      "source": "The Palm Beach Post",
+      "photo": {
+        "query": "Las Olas Fort Lauderdale evening street restaurants",
+        "prompt": "A sharp street-level view of Las Olas Boulevard with palm trees, restaurant lights, cars, and pedestrians at dusk"
+      },
+      "emoji": "🚗",
+      "chip": "DEC 20",
+      "photoFile": "photo-6.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "South Florida has plans this week. Tag who you’re taking.",
+  "hashtags": [
+    "#SouthFloridaEvents",
+    "#MiamiEvents"
+  ],
+  "collaborators": [],
+  "igCaption": "South Florida has plans this week. Tag who you’re taking.\n\n📰 Sources: Miami New Times, WPEC, Time Out Worldwide, The Palm Beach Post\n\n#SouthFloridaEvents #MiamiEvents #miami #southflorida",
+  "kind": "upcoming",
+  "kicker": "THIS WEEK IN SOUTH FLORIDA 🎟️",
+  "date": "2026-12-20",
+  "id": "2026-12-20-upcoming"
+}
