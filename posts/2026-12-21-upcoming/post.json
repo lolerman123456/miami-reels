@@ -1,0 +1,138 @@
+{
+  "sector": "EVENTS",
+  "cover": {
+    "top": "SOUTH FLORIDA IS",
+    "main": "GOING OUT",
+    "highlight": "GOING OUT",
+    "bottom": "THIS WEEK / DEC. 21 TO 25",
+    "blur": false,
+    "photo": {
+      "query": "Wikimedia Commons Miami night skyline holiday lights concert crowd",
+      "prompt": "A dramatic South Florida night scene with a lit arena, palm trees, and a crowd outside an event venue"
+    },
+    "emojis": [
+      "🎟️",
+      "🎄",
+      "👀"
+    ],
+    "logos": [
+      "kaseyacenter.com",
+      "fillmore-miami.com",
+      "zeyzeymiami.com",
+      "marriott.com",
+      "gablescinema.com"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": [
+      "logo-c1.png",
+      "logo-c2.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "EVENTS",
+      "headline": "Miami Heat vs. Chicago Bulls, Dec. 21",
+      "highlight": "Chicago Bulls",
+      "body": "Monday at 7:30 p.m. at Kaseya Center in Miami. Tickets cost $32 to $569, with some seats starting at $40 and family bundles available.",
+      "place": "Miami",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Wikimedia Commons Kaseya Center Miami basketball arena",
+        "prompt": "A dramatic nighttime photo of Kaseya Center in Miami lit up before a Miami Heat game"
+      },
+      "color": "#98002E",
+      "emoji": "🏀",
+      "chip": "MON 7:30",
+      "logo": "miamiheat.com",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-1.png"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Snow White at the Fillmore, Dec. 22",
+      "highlight": "Snow White",
+      "body": "Tuesday at 7 p.m. at the Fillmore Miami Beach in Miami Beach. Tickets cost $48 to $120 for United European Ballet's version of the classic story.",
+      "place": "Miami Beach",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Wikimedia Commons Fillmore Miami Beach Jackie Gleason Theater",
+        "prompt": "A dramatic theater stage with ballet dancers in bold colors performing Snow White under bright lights"
+      },
+      "emoji": "🩰",
+      "chip": "$48+",
+      "logo": "fillmore-miami.com",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-2.png"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Johnny Dread at ZeyZey, Dec. 23",
+      "highlight": "Johnny Dread",
+      "body": "Wednesday at 7 p.m. at ZeyZey in Miami. Admission is free with RSVP for the Miami-raised reggae artist.",
+      "place": "Miami",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Wikimedia Commons reggae concert stage Miami",
+        "prompt": "A dramatic outdoor reggae concert in Miami with green, gold and red stage lights and a live band"
+      },
+      "emoji": "🎶",
+      "chip": "FREE RSVP",
+      "logo": "zeyzeymiami.com",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-3.png"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Home Alone at the Miami Beach Edition, Dec. 24",
+      "highlight": "Home Alone",
+      "body": "Thursday at 6 p.m. at the Miami Beach Edition in Miami Beach. Tickets cost $15 for the Christmas Eve poolside screening.",
+      "place": "Miami Beach",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Wikimedia Commons Miami Beach Edition hotel pool",
+        "prompt": "A cinematic poolside movie night at a Miami Beach hotel with holiday lights and people watching Home Alone from lounge chairs"
+      },
+      "emoji": "🍿",
+      "chip": "$15",
+      "logo": "marriott.com",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration",
+      "logoFile": null
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "The Debut at Gables Cinema, Dec. 25",
+      "highlight": "The Debut",
+      "body": "Friday with showtimes at 12:30 p.m., 3 p.m., 5:30 p.m. and 8 p.m. at Coral Gables Art Cinema in Coral Gables. Tickets cost $12.75.",
+      "place": "Coral Gables",
+      "source": "Miami New Times",
+      "photo": {
+        "query": "Wikimedia Commons Coral Gables Art Cinema Aragon Avenue",
+        "prompt": "A striking photo of an indie movie theater marquee at night in Coral Gables with people entering for a Christmas Day screening"
+      },
+      "emoji": "🎬",
+      "chip": "4 SHOWS",
+      "logo": "gablescinema.com",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration",
+      "logoFile": null
+    }
+  ],
+  "caption": "Christmas week plans without the group chat spiral. Who are you taking? Tag a friend.",
+  "hashtags": [
+    "#SouthFloridaEvents",
+    "#MiamiEvents"
+  ],
+  "collaborators": [
+    "miamiheat"
+  ],
+  "igCaption": "Christmas week plans without the group chat spiral. Who are you taking? Tag a friend.\n\n📰 Sources: Miami New Times\n\n#SouthFloridaEvents #MiamiEvents #miami #southflorida",
+  "kind": "upcoming",
+  "kicker": "THIS WEEK IN SOUTH FLORIDA 🎟️",
+  "date": "2026-12-21",
+  "id": "2026-12-21-upcoming"
+}
