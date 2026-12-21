@@ -1,0 +1,53 @@
+{
+ "title": "The gate is still locked",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "CALIFORNIA CAN FINE YOU FOR IDLING",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "California can fine you for idling."
+  },
+  {
+   "text": "But watch these two trucks outside the same warehouse."
+  },
+  {
+   "text": "It's five fifty in the morning. Luis is first in line. The gate opens at six."
+  },
+  {
+   "text": "He leaves the engine running. Ten minutes later, he's already got a problem."
+  },
+  {
+   "text": "California generally gives a big diesel truck five consecutive minutes to idle in one spot."
+  },
+  {
+   "text": "Luis says, hang on, there's an exception for waiting in line."
+  },
+  {
+   "text": "There is. Now watch the second truck."
+  },
+  {
+   "text": "The yard's open. She's creeping forward every few seconds as the guard waves people through."
+  },
+  {
+   "text": "If shutting down would hold up the line and isn't practical, that can qualify."
+  },
+  {
+   "text": "The whole line also has to stay more than a hundred feet from restricted areas, like homes and schools."
+  },
+  {
+   "text": "And Luis? The rule specifically excludes sitting still waiting for the place to open."
+  },
+  {
+   "text": "That padlock makes all the difference."
+  }
+ ]
+}

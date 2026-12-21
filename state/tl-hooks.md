@@ -46,3 +46,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-ifta | CHEAP-TAX FUEL DOESN'T SAVE THE TAX | contrarian / myth bust (belief stated, then denied) · integration L1 (TruLoader on the office laptop) · voice Jett | (rendering) |
 | tl-skirts | WHY TRAILERS WEAR SKIRTS | direct question (curiosity about a common object) · integration L0 · voice Jett | (rendering) |
 | tl-crossing | ONE ROAD. TWO CROSSINGS. WHICH ONE? | dialogue first · location puzzle · integration L0 · voice Echo | (rendering) |
+| tl-gate | CALIFORNIA CAN FINE YOU FOR IDLING | money · Jett | (rendering) |
