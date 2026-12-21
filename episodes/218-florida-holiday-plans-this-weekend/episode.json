@@ -1,0 +1,190 @@
+{
+  "title": "Florida holiday plans this weekend",
+  "sources": [
+    "I Love the Burg",
+    "Axios",
+    "Gainesville Sun",
+    "Bradenton Herald",
+    "Tallahassee Democrat"
+  ],
+  "collaborators": [],
+  "igCaption": "Florida weekend plans from Dec. 18 to 20.\nFree events, holiday shopping, concerts, art, and Christmas season guides.\n\nSources: I Love the Burg, Axios, Gainesville Sun, Bradenton Herald, Tallahassee Democrat\n\n#FloridaWeekend #HolidayPlans #ThingsToDoFlorida #FloridaEvents",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need holiday plans this weekend in Florida?",
+      "overlay": [
+        "THIS WEEKEND",
+        "FLORIDA PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🚗",
+        "🎭",
+        "🛍️"
+      ],
+      "location": {
+        "name": "Florida",
+        "lat": 28,
+        "lon": -82,
+        "h": 120
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start in St. Pete with kid-friendly things to do and more boat parades plus holiday shopping.",
+      "caption": "Start in St. Pete with kid-friendly things to do and more boat parades plus holiday shopping.",
+      "overlay": "ST. PETE",
+      "badge": "DEC. 17",
+      "sub": "Kids, boats, shopping",
+      "emoji": "⛵",
+      "stats": [
+        {
+          "value": "DEC. 17",
+          "label": "Guide date"
+        }
+      ],
+      "source": "I Love the Burg, Axios",
+      "location": {
+        "name": "St. Petersburg, Florida",
+        "lat": 27.82222222,
+        "lon": -82.67055556,
+        "h": 40
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Jacksonville is on the map here. If you head to Jacksonville, check NEAR for who was there too.",
+      "caption": "Jacksonville is on the map here. If you head to Jacksonville, check NEAR for who was there too.",
+      "overlay": "JACKSONVILLE",
+      "badge": "NORTH FL",
+      "sub": "Map stop",
+      "emoji": "🚗",
+      "stats": [
+        {
+          "value": "30.32611111",
+          "label": "Latitude"
+        }
+      ],
+      "source": "Location data",
+      "location": {
+        "name": "Jacksonville, Florida",
+        "lat": 30.32611111,
+        "lon": -81.65805556,
+        "h": 45
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1500,
+        "pitch": -35,
+        "heading": 70,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Gainesville has the museum reopening, concerts, art, and more. If you hit the museum reopen, check NEAR for who was there too.",
+      "caption": "Gainesville has the museum reopening, concerts, art, and more. If you hit the museum reopen, check NEAR for who was there too.",
+      "overlay": "GAINESVILLE",
+      "badge": "NOV. 18",
+      "sub": "Museum, concerts, art",
+      "emoji": "🎻",
+      "stats": [
+        {
+          "value": "NOV. 18",
+          "label": "Events guide"
+        }
+      ],
+      "source": "Gainesville Sun, Bradenton Herald",
+      "location": {
+        "name": "Gainesville, Florida",
+        "lat": 29.65194444,
+        "lon": -82.325,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1100,
+        "pitch": -32,
+        "heading": 230,
+        "degrees": 80,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Finish in Tallahassee with Christmas season events, including LeMoyne Arts' 63rd Annual Holiday Show, Gingerbread Dreams. At LeMoyne Arts, check NEAR later to see who was there.",
+      "caption": "Finish in Tallahassee with Christmas season events, including LeMoyne Arts' 63rd Annual Holiday Show, Gingerbread Dreams. At LeMoyne Arts, check NEAR later to see who was there.",
+      "overlay": "TALLAHASSEE",
+      "badge": "63RD SHOW",
+      "sub": "Gingerbread Dreams",
+      "emoji": "🏛️",
+      "stats": [
+        {
+          "value": "63RD",
+          "label": "Holiday show"
+        },
+        {
+          "value": "DEC. 3",
+          "label": "Guide date"
+        }
+      ],
+      "source": "Tallahassee Democrat",
+      "location": {
+        "name": "Tallahassee, Florida",
+        "lat": 30.44194444,
+        "lon": -84.28194444,
+        "h": 35
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1200,
+        "pitch": -34,
+        "heading": 310,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which city would you start with this weekend? Weekend plans mean passing plenty of people without meeting them, and NEAR shows you who you crossed paths with, so get NEAR before you go out tonight.",
+      "overlay": "PICK A CITY 🎄",
+      "sub": "St. Pete to Tallahassee",
+      "location": {
+        "name": "Florida",
+        "lat": 28,
+        "lon": -82,
+        "h": 120
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2200,
+        "pitch": -32,
+        "heading": 180
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "218-florida-holiday-plans-this-weekend"
+}
