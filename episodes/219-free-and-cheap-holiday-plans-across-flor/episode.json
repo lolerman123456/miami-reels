@@ -1,0 +1,225 @@
+{
+  "title": "Free and Cheap Holiday Plans Across Florida This Week",
+  "sources": [
+    "Sun Sentinel",
+    "The Palm Beach Post",
+    "The Boca Raton Tribune",
+    "TAPinto",
+    "Discover The Palm Beaches",
+    "Travel + Leisure"
+  ],
+  "collaborators": [],
+  "igCaption": "Free and cheap holiday plans across Florida this week.\nSouth Florida has a few easy options.\n\nSources: Sun Sentinel, The Palm Beach Post, The Boca Raton Tribune, TAPinto, Discover The Palm Beaches, Travel + Leisure\n\n#FloridaEvents #SouthFlorida #HolidayEvents #FloridaGuide",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need a holiday plan this week that keeps December costs down?",
+      "overlay": [
+        "HOLIDAY PLANS",
+        "THIS WEEK"
+      ],
+      "emojis": [
+        "🎄",
+        "🎁",
+        "✨",
+        "🗺️"
+      ],
+      "location": {
+        "name": "Fort Lauderdale, Florida",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 80
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start in Fort Lauderdale. Sun Sentinel published its South Florida holiday event guide on December fourteenth, with festive events across the area.",
+      "caption": "Start in Fort Lauderdale. Sun Sentinel published its South Florida holiday event guide on Dec. 14, with festive events across the area.",
+      "overlay": "FORT LAUDERDALE",
+      "badge": "DEC 14",
+      "sub": "South Florida events",
+      "emoji": "🌴",
+      "stats": [
+        {
+          "value": "DEC 14",
+          "label": "guide date"
+        }
+      ],
+      "source": "Sun Sentinel",
+      "location": {
+        "name": "Fort Lauderdale, Florida",
+        "lat": 26.14111111,
+        "lon": -80.14444444,
+        "h": 80
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 1500,
+        "pitch": -34,
+        "heading": 140,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Next is Palm Beach. The Palm Beach Post covered a Holiday Toy Drive Happy Hour with Community Partners of South Florida on December sixteenth. If you stop by, check NEAR to see who was there too.",
+      "caption": "Next is Palm Beach. The Palm Beach Post covered a Holiday Toy Drive Happy Hour with Community Partners of South Florida on Dec. 16. If you stop by, check NEAR to see who was there too.",
+      "overlay": "PALM BEACH",
+      "badge": "TOY DRIVE",
+      "sub": "Community Partners of South Florida",
+      "emoji": "🎁",
+      "stats": [
+        {
+          "value": "DEC 16",
+          "label": "covered"
+        }
+      ],
+      "source": "The Palm Beach Post",
+      "location": {
+        "name": "Palm Beach, Florida",
+        "lat": 26.70555556,
+        "lon": -80.04111111,
+        "h": 40
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 35,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Boca Raton has its own holiday run. The Boca Raton Tribune published its 2026 holiday activities guide on December first. TAPinto also listed a tree lighting, the 54th Street Parade, and a night market.",
+      "caption": "Boca Raton has its own holiday run. The Boca Raton Tribune published its 2026 holiday activities guide on Dec. 1. TAPinto also listed a tree lighting, the 54th Street Parade, and a night market.",
+      "overlay": "BOCA RATON",
+      "badge": "54TH PARADE",
+      "sub": "Tree lighting, night market",
+      "emoji": "🎄",
+      "stats": [
+        {
+          "value": "54TH",
+          "label": "street parade"
+        },
+        {
+          "value": "DEC 1",
+          "label": "guide date"
+        }
+      ],
+      "source": "The Boca Raton Tribune",
+      "location": {
+        "name": "Boca Raton, Florida",
+        "lat": 26.37777778,
+        "lon": -80.11388889,
+        "h": 50
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -32,
+        "heading": 260,
+        "degrees": 65,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Discover The Palm Beaches posted its Holiday Happenings guide on November fourteenth. Whitehall, the Henry M. Flagler House, sits in Palm Beach. If you’re at Whitehall, open NEAR and see who else toured it.",
+      "caption": "Discover The Palm Beaches posted its Holiday Happenings guide on Nov. 14. Whitehall, the Henry M. Flagler House, sits in Palm Beach. If you’re at Whitehall, open NEAR and see who else toured it.",
+      "overlay": "WHITEHALL",
+      "badge": "NOV 14",
+      "sub": "Palm Beach guide",
+      "emoji": "🏛️",
+      "stats": [
+        {
+          "value": "NOV 14",
+          "label": "guide date"
+        }
+      ],
+      "source": "Discover The Palm Beaches",
+      "location": {
+        "name": "Whitehall (Henry M. Flagler House)",
+        "lat": 26.71416667,
+        "lon": -80.04166667,
+        "h": 25
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 650,
+        "pitch": -30,
+        "heading": 115,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "If you want a statewide option, Travel + Leisure listed 13 ways to celebrate Christmas in Florida on July ninth.",
+      "caption": "If you want a statewide option, Travel + Leisure listed 13 ways to celebrate Christmas in Florida on July 9.",
+      "overlay": "BROWARD",
+      "badge": "13 WAYS",
+      "sub": "Statewide option",
+      "emoji": "🗺️",
+      "stats": [
+        {
+          "value": "13",
+          "label": "Florida ideas"
+        },
+        {
+          "value": "JUL 9",
+          "label": "published"
+        }
+      ],
+      "source": "Travel + Leisure",
+      "location": {
+        "name": "Broward County, Florida",
+        "lat": 26.193535,
+        "lon": -80.476683,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 2200,
+        "pitch": -35,
+        "heading": 300,
+        "degrees": 75,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Pick the one closest to you and go from there. Planning holiday plans across Florida this week? NEAR shows you who walked past you today so that cute person you never talked to is no longer a mystery; get NEAR before you go out tonight.",
+      "overlay": "COMMENT ONE 🎄",
+      "sub": "Free and cheap plans",
+      "location": {
+        "name": "Broward County, Florida",
+        "lat": 26.193535,
+        "lon": -80.476683,
+        "h": 20
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2400,
+        "pitch": -36,
+        "heading": 25
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "219-free-and-cheap-holiday-plans-across-flor"
+}
