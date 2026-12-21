@@ -161,3 +161,5 @@ Weekly "highest paying lanes" map Reel for the **TruLoader Facebook Page** (Page
 **Owner, Dec 19: TruLoader narrator = ElevenLabs Jett (Hi6tnmUNNYzDCgW5eJyH) for now; Valf/Charlie are the fallbacks. Never use the cloned "RickyClip" voice in the account (cloned from a real creator's Shorts without consent). ElevenLabs Starter quota: ~7.8k characters left this cycle on Dec 19 (~7 videos) — check `/v1/user/subscription` before voicing; when it runs low, voice with OpenAI echo.**
 
 **Owner, Dec 20: NEAR slideshows: "stop with the club stuff, just Miami life and how life is in Florida, or how-to; stop jokes that sound AI, look at onlyindade".** The `social` carousel kind is now "ONLY IN FLORIDA" (everyday South Florida life, relatable lists, practical how-tos, plain @onlyindade tone, no clubs/parties/nightlife, no punchlines; sector FLORIDA LIFE, realistic everyday AI photos) in `pipeline/carousel.mjs` (KINDS.social + SOCIAL_SYSTEM).
+
+**Owner, Dec 20 (later): stop the relatable `social` slideshows entirely ("they look forced") → removed from control.json carousels. Do not add them back unless asked.**
