@@ -1,0 +1,110 @@
+{
+  "sector": "NIGHTLIFE",
+  "cover": {
+    "top": "WHAT YOUR",
+    "main": "CLUB ORDER",
+    "highlight": "SAYS ABOUT",
+    "bottom": "YOU IN MIAMI",
+    "blur": false,
+    "photo": {
+      "query": "",
+      "prompt": "four stylish invented friends crowded around a tiny high-top table at a packed South Beach club, one holding sparkling water with lime, one filming sparklers, one checking NEAR on their phone, blue and pink club lights, confetti in the air"
+    },
+    "emojis": [
+      "🍋",
+      "🪩",
+      "👀"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "Sparkling water with lime",
+      "highlight": "with lime",
+      "body": "You came cute, you’re pacing yourself, and you still know every word by the DJ booth.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented woman in a black satin top holding sparkling water with lime near the DJ booth at a South Beach club, laughing with friends, blue lasers and bottle sparklers lighting the room"
+      },
+      "emoji": "🍋",
+      "chip": "ORDER #1",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "The espresso martini at the rooftop",
+      "highlight": "espresso martini",
+      "body": "Brickell at 11:47pm and you have exactly one group photo angle saved in your brain.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented group of friends on a Brickell rooftop at night, one person raising an espresso martini while another directs a group photo, skyline glowing behind them, flash photography, chic party crowd"
+      },
+      "emoji": "☕",
+      "chip": "ORDER #2",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "Just a Red Bull before Wynwood",
+      "highlight": "Red Bull",
+      "body": "You said you were tired in the Uber, then turned into the line’s entertainment committee.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented friend in a silver jacket holding a Red Bull outside a busy Wynwood bar line, making the whole group laugh, neon murals behind them, streetlights and flash photos"
+      },
+      "emoji": "⚡",
+      "chip": "ORDER #3",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "Champagne when the sparklers pass",
+      "highlight": "sparklers pass",
+      "body": "You weren’t at the table five minutes ago, but somehow you’re in every video now.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "an invented person smiling with a champagne flute as bottle-service sparklers pass through a packed Miami club, friends filming on phones, gold light, confetti, crowded dance floor"
+      },
+      "emoji": "🥂",
+      "chip": "ORDER #4",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "NIGHTLIFE",
+      "headline": "Cortadito after South Beach",
+      "highlight": "after South Beach",
+      "body": "3:36am, heels in hand, everyone quiet until the ventanita saves the group chat.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "invented friends standing at a Miami Beach ventanita at 3:36am after a club night, one holding a tiny cortadito, heels in hand, warm cafe light, palm trees and taxis in the background"
+      },
+      "emoji": "☕",
+      "chip": "ORDER #5",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "tag the friend whose order tells the whole story 👀",
+  "hashtags": [
+    "MiamiNightlife",
+    "BrickellRooftop"
+  ],
+  "collaborators": [],
+  "igCaption": "tag the friend whose order tells the whole story 👀\n\n#MiamiNightlife #BrickellRooftop #miami #southflorida",
+  "kind": "social",
+  "kicker": "MIAMI AFTER DARK 🪩",
+  "date": "2026-12-20",
+  "id": "2026-12-20-social-21"
+}
