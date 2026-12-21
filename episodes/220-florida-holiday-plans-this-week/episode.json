@@ -1,0 +1,227 @@
+{
+  "title": "Florida Holiday Plans This Week",
+  "sources": [
+    "Lakeland Ledger",
+    "Eventbrite",
+    "Treasure Coast News",
+    "104.5 WOKV"
+  ],
+  "collaborators": [],
+  "igCaption": "Florida holiday plans this week, from free kids events to circus night.\nDec. 18-21, across Florida\n\nSources: Lakeland Ledger, Eventbrite, Treasure Coast News, 104.5 WOKV\n\n#Florida #FloridaEvents #HolidayEvents #FamilyFun",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this week without going back to the same big cities again?",
+      "overlay": [
+        "HOLIDAY PLANS",
+        "THIS WEEK"
+      ],
+      "emojis": [
+        "🎄",
+        "🎟️",
+        "🎪",
+        "👨‍👩‍👧‍👦"
+      ],
+      "location": {
+        "name": "Florida",
+        "lat": 27.6648,
+        "lon": -81.5158,
+        "h": 80
+      },
+      "shot": {
+        "type": "dive",
+        "range": 2200,
+        "pitch": -32,
+        "heading": 180
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Start in Polk County. The Lakeland Ledger listed more than forty free Christmas events for twenty twenty-six. You can build a holiday day around lights, local stops, and no ticket math before dinner.",
+      "caption": "Start in Polk County. The Lakeland Ledger listed more than 40 free Christmas events for 2026. You can build a holiday day around lights, local stops, and no ticket math before dinner.",
+      "overlay": "POLK COUNTY",
+      "badge": "40+ FREE",
+      "sub": "Free Christmas events",
+      "emoji": "🎄",
+      "stats": [
+        {
+          "value": "40+",
+          "label": "free events"
+        },
+        {
+          "value": "2026",
+          "label": "holiday guide"
+        }
+      ],
+      "source": "Lakeland Ledger",
+      "location": {
+        "name": "Lakeland, Florida",
+        "lat": 28.0395,
+        "lon": -81.9498,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 130,
+        "degrees": 55,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For younger kids, Fort Myers has a free kids events listing on Eventbrite. The page was published September third, twenty twenty-six, and it keeps the plan simple. If you make it to one, open NEAR and see who was there.",
+      "caption": "For younger kids, Fort Myers has a free kids events listing on Eventbrite. The page was published Sept. 3, 2026, and it keeps the plan simple. If you make it to one, open NEAR and see who was there.",
+      "overlay": "FORT MYERS",
+      "badge": "FREE KIDS",
+      "sub": "Eventbrite kids guide",
+      "emoji": "🧒",
+      "stats": [
+        {
+          "value": "FREE",
+          "label": "kids events"
+        },
+        {
+          "value": "2026",
+          "label": "listing year"
+        }
+      ],
+      "source": "Eventbrite",
+      "location": {
+        "name": "Fort Myers, Florida",
+        "lat": 26.6406,
+        "lon": -81.8723,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -34,
+        "heading": 210,
+        "degrees": 60,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Punta Gorda has a holiday events and activities page dated December nineteenth, twenty twenty-six. That puts it right on this week’s calendar.",
+      "caption": "Punta Gorda has a holiday events and activities page dated Dec. 19, 2026. That puts it right on this week’s calendar.",
+      "overlay": "PUNTA GORDA",
+      "badge": "DEC. 19",
+      "sub": "Holiday activities",
+      "emoji": "🌴",
+      "stats": [
+        {
+          "value": "DEC. 19",
+          "label": "event listing"
+        },
+        {
+          "value": "2026",
+          "label": "this season"
+        }
+      ],
+      "source": "Eventbrite",
+      "location": {
+        "name": "Punta Gorda, Florida",
+        "lat": 26.9298,
+        "lon": -82.0454,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 850,
+        "pitch": -30,
+        "heading": 275,
+        "degrees": 50,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "If you want music, Lady Lake has Exit Left Live Music Friday at Amerikanos. Treasure Coast News listed it for December nineteenth, twenty twenty-six. One place, one band, one Friday. If you go, check NEAR after—see who else was at Amerikanos.",
+      "caption": "If you want music, Lady Lake has Exit Left Live Music Friday at Amerikanos. Treasure Coast News listed it for Dec. 19, 2026. One place, one band, one Friday. If you go, check NEAR after—see who else was at Amerikanos.",
+      "overlay": "LADY LAKE",
+      "badge": "DEC. 19",
+      "sub": "Exit Left at Amerikanos",
+      "emoji": "🎸",
+      "stats": [
+        {
+          "value": "DEC. 19",
+          "label": "Friday show"
+        }
+      ],
+      "source": "Treasure Coast News",
+      "location": {
+        "name": "Lady Lake, Florida",
+        "lat": 28.9175,
+        "lon": -81.9229,
+        "h": 15
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -33,
+        "heading": 40,
+        "degrees": 65,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "End in St. Augustine. Vendaros Circus returns there this week, according to WOKV’s December fourteenth events list. Parents can use that.",
+      "caption": "End in St. Augustine. Vendaros Circus returns there this week, according to WOKV’s Dec. 14 events list. Parents can use that.",
+      "overlay": "ST. AUGUSTINE",
+      "badge": "CIRCUS WEEK",
+      "sub": "Vendaros Circus returns",
+      "emoji": "🎪",
+      "stats": [
+        {
+          "value": "DEC. 14",
+          "label": "events list"
+        }
+      ],
+      "source": "104.5 WOKV",
+      "location": {
+        "name": "St. Augustine, Florida",
+        "lat": 29.88916667,
+        "lon": -81.30416667,
+        "h": 18
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 850,
+        "pitch": -32,
+        "heading": 155,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which Florida holiday stop should we cover next? If you kept spotting the same person around your holiday plans and never talked, NEAR shows you who they were, so get NEAR before you go out tonight.",
+      "overlay": "WHAT NEXT? 🎄",
+      "sub": "Drop the town",
+      "location": {
+        "name": "St. Augustine, Florida",
+        "lat": 29.88916667,
+        "lon": -81.30416667,
+        "h": 18
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1600,
+        "pitch": -30,
+        "heading": 190
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "220-florida-holiday-plans-this-week"
+}
