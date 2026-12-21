@@ -1,0 +1,140 @@
+{
+  "sector": "DEALS",
+  "cover": {
+    "top": "SUBWAY IS",
+    "main": "GIVING A",
+    "highlight": "FREE FOOTLONG",
+    "bottom": "WITH $50 GIFT CARDS",
+    "blur": false,
+    "photo": {
+      "query": "Wikimedia Commons Subway restaurant sandwich counter",
+      "prompt": "A close-up of a Subway footlong sandwich on a counter with a bright green and yellow restaurant sign in the background"
+    },
+    "emojis": [
+      "🥪",
+      "☕",
+      "🍟"
+    ],
+    "logos": [
+      "subway.com",
+      "dunkindonuts.com",
+      "tacobell.com",
+      "starbucks.com"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": [
+      "logo-c1.png",
+      "logo-c3.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "DEALS",
+      "headline": "Subway: Free footlong with $50 gift card",
+      "highlight": "Free footlong",
+      "body": "Through Dec. 31, Subway gives 1 free footlong QR code for every $50 in gift cards. Codes arrive by email within 48 hours, limit 4 per order.",
+      "place": "In the app",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Wikimedia Commons Subway restaurant exterior",
+        "prompt": "A Subway storefront at night with a footlong sandwich in the foreground and holiday gift cards on the counter"
+      },
+      "emoji": "🥪",
+      "chip": "THRU 12/31",
+      "logo": "subway.com",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration",
+      "logoFile": null
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Dunkin': Free classic donut on Dec. 21",
+      "highlight": "Free classic donut",
+      "body": "Dunkin' Rewards members can get 1 free classic donut with any beverage purchase on Dec. 21. Activate the offer in the app before ordering.",
+      "place": "In the app",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Wikimedia Commons Dunkin Donuts coffee cup",
+        "prompt": "A Dunkin iced coffee and hot coffee on a counter with the orange and pink Dunkin sign behind them"
+      },
+      "color": "#FF671F",
+      "emoji": "☕",
+      "chip": "DEC. 21",
+      "logo": "dunkindonuts.com",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-2.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Taco Bell: $1 Nacho Fries on Dec. 22",
+      "highlight": "$1 Nacho Fries",
+      "body": "Taco Bell Rewards members can get regular Nacho Fries for $1 on Dec. 22 through a Tuesday Drop in the app. It is one day only.",
+      "place": "In the app",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Wikimedia Commons Taco Bell restaurant exterior",
+        "prompt": "A Taco Bell counter with Nacho Fries in a paper cup and cheese sauce beside it"
+      },
+      "emoji": "🍟",
+      "chip": "$1",
+      "logo": "tacobell.com",
+      "photoFile": "photo-3.jpg",
+      "credit": "Photo: Harrison Keely / CC BY 4.0",
+      "logoFile": null
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Starbucks: Free game plays end today",
+      "highlight": "Free game plays",
+      "body": "Starbucks Rewards members can get up to 2 free Starbucks for Life game plays on Dec. 21 with no purchase needed. The grand prize gives a daily free food or drink credit for 30 years.",
+      "place": "In the app",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Wikimedia Commons Starbucks coffee cup",
+        "prompt": "A Starbucks holiday cup on a table with a phone showing a rewards game screen and green Starbucks branding behind it"
+      },
+      "color": "#006241",
+      "emoji": "🎁",
+      "chip": "TODAY",
+      "logo": "starbucks.com",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration",
+      "logoFile": "logo-4.png"
+    },
+    {
+      "tag": "DEALS",
+      "headline": "Sam’s Club: $100 Taco Bell card for $79.98",
+      "highlight": "$79.98",
+      "body": "Sam’s Club lists a $100 Taco Bell email gift card multipack for $79.98 through Dec. 29, while supplies last.",
+      "place": "Online",
+      "source": "Hip2Save",
+      "photo": {
+        "query": "Wikimedia Commons Sam's Club store exterior",
+        "prompt": "A Sam’s Club entrance with a phone showing a gift card deal and a Taco Bell gift card graphic on screen"
+      },
+      "emoji": "💳",
+      "chip": "THRU 12/29",
+      "logo": "samsclub.com",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration",
+      "logoFile": null
+    }
+  ],
+  "caption": "Free footlongs, donut deals, and app freebies this week, send this to someone who needs it",
+  "hashtags": [
+    "#SouthFloridaDeals",
+    "#FreeFood"
+  ],
+  "collaborators": [
+    "dunkin",
+    "tacobell",
+    "starbucks"
+  ],
+  "igCaption": "Free footlongs, donut deals, and app freebies this week, send this to someone who needs it\n\n📰 Sources: Hip2Save\n\n#SouthFloridaDeals #FreeFood #miami #southflorida",
+  "kind": "deals",
+  "kicker": "FREE & CHEAP IN SOUTH FLORIDA 🍔",
+  "date": "2026-12-21",
+  "id": "2026-12-21-deals"
+}
