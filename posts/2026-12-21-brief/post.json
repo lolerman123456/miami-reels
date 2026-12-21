@@ -1,0 +1,89 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "A MOM",
+    "main": "WAS ARRESTED AFTER",
+    "highlight": "ELBOWING A DEPUTY",
+    "bottom": "AT A UM GAME WHILE HOLDING HER CHILD",
+    "blur": false,
+    "photo": {
+      "query": "University of Miami football stadium police crowd night arrest scene",
+      "prompt": "Dramatic football stadium entrance at night with flashing police lights, tense crowd control scene, and stadium signage in the background, no identifiable people and no children"
+    },
+    "emojis": [
+      "🚨",
+      "🏈",
+      "👮"
+    ],
+    "logos": [
+      "wsvn.com",
+      "miami.edu"
+    ],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: WSVN 7News",
+    "logoFiles": [
+      "logo-c0.png"
+    ]
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "She was arrested while holding her child at a UM game",
+      "highlight": "while holding her child",
+      "body": "WSVN says a Cutler Bay mother was arrested at a University of Miami football game after deputies said she elbowed a deputy in the chest while holding her child.",
+      "place": "University of Miami",
+      "source": "WSVN 7News",
+      "photo": {
+        "query": "Miami Hurricanes game stadium concourse police night",
+        "prompt": "Stadium concourse at a Miami Hurricanes game at night with uniformed officers near a crowd barrier, bright stadium lights, and a tense arrest area, no identifiable faces and no child shown"
+      },
+      "emoji": "🚔",
+      "chip": "UM GAME",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Deputies say the contact was intentional",
+      "highlight": "intentional",
+      "body": "The headline says the deputy was with the Miami-Dade Sheriff’s Office and that the elbow to the chest was intentional.",
+      "place": "Miami-Dade County",
+      "source": "WSVN 7News",
+      "photo": {
+        "query": "Miami-Dade Sheriff's Office vehicle outside stadium night",
+        "prompt": "Miami-Dade Sheriff’s Office patrol vehicle parked outside a stadium at night with flashing lights reflecting off the pavement, no people visible"
+      },
+      "emoji": "👮",
+      "chip": "DEPUTY",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "WSVN says she spent the weekend in jail",
+      "highlight": "weekend in jail",
+      "body": "A Monday update said the mother spent the weekend in jail after the arrest.",
+      "place": "South Florida",
+      "source": "WSVN 7News",
+      "photo": {
+        "query": "jail exterior south florida dawn police car",
+        "prompt": "Jail exterior at dawn with a patrol car in front and a gray sky, no people visible"
+      },
+      "emoji": "🔒",
+      "chip": "JAIL",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: WSVN 7News"
+    }
+  ],
+  "caption": "A South Florida mother was arrested at a UM game while holding her child after deputies say she elbowed a deputy in the chest.",
+  "hashtags": [
+    "#MiamiDade",
+    "#UniversityOfMiami"
+  ],
+  "collaborators": [],
+  "igCaption": "A South Florida mother was arrested at a UM game while holding her child after deputies say she elbowed a deputy in the chest.\n\n📰 Sources: WSVN 7News\n\n#MiamiDade #UniversityOfMiami #miami #southflorida",
+  "kind": "brief",
+  "kicker": "THE DADE BRIEF ☕",
+  "date": "2026-12-21",
+  "id": "2026-12-21-brief"
+}
