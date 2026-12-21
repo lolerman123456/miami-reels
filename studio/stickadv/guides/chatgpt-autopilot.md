@@ -5,10 +5,9 @@ Paste this to ChatGPT/Codex (it needs push access to lolerman123456/miami-reels,
 1. Read `studio/stickadv/guides/truloader-engine.md`, `studio/stickadv/guides/chatgpt-3d-editing.md`, `state/tl-hooks.md`.
    Pick a NEW topic (not in `state/tl-hooks.md`, `explainers/`, or `studio/stickadv/stories/`). Use real, checked facts.
 2. Make `studio/stickadv/stories/<id>/` (id = `tl-<word>`), copying the layout of `studio/stickadv/stories/tl-skirts/`:
-   `concept.md`, `sources.md`, `script.json` (130–160 words; set `"engine": "openai", "oa_voice": "echo", "oa_speed": 1.12, "pause": 0.25`,
+   `concept.md`, `sources.md`, `script.json` (130–160 words; copy the ElevenLabs Jett settings (`engine`, `el_voice`, `el_speed`, `el_settings`, `pause`) exactly from `tl-skirts/script.json`,
    a `"hook"` ≤ 8 words and `"label": "TRUCKERS ONLY"`).
-3. Voice: commit `requests/stickvoice.json` = `{"story": "<id>", "at": "<now ISO>"}`. Wait until the bot commits
-   `voice.wav` + `timing.json` into the story folder (~5 min), then pull.
+3. Use ElevenLabs Jett for future TruLoader narration, matching `tl-skirts` and `tl-ifta`. Run `kit/voice.py` in an environment with `ELEVENLABS_API_KEY` securely configured. The current `stickvoice` workflow only supplies OpenAI credentials. If Jett is unavailable, flag the missing voice access before substituting another narrator. Verify the generated `voice.wav` and `timing.json` before animating. Never commit credentials.
 4. Write `scene.py` (start from tl-skirts/scene.py: `from rk import *`, new sets, fly()/orbit() camera, anchor every time to words).
 5. Check: commit `requests/preview.json` = `{"story": "<id>", "stills": "auto", "res": 25, "samples": 6, "blend": false, "at": "<now>"}`,
    then look at `https://github.com/lolerman123456/miami-reels/releases/download/previews/<id>-sheet.jpg`.
