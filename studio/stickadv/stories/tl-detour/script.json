@@ -1,0 +1,56 @@
+{
+ "title": "Seven minutes or $2250",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "THIS SHORTCUT COULD COST YOU $2,250",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Seven minutes, or two thousand two hundred and fifty dollars?"
+  },
+  {
+   "text": "That's the choice this driver just made without realizing it."
+  },
+  {
+   "text": "He's hauling steel in Pennsylvania. His rig weighs seventy thousand pounds."
+  },
+  {
+   "text": "The main road loops around the river. His map shows a shortcut straight across."
+  },
+  {
+   "text": "See that white sign? Thirty tons. That's sixty thousand pounds."
+  },
+  {
+   "text": "He takes the bridge anyway. Ten thousand pounds over."
+  },
+  {
+   "text": "Here's how Pennsylvania figures the fine if he's convicted of violating that bridge posting."
+  },
+  {
+   "text": "Start with a hundred and fifty dollars."
+  },
+  {
+   "text": "Set aside the first three thousand pounds over the limit. That still leaves seven thousand."
+  },
+  {
+   "text": "Every five hundred pounds, even part of a block, adds another hundred and fifty bucks."
+  },
+  {
+   "text": "Fourteen blocks. Plus the original fine. Two thousand two hundred and fifty dollars."
+  },
+  {
+   "text": "And look where the long way comes out."
+  },
+  {
+   "text": "Right across the river, seven minutes later."
+  }
+ ]
+}

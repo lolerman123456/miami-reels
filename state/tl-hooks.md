@@ -47,3 +47,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-skirts | WHY TRAILERS WEAR SKIRTS | direct question (curiosity about a common object) · integration L0 · voice Jett | (rendering) |
 | tl-crossing | ONE ROAD. TWO CROSSINGS. WHICH ONE? | dialogue first · location puzzle · integration L0 · voice Echo | (rendering) |
 | tl-gate | CALIFORNIA CAN FINE YOU FOR IDLING | money · Jett | (rendering) |
+| tl-detour | THIS SHORTCUT COULD COST YOU $2,250 | money · Jett | (rendering) |
