@@ -1,0 +1,194 @@
+{
+  "title": "Free and cheap Florida holiday plans outside the usual cities",
+  "sources": [
+    "Lakeland Ledger",
+    "WKMG",
+    "Coral Springs News",
+    "The Florida Times-Union",
+    "Travel + Leisure"
+  ],
+  "collaborators": [],
+  "igCaption": "Start with the free Christmas events, then keep it simple.\nPolk County has more than 40 free Christmas events in 2026.\n\nSources: Lakeland Ledger, WKMG, Coral Springs News, The Florida Times-Union, Travel + Leisure\n\n#FloridaEvents #FloridaChristmas #HolidayPlans #ThingsToDo",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this week without repeating the same city? Start in Polk County, where the free list is long.",
+      "overlay": [
+        "FLORIDA",
+        "HOLIDAY PLANS"
+      ],
+      "emojis": [
+        "🎄",
+        "🎁",
+        "🚗",
+        "✨"
+      ],
+      "location": {
+        "name": "Polk County Courthouse",
+        "lat": 28.0395,
+        "lon": -81.9498,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 900,
+        "pitch": -32,
+        "heading": 145
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Polk County is the place to start if you want free events first. The Lakeland Ledger counted more than 40 free Christmas events in Polk County for 2026. You can pick by time, town, or how far you want to drive.",
+      "caption": "Polk County is the place to start if you want free events first. The Lakeland Ledger counted more than 40 free Christmas events in Polk County for 2026. You can pick by time, town, or how far you want to drive.",
+      "overlay": "POLK COUNTY",
+      "badge": "40+ FREE",
+      "sub": "Christmas events",
+      "emoji": "🎄",
+      "stats": [
+        {
+          "value": "40+",
+          "label": "Free events"
+        },
+        {
+          "value": "2026",
+          "label": "Holiday guide"
+        }
+      ],
+      "source": "Lakeland Ledger",
+      "location": {
+        "name": "Polk County Courthouse",
+        "lat": 28.0395,
+        "lon": -81.9498,
+        "h": 20
+      },
+      "shot": {
+        "type": "orbit",
+        "range": 800,
+        "pitch": -32,
+        "heading": 210,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Volusia County has a holiday events guide for the season. WKMG published it on November 16. That makes it an easy place to check before you head out. Before you go, pop open NEAR and see who’s already there.",
+      "caption": "Volusia County has a holiday events guide for the season. WKMG published it on Nov. 16. That makes it an easy place to check before you head out. Before you go, pop open NEAR and see who’s already there.",
+      "overlay": "VOLUSIA",
+      "badge": "NOV 16",
+      "sub": "Holiday events guide",
+      "emoji": "🌊",
+      "stats": [
+        {
+          "value": "NOV 16",
+          "label": "Guide date"
+        }
+      ],
+      "source": "WKMG",
+      "location": {
+        "name": "Volusia County Courthouse",
+        "lat": 29.0289,
+        "lon": -81.3031,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -34,
+        "heading": 85,
+        "degrees": 55,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Lake and Sumter counties have a 2026 holiday guide too. Coral Springs News published it on November 17, covering Lake and Sumter and nearby places. That gives you another cluster of holiday stops to work through. If you hit those holiday stops, check NEAR for who else was there.",
+      "caption": "Lake and Sumter counties have a 2026 holiday guide too. Coral Springs News published it on Nov. 17, covering Lake and Sumter and nearby places. That gives you another cluster of holiday stops to work through. If you hit those holiday stops, check NEAR for who else was there.",
+      "overlay": "LAKE + SUMTER",
+      "badge": "2026 GUIDE",
+      "sub": "Two-county holiday plan",
+      "emoji": "🚗",
+      "stats": [
+        {
+          "value": "2026",
+          "label": "Holiday guide"
+        },
+        {
+          "value": "NOV 17",
+          "label": "Guide date"
+        }
+      ],
+      "source": "Coral Springs News",
+      "location": {
+        "name": "Lake County Courthouse",
+        "lat": 28.8025,
+        "lon": -81.7251,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 800,
+        "pitch": -33,
+        "heading": 130,
+        "degrees": 65,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "For a New Year’s Eve option, The Florida Times-Union listed 16 kid-friendly countdowns in Florida and online. That gives families a simple list to choose from without much planning. If you pick one, check NEAR to see who else is counting down there.",
+      "caption": "For a New Year’s Eve option, The Florida Times-Union listed 16 kid-friendly countdowns in Florida and online. That gives families a simple list to choose from without much planning. If you pick one, check NEAR to see who else is counting down there.",
+      "overlay": "ONLINE OPTION",
+      "badge": "16 COUNTDOWNS",
+      "sub": "Kid-friendly NYE",
+      "emoji": "🎉",
+      "stats": [
+        {
+          "value": "16",
+          "label": "Countdowns"
+        }
+      ],
+      "source": "The Florida Times-Union",
+      "location": {
+        "name": "Florida State Capitol",
+        "lat": 30.4383,
+        "lon": -84.2815,
+        "h": 60
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 1400,
+        "pitch": -32,
+        "heading": 255,
+        "degrees": 50,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which Florida county should we build a full holiday route for next? If you spend the day hopping between holiday spots and notice people you never spoke to, NEAR shows you who passed by and is free on the App Store.",
+      "overlay": "WHERE NEXT? 🎄",
+      "sub": "Drop the county",
+      "location": {
+        "name": "Florida State Capitol",
+        "lat": 30.4383,
+        "lon": -84.2815,
+        "h": 60
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 2200,
+        "pitch": -30,
+        "heading": 310
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "220-free-and-cheap-florida-holiday-plans-out"
+}
