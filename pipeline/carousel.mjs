@@ -88,6 +88,16 @@ Rules:
   Never use labels like UPDATE, FACT, MONEY, NEWS.
 - Caption (owner, Oct 10: copy @onlyindade): ONE punchy line, ≤110 characters, plain words, 0–1 emoji, that makes people comment or send it (e.g. "A wife looked through her husband's phone and ended up calling the cops on him", "Imagine explaining to your mom how you lost $110,000 on your birthday"). No second line, no question list. Don't list sources in the caption (we add them).
 
+- VOICE (owner, Dec 22: "look at how @onlyindade types, ours feel bland and repeat unnecessary verbiage"): write like their top carousels,
+  plain and local, the way people in Dade text each other. Their best carousel lines (850-post study): "A 4-month-old can't tell anyone
+  what happened, so her X-rays did." · "She watched that balcony for two weeks and walked away with a dog. Best neighbor in Dade, no
+  contest 🐶" · "Your plate frame is no longer a crime 🙌" · "Aventura is underwater 😬" · "DADE COUNTY IS HEADED TO THE UFC! 🥊" ·
+  "Florida flipped a bunch of new laws on today, and a few of them hit close to home in the 305." Short sentences, the human angle
+  first, a local reaction ("in the 305", "Dade", "Best … in Dade"), one emoji at most per slide. Every slide says something NEW: no
+  restating the last slide, no filler words ("officials say that", "according to reports", "in a recent development", "it is worth
+  noting", "this comes as", "residents are"), no headline that just repeats the cover. If a slide has nothing new, drop it: 3 strong
+  slides beat 5 padded ones. Credit sources in the "source" field, not in the sentences.
+
 The cover is a scroll-stopping hook in this exact stacked style (all caps on the image):
   top: small setup line (e.g. "POLICE SAY", "DID YOU KNOW", "NOBODY TALKS ABOUT", "RENT IN")
   main: big line that opens the curiosity gap (e.g. "WHAT THE AVERAGE")
@@ -487,7 +497,11 @@ export async function writeCarousel(kind, { topic, preview } = {}) {
     if (storyPhotos.length) console.log(`  real photos: ${storyPhotos.map(p => p.credit).join(', ')}`);
   }
   // owner (Oct 2): if the agency released video of this story, it goes in as slide 2 and the carousel shrinks to 4 slides
-  if ((storyText || topic) && !ALIVE.includes(kind) && kind !== 'celeb' && kind !== 'social') {
+  // Dec 22 (owner): a video isn't required and often music is better: photo-only carousels can carry a trending song (videos
+  // can't), which lands them on the Reels tab. So the video slide goes in only when the story IS a video people are talking about.
+  const VIDEO_STORY = /\b(video|footage|caught on (camera|video)|bodycam|body cam|dashcam|surveillance|viral clip|filmed|recorded)\b/i;
+  const musicFirst = !!(process.env.IG_USERNAME || process.env.IG_SESSIONID);
+  if ((storyText || topic) && !ALIVE.includes(kind) && kind !== 'celeb' && kind !== 'social' && (!musicFirst || VIDEO_STORY.test(storyText || topic))) {
     const { videoForStory } = await import('./clip.mjs');
     const v = await videoForStory(storyText || topic, dir);
     if (v) {
