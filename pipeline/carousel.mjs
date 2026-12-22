@@ -784,8 +784,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const slides = []; for (const f of names) { const p = await get(f); if (!p) throw new Error(`preview slide ${f} missing`); slides.push(p); }
     const story = await get('story.jpg');
     const label = id.replace(/-preview$/, '');
-    const { publishCarousel, publishStory } = await import('./publish.mjs');
-    await publishCarousel(slides, post.igCaption, label, { collaborators: post.collaborators });
+    const { publishSlideshow, publishStory } = await import('./publish.mjs');
+    await publishSlideshow(slides, post.igCaption, label, { collaborators: post.collaborators });
     if (story) await publishStory(story, label).catch(e => console.log(`(story skipped: ${e.message})`));
     writeJSON(path.join(pdir, 'post.json'), { ...post, approved: true, posted: new Date().toISOString() });
     process.exit(0);
@@ -801,8 +801,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log(`✖ Not posting: ${post.cover.photoFile ? '' : 'no cover photo, '}${withPhoto}/${post.slides.length} slides have photos`);
       process.exit(1);
     }
-    const { publishCarousel, publishStory } = await import('./publish.mjs');
-    await publishCarousel(slides, post.igCaption, post.id, { collaborators: post.collaborators });
+    const { publishSlideshow, publishStory } = await import('./publish.mjs');
+    await publishSlideshow(slides, post.igCaption, post.id, { collaborators: post.collaborators }); // Dec 21: slideshows go out as music Reels
     await publishStory(story, post.id).catch(e => console.log(`(story skipped: ${e.message})`));
     // TikTok (owner): only upcoming things and very viral stories. Upcoming carousels always go; others are rated and only
     // strong ones go, at most control.json tiktokSlideshowsPerDay (default 3) a day, as Buffer reminders (owner adds music).

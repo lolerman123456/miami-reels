@@ -355,3 +355,45 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   await publishStory(video).catch(e => console.log(`(story skipped: ${e.message})`));
   if (ep.tiktok) await postToTikTok({ video, text: ep.igCaption, label: path.basename(dir), ai }); // TikTok: upcoming/viral only
 }
+
+// Owner, Dec 21: "slideshows must go out with trending music, non-negotiable". The Graph API can't attach music to a
+// carousel or a photo, only to a Reel, so a slideshow becomes a vertical Reel (each slide ~3 s on a blurred fill, a slow
+// push-in, quick crossfades) posted with a trending song via publishReelWithMusic. Falls back to the plain carousel.
+export async function slidesToReel(slides, outFile, { secs = 3.0, coverSecs = 3.4 } = {}) {
+  const n = slides.length, fade = 0.3, fps = 30;
+  const durs = slides.map((_, i) => (i === 0 ? coverSecs : secs));
+  const args = ['-y', '-loglevel', 'error'];
+  for (let i = 0; i < n; i++) args.push('-loop', '1', '-t', String(durs[i] + fade), '-i', slides[i]);
+  args.push('-f', 'lavfi', '-t', '1', '-i', 'anullsrc=r=44100:cl=stereo');
+  const parts = [];
+  for (let i = 0; i < n; i++) {
+    const fr = Math.round((durs[i] + fade) * fps);
+    parts.push(`[${i}:v]split=2[b${i}][f${i}];[b${i}]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-0.12[bb${i}];` +
+      `[f${i}]scale=1080:-2,zoompan=z='min(1.0+0.0007*on,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${fr}:s=1080x1350:fps=${fps}[ff${i}];` +
+      `[bb${i}][ff${i}]overlay=(W-w)/2:(H-h)/2,format=yuv420p,setsar=1,fps=${fps},trim=duration=${durs[i] + fade}[v${i}]`);
+  }
+  let last = 'v0', off = 0;
+  for (let i = 1; i < n; i++) { off += durs[i - 1]; parts.push(`[${last}][v${i}]xfade=transition=fade:duration=${fade}:offset=${off.toFixed(2)}[x${i}]`); last = `x${i}`; }
+  const total = durs.reduce((a, b) => a + b, 0) + fade;
+  args.push('-filter_complex', parts.join(';'), '-map', `[${last}]`, '-map', `${n}:a`, '-af', `apad=whole_dur=${total.toFixed(2)}`,
+    '-t', total.toFixed(2), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', String(fps),
+    '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', outFile);
+  await run('ffmpeg', args);
+  return outFile;
+}
+
+// Slideshow → music Reel (control.json "slideshowReels" not false), else / on failure the plain carousel.
+export async function publishSlideshow(slides, caption, label, { collaborators = [] } = {}) {
+  let on = true;
+  try { on = readJSON(path.join(ROOT, 'control.json')).slideshowReels !== false; } catch {}
+  if (on && process.env.FB_ACCESS_TOKEN) {
+    try {
+      const out = path.join(path.dirname(slides[0]), `${label}-slideshow.mp4`);
+      await slidesToReel(slides, out);
+      await publishReelWithMusic(out, caption, { collaborators });
+      console.log(`  posted ${label} as a slideshow Reel with music`);
+      return;
+    } catch (e) { console.log(`  (slideshow Reel failed: ${e.message.slice(0, 300)} — posting the carousel instead)`); }
+  }
+  await publishCarousel(slides, caption, label, { collaborators });
+}

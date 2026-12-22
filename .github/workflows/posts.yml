@@ -98,7 +98,6 @@ jobs:
           sudo chmod +x /usr/local/bin/cloudflared
 
       - name: Video tools (clip slots; agency video inside news carousels)
-        if: contains(fromJSON('["clip","viral","news","brief","shareslop","top5","stick","stickfilm","stickgen"]'), needs.gate.outputs.kind)
         run: |
           bash scripts/ffmpeg.sh
           pip install -q -U "yt-dlp[default]"
