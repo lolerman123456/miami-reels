@@ -1,10 +1,10 @@
 name: TruLoader queue poster
 
 # Owner, Dec 19: posts the oldest "truloader <id>" line of plan/stickadv-ready.txt with no Claude involved.
-# 12:42pm + 6:42pm New York (EST = UTC-5). Remove a line from the ready list to drop it.
+# 12:42pm, 3:42pm + 6:42pm New York (EST = UTC-5; owner Dec 21: 3 a day). Remove a line from the ready list to drop it.
 on:
   schedule:
-    - cron: '42 17,23 * * *'
+    - cron: '42 17,20,23 * * *'
   workflow_dispatch:
 
 permissions:
