@@ -98,7 +98,7 @@ name_b = board(A + V((REAR - 2.0, -5.5, 0)), 4.6, 1.3, ["THE MANSFIELD BAR"], bg
 # 22 inches: a measuring pole beside the bar
 pole = box((0.06, 0.06, 0.56), V((REAR - 0.05, A.y - 0.15, 0.0)), M("#f2c230", rough=0.5), bevel=0.0, name="a_rule")
 for k in range(6): box((0.07, 0.065, 0.012), V((REAR - 0.05, A.y - 0.15, 0.1 * k + 0.05)), M("#1b1d22", rough=0.5), bevel=0.0, name="a_tick")
-inch = board(A + V((REAR - 0.7, -0.5, 0)), 1.0, 0.4, ["≤ 22 IN"], yaw=-90, bg="#3a2a06", fg="#f2c230", emit=1.2, post=1.2, name="a_22")
+inch = board(A + V((REAR - 0.15, 0.0, 0)), 0.55, 0.22, ["≤ 22 IN"], yaw=-90, bg="#3a2a06", fg="#f2c230", emit=1.2, post=0.7, name="a_22")
 vis(pole, [(W("twenty-two") - 0.6, L(7))]); vis(inch, [(W("twenty-two") - 0.1, L(7))])
 for i in range(7):
     q = Person(f"a_p{i}", at=A + V((-22 + i * 6.5, 22 + (i % 2) * 3, 0)), yaw=random.Random(i).uniform(150, 210),
@@ -179,7 +179,7 @@ tr = W("rams")
 for o, x0 in ((rod, -1.2), (pad, -0.25)):
     key(o, -1, loc=E + V((x0 - 0.5, 0.9, o.location.z - E.z))); key(o, tr, loc=E + V((x0 - 0.5, 0.9, o.location.z - E.z)))
     key(o, tr + 1.0, loc=E + V((x0, 0.9, o.location.z - E.z)))
-read = board(E + V((-4.5, -3.0, 0)), 4.4, 1.5, ["PUSH:", "157,000 LB"], bg="#0f2a14", fg="#5ff07a", emit=1.4, post=1.8, name="e_read"); pop(read, W("hundred", 1, tr) - 0.2)
+read = board(E + V((-2.6, 2.6, 0)), 3.2, 1.2, ["PUSH:", "157,000 LB"], bg="#0f2a14", fg="#5ff07a", emit=1.4, post=0.4, name="e_read"); pop(read, W("hundred", 1, tr) - 0.2)
 for i in range(3):
     q = Person(f"e_tech{i}", at=E + V((-6.0 + i * 1.9, 3.2 + (i % 2) * 0.5, 0)), yaw=-10 + i * 10, outfit=["#f4f4f0", "#1769ff", "#f4f4f0"][i],
                hair="#3a2a1e", hat=["hardhat", None, "hardhat"][i], hat_color="#f2c230", seed=780 + i, patches=("tag",), tag_text="TEST")
