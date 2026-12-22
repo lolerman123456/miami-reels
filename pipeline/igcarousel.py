@@ -29,6 +29,20 @@ def main():
     ap.add_argument("slides", nargs="+")
     a = ap.parse_args()
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    web = Path(__file__).resolve().parent.parent / "state" / "ig-web.enc"
+    if web.exists() and os.environ.get("IG_PASSWORD"):
+        # Dec 22: the browser login (igweblogin.mjs, owner tapped the number) saved cookies; use its sessionid
+        import base64, subprocess
+        r = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-salt", "-d", "-pass", "env:IGPW"],
+                           input=base64.b64decode(web.read_text()), capture_output=True,
+                           env={**os.environ, "IGPW": os.environ["IG_PASSWORD"] + "|" + os.environ.get("OPENAI_API_KEY", "")})
+        try:
+            ck = {c["name"]: c["value"] for c in json.loads(r.stdout)["cookies"]}
+        except Exception:
+            ck = {}
+        if ck.get("sessionid"):
+            os.environ["IG_SESSIONID"] = ck["sessionid"]
+            os.environ.pop("IG_USERNAME", None)
     if os.environ.get("IG_USERNAME") and os.environ.get("IG_PASSWORD"):
         # Dec 22: the browser cookie was killed by Instagram on first use; log in like the phone app (saved device)
         try:

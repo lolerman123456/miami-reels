@@ -1,0 +1,36 @@
+name: Instagram browser login
+
+# Owner, Dec 22: log @getnearapp in on instagram.com with a real browser so the "tap the matching number" Instagram shows
+# can be printed in this log (pipeline/igweblogin.mjs). Start: commit requests/igweblogin.json {"at": "..."}.
+# The owner taps the printed number in the Instagram app within ~10 min; cookies are saved encrypted to state/ig-web.enc.
+on:
+  push:
+    branches: [main]
+    paths: ['requests/igweblogin.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: iglogin
+
+jobs:
+  login:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1.49.1 > /dev/null && npx playwright install --with-deps chromium > /dev/null
+      - name: Log in (watch this log for the number)
+        env:
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node pipeline/igweblogin.mjs
+      - name: Save the encrypted session
+        run: |
+          git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"
+          git add state/ig-web.enc && git commit -qm "Instagram web session (encrypted)" && { for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done; } || true
