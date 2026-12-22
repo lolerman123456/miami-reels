@@ -163,3 +163,5 @@ Weekly "highest paying lanes" map Reel for the **TruLoader Facebook Page** (Page
 **Owner, Dec 20: NEAR slideshows: "stop with the club stuff, just Miami life and how life is in Florida, or how-to; stop jokes that sound AI, look at onlyindade".** The `social` carousel kind is now "ONLY IN FLORIDA" (everyday South Florida life, relatable lists, practical how-tos, plain @onlyindade tone, no clubs/parties/nightlife, no punchlines; sector FLORIDA LIFE, realistic everyday AI photos) in `pipeline/carousel.mjs` (KINDS.social + SOCIAL_SYSTEM).
 
 **Owner, Dec 20 (later): stop the relatable photo Reels (`shareslop`, "they look forced") → removed from control.json carousels; the Florida-life `social` slideshows stay at 3pm/9pm. Do not add shareslop back unless asked.**
+
+**Owner, Dec 21: NEAR map Reels down to ONE a day (postHours [13]), daylight, Miami-only, never a repeated topic or weekly roundup (the "Florida holiday plans this week" Reel went out ~12 times Dec 18-21 and flopped). Florida-life `social` slideshows deleted from the schedule. Next: copy @onlyindade from a 1,000-post analysis (state/onlyindade/), and slideshows go out as music Reels.**

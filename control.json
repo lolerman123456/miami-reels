@@ -1,10 +1,7 @@
 {
   "paused": false,
   "postHours": [
-    13,
-    16,
-    20,
-    22
+    13
   ],
   "skipDates": [],
   "carousels": {
@@ -18,11 +15,7 @@
       18
     ],
     "upcoming": 12,
-    "deals": 14,
-    "social": [
-      15,
-      21
-    ]
+    "deals": 14
   },
   "tiktokSlideshowsPerDay": 8,
   "tiktokMinScore": 6,
