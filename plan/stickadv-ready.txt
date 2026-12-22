@@ -1,3 +1,2 @@
 near near-laughalone
-truloader tl-detour
 truloader tl-mansfield
