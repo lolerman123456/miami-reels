@@ -48,3 +48,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-crossing | ONE ROAD. TWO CROSSINGS. WHICH ONE? | dialogue first · location puzzle · integration L0 · voice Echo | (rendering) |
 | tl-gate | CALIFORNIA CAN FINE YOU FOR IDLING | money · Jett | (rendering) |
 | tl-detour | THIS SHORTCUT COULD COST YOU $2,250 | money · Jett | (rendering) |
+| tl-mansfield | THE BAR UNDER EVERY TRAILER | challenge / quiz · history payoff · integration L0 · Jett | (rendering) |
