@@ -404,7 +404,7 @@ export async function publishSlideshow(slides, caption, label, { collaborators =
   let on = true;
   try { on = readJSON(path.join(ROOT, 'control.json')).carouselMusic !== false; } catch {}
   // 1) the account's own session (IG_SESSIONID secret, owner Dec 22): instagrapi album_upload_with_music = a real carousel with a song
-  if (on && process.env.IG_SESSIONID && slides.every(f => /\.jpe?g$/i.test(f))) {
+  if (on && (process.env.IG_USERNAME || process.env.IG_SESSIONID) && slides.every(f => /\.jpe?g$/i.test(f))) {
     try {
       let want = '';
       try { const s = await publishReelWithMusic(null, caption, { pickOnly: true }); want = `${s.title}|${s.display_artist || s.artist || ''}`; } catch (e) { console.log(`  (song pick: ${e.message.slice(0, 160)})`); }

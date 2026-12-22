@@ -1,0 +1,34 @@
+name: Instagram login (one time)
+
+# Owner, Dec 22: log @getnearapp in like the phone app (pipeline/iglogin.py) so carousels can carry trending music.
+# Start: commit requests/iglogin.json {"at": "..."}. If Instagram asks for a security code, commit
+# requests/igcode.json {"code": "123456", "at": "<now>"} within 20 minutes. The session is saved encrypted to state/ig-session.enc.
+on:
+  push:
+    branches: [main]
+    paths: ['requests/iglogin.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: iglogin
+
+jobs:
+  login:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q "instagrapi==3.2.26"
+      - name: Log in
+        env:
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 pipeline/iglogin.py
+      - name: Save the encrypted session
+        run: |
+          git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"
+          git add state/ig-session.enc && git commit -qm "Instagram session (encrypted)" && { for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done; } || true

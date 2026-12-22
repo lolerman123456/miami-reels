@@ -28,22 +28,24 @@ def main():
     ap.add_argument("--song", default="")
     ap.add_argument("slides", nargs="+")
     a = ap.parse_args()
-    sid = (os.environ.get("IG_SESSIONID") or "").strip()
-    if not sid:
-        return out(ok=False, error="IG_SESSIONID not set")
-    from instagrapi import Client
-    cl = Client()
-    cl.delay_range = [1, 3]
-    import uuid, hashlib
-    ns = uuid.UUID(hashlib.md5(("near-device:" + sid.split("%3A")[0]).encode()).hexdigest())
-    cl.set_uuids({"phone_id": str(uuid.uuid5(ns, "phone")), "uuid": str(uuid.uuid5(ns, "uuid")),
-                  "client_session_id": str(uuid.uuid5(ns, "session")), "advertising_id": str(uuid.uuid5(ns, "ad")),
-                  "android_device_id": "android-" + hashlib.md5(str(ns).encode()).hexdigest()[:16],
-                  "request_id": str(uuid.uuid5(ns, "req")), "tray_session_id": str(uuid.uuid5(ns, "tray"))})
-    try:
-        cl.login_by_sessionid(sid)
-    except Exception as e:
-        return out(ok=False, error=f"login failed: {type(e).__name__}: {str(e)[:200]}")
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if os.environ.get("IG_USERNAME") and os.environ.get("IG_PASSWORD"):
+        # Dec 22: the browser cookie was killed by Instagram on first use; log in like the phone app (saved device)
+        try:
+            from iglogin import get_client
+            cl = get_client(interactive=False)
+        except Exception as e:
+            return out(ok=False, error=f"login failed: {str(e)[:200]}")
+    else:
+        sid = (os.environ.get("IG_SESSIONID") or "").strip()
+        if not sid:
+            return out(ok=False, error="no IG_USERNAME/IG_PASSWORD or IG_SESSIONID")
+        from instagrapi import Client
+        cl = Client(); cl.delay_range = [1, 3]
+        try:
+            cl.login_by_sessionid(sid)
+        except Exception as e:
+            return out(ok=False, error=f"login failed: {type(e).__name__}: {str(e)[:200]}")
     if cl.username and cl.username.lower() != "getnearapp":
         return out(ok=False, error=f"session belongs to @{cl.username}, not @getnearapp")
 

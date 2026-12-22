@@ -134,6 +134,8 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
           IG_SESSIONID: ${{ secrets.IG_SESSIONID }}
+          IG_USERNAME: ${{ secrets.IG_USERNAME }}
+          IG_PASSWORD: ${{ secrets.IG_PASSWORD }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           YOUTUBE_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
           GH_TOKEN: ${{ github.token }}
@@ -271,7 +273,7 @@ jobs:
         run: |
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
-          for f in posts/*/post.json posted.log state/stickfilm.log state/stickgen.log state/ai-images.txt state/clips-seen.txt state/shareslop-seen.txt; do [ -e "$f" ] && git add "$f"; done; true
+          for f in posts/*/post.json posted.log state/ig-session.enc state/stickfilm.log state/stickgen.log state/ai-images.txt state/clips-seen.txt state/shareslop-seen.txt; do [ -e "$f" ] && git add "$f"; done; true
           git reset -q -- 'posts/*-preview/*' 2>/dev/null || true
           for f in posts/*-celeb-*-preview/post.json; do [ -e "$f" ] && git add "$f"; done; true # celeb previews wait for the owner's OK
           if ! git diff --cached --quiet; then
