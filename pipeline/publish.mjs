@@ -79,7 +79,7 @@ async function publishReelOnce(videoFile, caption, { collaborators = [], resumab
 // Picks a trending song from /ig_audio not used in the last 20 music posts, keeps the voice on top (song at 35% — owner Oct 5: 14 was inaudible).
 // Dec 4: Jacobo's token now also sees @truloader (Page "Ggg") → pick the account by username (default getnearapp), never "the first one".
 // videoUrl: an already-public copy (release link) — skips the tunnel and the re-encode.
-export async function publishReelWithMusic(videoFile, caption, { collaborators = [], audioVolume = 35, igUsername = 'getnearapp', videoUrl = null, token: tok = null, song: wanted = null } = {}) {
+export async function publishReelWithMusic(videoFile, caption, { collaborators = [], audioVolume = 35, igUsername = 'getnearapp', videoUrl = null, token: tok = null, song: wanted = null, images = null } = {}) {
   caption = formatCaption(caption); // hashtags at the bottom after 5 dots (owner, Oct 8)
   const token = (tok || process.env.FB_ACCESS_TOKEN)?.trim(); // Oct 12: the pasted secret had trailing whitespace — URLs drop it, POST bodies don't ("Cannot parse access token")
   if (!token) throw new Error('FB_ACCESS_TOKEN not set');
@@ -148,6 +148,21 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
   const song = charted || (fresh.length ? fresh[Math.floor(Math.random() * Math.min(fresh.length, 6))] : (songs.find(a => !OFF.test(`${a.title || ""} ${a.display_artist || a.artist || ""}`)) || songs[0]));
   console.log(`▶ Instagram: trending song "${song.title}" by ${song.display_artist || '?'} (${song.audio_id})`);
   const audio = JSON.stringify({ audio_id: String(song.audio_id), audio_volume: audioVolume, video_volume: 100 });
+  if (images) { // Dec 22 (owner: "carousels must be carousels"): a real carousel with the song attached to the carousel container
+    const tun = await serveFilesPublicly(images);
+    try {
+      const kids = [];
+      for (const url of tun.urls) kids.push((await call(`${api}/${igUser}/media`, { image_url: url, is_carousel_item: 'true', access_token: token })).id);
+      for (const id of kids) await waitReady(api, token, id);
+      console.log(`▶ Instagram @${igUsername}: creating carousel container (with music)`);
+      const c = await withCollabs(collaborators, extra => call(`${api}/${igUser}/media`, {
+        media_type: 'CAROUSEL', children: kids.join(','), caption, audio_configuration: JSON.stringify({ audio_id: String(song.audio_id), audio_volume: 100 }), access_token: token, ...extra }));
+      await waitReady(api, token, c.id);
+      const link = await finish(api, igUser, token, c.id, path.basename(path.dirname(images[0])));
+      fs.appendFileSync(logFile, `${new Date().toISOString()}\taudio:${song.audio_id}\t${song.title} — ${song.display_artist || ''}\t${path.basename(path.dirname(images[0]))}\n`);
+      return link;
+    } finally { tun.close(); }
+  }
   // Oct 5: the resumable upload of the full-quality file failed ("ProcessingFailedError"); send a compressed copy
   // (same settings as the public watch link) through a temporary public link instead, like the Instagram-Login path
   const small = path.join((await import('node:os')).tmpdir(), path.basename(videoFile, '.mp4') + '-ig.mp4'); // outside out/ so later steps don't pick it up
@@ -382,18 +397,14 @@ export async function slidesToReel(slides, outFile, { secs = 3.0, coverSecs = 3.
   return outFile;
 }
 
-// Slideshow → music Reel (control.json "slideshowReels" not false), else / on failure the plain carousel.
+// Slideshow = a real carousel (owner, Dec 22: "carousels must be carousels") with a trending song on the carousel when Instagram
+// accepts it (control.json "carouselMusic" not false); if it refuses, the plain carousel. slidesToReel stays unused for now.
 export async function publishSlideshow(slides, caption, label, { collaborators = [] } = {}) {
   let on = true;
-  try { on = readJSON(path.join(ROOT, 'control.json')).slideshowReels !== false; } catch {}
-  if (on && process.env.FB_ACCESS_TOKEN) {
-    try {
-      const out = path.join(path.dirname(slides[0]), `${label}-slideshow.mp4`);
-      await slidesToReel(slides, out);
-      await publishReelWithMusic(out, caption, { collaborators });
-      console.log(`  posted ${label} as a slideshow Reel with music`);
-      return;
-    } catch (e) { console.log(`  (slideshow Reel failed: ${e.message.slice(0, 300)} — posting the carousel instead)`); }
+  try { on = readJSON(path.join(ROOT, 'control.json')).carouselMusic !== false; } catch {}
+  if (on && process.env.FB_ACCESS_TOKEN && slides.every(f => /\.jpe?g$/i.test(f))) {
+    try { const link = await publishReelWithMusic(null, caption, { collaborators, images: slides }); console.log(`  posted ${label} as a carousel with music`); return link; }
+    catch (e) { console.log(`  (carousel with music refused: ${e.message.slice(0, 400)} — posting the plain carousel)`); }
   }
-  await publishCarousel(slides, caption, label, { collaborators });
+  return publishCarousel(slides, caption, label, { collaborators });
 }
