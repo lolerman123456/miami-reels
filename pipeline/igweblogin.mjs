@@ -49,7 +49,14 @@ im.onclick=e=>{const b=im.getBoundingClientRect();snd('/click',{x:(e.clientX-b.l
 }
 const visible = async () => (await page.evaluate(() => document.body?.innerText || '')).replace(/\s+/g, ' ').trim();
 try {
-  await page.goto('https://www.instagram.com/accounts/login/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  // Dec 22: Instagram refused the login page from a GitHub address (ERR_HTTP_RESPONSE_CODE_FAILURE) → retry, keep the screen up
+  let opened = false;
+  for (let t = 1; t <= 6 && !opened; t++) {
+    const resp = await page.goto('https://www.instagram.com/accounts/login/', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(e => { console.log(`  try ${t}: ${e.message.split('\n')[0].slice(0, 120)}`); return null; });
+    if (resp) { console.log(`  try ${t}: HTTP ${resp.status()}`); opened = resp.ok(); }
+    if (!opened) await sleep(20000 * t);
+  }
+  if (!opened) { console.log('  Instagram keeps refusing this server; the remote screen stays up 3 more minutes'); await sleep(180000); throw new Error('login page refused'); }
   await sleep(4000);
   for (const t of ['Allow all cookies', 'Allow essential and optional cookies', 'Accept All']) {
     const b = page.getByRole('button', { name: t }); if (await b.count()) { await b.first().click().catch(() => {}); await sleep(1500); }
