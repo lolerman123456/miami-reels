@@ -37,5 +37,6 @@
     "publish": true,
     "note": "3 posts a day (7am/12pm/5pm NY) to the TruLoader FB Page; false = previews only",
     "stick3d": true
-  }
+  },
+  "carouselMusic": false
 }

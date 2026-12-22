@@ -500,7 +500,8 @@ export async function writeCarousel(kind, { topic, preview } = {}) {
   // Dec 22 (owner): a video isn't required and often music is better: photo-only carousels can carry a trending song (videos
   // can't), which lands them on the Reels tab. So the video slide goes in only when the story IS a video people are talking about.
   const VIDEO_STORY = /\b(video|footage|caught on (camera|video)|bodycam|body cam|dashcam|surveillance|viral clip|filmed|recorded)\b/i;
-  const musicFirst = !!(process.env.IG_USERNAME || process.env.IG_SESSIONID);
+  let musicFirst = !!(process.env.IG_USERNAME || process.env.IG_SESSIONID);
+  try { if (JSON.parse(fs.readFileSync(path.join(ROOT, 'control.json'), 'utf8')).carouselMusic === false) musicFirst = false; } catch {}
   if ((storyText || topic) && !ALIVE.includes(kind) && kind !== 'celeb' && kind !== 'social' && (!musicFirst || VIDEO_STORY.test(storyText || topic))) {
     const { videoForStory } = await import('./clip.mjs');
     const v = await videoForStory(storyText || topic, dir);
