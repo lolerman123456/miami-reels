@@ -1,0 +1,47 @@
+{
+ "title": "The Bar Under Every Trailer",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "THE BAR UNDER EVERY TRAILER",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Bet you've walked past this bar a thousand times and never learned its name."
+  },
+  {
+   "text": "Dawn pre-trip. Rosa's trainee taps the steel bar under the back of the trailer. What's this for?"
+  },
+  {
+   "text": "It's the rear impact guard. It stops a car from sliding under the trailer in a crash."
+  },
+  {
+   "text": "Without it, the hood slips under, and the trailer's edge hits right at the windshield."
+  },
+  {
+   "text": "In 1967, actress Jayne Mansfield died when the car she was in hit the back of a trailer."
+  },
+  {
+   "text": "Afterward, federal safety officials called for a strong guard on every trailer."
+  },
+  {
+   "text": "Today the bottom of that bar can't sit more than about twenty-two inches off the ground."
+  },
+  {
+   "text": "And guards get tested with hydraulic rams. One way to pass is holding more than a hundred and fifty thousand pounds of push."
+  },
+  {
+   "text": "The trainee crouches and reads the label. So it does have a name."
+  },
+  {
+   "text": "Rosa nods. Most drivers call it the Mansfield bar."
+  }
+ ]
+}
