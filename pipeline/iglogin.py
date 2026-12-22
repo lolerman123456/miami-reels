@@ -73,6 +73,8 @@ def get_client(interactive=False):
     s = load_settings()
     if s:
         cl.set_settings(s)
+    else:  # Dec 22 (owner: "through Miami"): a US phone on New York time, like the account's real activity
+        cl.set_locale("en_US"); cl.set_country("US"); cl.set_country_code(1); cl.set_timezone_offset(-5 * 3600)
     if interactive:
         cl.challenge_code_handler = lambda username, choice: _wait_code(started)
     try:
@@ -88,6 +90,7 @@ def get_client(interactive=False):
             if not interactive:
                 raise RuntimeError("saved session expired: run the login job (requests/iglogin.json)")
             cl = Client(); cl.delay_range = [1, 3]
+            cl.set_locale("en_US"); cl.set_country("US"); cl.set_country_code(1); cl.set_timezone_offset(-5 * 3600)
             cl.challenge_code_handler = lambda username, choice: _wait_code(started)
             try:
                 cl.login(user, pw)
