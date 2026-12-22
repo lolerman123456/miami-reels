@@ -103,4 +103,15 @@ if __name__ == "__main__":
         print(f"  logged in as @{cl.username}; session saved (encrypted) to state/ig-session.enc", flush=True)
     except Exception as e:
         print(f"  login failed: {type(e).__name__}: {str(e)[:300]}", flush=True)
+        # Dec 22: Instagram may answer with a "tap the matching number" approval; print any short numbers it sends (no tokens)
+        try:
+            import re as _re
+            lj = json.dumps(getattr(e, "response", None).json() if getattr(e, "response", None) is not None else {})
+            keys = sorted(set(_re.findall(r'"([a-z_]*(?:number|code|approval|challenge|step)[a-z_]*)"', lj)))
+            nums = _re.findall(r'"[a-z_]*number[a-z_]*"\s*:\s*"?(\d{1,3})"?', lj)
+            print(f"  Instagram response fields: {keys[:20]}", flush=True)
+            if nums:
+                print(f"  NUMBER TO TAP ON THE PHONE: {nums[0]}", flush=True)
+        except Exception:
+            pass
         sys.exit(1)
