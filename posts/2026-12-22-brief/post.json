@@ -1,0 +1,101 @@
+{
+  "sector": "CRIME",
+  "cover": {
+    "top": "BSO SAYS",
+    "main": "$88,000",
+    "highlight": "PSYCHIC HELP",
+    "bottom": "MARRIAGE PROMISE",
+    "blur": false,
+    "photo": {
+      "query": "Fort Lauderdale psychic storefront neon sign night dramatic",
+      "prompt": "dramatic Fort Lauderdale psychic storefront at night, neon signs glowing, wet pavement, no people, high contrast",
+      "mark": "stamp: ACCUSED"
+    },
+    "emojis": [
+      "🔮",
+      "💸",
+      "🚔"
+    ],
+    "logos": [],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: Local 10",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "CRIME",
+      "headline": "$88,000 after a marriage promise",
+      "highlight": "$88,000",
+      "body": "A Broward woman allegedly paid more than $88,000 after being promised psychic help to save her marriage.",
+      "place": "Broward County",
+      "source": "Local 10",
+      "photo": {
+        "query": "fort lauderdale cash envelope dark table dramatic",
+        "prompt": "close-up of cash and a receipt envelope on a dark table, dramatic side light, no people"
+      },
+      "emoji": "💸",
+      "chip": "$88K+",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "Deputies say the promise targeted her relationship",
+      "highlight": "relationship",
+      "body": "The Broward Sheriff’s Office says the psychic promised to fix the victim’s relationship with her husband.",
+      "place": "Broward County",
+      "source": "Local 10",
+      "photo": {
+        "query": "tarot cards wedding ring candle close up",
+        "prompt": "tarot cards beside a wedding ring and candlelight on a table, no people"
+      },
+      "emoji": "🔮",
+      "chip": "MARRIAGE",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "A Fort Lauderdale woman is accused",
+      "highlight": "Fort Lauderdale",
+      "body": "Local 10 says a Fort Lauderdale woman is accused of defrauding the victim through psychic readings.",
+      "place": "Fort Lauderdale",
+      "source": "Local 10",
+      "photo": {
+        "query": "broward sheriff cruiser fort lauderdale night",
+        "prompt": "Broward Sheriff’s Office cruiser outside a Fort Lauderdale business at night, flashing lights, no people"
+      },
+      "emoji": "🚔",
+      "chip": "BSO",
+      "photoFile": "news-1.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "CRIME",
+      "headline": "The report was published Tuesday",
+      "highlight": "Tuesday",
+      "body": "The case was reported Tuesday, Dec. 22, and tied to the Broward Sheriff’s Office investigation.",
+      "place": "Broward County",
+      "source": "Local 10",
+      "photo": {
+        "query": "broward county courthouse exterior dusk",
+        "prompt": "Broward County courthouse exterior at dusk with clear signage, no people"
+      },
+      "emoji": "📝",
+      "chip": "DEC 22",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10"
+    }
+  ],
+  "caption": "A Broward woman allegedly paid more than $88,000 after a psychic promised to save her marriage.",
+  "hashtags": [
+    "#BrowardCounty",
+    "#FortLauderdale"
+  ],
+  "collaborators": [],
+  "igCaption": "A Broward woman allegedly paid more than $88,000 after a psychic promised to save her marriage.\n\n📰 Sources: Local 10\n\n#BrowardCounty #FortLauderdale #miami #southflorida",
+  "kind": "brief",
+  "kicker": "THE DADE BRIEF ☕",
+  "date": "2026-12-22",
+  "id": "2026-12-22-brief"
+}
