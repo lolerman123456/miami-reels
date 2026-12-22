@@ -1,0 +1,84 @@
+{
+  "sector": "EVENTS",
+  "cover": {
+    "top": "MIAMI GARDENS WOMAN",
+    "main": "LEFT VETERANS EVENT",
+    "highlight": "WITH NEW CAR",
+    "bottom": "FROM RICK ROSS",
+    "blur": false,
+    "photo": {
+      "query": "Miami Gardens holiday veterans event Rick Ross car giveaway",
+      "prompt": "A documentary-style photo from a Miami Gardens holiday veterans event, with a brand-new car and a large bow as the focal point, crowd and stage in the background, bright South Florida evening lighting"
+    },
+    "emojis": [
+      "🚗",
+      "🎁",
+      "🇺🇸"
+    ],
+    "logos": [],
+    "photoFile": "news-0.jpg",
+    "credit": "Photo: Local 10",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "EVENTS",
+      "headline": "Rick Ross gave a Miami Gardens woman a new car",
+      "highlight": "new car",
+      "body": "Rick Ross surprised one local woman with a brand-new car during the holiday event in Miami Gardens.",
+      "place": "Miami Gardens",
+      "source": "Local 10",
+      "photo": {
+        "query": "Miami Gardens car giveaway Rick Ross holiday event",
+        "prompt": "A shiny brand-new car with a giant red bow at a Miami Gardens holiday event, close-up on the vehicle and keys, dramatic lighting, real photo"
+      },
+      "emoji": "🚗",
+      "chip": "NEW CAR",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "Veterans were honored at the holiday gathering",
+      "highlight": "holiday gathering",
+      "body": "Veterans gathered in Miami Gardens for a special holiday celebration honoring their service.",
+      "place": "Miami Gardens",
+      "source": "WPLG Local 10",
+      "photo": {
+        "query": "Miami Gardens veterans holiday celebration American flags",
+        "prompt": "A South Florida veterans holiday celebration in Miami Gardens, American flags, folding chairs, festive decorations, documentary-style crowd scene, real photo"
+      },
+      "emoji": "🇺🇸",
+      "chip": "VETERANS",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10"
+    },
+    {
+      "tag": "EVENTS",
+      "headline": "The giveaway added to Rick Ross's holiday charity",
+      "highlight": "free car giveaway",
+      "body": "A Dec. 19 report said Ross took holiday generosity to another level with the car giveaway.",
+      "place": "Miami Gardens",
+      "source": "AllHipHop",
+      "photo": {
+        "query": "Rick Ross holiday car giveaway South Florida",
+        "prompt": "A real event photo of a car giveaway at night in South Florida, the vehicle centered with a red bow, event lights and people in the background, documentary style"
+      },
+      "emoji": "🎄",
+      "chip": "DEC 19",
+      "photoFile": "news-0.jpg",
+      "credit": "Photo: Local 10"
+    }
+  ],
+  "caption": "Rick Ross handed out the keys in Miami Gardens. Who saw this? 👀",
+  "hashtags": [
+    "#MiamiGardens",
+    "#RickRoss"
+  ],
+  "collaborators": [],
+  "igCaption": "Rick Ross handed out the keys in Miami Gardens. Who saw this? 👀\n\n📰 Sources: Local 10, WPLG Local 10, AllHipHop\n\n#MiamiGardens #RickRoss #miami #southflorida",
+  "kind": "dade",
+  "kicker": "ONLY IN DADE 🌴",
+  "date": "2026-12-22",
+  "id": "2026-12-22-dade-09"
+}
