@@ -79,7 +79,7 @@ async function publishReelOnce(videoFile, caption, { collaborators = [], resumab
 // Picks a trending song from /ig_audio not used in the last 20 music posts, keeps the voice on top (song at 35% — owner Oct 5: 14 was inaudible).
 // Dec 4: Jacobo's token now also sees @truloader (Page "Ggg") → pick the account by username (default getnearapp), never "the first one".
 // videoUrl: an already-public copy (release link) — skips the tunnel and the re-encode.
-export async function publishReelWithMusic(videoFile, caption, { collaborators = [], audioVolume = 35, igUsername = 'getnearapp', videoUrl = null, token: tok = null, song: wanted = null, images = null } = {}) {
+export async function publishReelWithMusic(videoFile, caption, { collaborators = [], audioVolume = 35, igUsername = 'getnearapp', videoUrl = null, token: tok = null, song: wanted = null, images = null, pickOnly = false } = {}) {
   caption = formatCaption(caption); // hashtags at the bottom after 5 dots (owner, Oct 8)
   const token = (tok || process.env.FB_ACCESS_TOKEN)?.trim(); // Oct 12: the pasted secret had trailing whitespace — URLs drop it, POST bodies don't ("Cannot parse access token")
   if (!token) throw new Error('FB_ACCESS_TOKEN not set');
@@ -147,6 +147,7 @@ export async function publishReelWithMusic(videoFile, caption, { collaborators =
     if (loose.length) { charted = loose[Math.floor(Math.random() * Math.min(loose.length, 4))]; console.log(`  hit artist (repeat allowed): ${charted.display_artist}`); } }
   const song = charted || (fresh.length ? fresh[Math.floor(Math.random() * Math.min(fresh.length, 6))] : (songs.find(a => !OFF.test(`${a.title || ""} ${a.display_artist || a.artist || ""}`)) || songs[0]));
   console.log(`▶ Instagram: trending song "${song.title}" by ${song.display_artist || '?'} (${song.audio_id})`);
+  if (pickOnly) return song;   // Dec 22: the session carousel path only needs the chosen song
   const audio = JSON.stringify({ audio_id: String(song.audio_id), audio_volume: audioVolume, video_volume: 100 });
   if (images) { // Dec 22 (owner: "carousels must be carousels"): a real carousel with the song attached to the carousel container
     const tun = await serveFilesPublicly(images);
@@ -402,6 +403,27 @@ export async function slidesToReel(slides, outFile, { secs = 3.0, coverSecs = 3.
 export async function publishSlideshow(slides, caption, label, { collaborators = [] } = {}) {
   let on = true;
   try { on = readJSON(path.join(ROOT, 'control.json')).carouselMusic !== false; } catch {}
+  // 1) the account's own session (IG_SESSIONID secret, owner Dec 22): instagrapi album_upload_with_music = a real carousel with a song
+  if (on && process.env.IG_SESSIONID && slides.every(f => /\.jpe?g$/i.test(f))) {
+    try {
+      let want = '';
+      try { const s = await publishReelWithMusic(null, caption, { pickOnly: true }); want = `${s.title}|${s.display_artist || s.artist || ''}`; } catch (e) { console.log(`  (song pick: ${e.message.slice(0, 160)})`); }
+      const os = await import('node:os');
+      const capFile = path.join(os.tmpdir(), `${label}-caption.txt`); fs.writeFileSync(capFile, formatCaption(caption));
+      const { spawnSync } = await import('node:child_process');
+      const r = spawnSync('python3', [path.join(ROOT, 'pipeline/igcarousel.py'), '--caption-file', capFile, '--song', want, ...slides], { encoding: 'utf8', env: process.env, timeout: 600000 });
+      if (r.stderr) console.log(r.stderr.split('\n').filter(l => !/sessionid/i.test(l)).slice(-8).join('\n'));
+      const res = JSON.parse((r.stdout || '').trim().split('\n').pop() || '{}');
+      if (res.ok) {
+        const log = path.join(ROOT, 'posted.log'), now = new Date().toISOString();
+        fs.appendFileSync(log, `${now}\t${label}\t${res.url}\n`);
+        if (res.audio_id) fs.appendFileSync(log, `${now}\taudio:${res.audio_id}\t${res.song}\t${label}\n`);
+        console.log(`  posted ${label} as a carousel with "${res.song}" (session) ${res.url}`);
+        return res.url;
+      }
+      console.log(`  (session carousel failed: ${res.error || r.status})`);
+    } catch (e) { console.log(`  (session carousel failed: ${e.message.slice(0, 200)})`); }
+  }
   if (on && process.env.FB_ACCESS_TOKEN && slides.every(f => /\.jpe?g$/i.test(f))) {
     try { const link = await publishReelWithMusic(null, caption, { collaborators, images: slides }); console.log(`  posted ${label} as a carousel with music`); return link; }
     catch (e) { console.log(`  (carousel with music refused: ${e.message.slice(0, 400)} — posting the plain carousel)`); }

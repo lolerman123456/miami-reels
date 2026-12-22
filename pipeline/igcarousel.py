@@ -4,7 +4,8 @@ use getnear, get the cookie"). The official Graph API can't put music on carouse
 (album_upload_with_music, the app's "music_in_feed" path) logged in with the account's own session cookie.
 
 Secrets (repo settings, never in chat or the repo): IG_SESSIONID (the instagram.com "sessionid" cookie of @getnearapp).
-Device settings are kept in IG_SETTINGS_FILE (cached between runs) so Instagram sees one steady device.
+The device ids are derived from the session (uuid5), so every run looks like the same phone without storing anything
+(no cache: GitHub caches on a public repo can be read by pull-request workflows).
 
 usage: igcarousel.py --caption-file cap.txt --song "Title|Artist" slide1.jpg slide2.jpg ...
 prints one JSON line: {"ok": true, "url": "...", "song": "..."} or {"ok": false, "error": "..."}
@@ -33,21 +34,16 @@ def main():
     from instagrapi import Client
     cl = Client()
     cl.delay_range = [1, 3]
-    sfile = Path(os.environ.get("IG_SETTINGS_FILE", os.path.expanduser("~/.ig-settings.json")))
-    if sfile.exists():
-        try:
-            cl.set_settings(json.loads(sfile.read_text()))
-        except Exception:
-            pass
+    import uuid, hashlib
+    ns = uuid.UUID(hashlib.md5(("near-device:" + sid.split("%3A")[0]).encode()).hexdigest())
+    cl.set_uuids({"phone_id": str(uuid.uuid5(ns, "phone")), "uuid": str(uuid.uuid5(ns, "uuid")),
+                  "client_session_id": str(uuid.uuid5(ns, "session")), "advertising_id": str(uuid.uuid5(ns, "ad")),
+                  "android_device_id": "android-" + hashlib.md5(str(ns).encode()).hexdigest()[:16],
+                  "request_id": str(uuid.uuid5(ns, "req")), "tray_session_id": str(uuid.uuid5(ns, "tray"))})
     try:
         cl.login_by_sessionid(sid)
     except Exception as e:
         return out(ok=False, error=f"login failed: {type(e).__name__}: {str(e)[:200]}")
-    try:
-        sfile.parent.mkdir(parents=True, exist_ok=True)
-        sfile.write_text(json.dumps(cl.get_settings()))
-    except Exception:
-        pass
     if cl.username and cl.username.lower() != "getnearapp":
         return out(ok=False, error=f"session belongs to @{cl.username}, not @getnearapp")
 
