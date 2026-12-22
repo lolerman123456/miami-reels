@@ -1,0 +1,110 @@
+{
+  "sector": "FLORIDA LIFE",
+  "cover": {
+    "top": "HOW TO",
+    "main": "SURVIVE",
+    "highlight": "CHRISTMAS WEEK",
+    "bottom": "IN MIAMI",
+    "blur": false,
+    "photo": {
+      "query": "",
+      "prompt": "a young woman in shorts loading Publix bags and wrapping paper into a compact SUV in a Miami parking lot, palm trees, December afternoon sun, busy but normal phone photo"
+    },
+    "emojis": [
+      "🎄",
+      "🛒",
+      "🚗"
+    ],
+    "photoFile": "photo-cover.png",
+    "credit": "AI illustration",
+    "logoFiles": []
+  },
+  "slides": [
+    {
+      "tag": "FLORIDA LIFE",
+      "headline": "Go to Publix before 9am",
+      "highlight": "before 9am",
+      "body": "After that, every checkout line looks like hurricane prep with Christmas cookies.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a person pushing a cart at Publix early in the morning in South Florida, holiday displays near the entrance, quiet aisles, natural fluorescent grocery store light, realistic phone photo"
+      },
+      "emoji": "🛒",
+      "chip": "STEP 1",
+      "photoFile": "photo-1.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "FLORIDA LIFE",
+      "headline": "Avoid Dolphin Mall after lunch",
+      "highlight": "Dolphin Mall",
+      "body": "Parking turns into its own errand. If you find a spot, you stay grateful.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a packed Dolphin Mall parking lot in Doral during Christmas week, cars slowly circling for spaces, bright midday sun, palm trees, realistic phone photo from inside a car"
+      },
+      "emoji": "🚙",
+      "chip": "STEP 2",
+      "photoFile": "photo-2.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "FLORIDA LIFE",
+      "headline": "Take the Turnpike if you can",
+      "highlight": "the Turnpike",
+      "body": "The Palmetto near 826 and 836 will make a quick stop feel like a whole trip.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a driver on the Florida Turnpike in Miami-Dade, holiday traffic but moving, late afternoon light, toll signs ahead, realistic phone photo from passenger seat"
+      },
+      "emoji": "🛣️",
+      "chip": "STEP 3",
+      "photoFile": "photo-3.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "FLORIDA LIFE",
+      "headline": "Bring the good dessert",
+      "highlight": "good dessert",
+      "body": "If you show up to Abuela’s with nothing, somebody is asking where you stopped.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "a person carrying a bakery box and a Publix dessert into a South Florida family home, tiled walkway, holiday wreath on the door, warm evening light, realistic phone photo"
+      },
+      "emoji": "🍰",
+      "chip": "STEP 4",
+      "photoFile": "photo-4.png",
+      "credit": "AI illustration"
+    },
+    {
+      "tag": "FLORIDA LIFE",
+      "headline": "Check the beach parking first",
+      "highlight": "beach parking",
+      "body": "A Christmas week beach day sounds easy until Collins is full by noon.",
+      "source": "",
+      "photo": {
+        "query": "",
+        "prompt": "Miami Beach street parking near Collins Avenue during a sunny December day, people carrying beach chairs, parked cars full along the curb, realistic phone photo"
+      },
+      "emoji": "🏖️",
+      "chip": "STEP 5",
+      "photoFile": "photo-5.png",
+      "credit": "AI illustration"
+    }
+  ],
+  "caption": "send this to the cousin who still thinks errands will be quick this week",
+  "hashtags": [
+    "#MiamiChristmas",
+    "#SouthFloridaLife"
+  ],
+  "collaborators": [],
+  "igCaption": "send this to the cousin who still thinks errands will be quick this week\n\n#MiamiChristmas #SouthFloridaLife #miami #southflorida",
+  "kind": "social",
+  "kicker": "ONLY IN FLORIDA 🌴",
+  "date": "2026-12-21",
+  "id": "2026-12-21-social-20"
+}
