@@ -15,7 +15,11 @@
       18
     ],
     "upcoming": 12,
-    "deals": 14
+    "deals": 14,
+    "dade": [
+      15,
+      20
+    ]
   },
   "tiktokSlideshowsPerDay": 8,
   "tiktokMinScore": 6,
