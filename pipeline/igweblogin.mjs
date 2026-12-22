@@ -6,14 +6,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { chromium } from 'playwright';
+import { chromium } from 'playwright-core';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const user = process.env.IG_USERNAME?.trim(), pass = process.env.IG_PASSWORD;
 if (!user || !pass) { console.log('IG_USERNAME / IG_PASSWORD not set'); process.exit(1); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const ctx = await browser.newContext({
   locale: 'en-US', timezoneId: 'America/New_York', viewport: { width: 1280, height: 900 },
   userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',

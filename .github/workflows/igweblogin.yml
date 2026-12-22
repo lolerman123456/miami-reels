@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm i --no-save playwright@1.49.1 > /dev/null && npx playwright install --with-deps chromium > /dev/null
+      - run: npm i --no-save playwright-core@1.49.1 > /dev/null && which google-chrome   # the runner ships Chrome (the apt install hung)
       - name: Log in (watch this log for the number)
         env:
           IG_USERNAME: ${{ secrets.IG_USERNAME }}
