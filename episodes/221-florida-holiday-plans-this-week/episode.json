@@ -1,0 +1,229 @@
+{
+  "title": "Florida holiday plans this week",
+  "sources": [
+    "News4JAX",
+    "104.5 WOKV",
+    "The Florida Times-Union",
+    "904 Happy Hour",
+    "Mommy Poppins",
+    "WKMG",
+    "Orlando Date Night Guide",
+    "Tampa Bay 28",
+    "Tallahassee Democrat",
+    "Florida Today"
+  ],
+  "collaborators": [],
+  "igCaption": "Five Florida cities with holiday plans this week.\nDec. 18-25, statewide\n\nSources: News4JAX, 104.5 WOKV, The Florida Times-Union, 904 Happy Hour, Mommy Poppins, WKMG, Orlando Date Night Guide, Tampa Bay 28, Tallahassee Democrat, Florida Today\n\n#FloridaEvents #HolidayPlans #ThingsToDoFlorida #FloridaWeekend",
+  "scenes": [
+    {
+      "kind": "hook",
+      "text": "Need Florida holiday plans this week? Start with five city guides before you buy a ticket.",
+      "overlay": [
+        "FLORIDA",
+        "HOLIDAY WEEK"
+      ],
+      "emojis": [
+        "🎄",
+        "🎟️",
+        "📍",
+        "✨"
+      ],
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 20
+      },
+      "shot": {
+        "type": "dive",
+        "range": 1600,
+        "pitch": -32,
+        "heading": 200
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Jacksonville has three weekend guides. News4JAX covers December 18 through 20, the Times-Union runs December 18 through 21, and 904 Happy Hour lists more than 10 things to do.",
+      "caption": "Jacksonville has three weekend guides. News4JAX covers Dec. 18-20, the Times-Union runs Dec. 18-21, and 904 Happy Hour lists 10+ things to do.",
+      "overlay": "JACKSONVILLE",
+      "badge": "DEC 18-21",
+      "sub": "Weekend guides are live",
+      "emoji": "🎁",
+      "stats": [
+        {
+          "value": "10+",
+          "label": "things to do"
+        },
+        {
+          "value": "Dec. 18-21",
+          "label": "guide window"
+        }
+      ],
+      "source": "News4JAX",
+      "location": {
+        "name": "Jacksonville, Florida",
+        "lat": 30.32611111,
+        "lon": -81.65805556,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 140,
+        "degrees": 70,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Orlando has kid-friendly picks all over the calendar. Mommy Poppins lists 30 December ideas for kids, plus Elf Fest Weekend, Reindeer Run, and holiday movie nights. WKMG adds 6 Central Florida picks with lights, space, and giving back. If you’re at one of those Orlando events, check NEAR for familiar faces.",
+      "caption": "Orlando has kid-friendly picks all over the calendar. Mommy Poppins lists 30 December ideas for kids, plus Elf Fest Weekend, Reindeer Run, and holiday movie nights. WKMG adds 6 Central Florida picks. If you’re at one of those Orlando events, check NEAR for familiar faces.",
+      "overlay": "ORLANDO",
+      "badge": "30 IDEAS",
+      "sub": "Kids, lights and movies",
+      "emoji": "🦌",
+      "stats": [
+        {
+          "value": "30",
+          "label": "kids ideas"
+        },
+        {
+          "value": "6",
+          "label": "weekend picks"
+        }
+      ],
+      "source": "Mommy Poppins",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -34,
+        "heading": 40,
+        "degrees": 80,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tampa Bay 28 covered the Florida Strawberry Festival and looked ahead to 2027. The festival article calls it a timeless tradition with something new in 2027.",
+      "caption": "Tampa Bay 28 covered the Florida Strawberry Festival and looked ahead to 2027. The festival article calls it a timeless tradition with something new in 2027.",
+      "overlay": "TAMPA",
+      "badge": "2027 NEXT",
+      "sub": "Strawberry Festival update",
+      "emoji": "🍓",
+      "stats": [
+        {
+          "value": "2027",
+          "label": "festival year"
+        }
+      ],
+      "source": "Tampa Bay 28",
+      "location": {
+        "name": "Tampa, Florida",
+        "lat": 27.945,
+        "lon": -82.45833333,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 260,
+        "degrees": 60,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Tallahassee marks one year since a historic winter storm buried parts of Florida in snow. That anniversary lands during the same holiday week. If you’re there for the snow anniversary, check NEAR for familiar faces.",
+      "caption": "Tallahassee marks 1 year since a historic winter storm buried parts of Florida in snow. That anniversary lands during the same holiday week. If you’re there for the snow anniversary, check NEAR for familiar faces.",
+      "overlay": "TALLAHASSEE",
+      "badge": "1 YEAR",
+      "sub": "Florida snow anniversary",
+      "emoji": "❄️",
+      "stats": [
+        {
+          "value": "1",
+          "label": "year ago"
+        }
+      ],
+      "source": "Tallahassee Democrat",
+      "location": {
+        "name": "Tallahassee, Florida",
+        "lat": 30.44194444,
+        "lon": -84.28194444,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -35,
+        "heading": 310,
+        "degrees": 70,
+        "dir": -1
+      }
+    },
+    {
+      "kind": "item",
+      "text": "Melbourne closes the route on the Space Coast. Florida Today published its Things To Do in Melbourne list on December 21.",
+      "caption": "Melbourne closes the route on the Space Coast. Florida Today published its Things To Do in Melbourne list on Dec. 21.",
+      "overlay": "MELBOURNE",
+      "badge": "DEC 21",
+      "sub": "Christmas week guide",
+      "emoji": "🚀",
+      "stats": [
+        {
+          "value": "Dec. 21",
+          "label": "guide date"
+        }
+      ],
+      "source": "Florida Today",
+      "location": {
+        "name": "Melbourne, Florida",
+        "lat": 28.10833333,
+        "lon": -80.64027778,
+        "h": 20
+      },
+      "shot": {
+        "type": "flyto",
+        "range": 900,
+        "pitch": -32,
+        "heading": 95,
+        "degrees": 65,
+        "dir": 1
+      }
+    },
+    {
+      "kind": "outro",
+      "text": "Which city should we build a full holiday plan for next? If you saw someone out for holiday plans and never got their name, NEAR shows you who they were, so get NEAR before you go out tonight.",
+      "overlay": "COMMENT 🎄",
+      "sub": "Pick the next city",
+      "location": {
+        "name": "Orlando, Florida",
+        "lat": 28.54222222,
+        "lon": -81.37916667,
+        "h": 20
+      },
+      "shot": {
+        "type": "pullout",
+        "range": 1800,
+        "pitch": -32,
+        "heading": 180
+      }
+    }
+  ],
+  "format": "EVENTS / GUIDE",
+  "tiktok": true,
+  "music": true,
+  "voice": {
+    "provider": "openai",
+    "voice": "ash"
+  },
+  "id": "221-florida-holiday-plans-this-week"
+}
