@@ -26,8 +26,13 @@ try {
   for (const t of ['Allow all cookies', 'Allow essential and optional cookies', 'Accept All']) {
     const b = page.getByRole('button', { name: t }); if (await b.count()) { await b.first().click().catch(() => {}); await sleep(1500); }
   }
-  await page.fill('input[name="username"]', user);
-  await page.fill('input[name="password"]', pass);
+  console.log(`  login page: ${page.url().replace(/\?.*$/, '')} :: ${(await visible()).slice(0, 240)}`);
+  // Dec 22: the first try timed out on input[name=username]; accept any username/email box and any password box
+  const userBox = page.locator('input[name="username"], input[name="email"], input[autocomplete="username"], input[aria-label*="username" i], input[aria-label*="email" i], input[type="text"]').first();
+  const passBox = page.locator('input[name="password"], input[name="pass"], input[type="password"]').first();
+  await userBox.waitFor({ timeout: 30000 }).catch(async () => { console.log(`  no username box; page says: ${(await visible()).slice(0, 400)}`); throw new Error('login form not found'); });
+  await userBox.fill(user);
+  await passBox.fill(pass);
   await sleep(800);
   await page.keyboard.press('Enter');
   console.log('  submitted the login form');
