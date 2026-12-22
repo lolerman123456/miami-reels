@@ -51,7 +51,7 @@ while (media.length < limit) {
   media.push(...data);
   console.log(`  fetched ${media.length} posts`);
   after = bd.media?.paging?.cursors?.after;
-  if (!data.length || !after || !bd.media?.paging?.next) break;
+  if (!data.length || !after) break;
   await new Promise(s => setTimeout(s, 1500));
 }
 
