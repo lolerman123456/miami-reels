@@ -1,0 +1,31 @@
+name: Deep watch
+
+# Owner, Dec 21: study a reference account's last ~1,000 posts (pipeline/deepwatch.mjs) → state/<user>/posts.csv + concepts.json.
+# Start: commit requests/deepwatch.json {"user":"onlyindade","limit":1000,"at":"..."}
+on:
+  push:
+    branches: [main]
+    paths: ['requests/deepwatch.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deepwatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and tag posts
+        env:
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node pipeline/deepwatch.mjs
+      - name: Save
+        run: |
+          git config user.name "reel-bot"; git config user.email "reel-bot@users.noreply.github.com"
+          git add state && git commit -qm "Deep watch: reference account study" && { for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 5; done; } || true
