@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { chromium } from 'playwright-core';
+import http from 'node:http';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const user = process.env.IG_USERNAME?.trim(), pass = process.env.IG_PASSWORD;
@@ -15,10 +16,37 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const ctx = await browser.newContext({
-  locale: 'en-US', timezoneId: 'America/New_York', viewport: { width: 1280, height: 900 },
+  locale: 'en-US', timezoneId: 'America/New_York', viewport: { width: 520, height: 900 },
   userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
 });
 const page = await ctx.newPage();
+
+// Dec 22 (owner: "you try the bot but I do the captcha"): a password-protected remote screen. GET / = a phone page that shows
+// the bot's browser and sends taps/typing back; cloudflared (started by the workflow) makes it reachable. Password = VIEW_PASS secret,
+// typed on the page (never in the URL or the log).
+const VIEW = (process.env.VIEW_PASS || '').trim();
+if (VIEW) {
+  const ok = req => req.headers['x-k'] === VIEW;
+  const body = req => new Promise(r => { let b = ''; req.on('data', d => b += d); req.on('end', () => { try { r(JSON.parse(b || '{}')); } catch { r({}); } }); });
+  http.createServer(async (req, res) => {
+    try {
+      if (req.url === '/') { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(`<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><body style="margin:0;background:#111;color:#eee;font:16px system-ui">
+<div id=lg style="padding:20px"><p>Password</p><input id=pw type=password style="font-size:18px;padding:8px"><button onclick="k=pw.value;lg.remove();go()" style="font-size:18px">Open</button></div>
+<img id=im style="width:100%;display:block;touch-action:manipulation"><div style="padding:8px;display:flex;gap:6px"><input id=tx placeholder="type here" style="flex:1;font-size:16px;padding:8px"><button onclick="snd('/type',{t:tx.value});tx.value=''">Type</button><button onclick="snd('/key',{k:'Enter'})">Enter</button><button onclick="snd('/key',{k:'Backspace'})">⌫</button></div>
+<script>let k='';const snd=(u,b)=>fetch(u,{method:'POST',headers:{'x-k':k},body:JSON.stringify(b||{})});
+function go(){const f=async()=>{const r=await fetch('/shot',{headers:{'x-k':k}});if(r.ok){im.src=URL.createObjectURL(await r.blob())}setTimeout(f,700)};f()}
+im.onclick=e=>{const b=im.getBoundingClientRect();snd('/click',{x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height})};</script>`); }
+      if (!ok(req)) { res.writeHead(403); return res.end('no'); }
+      const vp = page.viewportSize();
+      if (req.url === '/shot') { const jpg = await page.screenshot({ type: 'jpeg', quality: 60 }); res.writeHead(200, { 'content-type': 'image/jpeg', 'cache-control': 'no-store' }); return res.end(jpg); }
+      const b = await body(req);
+      if (req.url === '/click') await page.mouse.click(b.x * vp.width, b.y * vp.height);
+      if (req.url === '/type') await page.keyboard.type(String(b.t || ''), { delay: 40 });
+      if (req.url === '/key') await page.keyboard.press(String(b.k || 'Enter'));
+      res.writeHead(204); res.end();
+    } catch (e) { res.writeHead(500); res.end(); }
+  }).listen(8080, () => console.log('  remote screen ready on :8080 (link printed by the tunnel step)'));
+}
 const visible = async () => (await page.evaluate(() => document.body?.innerText || '')).replace(/\s+/g, ' ').trim();
 try {
   await page.goto('https://www.instagram.com/accounts/login/', { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -37,7 +65,7 @@ try {
   await page.keyboard.press('Enter');
   console.log('  submitted the login form');
   let shown = '', done = false;
-  for (let i = 0; i < 120 && !done; i++) {           // up to ~10 min
+  for (let i = 0; i < 180 && !done; i++) {           // up to ~15 min
     await sleep(5000);
     const url = page.url(), text = await visible();
     const cookies = await ctx.cookies('https://www.instagram.com');
