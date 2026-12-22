@@ -44,6 +44,7 @@ while (media.length < limit) {
   try { bd = (await get(`${api}/${igUser}?fields=${encodeURIComponent(f)}&access_token=${token}`)).business_discovery; }
   catch (e) {
     if (FIELDS.includes('view_count') && /view_count|field/i.test(e.message)) { console.log('  (view_count not available, continuing without it)'); FIELDS = FIELDS.replace(',view_count', ''); continue; }
+    if (media.length) { console.log(`  stopping at ${media.length} posts (${e.message.slice(0, 80)}); saving what we have`); break; }
     throw e;
   }
   followers ??= bd.followers_count;
@@ -52,7 +53,7 @@ while (media.length < limit) {
   console.log(`  fetched ${media.length} posts`);
   after = bd.media?.paging?.cursors?.after;
   if (!data.length || !after) break;
-  await new Promise(s => setTimeout(s, 1500));
+  await new Promise(s => setTimeout(s, 4000));   // Dec 22: 900 posts at 1.5 s hit the app's hourly request limit
 }
 
 const kind = m => m.media_product_type === 'REELS' ? 'Reel' : m.media_type === 'CAROUSEL_ALBUM' ? 'Carousel' : m.media_type === 'VIDEO' ? 'Video' : 'Photo';
