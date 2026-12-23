@@ -1,0 +1,47 @@
+{
+ "title": "Three Lights, One Message",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "WHY TRUCKS HAVE 3 LIGHTS ON TOP",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Ever notice the three little amber lights on top of a big rig's cab?"
+  },
+  {
+   "text": "They're not decoration. They're called identification lamps."
+  },
+  {
+   "text": "Federal rules want them in a row of three, centered on the cab, six to twelve inches apart."
+  },
+  {
+   "text": "Why three? At night, a car is just two headlights. A row of three up high says something big is coming."
+  },
+  {
+   "text": "Picture a dark two-lane road at three in the morning."
+  },
+  {
+   "text": "An oncoming driver can't see the truck at all. Just two headlights, and that little row of three up top."
+  },
+  {
+   "text": "He knows right away it's a wide vehicle and eases over before they pass."
+  },
+  {
+   "text": "Trailers wear them too, on the back, so the car behind knows what it's following."
+  },
+  {
+   "text": "Trucks and trailers eighty inches wide or more get them. That's nearly every rig on the interstate."
+  },
+  {
+   "text": "Three lights. One message. I'm big."
+  }
+ ]
+}
