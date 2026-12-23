@@ -50,3 +50,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-detour | THIS SHORTCUT COULD COST YOU $2,250 | money · Jett | (rendering) |
 | tl-mansfield | THE BAR UNDER EVERY TRAILER | challenge / quiz · history payoff · integration L0 · Jett | (rendering) |
 | tl-gladhands | WHAT HAPPENS IF YOU CROSS THESE | sound cue · integration L0 · Jett | (rendering) |
+| tl-tread | WHY TRUCKERS KEEP A QUARTER | number first · object curiosity · integration L0 · Jett | (rendering) |
