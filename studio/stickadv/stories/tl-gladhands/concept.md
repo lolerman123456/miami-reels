@@ -1,0 +1,4 @@
+# tl-gladhands concept card
+Hooks considered: 1 sense cue "Hear that hiss when the hoses snap onto the trailer?" (chosen — sound cue, not used in the last 3); 2 question "What happens if you cross these two hoses?"; 3 myth "Crossed air lines won't hurt anything."; 4 number "Two hoses. One mistake."; 5 POV "Your first hookup. Red, blue, which one?".
+Mechanism: red emergency/supply line fills the trailer tanks; blue service line carries the brake signal; crossed = tanks never fill, spring brakes stay set. Payoff: red to red, blue to blue, tug test, dummy couplers.
+Integration L0. Sets: A sunny yard hookup (glad hands close-up), B x-ray air flow (red/blue streams to tanks/brakes), C crossed lines: tanks empty, wheels locked, tractor strains, D old trailer (no spring brakes) warning board, E trainer taps colors + tug test, F dummy couplers on the tractor, drive off. Score 83.
