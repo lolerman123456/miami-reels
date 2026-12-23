@@ -90,7 +90,7 @@ coach.expr(0, "neutral"); coach.pose(W("taps") - 0.2, "point"); coach.expr(W("ta
 andre.expr(W("Red", 2), "worried"); andre.expr(W("tug"), "grin"); andre.pose(W("tug"), "fist")
 coach.expr(W("dummy"), "happy"); coach.pose(W("dummy") - 0.1, "point")
 for k in range(4): cone(A + V((-4 - k * 2.5, -3.8, 0)), name=f"a_cone{k}")
-for j, (yy, cab) in enumerate([(7.5, "#c8352f"), (15.0, "#1769ff"), (-9.5, "#f2c230")]):
+for j, (yy, cab) in enumerate([(13.0, "#c8352f"), (19.0, "#1769ff"), (-9.5, "#f2c230")]):
     semi(A + V((-1 + 3 * (j % 2), yy, 0)), yaw=0, cab=cab, trailer="#dcdcd4", name=f"a_rig{j}", lights_on=False)
 for i in range(7):
     q = Person(f"a_p{i}", at=A + V((-24 + i * 6.5, 21 + (i % 2) * 3, 0)), yaw=random.Random(i).uniform(150, 210),
@@ -200,4 +200,4 @@ fly(L(7), L(8), [D + V((-14.0, -14.0, 3.0)), D + V((-9.0, -11.0, 2.4)), D + V((-
 # 9 the trainer taps the colours; red to red, blue to blue; tug test
 fly(L(8), L(9), [A + V((-1.0, -7.5, 2.4)), A + V((1.0, -7.8, 2.3)), A + V((3.0, -7.5, 2.3))], [A + V((1.0, -1.0, 1.5)), A + V((1.2, -0.8, 1.5)), A + V((1.4, -0.8, 1.5))], lens=[20, 20, 22], into="cut", energy=0)
 # 10 dummy couplers on the back of the cab, crane up over the rig
-fly(L(9), DUR, [A + V((3.0, -1.9, 1.9)), A + V((4.2, -4.6, 3.4)), A + V((6.0, -9.0, 6.5))], [A + V((2.3, 0, 1.8)), A + V((2.0, -0.4, 1.6)), A + V((0.0, -0.5, 1.4))], lens=[24, 20, 18], into="cut", energy=0)
+fly(L(9), DUR, [A + V((3.4, -4.4, 2.4)), A + V((4.6, -6.0, 3.6)), A + V((6.0, -9.0, 6.5))], [A + V((2.3, 0, 1.8)), A + V((2.0, -0.4, 1.6)), A + V((0.0, -0.5, 1.4))], lens=[24, 20, 18], into="cut", energy=0)
