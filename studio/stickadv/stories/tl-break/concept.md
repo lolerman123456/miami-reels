@@ -1,0 +1,4 @@
+# tl-break concept card
+Hooks: 1 myth bust "Most new drivers think the 30-minute break means parking and doing nothing. It doesn't." (chosen; last 3: question, number, sound cue); 2 POV "You're at hour seven and a half…"; 3 two-driver comparison "Two drivers, same day, one still owes a break"; 4 question "Does waiting at a shipper count as your break?"; 5 number "Eight hours. Thirty minutes. One word."
+Mechanism: 395.3 break after 8h driving, any non-driving status, consecutive. Payoff: Nia's loading wait counted; Theo's chopped stops didn't. L0.
+Sets: A shipper dock (Nia's rig backed in, forklifts, a big clock), B ELD-style board with the duty statuses, C truck stop with Theo's quick stops (pump, tire check, coffee), D split-screen-like comparison boards, E highway exit: Nia pulls out loaded, Theo watching the clock. Score 82.
