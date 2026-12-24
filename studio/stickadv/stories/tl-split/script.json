@@ -1,0 +1,47 @@
+{
+ "title": "The Split Break",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "YOUR 10-HOUR BREAK CAN BE CUT IN TWO",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Your ten-hour break doesn't have to be ten hours in a row."
+  },
+  {
+   "text": "Meet Dana. Her fourteen-hour clock started at six this morning."
+  },
+  {
+   "text": "By noon she's worn out, and a nap sounds better than another hour of highway."
+  },
+  {
+   "text": "Here's the trick. The rules let you split that ten-hour break into two pieces."
+  },
+  {
+   "text": "One piece is at least seven hours straight in the sleeper berth."
+  },
+  {
+   "text": "The other is at least two hours, off duty or in the sleeper. Together, at least ten."
+  },
+  {
+   "text": "So Dana pulls into a rest area and takes three hours. Lunch, a shower, a nap."
+  },
+  {
+   "text": "Then she drives on. That night, she sleeps seven hours in the berth."
+  },
+  {
+   "text": "And here's the part most drivers miss. Neither break counts against her fourteen-hour window."
+  },
+  {
+   "text": "Seven and three, or eight and two. Same rest, just cut in half."
+  }
+ ]
+}
