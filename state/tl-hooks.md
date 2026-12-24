@@ -55,3 +55,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-break | YOUR 30-MINUTE BREAK ISN'T WHAT YOU THINK | myth bust · two-driver contrast · integration L0 · Jett | (rendering) |
 | tl-doornum | THE NUMBER ON EVERY TRUCK DOOR | hidden in plain sight · object curiosity · integration L0 · Jett | (rendering) |
 | tl-split | YOUR 10-HOUR BREAK CAN BE CUT IN TWO | permission (you can) · rule explainer · integration L0 · Jett | (rendering) |
+| tl-triangles | YOU HAVE 10 MINUTES AFTER YOU BREAK DOWN | countdown / stakes · rule explainer · integration L0 · Jett | (rendering) |
