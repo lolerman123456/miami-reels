@@ -1,0 +1,53 @@
+{
+ "title": "Stopped At A Red Light",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "STOPPED AT A RED LIGHT? YOU'RE STILL DRIVING",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Your truck is stopped at a red light. Pick up your phone, and federal rules say you're still driving."
+  },
+  {
+   "text": "Jordan is waiting at a light downtown when dispatch calls."
+  },
+  {
+   "text": "She grabs the phone off the seat and holds it to her ear."
+  },
+  {
+   "text": "But for truck drivers, driving includes sitting still for traffic or a signal."
+  },
+  {
+   "text": "So that call counts. So does dialing with more than one button."
+  },
+  {
+   "text": "Even leaning out of your seat belt to reach a phone counts."
+  },
+  {
+   "text": "What's okay? One tap to answer on a mounted phone. A headset. And the CB radio isn't covered at all."
+  },
+  {
+   "text": "The real risk is your CDL. Two of these convictions in three years, and you're off the road for sixty days."
+  },
+  {
+   "text": "Three, and it's a hundred and twenty."
+  },
+  {
+   "text": "The rule only stops when you pull off the road and park somewhere safe."
+  },
+  {
+   "text": "So Jordan lets it ring. The light turns green. She pulls into a lot and calls back."
+  },
+  {
+   "text": "A red light stops the truck. It doesn't stop the rule."
+  }
+ ]
+}
