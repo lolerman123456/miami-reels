@@ -53,3 +53,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-tread | WHY TRUCKERS KEEP A QUARTER | number first · object curiosity · integration L0 · Jett | (rendering) |
 | tl-threelights | WHY TRUCKS HAVE 3 LIGHTS ON TOP | direct question · object curiosity · integration L0 · Jett | (rendering) |
 | tl-break | YOUR 30-MINUTE BREAK ISN'T WHAT YOU THINK | myth bust · two-driver contrast · integration L0 · Jett | (rendering) |
+| tl-doornum | THE NUMBER ON EVERY TRUCK DOOR | hidden in plain sight · object curiosity · integration L0 · Jett | (rendering) |
