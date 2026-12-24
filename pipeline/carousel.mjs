@@ -12,6 +12,7 @@ import { aiTells, BANNED } from './generate.mjs';
 import { wikiArticle, rentFacts, gasFacts } from './facts.mjs';
 import { referenceBlock } from './reference.mjs';
 import { STYLE, REMINDER, toneLines, sanitize, memeTells, HANDLES_RULE, cleanCollabs } from './style.mjs';
+import { HOOK_RULES, WRITING_RULES } from './hookrules.mjs';
 
 const HANDLE = '@getnearapp';
 const TAGS = ['#miami', '#miamidade', '#305', '#southflorida', '#miaminews', '#florida', '#dade', '#miamilife',
@@ -298,11 +299,22 @@ export async function writeCarousel(kind, { topic, preview } = {}) {
     // owner, Oct 10: copy what works for @onlyindade (their top carousels this week — story type and hook style, never their facts)
     const ref = kind === 'world' ? '' : referenceBlock({ type: 'Carousel' });
     const REF = ref + (ref ? '\nPrefer the story that is most like these in TYPE (a relatable local moment, a wild arrest, money lost, a neighbor fight).' : '');
+    // owner, Dec 24: "do news but try to get videos for those news": show the picker what the agencies and TV stations uploaded
+    // (real footage) so it prefers a story that has a video, which then goes in as slide 2
+    let VIDS = '';
+    if (kind === 'news' || kind === 'brief') {
+      try {
+        const { recentAgencyVideos, CHANNELS: AG, STATIONS } = await import('./clip.mjs');
+        const vids = (await recentAgencyVideos({ days: 4, channels: [...AG, ...STATIONS] })).slice(0, 60);
+        if (vids.length) VIDS = `\n\nVIDEO AVAILABLE (police/agency and TV station uploads, last 4 days): a story that matches one of these has real footage we can post as slide 2. When two stories are close, PICK THE ONE WITH VIDEO.\n${vids.map(v => `- [${v.agency}] ${v.title}`).join('\n')}`;
+        console.log(`  video uploads to match: ${vids.length}`);
+      } catch (e) { console.log(`  (video list skipped: ${e.message.slice(0, 120)})`); }
+    }
     const choice = await chat([{ role: 'system', content: `Pick ${spec.pick}\n` +
       // owner (Sep 29): stories must not be boring — a hook and real substance, not procedure
       'BORING TEST: skip stories that are only procedure or paperwork (a lawsuit filed, a meeting, a proposal, a study, a statement, a vote scheduled) unless there is a vivid, surprising detail people would repeat to a friend (a shocking number, a wild moment, a famous name, a big price, a real danger, a twist). Pick the story with the strongest "wait, what?" detail AND enough reported facts to fill 5–6 slides (what happened, key numbers, how it started, who it hits here, what happens next). ' +
       `Return JSON {"story":"one sentence","hook":"the single most surprising, specific detail in the headlines (a number, name, place or moment) that the cover should lead with","search":["2–4 Google News searches to find more reporting on that exact story"],"wikipedia":["0–2 exact English Wikipedia titles for background (a country, a conflict, a place)"],"photos":[indexes of headlines marked [PHOTO] that are about this exact story, best first — mugshots and real scene photos first],"articles":[indexes of ALL headlines about this exact story],"accused":"full name of the person accused/charged/arrested, or empty"}\nPHOTOS MATTER (owner: no AI images): when two stories are close, pick the one with a [PHOTO] headline or a named accused person (their booking photo is public).` },
-      { role: 'user', content: `Headlines:\n${news.map((n, i) => `${i}. ${n.source} — ${n.title}${n.image ? ' [PHOTO]' : ''}${n.summary ? ' — ' + n.summary : ''}`).join('\n')}\n\nAlready posted (pick something else unless there is a big new development):\n${recentPosts(2).map(p => '- ' + [p.cover?.main, p.cover?.highlight].filter(Boolean).join(' ') + ': ' + (p.slides || []).map(x => x.headline).join('; ')).join('\n') || '(none)'}${TREND}${REF}` }]);
+      { role: 'user', content: `Headlines:\n${news.map((n, i) => `${i}. ${n.source} — ${n.title}${n.image ? ' [PHOTO]' : ''}${n.summary ? ' — ' + n.summary : ''}`).join('\n')}${VIDS}\n\nAlready posted (pick something else unless there is a big new development):\n${recentPosts(2).map(p => '- ' + [p.cover?.main, p.cover?.highlight].filter(Boolean).join(' ') + ': ' + (p.slides || []).map(x => x.headline).join('; ')).join('\n') || '(none)'}${TREND}${REF}` }]);
     console.log(`  story: ${choice.story}`);
     // the outlets' own news photos (mugshots, scenes, people in the story) are what make people stop scrolling
     storyText = `${choice.story} ${choice.hook || ''}`.trim();
@@ -377,7 +389,7 @@ export async function writeCarousel(kind, { topic, preview } = {}) {
   let post;
   const TRIES = 5;
   for (let attempt = 1; attempt <= TRIES; attempt++) {
-    post = await chat([{ role: 'system', content: kind === 'social' ? SOCIAL_SYSTEM : `${SYSTEM}\n\n${STYLE}\n\n${toneLines()}\n\n${HANDLES_RULE()}` }, { role: 'user', content: kind === 'social' ? ask : `${ask}\n\n${REMINDER}` }], 'write');
+    post = await chat([{ role: 'system', content: kind === 'social' ? SOCIAL_SYSTEM : `${SYSTEM}\n\n${HOOK_RULES}\n\n${WRITING_RULES}\n\n${STYLE}\n\n${toneLines()}\n\n${HANDLES_RULE()}` }, { role: 'user', content: kind === 'social' ? ask : `${ask}\n\n${REMINDER}` }], 'write');
     const n = post?.slides?.length || 0;
     const copy = JSON.stringify([post?.caption, ...(post?.slides || []).map(x => [x.headline, x.body])]);
     const tells = [...aiTells(copy), ...memeTells(copy), ...(copy.match(BANNED) || []).slice(0, 1)];
@@ -396,11 +408,11 @@ export async function writeCarousel(kind, { topic, preview } = {}) {
   if (!post) throw new Error('Could not write carousel');
   // boring check (owner, Sep 29): rate the hook and the substance; a weak draft gets one rewrite with the editor's notes
   if (!['deals', 'upcoming', 'social'].includes(kind)) {
-    const ed = await chat([{ role: 'system', content: 'You are a tough Instagram news editor for a South Florida account (18–35 audience). Rate this carousel draft 1–10 on HOOK (would the cover make someone stop scrolling? specific and surprising, not dry or procedural) and SUBSTANCE (does every slide add a new concrete fact, and does the story build to real stakes?). Reply JSON {"hook": n, "substance": n, "fix": "specific notes: which surprising fact from the draft/headlines should lead, which slides are filler and what fact should replace them"}.' },
+    const ed = await chat([{ role: 'system', content: 'You are a tough Instagram news editor for a South Florida account (18–35 audience). Rate this carousel draft 1–10 on HOOK (would the cover make someone stop scrolling? check it for the four hook killers: DELAY (topic not in the first words), CONFUSION (needs a second read), IRRELEVANCE (nothing for a South Florida viewer), DISINTEREST (no concrete A-vs-B gap, no open question); name any killer you find in the fix notes) and SUBSTANCE (does every slide add a new concrete fact, and does the story build to real stakes?). Reply JSON {"hook": n, "substance": n, "fix": "specific notes: which surprising fact from the draft/headlines should lead, which slides are filler and what fact should replace them"}.' },
       { role: 'user', content: `DRAFT:\n${JSON.stringify({ cover: post.cover, slides: post.slides.map(s => ({ headline: s.headline, body: s.body })) })}` }]).catch(() => null);
     if (ed) console.log(`  editor: hook ${ed.hook}/10, substance ${ed.substance}/10${ed.fix ? ' — ' + String(ed.fix).slice(0, 200) : ''}`);
     if (ed && (Number(ed.hook) < 7 || Number(ed.substance) < 7)) {
-      const again = await chat([{ role: 'system', content: `${SYSTEM}\n\n${STYLE}\n\n${toneLines()}\n\n${HANDLES_RULE()}` },
+      const again = await chat([{ role: 'system', content: `${SYSTEM}\n\n${HOOK_RULES}\n\n${WRITING_RULES}\n\n${STYLE}\n\n${toneLines()}\n\n${HANDLES_RULE()}` },
         { role: 'user', content: `${ask}\n\nYOUR DRAFT:\n${JSON.stringify(post)}\n\nEDITOR (hook ${ed.hook}/10, substance ${ed.substance}/10): ${ed.fix}\nRewrite the whole post so the hook is sharper and every slide carries a new hard fact. Same facts only from the headlines/sources, same JSON shape.\n\n${REMINDER}` }], 'write').catch(() => null);
       if (again?.cover?.highlight && again.cover.photo && again.slides?.length >= 3 && again.slides.every(s => s?.headline && s?.body && s?.photo)) { console.log('  rewritten after editor notes'); post = again; }
     }

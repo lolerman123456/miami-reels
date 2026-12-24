@@ -1,8 +1,6 @@
 {
-  "paused": true,
-  "postHours": [
-    13
-  ],
+  "paused": false,
+  "postHours": [],
   "skipDates": [],
   "carousels": {
     "clip": [
@@ -14,9 +12,8 @@
       10,
       18
     ],
-    "upcoming": 12,
-    "deals": 14,
-    "dade": [
+    "news": [
+      12,
       15,
       20
     ]

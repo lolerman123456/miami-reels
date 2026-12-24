@@ -381,3 +381,12 @@ Create original stories first. Integrate TruLoader second. Continuously develop 
 - **Product claims:** only what TruLoader verifiably does (unified search across supported load boards; users keep their own load-board subscriptions). No fabricated stats, testimonials or features. The TruLoader phone/screen prop (`phone(screen="TruLoader")` in `kit/rk_modern.py`) is the on-screen interface; show search, never a fake feature.
 - **First frame:** the opening shot must already show the hook's contradiction (§14).
 - **Pace:** keep the Dec 18 settings (Jett voice, `char3d.TEMPO = 1.6`, `BOUNCE = 0.6`, `rk.CAM_ENERGY = 24`, `liven()` crowds). The guide's "avoid unnecessary camera movement" means every move must serve the story; constant motion stays.
+
+## Script passes (owner, Dec 24: the content-skills pack, installed in `.claude/skills/`)
+Run these on every new TruLoader script, in order, before voicing:
+1. **voice-dna-truloader**: read it first. It holds our top 5 openers by views and the anti-voice.
+2. **viral-hooks**: write 3+ openers with different lever stacks, then audit the chosen one against the four killers (delay, confusion, irrelevance, disinterest). Pattern that wins on @truloader: you/your + a named state, place or object + a cost or rule with a number, all in line 1.
+3. **storytelling**: write the first and last line first. Join beats with but/therefore, never "and then". The last line loops back to the hook.
+4. **dumbify**: ~6th-grade hook, ~8th-grade body, one idea per sentence.
+5. **anti-ai-writing**: spoken subset on the narration (specifics, no hollow "not X, it's Y", no hype). Full pass on the caption.
+Note each pass in concept.md (hook variants + audit lines).
