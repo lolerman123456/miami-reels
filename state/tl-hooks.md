@@ -58,3 +58,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-triangles | YOU HAVE 10 MINUTES AFTER YOU BREAK DOWN | countdown / stakes · rule explainer · integration L0 · Jett | (rendering) |
 | tl-redlight | STOPPED AT A RED LIGHT? YOU'RE STILL DRIVING | you + place + rule contrast (voice-dna top-5 pattern) · first video through the content-skills passes · integration L0 · Jett | (rendering) |
 | tl-ca55 | IN CALIFORNIA, YOUR LIMIT IS 55 | you + place + number contrast (voice-dna) · rule explainer · integration L0 · Jett | (rendering) |
+| tl-8sec | YOUR RIG NEEDS 8 SECONDS | your + object + number (math reveal) · rule explainer · integration L0 · Jett | (rendering) |
