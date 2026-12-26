@@ -1,0 +1,53 @@
+{
+ "title": "The Law About Your Bunk",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "THERE'S A LAW ABOUT YOUR TRUCK BED",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "There's a federal law about the bed in your truck. And it gets weirdly specific."
+  },
+  {
+   "text": "Meet Dev. He just bought a used sleeper for his first truck."
+  },
+  {
+   "text": "First rule, for any sleeper built since 1975. The bunk must be at least seventy-five inches long."
+  },
+  {
+   "text": "Twenty-four inches wide. And twenty-four inches of headroom over the mattress."
+  },
+  {
+   "text": "So Dev pulls out the tape. Seventy-six. He's good."
+  },
+  {
+   "text": "The mattress? Foam has to be at least four inches thick. And you need real bedding and blankets."
+  },
+  {
+   "text": "But here's the one people miss. You need a real way out."
+  },
+  {
+   "text": "The opening into the cab must be at least eighteen inches high and thirty-six wide."
+  },
+  {
+   "text": "It needs vents. And it has to keep out dust and rain."
+  },
+  {
+   "text": "And the sleeper can't ride in the trailer. It goes in the cab, or right up against it."
+  },
+  {
+   "text": "So that little bunk you crash in at the truck stop?"
+  },
+  {
+   "text": "The law measured it before you ever lay down."
+  }
+ ]
+}

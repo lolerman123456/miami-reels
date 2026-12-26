@@ -59,3 +59,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-redlight | STOPPED AT A RED LIGHT? YOU'RE STILL DRIVING | you + place + rule contrast (voice-dna top-5 pattern) · first video through the content-skills passes · integration L0 · Jett | (rendering) |
 | tl-ca55 | IN CALIFORNIA, YOUR LIMIT IS 55 | you + place + number contrast (voice-dna) · rule explainer · integration L0 · Jett | (rendering) |
 | tl-8sec | YOUR RIG NEEDS 8 SECONDS | your + object + number (math reveal) · rule explainer · integration L0 · Jett | (rendering) |
+| tl-bunk | THERE'S A LAW ABOUT YOUR TRUCK BED | strange-fact curiosity · rule explainer · integration L0 · Jett | (rendering) |
