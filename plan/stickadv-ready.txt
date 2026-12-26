@@ -1,3 +1,4 @@
 near near-laughalone
 truloader tl-bunk
 truloader tl-belt
+truloader tl-extinguisher
