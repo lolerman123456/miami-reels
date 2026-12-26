@@ -61,3 +61,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-8sec | YOUR RIG NEEDS 8 SECONDS | your + object + number (math reveal) · rule explainer · integration L0 · Jett | (rendering) |
 | tl-bunk | THERE'S A LAW ABOUT YOUR TRUCK BED | strange-fact curiosity · rule explainer · integration L0 · Jett | (rendering) |
 | tl-belt | THEIR SEAT BELT IS YOUR PROBLEM | blame twist · rule explainer · integration L0 · Jett | (rendering) |
+| tl-extinguisher | WHAT DOES 5 B:C MEAN? | object-in-hand mystery · rule explainer · integration L0 · Jett | (rendering) |

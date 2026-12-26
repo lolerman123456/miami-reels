@@ -1,0 +1,53 @@
+{
+ "title": "What 5 B:C Means",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "WHAT DOES 5 B:C MEAN?",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Grab the fire extinguisher in your truck. See the five B C on the label? That's federal law."
+  },
+  {
+   "text": "Sam finds out at a roadside inspection."
+  },
+  {
+   "text": "B means fuel and oil fires. C means electrical. Exactly what burns on a truck."
+  },
+  {
+   "text": "Every power unit needs a five B C or bigger. Or two smaller ones, rated four B C."
+  },
+  {
+   "text": "Hauling placarded hazmat? It jumps to ten B C."
+  },
+  {
+   "text": "But the inspector isn't done. He checks the gauge."
+  },
+  {
+   "text": "You have to be able to see it's fully charged. Needle in the green."
+  },
+  {
+   "text": "Then he grabs it. It can't slide, roll, or bounce. It has to be mounted tight."
+  },
+  {
+   "text": "And it has to be easy to reach. Not buried under your bags."
+  },
+  {
+   "text": "One more. The stuff inside can't need protection from freezing."
+  },
+  {
+   "text": "Sam's is mounted, charged, and labeled. He's rolling again."
+  },
+  {
+   "text": "Five B C. Now you know why it's there."
+  }
+ ]
+}
