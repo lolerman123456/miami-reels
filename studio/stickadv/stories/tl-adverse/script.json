@@ -1,0 +1,56 @@
+{
+ "title": "Two Extra Hours",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "THE LAW CAN GIVE YOU 2 MORE HOURS",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Your eleven hours are almost up. The law can give you two more. There's a catch."
+  },
+  {
+   "text": "Tom is crossing Wyoming when a snow squall hits."
+  },
+  {
+   "text": "His clock says forty minutes of driving left. The road says slow down to a crawl."
+  },
+  {
+   "text": "This is the adverse driving conditions rule."
+  },
+  {
+   "text": "Snow, ice, sleet, fog, or a road or traffic mess you couldn't see coming."
+  },
+  {
+   "text": "If it keeps you from finishing safely, you get up to two extra hours."
+  },
+  {
+   "text": "It stretches your driving limit and your fourteen hour window."
+  },
+  {
+   "text": "But it has to be a surprise."
+  },
+  {
+   "text": "If Tom could have known about the storm before his day started, it doesn't count."
+  },
+  {
+   "text": "And the extra time is only to finish the run or reach a safe place to stop."
+  },
+  {
+   "text": "Tom crawls to the next truck stop and shuts it down."
+  },
+  {
+   "text": "His next load is already waiting on TruLoader. One search across his load boards."
+  },
+  {
+   "text": "Two extra hours. Only for surprises."
+  }
+ ]
+}

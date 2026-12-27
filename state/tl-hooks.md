@@ -64,3 +64,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-extinguisher | WHAT DOES 5 B:C MEAN? | object-in-hand mystery · rule explainer · integration L2 (phone + "one search across his load boards" before the last line) · Jett | (re-rendering with plug) |
 | tl-straps | HOW MANY STRAPS DOES THIS NEED? | quiz · rule explainer (flatbed securement) · integration L2 (phone + line before the end) · Jett | (rendering) |
 | tl-pushrod | TWO INCHES DECIDES YOUR BRAKES | tiny-detail number reveal · rule explainer (brake stroke) · integration L2 (phone + line before the end) · Jett | (rendering) |
+| tl-adverse | THE LAW CAN GIVE YOU 2 MORE HOURS | gift + catch · rule explainer (HOS adverse conditions) · integration L2 (phone + line before the end) · Jett | (rendering) |
