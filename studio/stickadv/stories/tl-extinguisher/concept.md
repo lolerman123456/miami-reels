@@ -10,5 +10,5 @@ Audit vs four killers: delay none (label reveal in 3 s); confusion low (says wha
 Last 3 hooks: strange-fact curiosity (tl-bunk), blame twist (tl-belt) -> object-in-hand mystery (new family).
 Storytelling: first line points at the label; last line loops ("Five B C. Now you know why it's there."). Beats: B/C meaning / the rule / but hazmat / but inspector not done / gauge / mount / reach / freeze / Sam rolls.
 Dumbify: hook 5th grade; body 7th. Anti-ai-writing: spoken subset; full pass on caption.
-Integration L0. Factual status: quoted in sources.md. Editorial score 80.
+Integration L2 (owner Dec 27: subtle plug before the last line). Factual status: quoted in sources.md. Editorial score 80.
 Sets: cab close-ups (bracket, label, gauge, bags), roadside inspection pad (police car, queue of rigs), fire-class pad (fuel spill fire B, electrical box fire C), placarded tanker at a fuel island, highway.

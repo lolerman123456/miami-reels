@@ -157,7 +157,7 @@ ex_i = extinguisher("a_ex"); insp.hold("R", ex_i, offset=(0, -0.08, 0.0))
 vis(ex_i, [(L(5), L(8))])
 insp.expr(L(1), "stare"); insp.say(L(1), L(2)); insp.pose(L(5), "hold2"); insp.expr(W("gauge"), "neutral")
 insp.pose(W("grabs") - 0.1, "raise", side=-1); insp.expr(W("tight"), "smug")
-sam_a.expr(L(1), "worried"); sam_a.expr(W("rolling") - 0.2, "happy"); sam_a.pose(W("rolling"), "wave", side=1)
+sam_a.expr(L(1), "worried"); sam_a.expr(W("labeled") - 0.2, "happy"); sam_a.pose(W("labeled"), "wave", side=1)
 okb = board(SR + V((8.0, -3.2, 0)), 3.6, 1.1, ["MOUNTED  CHARGED", "LABELED"], yaw=0, bg="#0f2a14", fg="#5ff07a", emit=1.3, post=1.4, name="a_ok")
 vis(okb, [(L(10), DUR + 1)])
 for k, (x, y, yw) in enumerate([(12, 10, 200), (15, 9, 160), (-30, -6, 40), (-27, -7, -30), (20, -6, 180)]): folk(f"a_w{k}", A + V((x, y, 0)), yw, k + 30)
@@ -198,12 +198,17 @@ for k in range(3):
     key(b, W("bags") + 0.2, loc=b.location.copy()); key(b, L(9) - 0.2, loc=b.location + V((0.0, -1.6, 0.4))); key(b, L(9) - 0.19, scale=(1, 1, 1)); key(b, L(9) - 0.18, scale=(0.01, 0.01, 0.01))
     bags.append(b)
 HB = E + V((1.15, -0.62, 1.82 + Z))
-def hdr_board(lines, t0, t1, bg="#111215", fg="#f2c230", name="e_hb"):
-    b = board(HB, 1.7, 0.4, lines, yaw=-90, bg=bg, fg=fg, emit=1.6, depth=0.02, name=name); vis(b, [(t0, t1)]); return b
+def hdr_board(lines, t0, t1, bg="#111215", fg="#f2c230", name="e_hb", w=1.7, h=0.4):
+    b = board(HB, w, h, lines, yaw=-90, bg=bg, fg=fg, emit=1.6, depth=0.02, name=name); vis(b, [(t0, t1)]); return b
 hdr_board(["5 B:C OR MORE", "OR TWO x 4 B:C"], L(3), L(4), name="e_hb1")
 hdr_board(["MOUNTED TIGHT"], W("mounted", 1, L(7)) - 0.2, L(8), name="e_hb2")
 hdr_board(["EASY TO REACH"], L(8), L(9), name="e_hb3")
 hdr_board(["NO FREEZE", "PROTECTION NEEDED"], L(9), L(10), name="e_hb4")
+TP = W("His", 1, L(10))
+b5 = hdr_board(["ONE SEARCH", "MULTIPLE", "LOAD BOARDS"], W("One", 1, L(10)) - 0.1, L(11), bg="#0b1a3a", fg="#5fb0ff", name="e_hb5", w=1.4, h=0.6); b5.location.z -= 0.2
+phE = phone(E + V((0.72, -0.42, 1.5 + Z)), screen="TruLoader", name="e_phone"); phE.rotation_euler = (0, 0, math.radians(-90)); phE.scale = (2.4, 2.4, 2.4)
+vis(phE, [(TP - 0.2, L(11))])
+sam.look(TP, yaw=-30, pitch=-8, dur=0.3); sam.expr(TP, "happy")
 gz = board(EX + V((0.0, -0.3, 0.75)), 0.5, 0.16, ["FULLY CHARGED?"], yaw=0, bg="#0f2a14", fg="#5ff07a", emit=1.6, depth=0.01, name="e_gz")
 vis(gz, [(L(6), L(7))])
 sun(E + V((0, 0, 40)), energy=3.0, rot=(-34, 8, 230), col=(1.0, 0.9, 0.78), name="e_sun2")
@@ -278,6 +283,8 @@ fly(L(8), L(9), [EX + V((0.5, -1.3, 1.0)), EX + V((0.4, -1.2, 0.95)), EX + V((0.
 # 9 no freeze protection
 fly(L(9), L(10), [E + V((-0.6, -0.9, 1.9 + Z)), E + V((-0.5, -0.85, 1.85 + Z)), E + V((-0.4, -0.8, 1.8 + Z))], [HB, HB, EX + V((0.1, 0, 0.5))], lens=[16, 16, 16], into="cut", energy=0)
 # 10 mounted, charged, labeled: Sam waves, rolling again
-fly(L(10), L(11), [SR + V((2, -14, 3.0)), SR + V((6, -13, 2.6)), SR + V((9, -12, 2.4))], [CABDOOR + V((-1.0, -1.6, 1.4)), SR + V((7, -3, 1.6)), SR + V((8, -3.2, 1.4))], lens=[20, 20, 22], into="cut", energy=0)
+fly(L(10), TP, [SR + V((2, -14, 3.0)), SR + V((6, -13, 2.6)), SR + V((9, -12, 2.4))], [CABDOOR + V((-1.0, -1.6, 1.4)), SR + V((7, -3, 1.6)), SR + V((8, -3.2, 1.4))], lens=[20, 20, 22], into="cut", energy=0)
+# 10b the plug: his next load waiting on TruLoader (phone on the dash mount), then the header board
+fly(TP, L(11), [E + V((0.2, -0.95, 1.6 + Z)), E + V((0.1, -0.8, 1.75 + Z)), E + V((-0.65, -0.62, 1.95 + Z))], [E + V((0.72, -0.42, 1.5 + Z)), E + V((0.8, -0.5, 1.6 + Z)), HB + V((0, 0, -0.15))], lens=[18, 16, 13], into="cut", energy=0)
 # 11 last line: chase the rig back on the highway
 fly(L(11), DUR, [V((fx(L(11)) - 16, F.y - 10, 5)), V((fx(L(11) + 1.0) - 8, F.y - 12, 4)), V((fx(DUR) + 2, F.y - 13, 3.4))], [V((fx(L(11)) + 4, F.y + LF[0], 2)), V((fx(L(11) + 1.0) + 4, F.y + LF[0], 2)), V((fx(DUR) + 4, F.y + LF[0], 2))], lens=[20, 20, 22], into="cut", energy=0)
