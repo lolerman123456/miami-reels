@@ -4,7 +4,9 @@
   centred about 70% down the frame, on the spoken word, with a small pop as each chunk lands.
 - Sound: the narration. If you put your own free music file in the story folder as music.mp3 / music.wav / music.m4a
   (for example from the YouTube Audio Library or Pixabay Music, both free), it is mixed in quietly under the voice
-  (about 18 dB lower, faded out at the end). Nothing is generated in code.
+  (about 18 dB lower, faded out at the end). Dec 27: a synthesized sound-design track (whooshes on cuts, a thump
+  on the hook, pops on callouts, script.json "sfx" cues) is mixed in too; script.json "sfx": false turns it off.
+- Dec 27: script.json "callouts" = timed on-screen text boxes on their words; the hook box lands at ~0.9 s on 3D stories.
 - Loudness: -14 LUFS, true peak -1.5 dBFS. Video: H.264, 1080x1920, 30 fps, yuv420p.
 - v2 dissolves: when story/edit.json lists dissolves and story/frames_h/ has their handle frames (kit/render.py --handles),
   the two moving shots are cross-faded over each dissolve before the captions go on. A missing handle frame falls back
@@ -241,6 +243,120 @@ def dissolve_plan(story):
     return plan
 
 
+
+# ------------------------------------------------------------------ Dec 27 owner: on-screen text boxes + sound design
+def _sj(story):
+    try: return json.load(open(os.path.join(story, "script.json"), encoding="utf-8"))
+    except Exception: return {}
+
+
+def word_time(timing, word, line=None, k=1, end=False):
+    """the start (or end) of the k-th time `word` is said (inside script line `line` if given)"""
+    norm = lambda x: re.sub(r"[^a-z0-9/:$%.+-]", "", x.lower()).strip(".")
+    want = norm(str(word)); n = 0
+    lines = [timing["lines"][line]] if line is not None else timing["lines"]
+    for ln in lines:
+        for w in ln["words"]:
+            if norm(w["w"]) == want:
+                n += 1
+                if n == k: return w["e"] if end else w["s"]
+    return None
+
+
+COL = {"yellow": ((253, 201, 2), (11, 18, 32)), "white": ((255, 255, 255), (11, 18, 32)), "red": ((226, 48, 40), (255, 255, 255)),
+       "green": ((40, 190, 90), (255, 255, 255)), "blue": ((23, 105, 255), (255, 255, 255)), "dark": ((11, 18, 32), (253, 201, 2))}
+
+
+def callout_img(text, color="yellow", px=92):
+    """one bold text box (the viral-skit look): solid box, dark heavy text, up to 2 rows"""
+    bg, fg = COL.get(color, COL["yellow"])
+    rows = []
+    for w_ in str(text).upper().split():
+        if rows and len(rows[-1] + " " + w_) <= 16: rows[-1] += " " + w_
+        else: rows.append(w_)
+    rows = rows[:2]; ft = font(px); d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    while max(d0.textbbox((0, 0), r, font=ft)[2] for r in rows) > W * 0.84 and ft.size > 48: ft = font(ft.size - 4)
+    bbs = [d0.textbbox((0, 0), r, font=ft) for r in rows]
+    tw = max(b[2] - b[0] for b in bbs); th = max(b[3] - b[1] for b in bbs); gap = int(th * 0.35)
+    bw, bh = tw + 56, len(rows) * th + (len(rows) - 1) * gap + 44
+    im = Image.new("RGBA", (bw + 16, bh + 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((10, 12, bw + 10, bh + 12), radius=18, fill=(0, 0, 0, 110))         # soft drop shadow
+    d.rounded_rectangle((4, 4, bw + 4, bh + 4), radius=18, fill=bg + (250,))
+    y = 26
+    for r, b in zip(rows, bbs):
+        d.text((4 + (bw - (b[2] - b[0])) / 2 - b[0], y - b[1]), r, font=ft, fill=fg + (255,)); y += th + gap
+    return im
+
+
+def callouts(story, timing):
+    """script.json "callouts": [{"word": "forty", "line": 3, "text": "20/40 EACH EYE", "dur": 1.8, "color": "yellow", "y": 0.2}]
+    -> [(t0, t1, image, y_px)]. A box pops in on its word, holds, fades. y = centre as a fraction of the height (default 0.19,
+    under the hook area; while the hook is up it drops to 0.40)."""
+    out = []
+    for c in _sj(story).get("callouts") or []:
+        t0 = c.get("t")
+        if t0 is None: t0 = word_time(timing, c.get("word", ""), c.get("line"), c.get("k", 1))
+        if t0 is None: print("callout word not found, skipped:", c); continue
+        t0 = max(0.0, float(t0) - 0.05); t1 = t0 + float(c.get("dur", 1.8))
+        out.append((t0, t1, callout_img(c.get("text", ""), c.get("color", "yellow"), int(c.get("px", 92))), c.get("y")))
+    return out
+
+
+SR = 48000
+def _env(n, a=0.01, r=0.3):
+    t = np.linspace(0, 1, n); e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / max(r, 1e-4) * 3); return e
+def _whoosh(d=0.42, seed=1):
+    rng = np.random.default_rng(seed); n = int(SR * d); x = rng.standard_normal(n)
+    cut = 0.02 + 0.25 * np.sin(np.linspace(0, np.pi, n)) ** 2     # a one-pole low-pass that opens then closes = the swish
+    y = np.zeros(n); acc = 0.0
+    for i in range(n): acc += cut[i] * (x[i] - acc); y[i] = acc
+    y *= np.sin(np.linspace(0, np.pi, n)) ** 2
+    return y / (np.abs(y).max() + 1e-9)
+def _tone(f0, f1, d, decay, harm=()):
+    n = int(SR * d); t = np.arange(n) / SR; f = np.linspace(f0, f1, n); ph = 2 * np.pi * np.cumsum(f) / SR
+    y = np.sin(ph) + sum(a * np.sin(ph * m) for m, a in harm)
+    y *= np.exp(-t / decay) * np.minimum(1, t / 0.003)
+    return y / (np.abs(y).max() + 1e-9)
+SFX = {"whoosh": (lambda: _whoosh(), 0.16), "pop": (lambda: _tone(700, 1500, 0.11, 0.03), 0.17),
+       "thump": (lambda: _tone(90, 42, 0.45, 0.12, ((2, 0.3),)), 0.42), "ding": (lambda: _tone(1320, 1320, 0.9, 0.25, ((1.5, 0.35), (2, 0.2))), 0.16),
+       "buzz": (lambda: np.sign(np.sin(2 * np.pi * 110 * np.arange(int(SR * 0.32)) / SR)) * _env(int(SR * 0.32), 0.005, 0.5) * 0.6, 0.12),
+       "tick": (lambda: _tone(2400, 2400, 0.04, 0.008), 0.12)}
+
+
+def sfx_track(story, timing, dur, cos, hook_t):
+    """Dec 27 owner: sound design. A whoosh just before each camera cut (edit.json), a thump when the hook box lands, a pop on
+    every callout, plus script.json "sfx": [{"word": "X", "line": 5, "kind": "buzz"|"ding"|"pop"|"whoosh"|"thump"|"tick"}].
+    script.json "sfx": false or STUDIO_SFX=0 turns it off. All synthesized here (free, no files)."""
+    sj = _sj(story)
+    if sj.get("sfx") is False or os.environ.get("STUDIO_SFX") == "0": return None
+    ev = []
+    try:
+        for e in json.load(open(os.path.join(story, "edit.json"))).get("edits", []):
+            ev.append((float(e["t"]) - 0.22, "whoosh"))
+    except Exception: pass
+    if hook_t is not None: ev.append((hook_t, "thump"))
+    for t0, _, _, _ in cos: ev.append((t0, "pop"))
+    for x in (sj.get("sfx") if isinstance(sj.get("sfx"), list) else []):
+        t = x.get("t")
+        if t is None: t = word_time(timing, x.get("word", ""), x.get("line"), x.get("k", 1))
+        if t is not None: ev.append((float(t), x.get("kind", "pop")))
+    if not ev: return None
+    n = int(SR * (dur + 1)); mix = np.zeros(n); cache = {}; last = {}
+    for t, kind in sorted(ev):
+        if kind not in SFX or t < 0 or t >= dur: continue
+        if t - last.get(kind, -9) < 0.5: continue                 # never stack the same sound
+        last[kind] = t
+        if kind not in cache: cache[kind] = SFX[kind][0]() * SFX[kind][1]
+        b = cache[kind]; i = int(t * SR); j = min(n, i + len(b)); mix[i:j] += b[:j - i]
+    pk = np.abs(mix).max()
+    if pk > 0.5: mix *= 0.5 / pk
+    path = os.path.join(story, "sfx.wav")
+    import wave
+    with wave.open(path, "wb") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((mix * 32767).astype("<i2").tobytes())
+    print(f"sound design: {len(ev)} cues -> sfx.wav")
+    return path
+
 def main():
     timing = json.load(open(os.path.join(story, "timing.json"), encoding="utf-8"))
     frames = sorted(glob.glob(os.path.join(story, opt("--frames-dir", "frames"), "*.jpg")))
@@ -256,15 +372,28 @@ def main():
            "-i", os.path.join(story, "voice.wav")]
     # the Kokoro voice peaks near 0 dBTP at about -20 LUFS, so a one-pass loudnorm stops short of -14 at its peak ceiling:
     # a peak limiter, a measuring pass, then a linear second pass that lands on -14
-    def chain(v, m, tail):
+    sj = _sj(story)
+    rk_story = False
+    try: rk_story = json.load(open(os.path.join(story, "edit.json"))).get("engine") == "rk"
+    except Exception: pass
+    # Dec 27 owner (idea 6): the 3D shot owns the first second; the hook box lands at ~1 s with a thump, then fades
+    HK_S = float(sj.get("hook_start", os.environ.get("STUDIO_HOOK_START", "0.9" if rk_story else "0")))
+    HK_T = float(sj.get("hook_end", os.environ.get("STUDIO_HOOK_S", "3.6" if HK_S > 0 else "3.2")))
+    cos = callouts(story, timing)
+    sfx = sfx_track(story, timing, dur, cos, HK_S if hook_layer(story) is not None and HK_S > 0 else None)
+    def chain(v, m, tail, x=None):
         lim = "alimiter=limit=0.3:attack=2:release=50:level=disabled"
+        ins = [f"[{v}:a]"]; pre = ""
         if music:
-            return (f"[{m}:a]volume={mdb}dB,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5,atrim=0:{dur:.3f}[m];"
-                    f"[{v}:a][m]amix=inputs=2:duration=first:normalize=0,{lim},{tail}")
-        return f"[{v}:a]{lim},{tail}"
+            pre += f"[{m}:a]volume={mdb}dB,afade=t=out:st={max(0, dur - 1.5):.2f}:d=1.5,atrim=0:{dur:.3f}[m];"; ins.append("[m]")
+        if x is not None:
+            pre += f"[{x}:a]atrim=0:{dur:.3f}[x];"; ins.append("[x]")
+        if len(ins) == 1: return f"[{v}:a]{lim},{tail}"
+        return pre + "".join(ins) + f"amix=inputs={len(ins)}:duration=first:normalize=0,{lim},{tail}"
     ln = "loudnorm=I=-14:TP=-1.5:LRA=11"
     mcmd = [FF, "-hide_banner", "-nostats", "-i", os.path.join(story, "voice.wav")] + (["-stream_loop", "-1", "-i", music] if music else [])
-    mcmd += ["-filter_complex", chain(0, 1, ln + ":print_format=json"), "-t", f"{dur:.3f}", "-f", "null", "-"]
+    if sfx: mcmd += ["-i", sfx]
+    mcmd += ["-filter_complex", chain(0, 1, ln + ":print_format=json", (2 if music else 1) if sfx else None), "-t", f"{dur:.3f}", "-f", "null", "-"]
     err = subprocess.run(mcmd, capture_output=True, text=True).stderr
     try:
         js = json.loads(err[err.rindex("{"):err.rindex("}") + 1])
@@ -274,7 +403,8 @@ def main():
         print("loudness measuring pass failed, one-pass loudnorm:", e)
     if music:
         cmd += ["-stream_loop", "-1", "-i", music]
-    af = chain(1, 2, ln + ",aresample=48000[a]")
+    if sfx: cmd += ["-i", sfx]
+    af = chain(1, 2, ln + ",aresample=48000[a]", (3 if music else 2) if sfx else None)
     cmd += ["-filter_complex", af, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "12",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out]
     blend = dissolve_plan(story) if "--no-dissolves" not in argv else {}
@@ -303,12 +433,24 @@ def main():
         if os.environ.get("STUDIO_LOOK") == "ricks":      # Rick's Clips hold ~1 frame in 5 (checker: 19-26 new pictures/s, ours 29)
             if i % 5 == 4 and _prev_pic is not None and fnum not in blend: im = _prev_pic
             _prev_pic = im
-        hk = hook_layer(story)
-        HK_T = float(os.environ.get("STUDIO_HOOK_S", "3.2"))   # Dec 15 owner: the hook covered the video -> only the first ~3 s, then fades
-        if hk is not None and t < HK_T + 0.4:
+        hk = hook_layer(story)    # Dec 15 owner: the hook covered the video -> only the first ~3 s, then fades
+        if hk is not None and HK_S <= t < HK_T + 0.4:
             a_ = 1.0 if t < HK_T else max(0.0, 1 - (t - HK_T) / 0.4)
             hm = hk if a_ >= 1 else Image.fromarray((np.asarray(hk).astype(np.float32) * [1, 1, 1, a_]).astype(np.uint8))
-            im.paste(hm, (0, 0), hm)
+            age = t - HK_S
+            if HK_S > 0 and age < 0.14:      # slam in: 112% -> 100%
+                sc = 1.12 - 0.12 * age / 0.14; hm = hm.resize((int(W * sc), int(H * sc)), Image.BILINEAR)
+                im.paste(hm, (int((W - hm.width) / 2), int(250 - 250 * sc)), hm)
+            else: im.paste(hm, (0, 0), hm)
+        hook_up = hk is not None and HK_S <= t < HK_T
+        for t0, t1, ci_im, cy in cos:        # Dec 27 owner: on-screen text boxes on their words
+            if not (t0 <= t < t1 + 0.2): continue
+            age = t - t0; a_ = 1.0 if t < t1 else max(0.0, 1 - (t - t1) / 0.2)
+            sc = 0.6 + 0.52 * min(1, age / 0.1) - 0.12 * max(0, min(1, (age - 0.1) / 0.08)) if age < 0.18 else 1.0
+            c_ = ci_im.resize((max(1, int(ci_im.width * sc)), max(1, int(ci_im.height * sc))), Image.BILINEAR) if sc != 1.0 else ci_im
+            if a_ < 1: c_ = Image.fromarray((np.asarray(c_).astype(np.float32) * [1, 1, 1, a_]).astype(np.uint8))
+            yc = float(cy) if cy is not None else (0.40 if hook_up else 0.19)
+            im.paste(c_, (int(W / 2 - c_.width / 2), int(H * yc - c_.height / 2)), c_)
         while ci < len(caps) and t >= caps[ci]["e"]: ci += 1
         if ci < len(caps) and caps[ci]["s"] <= t < caps[ci]["e"]:
             age = t - caps[ci]["s"]

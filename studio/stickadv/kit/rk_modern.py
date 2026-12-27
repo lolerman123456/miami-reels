@@ -10,7 +10,7 @@ grouped under one empty (key its location/rotation to drive them; keep a clear l
     from rk_modern import *     # AFTER setup(): materials are made at import and setup() wipes the file
     night_sky(); rig = semi(V((0, 0, 0)), yaw=90); rig["root"] ...
 """
-import math, random
+import math, os, random
 import bpy
 from mathutils import Vector as V, Matrix
 from char3d import _fcurves
@@ -173,6 +173,42 @@ def pips(at, n, times, yaw=0.0, gap=0.5, r=0.14, col=(1.0, 0.8, 0.1), name="pips
         _windows([on], [(times[k], 9999.0)] if k < len(times) else [])
     g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
     return g
+
+
+def us_map(at, width=14.0, highlight=(), t_on=0.0, lift=0.35, base=("#2c3e5c", "#33476a", "#283955"), hi="#f2c230", hi_emit=2.2,
+           depth=0.12, name="usmap"):
+    """Dec 27 owner: a REAL map. The lower 48 (Albers USA, kit/data/us-states.json) as extruded 3D states lying flat on the
+    ground at `at` (north = +Y), `width` metres coast to coast. States named in `highlight` ("California", ...) rise by `lift`
+    and glow from t_on. Returns dict(root, states={name: obj}, center=lambda name: world point on top of that state).
+    Fly the camera in from high above the whole map down onto the state (a zoom-in), or orbit low over it."""
+    import json as _j, re as _re
+    d = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "us-states.json")))
+    k = width / d["w"]; o = V(at); hi_m = emit_mat(name + "_hi", hi, hi_emit)
+    mats = [M(c, rough=0.6) for c in base]; side = M("#141c2b", rough=0.7)
+    out = {}; cent = {}; objs = []
+    plate = box((width * 1.06, d["h"] * k * 1.08, 0.04), o + V((0, 0, -0.04)), M("#0d1424", rough=0.8), bevel=0.0, name=name + "_plate")
+    objs.append(plate)
+    for i, st in enumerate(d["states"]):
+        cu = bpy.data.curves.new(f"{name}_{st['id']}", "CURVE"); cu.dimensions = "2D"; cu.fill_mode = "BOTH"; cu.extrude = depth / 2
+        xs, ys = [], []
+        for sub in _re.findall(r"M([^MZ]+)Z?", st["d"]):
+            pts = [tuple(map(float, q.split(","))) for q in _re.split(r"L", sub.strip()) if "," in q]
+            if len(pts) < 3: continue
+            sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1); sp.use_cyclic_u = True
+            for j, (px, py) in enumerate(pts):
+                x = (px - d["w"] / 2) * k; y = -(py - d["h"] / 2) * k; sp.points[j].co = (x, y, 0, 1); xs.append(x); ys.append(y)
+        if not xs: continue
+        ob = bpy.data.objects.new(f"{name}_{st['name']}", cu); bpy.context.scene.collection.objects.link(ob)
+        ob.location = o + V((0, 0, depth / 2))
+        is_hi = st["name"] in highlight
+        cu.materials.append(hi_m if is_hi else mats[i % len(mats)])
+        cent[st["name"]] = V(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, 0))
+        if is_hi:
+            key(ob, -1, loc=ob.location.copy()); key(ob, t_on, loc=ob.location.copy())
+            key(ob, t_on + 0.35, loc=ob.location + V((0, 0, lift * 1.15))); key(ob, t_on + 0.55, loc=ob.location + V((0, 0, lift)))
+        out[st["name"]] = ob; objs.append(ob)
+    root = group(name, objs, at=o)
+    return dict(root=root, states=out, center=lambda nm, up=0.0: o + cent[nm] + V((0, 0, depth + (lift if nm in highlight else 0) + up)))
 
 # ------------------------------------------------------------------------------------------------ vehicles
 def wheel(at, r=0.52, w=0.32, name="wheel", hub=RIM):
