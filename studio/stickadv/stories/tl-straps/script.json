@@ -1,0 +1,53 @@
+{
+ "title": "How Many Straps?",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "HOW MANY STRAPS DOES THIS NEED?",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "A twenty-four foot steel beam is on your flatbed. How many straps does the law want?"
+  },
+  {
+   "text": "Meet Rosa. She's loading in Houston, and the beam weighs eight thousand pounds."
+  },
+  {
+   "text": "If nothing blocks it up front, the first ten feet need two straps."
+  },
+  {
+   "text": "Then add one strap for every ten feet after that. Even part of ten counts."
+  },
+  {
+   "text": "Twenty-four feet is fourteen past the first ten. That's two more."
+  },
+  {
+   "text": "So the count is four straps. Not two."
+  },
+  {
+   "text": "But the count isn't the whole test."
+  },
+  {
+   "text": "The straps' working load limits have to add up to at least half the beam's weight. Here, that's four thousand pounds."
+  },
+  {
+   "text": "And a strap is only as strong as its weakest part. The hook, the ratchet, or the anchor it's on."
+  },
+  {
+   "text": "Rosa swaps a tired hook, ratchets all four, and tugs each one."
+  },
+  {
+   "text": "Her next load is already waiting on TruLoader. One search across her load boards."
+  },
+  {
+   "text": "Twenty-four feet of steel. Four straps."
+  }
+ ]
+}

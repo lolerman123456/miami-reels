@@ -62,3 +62,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-bunk | THERE'S A LAW ABOUT YOUR TRUCK BED | strange-fact curiosity · rule explainer · integration L0 · Jett | (rendering) |
 | tl-belt | THEIR SEAT BELT IS YOUR PROBLEM | blame twist · rule explainer · integration L0 · Jett | (rendering) |
 | tl-extinguisher | WHAT DOES 5 B:C MEAN? | object-in-hand mystery · rule explainer · integration L2 (phone + "one search across his load boards" before the last line) · Jett | (re-rendering with plug) |
+| tl-straps | HOW MANY STRAPS DOES THIS NEED? | quiz · rule explainer (flatbed securement) · integration L2 (phone + line before the end) · Jett | (rendering) |
