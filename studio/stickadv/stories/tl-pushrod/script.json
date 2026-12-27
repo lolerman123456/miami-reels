@@ -1,0 +1,53 @@
+{
+ "title": "The Two Inch Rule",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "TWO INCHES DECIDES YOUR BRAKES",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Two inches. That's how far one little rod can move before your brake is out of adjustment."
+  },
+  {
+   "text": "Marcus is doing his pre-trip at a truck stop in Ohio."
+  },
+  {
+   "text": "Behind every wheel sits a brake can. Press the pedal, and a pushrod shoves out of it."
+  },
+  {
+   "text": "As the brake wears, that rod has to travel farther."
+  },
+  {
+   "text": "Past a certain point, the brake is out of adjustment. Federal rules set that point."
+  },
+  {
+   "text": "On a standard Type thirty chamber, it's two inches."
+  },
+  {
+   "text": "On a long stroke Type thirty, it's two and a half."
+  },
+  {
+   "text": "So Marcus marks each rod with chalk. His buddy holds the brake down hard."
+  },
+  {
+   "text": "He measures how far every mark moved. One rod went past two inches."
+  },
+  {
+   "text": "He takes it to the shop before he rolls."
+  },
+  {
+   "text": "While they work, he lines up his next load on TruLoader. One search across his load boards."
+  },
+  {
+   "text": "Two inches. Measure the rod."
+  }
+ ]
+}
