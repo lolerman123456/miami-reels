@@ -1,0 +1,53 @@
+{
+ "title": "The Whisper Test",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "YOUR CDL HEARING TEST IS A WHISPER",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Part of your DOT physical is a whisper. From five feet away."
+  },
+  {
+   "text": "Luis is in for his DOT physical before a long haul."
+  },
+  {
+   "text": "The examiner has to be on a national registry. Not just any doctor."
+  },
+  {
+   "text": "First, his eyes. Twenty forty in each eye, and glasses are allowed."
+  },
+  {
+   "text": "Then a light board. Red, green, amber. He has to name the signal colors."
+  },
+  {
+   "text": "Then comes the strange part. The examiner steps behind him."
+  },
+  {
+   "text": "Five feet back. And she whispers."
+  },
+  {
+   "text": "If Luis hears it with his better ear, he passes. Hearing aids are allowed too."
+  },
+  {
+   "text": "Pass everything, and the card can last up to two years."
+  },
+  {
+   "text": "Some conditions mean a shorter card, so check the date on yours."
+  },
+  {
+   "text": "Card in his wallet, Luis lines up his first load on TruLoader. One search across his load boards."
+  },
+  {
+   "text": "Five feet. One whisper. Two years."
+  }
+ ]
+}

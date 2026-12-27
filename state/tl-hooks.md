@@ -65,3 +65,4 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-straps | HOW MANY STRAPS DOES THIS NEED? | quiz · rule explainer (flatbed securement) · integration L2 (phone + line before the end) · Jett | (rendering) |
 | tl-pushrod | TWO INCHES DECIDES YOUR BRAKES | tiny-detail number reveal · rule explainer (brake stroke) · integration L2 (phone + line before the end) · Jett | (rendering) |
 | tl-adverse | THE LAW CAN GIVE YOU 2 MORE HOURS | gift + catch · rule explainer (HOS adverse conditions) · integration L2 (phone + line before the end) · Jett | (rendering) |
+| tl-whisper | YOUR CDL HEARING TEST IS A WHISPER | weird-method reveal · rule explainer (DOT physical) · integration L2 (phone + line before the end) · Jett | (rendering) |
