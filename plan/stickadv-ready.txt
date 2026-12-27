@@ -1,5 +1,4 @@
 near near-laughalone
-truloader tl-straps
 truloader tl-pushrod
 truloader tl-adverse
 truloader tl-whisper
