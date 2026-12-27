@@ -111,6 +111,69 @@ def board(at, w, h, lines, yaw=0.0, bg="#1d2a44", fg="#f4f4f0", emit=0.0, depth=
     return g
 
 
+
+# ------------------------------------------------------------------------------------------------ retention kit (owner, Dec 27)
+def _windows(objs, windows):
+    """hide objs (and their children) outside [(t0, t1), ...]"""
+    allo = []
+    for o in objs: allo += [o] + list(o.children_recursive)
+    for o in allo:
+        key(o, -1, hide=True)
+        for a, b in windows: key(o, a, hide=False); key(o, b, hide=True)
+    rk._const(allo)
+    return allo
+
+
+def cheat_card(at, title, rows, yaw=0.0, w=3.2, accent="#f2c230", bg="#0d1220", fg="#f4f4f0", row_h=0.46, post=0.0, name="cheat"):
+    """the save-worthy end frame: an accent title bar + one row per fact (e.g. ["7 + 3 SPLIT", "8 + 2 SPLIT", "NEITHER COUNTS"]).
+    Faces -Y at yaw 0. Hold it on screen ~2 s at the end so people screenshot/save."""
+    o = V(at); n = len(rows); hb = 0.55
+    top = board(o + V((0, 0, n * row_h + 0.12)), w, hb, [title], bg=accent, fg="#111215", emit=1.2, depth=0.04, post=post, name=name + "_title")
+    body = board(o, w, n * row_h + 0.04, rows, bg=bg, fg=fg, emit=1.4, depth=0.04, post=post, name=name + "_rows")
+    g = group(name, [top, body], at=o); g.rotation_euler.z = math.radians(yaw)
+    return g
+
+
+def mark(at, ok=True, size=0.6, yaw=0.0, name="mark"):
+    """a glowing green check (ok) or red X, faces -Y at yaw 0; pop it on the right/wrong beat"""
+    o = V(at); m = emit_mat(name + "_m", (0.15, 1.0, 0.35) if ok else (1.0, 0.12, 0.1), 4.0)
+    t = size * 0.24; P = []
+    if ok:
+        a = box((t, t, size * 0.45), o + V((-size * 0.18, 0, -size * 0.1)), m, bevel=0.01, name=name + "_a", origin="center"); a.rotation_euler.y = math.radians(-45)
+        b = box((t, t, size * 0.9), o + V((size * 0.12, 0, size * 0.05)), m, bevel=0.01, name=name + "_b", origin="center"); b.rotation_euler.y = math.radians(35)
+        P = [a, b]
+    else:
+        for k, ang in enumerate((45, -45)):
+            b = box((t, t, size), o, m, bevel=0.01, name=f"{name}_{k}", origin="center"); b.rotation_euler.y = math.radians(ang); P.append(b)
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return g
+
+
+def counter(at, values, times, w=2.4, h=0.9, yaw=0.0, bg="#111215", fg="#f2c230", t_end=9999.0, name="count"):
+    """a number that ticks on cue: values ["0", "4", "8", "11"] shown from times [t0, t1, t2, t3] (the last stays to t_end).
+    Use it for the key number so the eye has something changing on screen."""
+    o = V(at); G = []
+    for i, (v, t0) in enumerate(zip(values, times)):
+        t1 = times[i + 1] if i + 1 < len(times) else t_end
+        b = board(o, w, h, [v], yaw=yaw, bg=bg, fg=fg, emit=1.8, depth=0.04, name=f"{name}{i}")
+        _windows([b], [(t0, t1)]); G.append(b)
+        key(b, t0 - 0.01, scale=(0.8, 0.8, 0.8)); key(b, t0 + 0.12, scale=(1.06, 1.06, 1.06)); key(b, t0 + 0.22, scale=(1, 1, 1))
+    return G
+
+
+def pips(at, n, times, yaw=0.0, gap=0.5, r=0.14, col=(1.0, 0.8, 0.1), name="pips"):
+    """an open loop: n dim dots from the first frame; dot k lights at times[k] ("rule 1 of 3", "step 2 of 4").
+    Viewers stay to see the row fill. Faces -Y at yaw 0."""
+    o = V(at); P = []
+    lit = emit_mat(name + "_on", col, 4.0); off = M("#2a2c30", rough=0.4)
+    for k in range(n):
+        x = (k - (n - 1) / 2) * gap
+        d = ball(r, o + V((x, 0, 0)), off, name=f"{name}_off{k}"); P.append(d)
+        on = ball(r * 1.08, o + V((x, -0.01, 0)), lit, name=f"{name}_on{k}"); P.append(on)
+        _windows([on], [(times[k], 9999.0)] if k < len(times) else [])
+    g = group(name, P, at=o); g.rotation_euler.z = math.radians(yaw)
+    return g
+
 # ------------------------------------------------------------------------------------------------ vehicles
 def wheel(at, r=0.52, w=0.32, name="wheel", hub=RIM):
     objs = [cyl(r, w, at + V((0, -w / 2, 0)), RUBBER, rot=(-90, 0, 0), seg=40, name=name, bevel=0.03)]

@@ -392,3 +392,28 @@ Run these on every new TruLoader script, in order, before voicing:
 4. **dumbify**: ~6th-grade hook, ~8th-grade body, one idea per sentence.
 5. **anti-ai-writing**: spoken subset on the narration (specifics, no hollow "not X, it's Y", no hype). Full pass on the caption.
 Note each pass in concept.md (hook variants + audit lines).
+
+## Owner, Dec 27 (evening) — WHAT BREAKS THE 1.5K CEILING (from state/tlstats.md, 40 videos)
+Average watch is about the same on every video (20–35 s). The 10k–56k hits (tl-split 56k / 502 shares / 562 saves, tl-ca55 45k, tl-break 19k, tl-kingpin 12k, tl-bunk 8k) win on SHARES + SAVES; the ~1.5k videos get 0–2 shares. Every new TruLoader video follows these rules:
+
+**Concept (pick the topic for sendability first):**
+- ~70% of videos: a rule that touches the driver's CLOCK, MONEY or a TICKET, that most drivers think they know but get wrong (HOS splits/breaks/exceptions, state speed/idle/length rules, fines with a dollar amount). State gotchas (California, New Jersey, New York City, Texas…) beat federal trivia.
+- ≤30%: object/"what is this part" trivia (three cab lights, skirts, the Mansfield bar, glad hands, tape all stalled at 300–1,800 views). Never two trivia videos in a row.
+- Hook shapes that won: "X ISN'T WHAT YOU THINK", "X CAN BE CUT IN TWO", "IN <STATE>, YOUR LIMIT IS…", "THERE'S A LAW ABOUT YOUR…". Avoid blame hooks (tl-belt "THEIR SEAT BELT IS YOUR PROBLEM": 13.8 s avg watch).
+- concept.md answers: "Who would SEND this, and to whom?" (a rookie, a dispatcher, a spouse) and "What would they SAVE it for?" Score < 7/10 on either → pick another topic.
+
+**Structure:**
+- 30–38 s total (110–135 words with Jett), not 45. Setup ≤ 1 line: no "Luis is in for his…" scene-setting before the useful part.
+- The key number is ON SCREEN in the first 3 s; the main answer lands by ~60%; a second beat ("but here's the catch" / the exception) at ~70–75%, where viewers drop.
+- END ON A CHEAT SHEET: the last ~2 s hold `cheat_card(at, title, rows)` (rk_modern) with the whole rule in 2–4 rows (e.g. "7 + 3 OR 8 + 2", "NEITHER COUNTS AGAINST YOUR 14"). The final spoken line plays over it.
+- Caption: hook line, the paragraphs, the soft TruLoader plug, the short last line, then ONE share line ("Send this to a driver who still thinks…") and ONE comment question ("Did your trainer teach you this?") before the 5 "•" lines.
+
+**Visual retention (every video):**
+1. Frame 1 already moving AND showing the subject of the hook (the clock, the sign, the truck at the state line) — never an establishing wide.
+2. An OPEN LOOP on screen from the start: `pips(at, n, times)` ("3 things", lit as each is covered) or a `counter()` / clock that is clearly going somewhere. Resolve it at the end.
+3. Something changes on screen every 1.5–2 s: a new framing, a sign popping in, a number ticking (`counter()`), a character reaction. No line plays over a static frame.
+4. Numbers are the heroes: every number the narrator says appears big on screen at that word (board or counter), never only in the caption.
+5. WRONG vs RIGHT: when the rule corrects a myth, show both side by side with `mark(ok=False)` / `mark(ok=True)` (red X / green check).
+6. One pattern interrupt around 40%: a whip/snap move, a crash zoom or a hard cut to a totally different set.
+7. Recurring series look for clock topics: the same giant HOS clock / timeline set every time so returning viewers recognise it.
+8. Loop: the last frame visually rhymes with the first (same object/angle) so the replay feels seamless.
