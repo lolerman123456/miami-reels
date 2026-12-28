@@ -430,3 +430,15 @@ Average watch is about the same on every video (20–35 s). The 10k–56k hits (
 **Comments (the bot does it, not the owner).** `.github/workflows/tlengage.yml` (hourly, `pipeline/tlengage.mjs`) posts the caption's comment question as the first comment on every new TruLoader post (Instagram + Facebook; the APIs can't pin, so it is simply the first comment) and replies to real viewer comments for 72 h: 1–2 short sentences, facts only from the caption or plain FMCSA rules, never legal advice, never arguing, no reply to spam/insults. So EVERY caption must end its body with ONE clear question line ending in "?" (the bot picks it up).
 **Keywords first.** Instagram search reads captions. The caption's FIRST line starts with the rule's search name, the words a driver would type ("34-hour restart", "hours of service", "DOT physical", "sleeper berth split", "air brake pushrod"), then the hook. One topic hashtag of that name among the 10.
 **Cheaper renders.** 30–38 s scripts (the GPU bills per frame) and `"samples": 16` in requests/vast.json (tested Dec 28: no visible difference from 32 in the EEVEE rk route, about half the render time).
+
+## REALISM KIT (owner, Dec 28: "more realism, camera movement, truck animation, extreme realism")
+
+`from rk_real import *` after `from rk_modern import *`, then `realism(sky="day"|"gold"|"overcast", sun_rot=SUN)` once. Template: `stories/tl-gap/scene.py` (10 s crash).
+- **Automatic on every material:** procedural noise (colour, roughness, bump), road dirt low on painted panels, ambient occlusion, subsurface on skin / snow / leaves, soft shadows, motion blur (never across cuts), the AgX film curve, and a film grade in finish.py.
+- **Light:** put the SUN on the camera's side (`SUN = (54, 0, 38)` for cameras south of the road). A sun behind the subject washes the frame out. `fog(at, size, density)`: 0.001-0.002 by day, up to 0.01 at night for headlight cones.
+- **Vehicles:** `drive_rig(veh, lock=[(t0, t1)])`: wheels roll with the road (locked while braking), the body bounces, dives and leans, the cab rocks. `sedan(col)` is the detailed car (never the old boxy hatchback near the lens). `wheel_spray(veh, "dust"|"smoke"|"gravel"|"water"|"snow", t0, t1)`.
+- **Crashes:** `sim(tag, bodies, t0, t1)` is Bullet physics baked to `physics.json` (COMMIT it), `crumple(root, t, point, direction)` bends the metal (call it while the vehicle stands at its impact pose), then `sparks`, `debris`, `smoke_burst`, `plume`, `spill` (leak with a planar mirror) and `shake(t, amp, dur)`. Crashed cars are empty; nobody is shown hurt.
+- **Ground:** `stones(at, size, n)` on shoulders and ramps.
+- **Camera (owner: face zooms are ONE example, not every clip):** at most 1-2 `face_zoom()` per video, on the strongest emotion. Rotate the rest: ride along at wheel height, front chase, over-the-shoulder whip, orbit of the wreck, crane out, low push to a detail. Keep cones and barrels off the lens.
+- Sounds in script.json "sfx": `crash`, `skid`, `engine` besides the older ones.
+- To render without queuing it to post: `"queue": false` in requests/vast.json.
