@@ -215,7 +215,7 @@ def face_zoom(t0, t1, person, emotion=None, side=18.0, d0=2.7, d1=1.35, lens=(24
         u = i / n; t = t0 + dur * u; s = 1 - (1 - min(1, u / 0.45)) ** 3 if u < 0.45 else 1.0
         d = d0 + (d1 - d0) * s - 0.12 * max(0, u - 0.45); h = head_at(person, t)
         a = math.radians(person.yaw.at(t) + side * (1 - 0.5 * u))
-        eyes.append(h + V((math.sin(a) * d, -math.cos(a) * d, up - drop * u))); tg.append(h + V((0, 0, -0.03)))
+        eyes.append(h + V((math.sin(a) * d, -math.cos(a) * d, up - drop * u))); tg.append(h + V((0, 0, -0.17)))     # aim low: the mouth stays above the caption line
     fly(t0, t1, eyes, tg, lens=[lens[0] + (lens[1] - lens[0]) * min(1, i / n / 0.45) for i in range(n + 1)], ease="linear", into=into, roll=roll, energy=0)
     rk.DOF.append((t0, t1, blur))
 
