@@ -136,7 +136,7 @@ def cheat_card(at, title, rows, yaw=0.0, w=3.2, accent="#f2c230", bg="#0d1220", 
 
 def mark(at, ok=True, size=0.6, yaw=0.0, name="mark"):
     """a glowing green check (ok) or red X, faces -Y at yaw 0; pop it on the right/wrong beat"""
-    o = V(at); m = emit_mat(name + "_m", (0.15, 1.0, 0.35) if ok else (1.0, 0.12, 0.1), 4.0)
+    o = V(at); m = emit_mat(name + "_m", (0.15, 1.0, 0.35) if ok else ((0.95, 0.02, 0.02) if rk.REAL else (1.0, 0.12, 0.1)), 0.9 if rk.REAL else 4.0)
     t = size * 0.24; P = []
     if ok:
         a = box((t, t, size * 0.45), o + V((-size * 0.18, 0, -size * 0.1)), m, bevel=0.01, name=name + "_a", origin="center"); a.rotation_euler.y = math.radians(-45)
@@ -204,8 +204,8 @@ def us_map(at, width=14.0, highlight=(), t_on=0.0, lift=0.35, base=("#2c3e5c", "
         cu.materials.append(hi_m if is_hi else mats[i % len(mats)])
         cent[st["name"]] = V(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, 0))
         if is_hi:
-            key(ob, -1, loc=ob.location.copy()); key(ob, t_on, loc=ob.location.copy())
-            key(ob, t_on + 0.35, loc=ob.location + V((0, 0, lift * 1.15))); key(ob, t_on + 0.55, loc=ob.location + V((0, 0, lift)))
+            z0 = ob.location.copy(); key(ob, -1, loc=z0.copy()); key(ob, t_on, loc=z0.copy())
+            key(ob, t_on + 0.35, loc=z0 + V((0, 0, lift * 1.15))); key(ob, t_on + 0.55, loc=z0 + V((0, 0, lift)))
         out[st["name"]] = ob; objs.append(ob)
     root = group(name, objs, at=o)
     return dict(root=root, states=out, center=lambda nm, up=0.0: o + cent[nm] + V((0, 0, depth + (lift if nm in highlight else 0) + up)))

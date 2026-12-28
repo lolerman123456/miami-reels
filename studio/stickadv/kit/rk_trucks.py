@@ -98,11 +98,12 @@ def wordmark(at, w, yaw=0.0, on_dark=False, name="tl_word"):
 
 # ------------------------------------------------------------------------------------------------ the cab
 def _driver(o, x, y, z, name, hat="#0069ff", shirt="#c8352f", seed=1):
-    W_ = M("#f7f6f2", rough=0.5, emit=0.12); K = M("#0c0c0e", rough=0.4); hm = M(hat, rough=0.6); A = lambda a, b, c: V(o) + V((x + a, y + b, z + c)); R = 0.23
+    W_ = M("#f7f6f2", rough=0.5, emit=0.12); K = M("#0c0c0e", rough=0.4); hm = M(hat or "#7a3a1a", rough=0.6); A = lambda a, b, c: V(o) + V((x + a, y + b, z + c)); R = 0.23
     P = [ball(0.21, A(-0.02, 0, 0.22), M(shirt, rough=0.8), scale=(0.9, 1.0, 1.35), name=name + "_drv"), ball(R, A(0.03, 0, 0.68), W_, name=name + "_drv")]
     for s in (-1, 1):
         P.append(ball(0.03, A(0.03 + R * 0.95, s * 0.075, 0.70), K, scale=(0.4, 1, 1.5), name=name + "_drv")); P.append(tube([A(0, s * 0.19, 0.36), A(0.2, s * 0.26, 0.22), A(0.42, s * 0.13, 0.33)], 0.028, K, name=name + "_drv")); P.append(ball(0.05, A(0.42, s * 0.13, 0.34), K, name=name + "_drv"))
     P.append(box((0.02, 0.1, 0.018), A(0.03 + R * 0.97, 0, 0.60), K, bevel=0.0, name=name + "_drv"))
+    if not hat: P.append(ball(R * 1.05, A(-0.02, 0, 0.76), hm, scale=(0.98, 1.03, 0.78), name=name + "_drv"))
     if hat:
         P.append(ball(R * 1.08, A(0.02, 0, 0.77), hm, scale=(1.02, 1.02, 0.72), name=name + "_drv")); P.append(ball(R * 0.75, A(0.23, 0, 0.785), hm, scale=(0.8, 1, 0.07), name=name + "_drv"))
         P.append(logo(A(0.02 + R * 1.0, 0, 0.865), 0.15, 90, is_dark(hat), tilt=-35, name=name + "_drv"))

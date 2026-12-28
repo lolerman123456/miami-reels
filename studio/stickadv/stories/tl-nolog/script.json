@@ -1,0 +1,116 @@
+{
+ "title": "The No-Logbook Rule",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "THIS TRUCKER DOESN'T NEED A LOGBOOK",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Some truckers never fill out a logbook. And it's legal."
+  },
+  {
+   "text": "It's called the short-haul exception."
+  },
+  {
+   "text": "First, stay within a hundred and fifty air miles of home base."
+  },
+  {
+   "text": "Air miles are longer. That circle reaches a hundred and seventy-two regular miles."
+  },
+  {
+   "text": "Second, get back and off the clock within fourteen hours."
+  },
+  {
+   "text": "Do both, and there's no log. You can skip the thirty-minute break too."
+  },
+  {
+   "text": "But today, a slow dock eats Dana's afternoon."
+  },
+  {
+   "text": "She gets home at hour fifteen. Now she needs a log for the day."
+  },
+  {
+   "text": "More than eight days like that in thirty, and she needs an E L D."
+  },
+  {
+   "text": "So she finds a closer load on TruLoader. One search across her load boards."
+  },
+  {
+   "text": "Home by fourteen. No logbook."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "legal",
+   "line": 0,
+   "text": "TOTALLY LEGAL",
+   "color": "green"
+  },
+  {
+   "word": "fifty",
+   "line": 2,
+   "text": "1. WITHIN 150 AIR MILES",
+   "color": "yellow"
+  },
+  {
+   "word": "seventy-two",
+   "line": 3,
+   "text": "= 172 REGULAR MILES",
+   "color": "yellow"
+  },
+  {
+   "word": "fourteen",
+   "line": 4,
+   "text": "2. BACK IN 14 HOURS",
+   "color": "yellow"
+  },
+  {
+   "word": "thirty-minute",
+   "line": 5,
+   "text": "NO 30-MIN BREAK",
+   "color": "green"
+  },
+  {
+   "word": "fifteen",
+   "line": 7,
+   "text": "HOUR 15: LOG IT",
+   "color": "red"
+  },
+  {
+   "word": "days",
+   "line": 8,
+   "text": "9 DAYS IN 30 = ELD",
+   "color": "red"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "legal",
+   "line": 0,
+   "kind": "ding"
+  },
+  {
+   "word": "fourteen",
+   "line": 4,
+   "kind": "tick"
+  },
+  {
+   "word": "fifteen",
+   "line": 7,
+   "kind": "buzz"
+  },
+  {
+   "word": "Home",
+   "line": 10,
+   "kind": "ding"
+  }
+ ]
+}
