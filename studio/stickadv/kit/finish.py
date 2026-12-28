@@ -173,19 +173,19 @@ def grade(im, k=1.0):
     return Image.fromarray(np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8))
 
 
-_VIG = None
+_REAL_VIG = None
 def real_grade(im, k=1.0):
     """Dec 28 (rk_real stories): film grade: gentle S-curve, warm highlights, cool shadows, a little saturation, soft vignette, fine grain"""
-    global _VIG
+    global _REAL_VIG
     a = np.asarray(im, dtype=np.float32) / 255
     a = a + k * 0.16 * (a * a * (3 - 2 * a) - a)
     lum = (a @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[..., None]
     a = lum + (a - lum) * (1 + 0.12 * k)
     sh, hi = (1 - lum) ** 2, lum ** 2
     a = a + k * (sh * np.array([-0.018, 0.002, 0.020], dtype=np.float32) + hi * np.array([0.022, 0.006, -0.022], dtype=np.float32))
-    if _VIG is None:
-        y, x = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]; _VIG = (np.clip((x * x + y * y) / 2, 0, 1) ** 1.5).astype(np.float32)[..., None]
-    a = a * (1 - 0.20 * k * _VIG)
+    if _REAL_VIG is None:
+        y, x = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]; _REAL_VIG = (np.clip((x * x + y * y) / 2, 0, 1) ** 1.5).astype(np.float32)[..., None]
+    a = a * (1 - 0.20 * k * _REAL_VIG)
     g = np.random.default_rng(int(lum[::97, ::89].sum() * 1000) % 2 ** 32).normal(0, 0.008 * k, a.shape[:2]).astype(np.float32)[..., None]
     return Image.fromarray((np.clip(a + g, 0, 1) * 255 + 0.5).astype(np.uint8))
 
