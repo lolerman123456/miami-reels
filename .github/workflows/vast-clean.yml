@@ -28,3 +28,4 @@ jobs:
           done
           vastai show instances --raw > now.json 2>/dev/null || echo "[]" > now.json
           python3 -c "import json;print('still on account:', [(i['id'], i.get('actual_status')) for i in json.load(open('now.json'))])"
+          vastai show user --raw 2>/dev/null | python3 -c "import json,sys;d=json.load(sys.stdin);print('credit left:', round(float(d.get('credit') or 0),2))" || true

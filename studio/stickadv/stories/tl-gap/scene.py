@@ -134,6 +134,10 @@ t = -1.0
 while t <= DUR + 1.5: key(RR, t, loc=(PX(t), LY, 0)); t += 1 / 30
 lin(RR)
 drive_rig(rig, bounce=1.3, lock=[(TB + 0.35, TI + 9)])
+# oncoming traffic on the far side: the other truck models (Dec 28)
+import rk_trucks
+for k, (fk, tm, ly) in enumerate(((1, 1.0, 14.85), (3, 2.1, 14.85), (7, 5.0, 14.85), (4, 5.9, 11.2), (2, 8.3, 14.85), (6, 9.6, 14.85))):
+    fr = semi(V((0, 0, 0)), yaw=180, name=f"a_on{k}", **rk_trucks.fleet(fk)); fo = fr["root"]; xm = PX(tm) + 12; key(fo, -1, loc=(xm + 25 * (tm + 1), ly, 0)); key(fo, DUR + 2, loc=(xm - 25 * (DUR + 2 - tm), ly, 0)); lin(fo)
 # work zone behind the car: barrels, cones, a barricade, all loose
 bodies = [dict(ob=None, size=(1.2, 2.45, 2.0), at=(XI + 5.8, LY, 0.35), mass=30000, path=lambda t: (V((PX(t), LY, 0)), 0.0), off=(5.8, 0, 0.35), friction=0.3),
           dict(ob=car, size=(4.4, 1.8, 1.4), at=(2.22, LY + 0.35, 0.0), mass=1100, friction=0.45, bounce=0.25)]

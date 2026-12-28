@@ -218,9 +218,12 @@ def wheel(at, r=0.52, w=0.32, name="wheel", hub=RIM):
     return objs
 
 
-def semi(at, yaw=0.0, cab="#c8352f", trailer="#ecebe6", tape=True, length=14.6, name="semi", logo=None, lights_on=True, tractor=True):
+def semi(at, yaw=0.0, cab="#c8352f", trailer="#ecebe6", tape=True, length=14.6, name="semi", logo=None, lights_on=True, tractor=True, **real):
     """a day-cab tractor + 53 ft dry van. Front of the cab points +X at yaw 0. Returns dict(root, tapeR, tapeW, head, parts,
     trailer_len, cab_x). tapeR/tapeW are the conspicuity tape materials (kmat them to make the tape flare in headlights)."""
+    if rk.REAL and tractor:      # Dec 28: detailed trucks (glass, doors, cabin, driver, logo) replace the plain one in realism() scenes
+        import rk_trucks
+        return rk_trucks.truck(at, yaw=yaw, cab=cab, trailer=trailer, tape=tape, length=length, name=name, logo_on=logo is not False, lights_on=lights_on, **real)
     P = []; o = V(at)
     CAB = PAINT(cab); TR = M(trailer, rough=0.35, spec=0.5)
     # trailer (rear at o.x - length + 1, front at o.x + 1)
@@ -290,8 +293,10 @@ def semi(at, yaw=0.0, cab="#c8352f", trailer="#ecebe6", tape=True, length=14.6, 
     return dict(root=root, tapeR=tR, tapeW=tW, head=hl, tail=tl, trailer_len=length, cab_x=cx - o.x)
 
 
-def pickup(at, yaw=0.0, col="#2f5d8a", name="pickup", lights_on=True, beams=True):
+def pickup(at, yaw=0.0, col="#2f5d8a", name="pickup", lights_on=True, beams=True, **real):
     """a pickup truck (front +X). Returns dict(root, head, beams=[spot lights])"""
+    if rk.REAL:
+        import rk_trucks; return rk_trucks.pickup(at, yaw=yaw, col=col, name=name, lights_on=lights_on, beams=beams, **real)
     P = []; o = V(at); C = PAINT(col)
     P.append(box((5.4, 1.95, 0.75), V((o.x, o.y, o.z + 0.55)), C, bevel=0.1, name=name + "_body", seg=4))
     P.append(box((2.2, 1.85, 0.8), V((o.x + 0.3, o.y, o.z + 1.28)), C, bevel=0.14, name=name + "_cabin", seg=4))
@@ -334,6 +339,7 @@ def ground(at, size=(400, 400), m=None, name="ground"):
 
 
 def tree(at, h=6.0, seed=1, col="#203a24", name="tree"):
+    if rk.REAL: import rk_trucks; return rk_trucks.tree(at, h, name)
     r = random.Random(seed); o = V(at); P = [cyl(0.18 * h / 6, h * 0.5, o, M("#3b2a1e", rough=0.9), seg=12, r2=0.12 * h / 6, name=name + "_trunk")]
     for k in range(4):
         rr = h * r.uniform(0.18, 0.26); c = o + V((r.uniform(-0.6, 0.6), r.uniform(-0.6, 0.6), h * (0.55 + 0.12 * k)))
@@ -342,6 +348,7 @@ def tree(at, h=6.0, seed=1, col="#203a24", name="tree"):
 
 
 def pine(at, h=8.0, col="#15281a", name="pine"):
+    if rk.REAL: import rk_trucks; return rk_trucks.pine(at, h, name)
     o = V(at); P = [cyl(0.16, h * 0.3, o, M("#3a2a1c", rough=0.9), seg=10, name=name + "_trunk")]
     for k in range(4):
         P.append(cyl(h * (0.28 - k * 0.055), h * 0.32, o + V((0, 0, h * (0.18 + k * 0.17))), M(col, rough=0.9), seg=14, r2=0.02, name=name + "_tier"))

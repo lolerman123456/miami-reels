@@ -84,7 +84,7 @@ jobs:
             gh release upload videos stickadv-$ID.mp4 explainer-$ID.mp4 --clobber
             # Dec 19: auto-queue for tlqueue.yml when the caption exists ("queue": false in vast.json opts out)
             B=$(jq -r '.brand // empty' explainers/$ID.json 2>/dev/null || true)
-            if [ "$(jq -r '.queue // true' $J)" = true ] && [ -n "$B" ] && ! grep -qs " $ID\$" plan/stickadv-ready.txt; then
+            if [ "$(jq -r '.queue != false' $J)" = true ] && [ -n "$B" ] && ! grep -qs " $ID\$" plan/stickadv-ready.txt; then
               [ "$B" = near ] || B=truloader
               git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
               for i in 1 2 3; do git pull -q --no-rebase origin main; grep -qs " $ID\$" plan/stickadv-ready.txt && break
@@ -92,6 +92,15 @@ jobs:
                 git push -q origin HEAD:main && break; git reset -q --hard origin/main; sleep 5; done
             fi
           else mkdir -p result && mv final.mp4 result/study.mp4; fi
+      - name: Record the Vast credit left (Dec 28, so the owner gets a refill reminder)
+        if: always()
+        run: |
+          vastai show user --raw 2>/dev/null | python3 -c "import json,sys;d=json.load(sys.stdin);print(round(float(d.get('credit') or 0),2))" > credit.txt || true
+          [ -s credit.txt ] || exit 0
+          echo "Vast credit left: \$$(cat credit.txt)"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do git pull -q --no-rebase origin main; cp credit.txt state/vast-credit.txt; git add state/vast-credit.txt; git diff --cached --quiet && break
+            git commit -qm "Vast credit left"; git push -q origin HEAD:main && break; git reset -q --hard origin/main; sleep 5; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: vast-result, path: "result/", retention-days: 14, if-no-files-found: ignore }

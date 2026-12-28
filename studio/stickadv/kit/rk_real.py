@@ -30,7 +30,7 @@ def _frames():
 
 # ================================================================================================ the look
 def realism(sky="day", sky_strength=1.0, sun_rot=None, blur=0.45, dirt=0.55, noise=1.0, ao=1.0, sun_soft=2.2, exposure=0.0):
-    rk.REAL = True
+    rk.REAL = True; char3d.LOGO_HATS = True
     sc = rk.SC; ee = sc.eevee
     for a, v in (("shadow_ray_count", 3), ("shadow_step_count", 10), ("shadow_resolution_scale", 1.0), ("fast_gi_distance", 6.0),
                  ("fast_gi_thickness_near", 0.4), ("volumetric_start", 0.2), ("volumetric_end", 140.0), ("volumetric_samples", 64),
@@ -232,7 +232,7 @@ def stones(at, size, n=900, cols=("#8d8476", "#6f675b", "#a79d8c", "#57524a"), s
 
 
 # ================================================================================================ vehicles that move like vehicles
-_CAB = ("_cab", "_roof", "_hood", "_grille", "_slat", "_bumper", "_hl", "_clear", "_sidewin", "_stack", "_mirror", "_arm", "_windshield")
+_CAB = ("_cab", "_roof", "_hood", "_grille", "_slat", "_bumper", "_hl", "_clear", "_sidewin", "_stack", "_mirror", "_arm", "_windshield", "_vent", "_aircleaner", "_acband", "_nose", "_fender", "_hstripe", "_fbox", "_hlring", "_hlpod", "_hllens", "_turn", "_apron", "_shield", "_stip", "_louver", "_ornpost", "_fog", "_tow")
 _DET = {}
 
 
@@ -335,10 +335,10 @@ def _linear(o):
                 for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
 
 
-def sedan(col="#f2c230", name="sedan", at=(0, 0, 0), glass="#1a2430"):
+def sedan(col="#f2c230", name="sedan", at=(0, 0, 0), driver=False):
     """a modern car with a real body shape (lofted sides, wheel arches, glass, lights, mirrors). Front = +X, about 4.4 m. -> root at `at`"""
     from rk_modern import emit_mat, CHROME
-    from rk_modern import PAINT; P, PM = [], PAINT(col); GL = rk.M(glass, rough=0.05, spec=0.9); BLK = rk.M("#141518", rough=0.6)
+    from rk_modern import PAINT; P, PM = [], PAINT(col); GL = __import__("rk_trucks").glass(); BLK = rk.M("#141518", rough=0.6)
     def loft(sections, m, nm, smooth=True):              # sections: (x, z_bottom, z_top, half_width_bottom, half_width_top, corner)
         bm = bmesh.new(); rings = []
         for x, z0, z1, w0, w1, c in sections:
@@ -364,6 +364,12 @@ def sedan(col="#f2c230", name="sedan", at=(0, 0, 0), glass="#1a2430"):
         P.append(box((.10, .36, .11), V((-2.17, sy * .52, .74)), emit_mat(name + "_brk", (1.0, .05, .03), .9), bevel=.02, name=name + "_tl"))
         P.append(box((.14, .20, .12), V((.72, sy * .96, .98)), PM, bevel=.04, name=name + "_mir"))
         P.append(box((.012, .01, .6), V((-.36, sy * .902, .34)), BLK, bevel=0, name=name + "_seam")); P.append(box((.16, .03, .03), V((-.22, sy * .90, .80)), CHROME, bevel=.01, name=name + "_hnd")); P.append(box((.16, .03, .03), V((.62, sy * .90, .79)), CHROME, bevel=.01, name=name + "_hnd"))
+    SE = rk.M("#33363e", rough=.9)
+    for x, w_ in ((.12, .46), (-.72, .50)):
+        for sy in (-.36, .36): P += [box((.12, w_, .36), V((x - .12, sy, .93)), SE, bevel=.04, name=name + "_seat"), box((.08, .24, .12), V((x - .13, sy, 1.27)), SE, bevel=.03, name=name + "_seat")]
+    P += [box((.26, 1.30, .08), V((.74, 0, .92)), SE, bevel=.03, name=name + "_dash"), rk.torus(.15, .016, V((.52, .36, 1.02)), BLK, rot=(0, 62, 0), name=name + "_steer"), box((.02, 1.36, .03), V((-.36, 0, .955)), SE, bevel=0, name=name + "_belt")]
+    if driver:
+        W_ = rk.M("#f7f6f2", rough=.5, emit=.12); P += [rk.ball(.19, V((.10, .36, 1.22)), W_, name=name + "_drv"), rk.ball(.17, V((.06, .36, .96)), rk.M("#3a6ea5", rough=.8), name=name + "_drv")] + [rk.ball(.024, V((.285, .36 + q, 1.24)), BLK, scale=(.4, 1, 1.5), name=name + "_drv") for q in (-.06, .06)]
     P += [box((.10, 1.5, .16), V((-2.17, 0, .36)), BLK, bevel=.03, name=name + "_bmp"), box((.10, 1.2, .16), V((2.15, 0, .36)), BLK, bevel=.03, name=name + "_grl"),
           box((.02, .40, .13), V((-2.225, 0, .56)), rk.M("#eef0ea", rough=.4), bevel=0, name=name + "_plate"), box((4.0, 1.5, .1), V((0, 0, .22)), BLK, bevel=0, name=name + "_under")]
     return group(name, P, at=V(at))
