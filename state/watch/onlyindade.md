@@ -1,34 +1,34 @@
-# @onlyindade — 2,165,221 followers, 15421 posts (checked Mon, Dec 28, 1:25 PM NY)
+# @onlyindade — 2,165,274 followers, 15421 posts (checked Mon, Dec 28, 2:22 PM NY)
 
 | Posted (NY) | Type | Likes | Comments | Caption (first line) |
 |---|---|---|---|---|
-| [Mon, Dec 28, 12:31 PM](https://www.instagram.com/reel/DhgCxQnOtSi/) | Reel | 3486 | 67 | If you’re flying out of MIA today, check your flight before you leave the house #ONLYinDADE |
-| [Mon, Dec 28, 10:11 AM](https://www.instagram.com/reel/DhfyrYkOWnt/) | Reel | 19025 | 1192 | The president went on live TV about Cuba this morning and Miami came up again and again #ONLYinDADE |
-| [Mon, Dec 28, 5:17 AM](https://www.instagram.com/reel/DhfRL4PjlLf/) | Reel | 28238 | 1985 | Miami’s alarm clock sounds a little different today.  |
-| [Mon, Dec 28, 4:08 AM](https://www.instagram.com/reel/DhfI_8vuo04/) | Reel | 65664 | 3381 | Cuban community shows out at Versailles after U.S. strike on Cuba🇨🇺/ #ONLYinDADE |
-| [Mon, Dec 28, 3:09 AM](https://www.instagram.com/p/DhfCg2GFg2t/) | Carousel | 26666 | 1416 | The United States launched a precision strike on Cuba overnight, targeting a military facility and naval shipy |
-| [Sun, Dec 27, 9:53 PM](https://www.instagram.com/reel/Dhed_xYO98u/) | Reel | 10894 | 691 | Police carry man out of a Publix in Doral 😬 #ONLYinDADE |
-| [Sun, Dec 27, 7:00 PM](https://www.instagram.com/reel/DheKiBiOPB3/) | Reel | 8354 | 567 | Cuba reportedly conducting military defense drills, and the OX-15 made its debut. One oxpower, zero emissions. |
-| [Sun, Dec 27, 6:30 PM](https://www.instagram.com/p/DheHKinHX9n/) | Carousel | 5353 | 254 | The Dolphins finally won something this year. The race to the bottom 😭 |
-| [Sun, Dec 27, 4:56 PM](https://www.instagram.com/reel/Dhd8Oa4ztVF/) | Reel | 6409 | 173 | I-75 traffic had a real excuse today #ONLYinDADE |
-| [Sun, Dec 27, 12:19 PM](https://www.instagram.com/reel/DhdcijLuC6L/) | Reel | 27515 | 1569 | They evacuated the Walmart on 87th in Doral this morning and nobody got to finish their groceries #ONLYinDADE |
-| [Sun, Dec 27, 9:57 AM](https://www.instagram.com/reel/DhdMJ0puKR8/) | Reel | 20387 | 1286 | “Cuba Libre” chants erupted inside Kaseya Center last night at the Bebeshito concert 🇨🇺 #ONLYinDADE |
-| [Sat, Dec 26, 11:07 PM](https://www.instagram.com/reel/DhcB8P6O_Un/) | Reel | 7236 | 481 | The opposite of Noche Buena 🤦‍♂️🎅 #ONLYinDADE |
-| [Sat, Dec 26, 9:02 PM](https://www.instagram.com/p/DhbzpfhuLcH/) | Photo | 7044 | 478 | Everybody in Dade knows exactly what this says #ONLYinDADE |
-| [Sat, Dec 26, 6:05 PM](https://www.instagram.com/p/DhbfilVHbye/) | Carousel | 8984 | 657 | At least 16 Air Force refueling planes have landed in Florida since Christmas Day #ONLYinDADE |
-| [Sat, Dec 26, 1:35 PM](https://www.instagram.com/p/DhbAl7Jncj5/) | Carousel | 9773 | 240 | 75 years of ribs and the cabin gets one more Sunday #ONLYinDADE |
-| [Sat, Dec 26, 10:11 AM](https://www.instagram.com/p/DhapRQdOW-8/) | Photo | 45481 | 1646 | To be fair, they got the station part right #ONLYinDADE |
+| [Mon, Dec 28, 12:31 PM](https://www.instagram.com/reel/DhgCxQnOtSi/) | Reel | 4874 | 110 | If you’re flying out of MIA today, check your flight before you leave the house #ONLYinDADE |
+| [Mon, Dec 28, 10:11 AM](https://www.instagram.com/reel/DhfyrYkOWnt/) | Reel | 20292 | 1260 | The president went on live TV about Cuba this morning and Miami came up again and again #ONLYinDADE |
+| [Mon, Dec 28, 5:17 AM](https://www.instagram.com/reel/DhfRL4PjlLf/) | Reel | 28497 | 2013 | Miami’s alarm clock sounds a little different today.  |
+| [Mon, Dec 28, 4:08 AM](https://www.instagram.com/reel/DhfI_8vuo04/) | Reel | 66703 | 3446 | Cuban community shows out at Versailles after U.S. strike on Cuba🇨🇺/ #ONLYinDADE |
+| [Mon, Dec 28, 3:09 AM](https://www.instagram.com/p/DhfCg2GFg2t/) | Carousel | 26930 | 1432 | The United States launched a precision strike on Cuba overnight, targeting a military facility and naval shipy |
+| [Sun, Dec 27, 9:53 PM](https://www.instagram.com/reel/Dhed_xYO98u/) | Reel | 11149 | 710 | Police carry man out of a Publix in Doral 😬 #ONLYinDADE |
+| [Sun, Dec 27, 7:00 PM](https://www.instagram.com/reel/DheKiBiOPB3/) | Reel | 8562 | 578 | Cuba reportedly conducting military defense drills, and the OX-15 made its debut. One oxpower, zero emissions. |
+| [Sun, Dec 27, 6:30 PM](https://www.instagram.com/p/DheHKinHX9n/) | Carousel | 5392 | 255 | The Dolphins finally won something this year. The race to the bottom 😭 |
+| [Sun, Dec 27, 4:56 PM](https://www.instagram.com/reel/Dhd8Oa4ztVF/) | Reel | 6484 | 174 | I-75 traffic had a real excuse today #ONLYinDADE |
+| [Sun, Dec 27, 12:19 PM](https://www.instagram.com/reel/DhdcijLuC6L/) | Reel | 27619 | 1572 | They evacuated the Walmart on 87th in Doral this morning and nobody got to finish their groceries #ONLYinDADE |
+| [Sun, Dec 27, 9:57 AM](https://www.instagram.com/reel/DhdMJ0puKR8/) | Reel | 20606 | 1294 | “Cuba Libre” chants erupted inside Kaseya Center last night at the Bebeshito concert 🇨🇺 #ONLYinDADE |
+| [Sat, Dec 26, 11:07 PM](https://www.instagram.com/reel/DhcB8P6O_Un/) | Reel | 7248 | 482 | The opposite of Noche Buena 🤦‍♂️🎅 #ONLYinDADE |
+| [Sat, Dec 26, 9:02 PM](https://www.instagram.com/p/DhbzpfhuLcH/) | Photo | 7061 | 481 | Everybody in Dade knows exactly what this says #ONLYinDADE |
+| [Sat, Dec 26, 6:05 PM](https://www.instagram.com/p/DhbfilVHbye/) | Carousel | 9012 | 659 | At least 16 Air Force refueling planes have landed in Florida since Christmas Day #ONLYinDADE |
+| [Sat, Dec 26, 1:35 PM](https://www.instagram.com/p/DhbAl7Jncj5/) | Carousel | 9784 | 241 | 75 years of ribs and the cabin gets one more Sunday #ONLYinDADE |
+| [Sat, Dec 26, 10:11 AM](https://www.instagram.com/p/DhapRQdOW-8/) | Photo | 45751 | 1658 | To be fair, they got the station part right #ONLYinDADE |
 | [Sat, Dec 26, 12:24 AM](https://www.instagram.com/p/DhZmCVFHXkc/) | Carousel | 9860 | 774 | The FAA is routing some Miami-bound international flights offshore, citing “special operations”. The advisory  |
-| [Fri, Dec 25, 11:42 PM](https://www.instagram.com/reel/DhZhEmUOFii/) | Reel | 6739 | 55 | Merry Christmas and Feliz Navidad from the 305🎄 Until next year, Miami✨❤️/ #ONLYinDADE flydronefl |
-| [Fri, Dec 25, 10:02 PM](https://www.instagram.com/reel/DhZVRZKuDNu/) | Reel | 3542 | 956 | Dang what did Abuelo do?😂/ #ONLYinDADE |
-| [Fri, Dec 25, 6:15 PM](https://www.instagram.com/reel/DhY6ya6uV8z/) | Reel | 11482 | 208 | “Hey Grok, how do we solve this issue”😂/ #ONLYinDADE amrrr.mah |
-| [Fri, Dec 25, 2:36 PM](https://www.instagram.com/p/DhYiyOskz33/) | Carousel | 13955 | 149 | Grinch spotted in Miami🎁🎄😂/ #ONLYinDADE |
-| [Fri, Dec 25, 11:29 AM](https://www.instagram.com/p/DhYNIbuOSkQ/) | Photo | 4610 | 39 | Perfect Christmas weather! Merry Christmas OID Fam!🎄🎁🎅/ #ONLYinDADE #christmas |
-| [Thu, Dec 24, 11:55 PM](https://www.instagram.com/reel/DhW9x8Au5LG/) | Reel | 14317 | 1668 | A man pulled out a gun outside the Ivy at Riverfront in downtown Miami, during an altercation on Christmas Eve |
-| [Thu, Dec 24, 11:36 PM](https://www.instagram.com/reel/DhW7qUNOhus/) | Reel | 2915 | 182 | Guys relax!! It’s Noche Buena! 🎅 #ONLYinDADE |
-| [Thu, Dec 24, 9:38 PM](https://www.instagram.com/p/DhWuUJcnZ9i/) | Carousel | 6409 | 59 | Christmas in Dade just hits different ❤️💚 #ONLYinDADE |
-| [Thu, Dec 24, 4:57 PM](https://www.instagram.com/p/DhWOIpxnbl7/) | Carousel | 11232 | 198 | Some people bring a foam finger, she brought a direct line to God #ONLYinDADE |
-| [Thu, Dec 24, 3:02 PM](https://www.instagram.com/reel/DhWA4ldzuhd/) | Reel | 3751 | 96 | Abuela got in for a ride to Sedano’s and did a full set 😂 #ONLYinDADE |
-| [Thu, Dec 24, 11:38 AM](https://www.instagram.com/reel/DhVpf2aOotH/) | Reel | 12544 | 144 | Santa made a special stop at Baptist Health South Miami Hospital! 🎅 baptisthealthsf CEO spread some holiday c |
-| [Thu, Dec 24, 9:45 AM](https://www.instagram.com/p/DhVcqMGHjCR/) | Carousel | 49011 | 539 | We want to wish everyone a Happy Noche Buena and a Merry Christmas Eve!!! 🌲🎅🫶 #ONLYinDADE |
+| [Fri, Dec 25, 11:42 PM](https://www.instagram.com/reel/DhZhEmUOFii/) | Reel | 6745 | 55 | Merry Christmas and Feliz Navidad from the 305🎄 Until next year, Miami✨❤️/ #ONLYinDADE flydronefl |
+| [Fri, Dec 25, 10:02 PM](https://www.instagram.com/reel/DhZVRZKuDNu/) | Reel | 3546 | 959 | Dang what did Abuelo do?😂/ #ONLYinDADE |
+| [Fri, Dec 25, 6:15 PM](https://www.instagram.com/reel/DhY6ya6uV8z/) | Reel | 11516 | 208 | “Hey Grok, how do we solve this issue”😂/ #ONLYinDADE amrrr.mah |
+| [Fri, Dec 25, 2:36 PM](https://www.instagram.com/p/DhYiyOskz33/) | Carousel | 13957 | 149 | Grinch spotted in Miami🎁🎄😂/ #ONLYinDADE |
+| [Fri, Dec 25, 11:29 AM](https://www.instagram.com/p/DhYNIbuOSkQ/) | Photo | 4611 | 39 | Perfect Christmas weather! Merry Christmas OID Fam!🎄🎁🎅/ #ONLYinDADE #christmas |
+| [Thu, Dec 24, 11:55 PM](https://www.instagram.com/reel/DhW9x8Au5LG/) | Reel | 14329 | 1669 | A man pulled out a gun outside the Ivy at Riverfront in downtown Miami, during an altercation on Christmas Eve |
+| [Thu, Dec 24, 11:36 PM](https://www.instagram.com/reel/DhW7qUNOhus/) | Reel | 2922 | 182 | Guys relax!! It’s Noche Buena! 🎅 #ONLYinDADE |
+| [Thu, Dec 24, 9:38 PM](https://www.instagram.com/p/DhWuUJcnZ9i/) | Carousel | 6412 | 59 | Christmas in Dade just hits different ❤️💚 #ONLYinDADE |
+| [Thu, Dec 24, 4:57 PM](https://www.instagram.com/p/DhWOIpxnbl7/) | Carousel | 11242 | 198 | Some people bring a foam finger, she brought a direct line to God #ONLYinDADE |
+| [Thu, Dec 24, 3:02 PM](https://www.instagram.com/reel/DhWA4ldzuhd/) | Reel | 3764 | 96 | Abuela got in for a ride to Sedano’s and did a full set 😂 #ONLYinDADE |
+| [Thu, Dec 24, 11:38 AM](https://www.instagram.com/reel/DhVpf2aOotH/) | Reel | 12546 | 144 | Santa made a special stop at Baptist Health South Miami Hospital! 🎅 baptisthealthsf CEO spread some holiday c |
+| [Thu, Dec 24, 9:45 AM](https://www.instagram.com/p/DhVcqMGHjCR/) | Carousel | 49017 | 539 | We want to wish everyone a Happy Noche Buena and a Merry Christmas Eve!!! 🌲🎅🫶 #ONLYinDADE |
 | [Thu, Dec 24, 12:32 AM](https://www.instagram.com/p/DhUdaTwJWvP/) | Carousel | 4121 | 42 | Scary moment at tonight’s Heat game when a Heat Dancer suffered a medical emergency mid-halftime show. Her tea |
