@@ -68,12 +68,12 @@ async function handle(kind, postId, cap, list, firstPost, replyTo) {
   }
   for (const c of list) {
     if (done.has(c.id) || c.mine || c.answered) continue;
-    if (replies >= MAX_REPLIES) return;
+    if (replies >= MAX_REPLIES || !chatJSON) return;   // no OpenAI (key or credits): leave the comment for a later run
     try {
       const msg = await writeReply(full, c.text || '');
       if (!msg) { st.skipped.push(c.id); done.add(c.id); continue; }
       await replyTo(c.id, msg); st.replied.push(c.id); done.add(c.id); replies++;
-    } catch (e) { report.push(`${kind} reply failed: ${e.message}`); if (/credits/i.test(e.message)) { chatJSON = null; } }
+    } catch (e) { report.push(`${kind} reply failed: ${e.message.split('\n')[0]}`); if (/credits|OpenAI/i.test(e.message)) chatJSON = null; }
   }
 }
 
