@@ -1,0 +1,116 @@
+{
+ "title": "Mile 51",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "MILE 51 CAN GET YOU A TICKET",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Mile fifty-one. You didn't stop, so now you're breaking federal law."
+  },
+  {
+   "text": "Every trip, you have to check your load in the first fifty miles."
+  },
+  {
+   "text": "Here's why. Straps stretch. Loads settle. What was tight at the dock can be loose by the highway."
+  },
+  {
+   "text": "And one check isn't enough."
+  },
+  {
+   "text": "You check again after three hours, or one hundred fifty miles."
+  },
+  {
+   "text": "Whichever comes first."
+  },
+  {
+   "text": "Oh, and every time you change duty status. Yep, even for lunch."
+  },
+  {
+   "text": "But Luis gets a pass."
+  },
+  {
+   "text": "His trailer is sealed, and he has orders not to open it. No load check."
+  },
+  {
+   "text": "He found that one on TruLoader. One search across his load boards."
+  },
+  {
+   "text": "No seal? Stop before mile fifty."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "fifty-one",
+   "line": 0,
+   "text": "MILE 51",
+   "color": "red"
+  },
+  {
+   "word": "fifty",
+   "line": 1,
+   "text": "FIRST 50 MILES",
+   "color": "yellow"
+  },
+  {
+   "word": "loose",
+   "line": 2,
+   "text": "LOOSE",
+   "color": "red"
+  },
+  {
+   "word": "three",
+   "line": 4,
+   "text": "3 HOURS",
+   "color": "yellow"
+  },
+  {
+   "word": "hundred",
+   "line": 4,
+   "text": "OR 150 MILES",
+   "color": "yellow"
+  },
+  {
+   "word": "duty",
+   "line": 6,
+   "text": "+ EVERY DUTY CHANGE",
+   "color": "yellow"
+  },
+  {
+   "word": "sealed",
+   "line": 8,
+   "text": "SEALED = EXEMPT",
+   "color": "green"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "breaking",
+   "line": 0,
+   "kind": "buzz"
+  },
+  {
+   "word": "stretch",
+   "line": 2,
+   "kind": "thump"
+  },
+  {
+   "word": "three",
+   "line": 4,
+   "kind": "tick"
+  },
+  {
+   "word": "pass",
+   "line": 7,
+   "kind": "ding"
+  }
+ ]
+}

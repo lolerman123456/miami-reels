@@ -375,6 +375,19 @@ def sedan(col="#f2c230", name="sedan", at=(0, 0, 0), driver=False):
     return group(name, P, at=V(at))
 
 
+def patrol_car(name="patrol", at=(0, 0, 0), driver=False):
+    """a black-and-white patrol car on the detailed sedan body, with a light bar. Front = +X. -> dict(root, blue, red); flash with kmat(blue / red, t, 22 or .4)"""
+    from rk_modern import emit_mat, FONT
+    root = sedan("#1b1d22", name, (0, 0, 0), driver); W_ = rk.M("#f4f4f0", rough=.35); BLK = rk.M("#141518", rough=.5)
+    bl, rd = emit_mat(name + "_blue", (.1, .3, 1.0), 14.0), emit_mat(name + "_red", (1.0, .05, .05), 14.0)
+    P = [box((.30, 1.16, .05), V((-.30, 0, 1.50)), BLK, bevel=.02, name=name + "_barbase"), box((.24, .52, .13), V((-.30, -.29, 1.55)), bl, bevel=.03, name=name + "_bar"), box((.24, .52, .13), V((-.30, .29, 1.55)), rd, bevel=.03, name=name + "_bar"),
+         box((.08, .9, .34), V((2.24, 0, .38)), BLK, bevel=.03, name=name + "_push")]
+    for sy in (-1, 1):
+        P.append(box((1.66, .02, .50), V((-.14, sy * .905, .36)), W_, bevel=.0, name=name + "_panel"))
+        P.append(rk.text("POLICE", V((-.14, sy * .922, .60)), .27, rk.M("#1b1d22", rough=.5), font=FONT, rot=(90, 0, 0 if sy < 0 else 180), extrude=.002, name=name + "_word"))
+    g = group(name + "_kit", P, at=V((0, 0, 0))); g.parent = root; root.location = V(at); return dict(root=root, blue=bl, red=rd)
+
+
 # ================================================================================================ particles
 def _puff_mat(name, col, dens=0.75):
     """a soft camera-facing puff: round falloff x noise, faded by the object's alpha; lit by the scene, not glowing"""

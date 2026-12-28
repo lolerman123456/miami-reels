@@ -452,3 +452,4 @@ Average watch is about the same on every video (20–35 s). The 10k–56k hits (
   - At most one `face_zoom()` per video, and only as its own place (a cab) or as a stop inside a flow. No dissolves inside a place.
 - Sounds in script.json "sfx": `crash`, `skid`, `engine` besides the older ones.
 - To render without queuing it to post: `"queue": false` in requests/vast.json.
+- Police: use `patrol_car()` in `kit/rk_real.py` (detailed black-and-white, light bar), never the old `police_car()`. Officer hat = `"police_cap"`. Things held with `p.hold()` ignore `vis()`: hide them with scale keys. Scenes over ~8,000 objects: at most 2 still groups at once.
