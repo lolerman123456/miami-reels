@@ -186,7 +186,7 @@ def real_grade(im, k=1.0):
     if _REAL_VIG is None:
         y, x = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]; _REAL_VIG = (np.clip((x * x + y * y) / 2, 0, 1) ** 1.5).astype(np.float32)[..., None]
     a = a * (1 - 0.20 * k * _REAL_VIG)
-    g = np.random.default_rng(int(lum[::97, ::89].sum() * 1000) % 2 ** 32).normal(0, 0.008 * k, a.shape[:2]).astype(np.float32)[..., None]
+    g = np.random.default_rng(int(lum[::97, ::89].sum() * 1000) % 2 ** 32).normal(0, 0.005 * k, a.shape[:2]).astype(np.float32)[..., None]
     return Image.fromarray((np.clip(a + g, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 
@@ -439,7 +439,7 @@ def main():
         cmd += ["-stream_loop", "-1", "-i", music]
     if sfx: cmd += ["-i", sfx]
     af = chain(1, 2, ln + ",aresample=48000[a]", (3 if music else 2) if sfx else None)
-    cmd += ["-filter_complex", af, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "12",
+    cmd += ["-filter_complex", af, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-maxrate", "24M", "-bufsize", "48M",     # Dec 28: motion blur + grain made 85 Mbit files
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out]
     blend = dissolve_plan(story) if "--no-dissolves" not in argv else {}
     gk = 0.0 if "--no-grade" in argv else float(opt("--grade", 1.0)); real = False
