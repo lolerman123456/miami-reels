@@ -16,6 +16,11 @@ ASSET = os.environ.get("RK_ASSETS", os.path.expanduser("~/.cache/stickman-studio
 SC = None
 CAM = None
 SHOTS = []
+HOOKS = []     # run by finish_scene() before the bake (rk_real)
+SHAKES = []    # (t, amp m, dur) camera hits
+DOF = []       # (t0, t1, fstop) shots with a soft background, focus on the look-at point
+REAL = BLUR = False
+STORY = "."
 
 
 def setup(fps=30, dur=60.0, res=(1080, 1920), pct=None, samples=None):
@@ -293,25 +298,38 @@ def pose_out(i, t):
 
 def _bake_cam():
     fps = SC.render.fps
-    SHOTS.sort(key=lambda s: s[0])
+    SHOTS.sort(key=lambda s: s[0]); last = set()
     for i, (t0, t1, keys, roll) in enumerate(SHOTS):
         f0 = int(round(t0 * fps)); f1 = int(round(t1 * fps)) - 1
         if i == len(SHOTS) - 1: f1 = SC.frame_end
-        import char3d
+        import char3d; prev_e = None; last.add(f1)
         for f in range(f0, f1 + 1):
             if char3d.FRAMES and f not in char3d.FRAMESET: continue
             t = f / fps
             eye, tgt, lens = _cam_at(keys, t)
             drift = V((0.006 * math.sin(t * 1.3 + i), 0.004 * math.cos(t * 1.7 + i), 0.005 * math.sin(t * 0.9 + 2 * i)))
             CAM.location = V(eye) + drift
+            kick = 0.0
+            for (ts, amp, sd) in SHAKES:
+                if ts <= t < ts + sd: kick += amp * (1 - (t - ts) / sd) ** 2
             q = (V(tgt) - CAM.location).to_track_quat("-Z", "Y"); e = q.to_euler(); e.rotate_axis("Z", math.radians(roll))
+            if kick:
+                CAM.location += V((math.sin(t * 91), math.sin(t * 77 + 1), math.sin(t * 103 + 2))) * kick * 0.5
+                e.rotate_axis("X", kick * 0.22 * math.sin(t * 83)); e.rotate_axis("Z", kick * 0.3 * math.sin(t * 69 + 1))
+            if f > f0 and prev_e is not None: e.make_compatible(prev_e)
+            prev_e = e.copy()
             CAM.rotation_euler = e; CAM.data.lens = lens
+            if DOF:
+                fs = next((x for a, b, x in DOF if a - 1e-3 <= t0 < b), 128.0); CAM.data.dof.use_dof = True
+                CAM.data.dof.focus_distance = max(0.2, (V(tgt) - CAM.location).length - 0.25); CAM.data.dof.aperture_fstop = fs
+                CAM.data.dof.keyframe_insert("focus_distance", frame=f); CAM.data.dof.keyframe_insert("aperture_fstop", frame=f)
             CAM.keyframe_insert("location", frame=f); CAM.keyframe_insert("rotation_euler", frame=f)
             CAM.data.keyframe_insert("lens", frame=f)
     for ad in (CAM.animation_data, CAM.data.animation_data):
         if ad and ad.action:
             for fc in _fcurves(ad.action):
-                for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"     # each frame keyed: no blending across cuts
+                for kp in fc.keyframe_points:     # each frame keyed; linear inside a shot only when motion blur reads between frames, never across cuts
+                    kp.interpolation = "LINEAR" if BLUR and int(round(kp.co.x)) not in last else "CONSTANT"
 
 
 SPLINE = {}     # id(keys) -> ease kind: shots whose keys are waypoints of ONE fluid move (no stop at each key)
@@ -433,7 +451,10 @@ def _set_lights():
 
 def finish_scene():
     import char3d
-    if char3d.FRAMES: char3d.FRAMESET = set(char3d.FRAMES)
+    if char3d.FRAMES:
+        if BLUR: char3d.FRAMES = sorted(set(char3d.FRAMES) | {f + 1 for f in char3d.FRAMES})     # the shutter reads into the next frame
+        char3d.FRAMESET = set(char3d.FRAMES)
+    for h in HOOKS: h()
     from char3d import bake_people
     bake_people()
     _bake_cam()

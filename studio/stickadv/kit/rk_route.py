@@ -28,7 +28,7 @@ def run(STORY, argv):
     sys.path.insert(0, STORY)
     import bpy
     import rk, char3d
-    t_start = time.time()
+    t_start = time.time(); rk.STORY = STORY
     code = open(os.path.join(STORY, "scene.py"), encoding="utf-8").read()
     g = {"__name__": "__scene__", "__file__": os.path.join(STORY, "scene.py")}
     exec(compile(code, os.path.join(STORY, "scene.py"), "exec"), g)
@@ -45,7 +45,7 @@ def run(STORY, argv):
             handles += [E - pre + k for k in range(n)]
         else:
             edits.append({"edit": E, "frm": i - 1, "to": i, "frames": 0, "kind": "cut", "t": round(t0, 3)})
-    json.dump({"fps": fps, "frames": N, "edits": edits, "handles": handles, "shots": slist, "engine": "rk"},
+    json.dump({"fps": fps, "frames": N, "edits": edits, "handles": handles, "shots": slist, "engine": "rk", "real": bool(rk.REAL)},
               open(os.path.join(STORY, "edit.json"), "w"), indent=1)
     print(f"scene built in {time.time() - t_start:.1f} s: {len(bpy.data.objects)} objects, {N} frames, {len(shots)} shots, "
           f"{sum(e['kind'] == 'dissolve' for e in edits)} dissolves", flush=True)

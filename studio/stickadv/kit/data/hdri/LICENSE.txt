@@ -1,0 +1,1 @@
+HDRI skies from Poly Haven (polyhaven.com), CC0: day=kloofendal_48d_partly_cloudy_puresky, gold=belfast_sunset_puresky, overcast=overcast_soil_puresky

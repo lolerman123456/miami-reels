@@ -173,6 +173,23 @@ def grade(im, k=1.0):
     return Image.fromarray(np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8))
 
 
+_VIG = None
+def real_grade(im, k=1.0):
+    """Dec 28 (rk_real stories): film grade: gentle S-curve, warm highlights, cool shadows, a little saturation, soft vignette, fine grain"""
+    global _VIG
+    a = np.asarray(im, dtype=np.float32) / 255
+    a = a + k * 0.16 * (a * a * (3 - 2 * a) - a)
+    lum = (a @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[..., None]
+    a = lum + (a - lum) * (1 + 0.12 * k)
+    sh, hi = (1 - lum) ** 2, lum ** 2
+    a = a + k * (sh * np.array([-0.018, 0.002, 0.020], dtype=np.float32) + hi * np.array([0.022, 0.006, -0.022], dtype=np.float32))
+    if _VIG is None:
+        y, x = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]; _VIG = (np.clip((x * x + y * y) / 2, 0, 1) ** 1.5).astype(np.float32)[..., None]
+    a = a * (1 - 0.20 * k * _VIG)
+    g = np.random.default_rng(int(lum[::97, ::89].sum() * 1000) % 2 ** 32).normal(0, 0.008 * k, a.shape[:2]).astype(np.float32)[..., None]
+    return Image.fromarray((np.clip(a + g, 0, 1) * 255 + 0.5).astype(np.uint8))
+
+
 def ricks_glow(im, k=1.0):
     """Owner Dec 17 ("the glow has a specific premium high quality"): the Rick's Clips glow, exactly the kit's recipe
     (StyleRicksClipskit docs/01 §5): curves 0/0 0.5/0 1/1 (only the upper half of the tones), gaussian blur sigma 20 px at
@@ -317,7 +334,24 @@ def _tone(f0, f1, d, decay, harm=()):
     y = np.sin(ph) + sum(a * np.sin(ph * m) for m, a in harm)
     y *= np.exp(-t / decay) * np.minimum(1, t / 0.003)
     return y / (np.abs(y).max() + 1e-9)
-SFX = {"whoosh": (lambda: _whoosh(), 0.16), "pop": (lambda: _tone(700, 1500, 0.11, 0.03), 0.17),
+def _crash(d=1.9, seed=9):
+    """a heavy metal crash: a low boom, a noise slam, ringing sheet metal, then glass and bits"""
+    r = np.random.default_rng(seed); n = int(SR * d); t = np.arange(n) / SR; x = r.standard_normal(n)
+    lp = np.convolve(x, np.ones(40) / 40, "same"); y = 2.6 * np.sin(2 * np.pi * (62 - 14 * t) * t) * np.exp(-t / 0.22) + 3.2 * lp * np.exp(-t / 0.20) + 0.8 * x * np.exp(-t / 0.07)
+    for f in (212, 347, 529, 811, 1290, 1873): y += 0.16 * np.sin(2 * np.pi * f * t + r.uniform(0, 6)) * np.exp(-t / r.uniform(0.12, 0.4))
+    for _ in range(46):
+        a = r.uniform(0.12, 1.5); i = int(a * SR); m = min(n - i, int(0.09 * SR)); tt = np.arange(m) / SR
+        y[i:i + m] += r.uniform(0.05, 0.30) * np.exp(-(a / 0.8)) * np.sin(2 * np.pi * r.uniform(2400, 6800) * tt) * np.exp(-tt / 0.018)
+    y *= np.minimum(1, t / 0.002); return y / np.abs(y).max()
+def _skid(d=2.7, seed=4):
+    """locked truck tyres: a wavering squeal over road roar"""
+    r = np.random.default_rng(seed); n = int(SR * d); t = np.arange(n) / SR; w = np.convolve(r.standard_normal(n), np.ones(2400) / 2400, "same") * 40
+    ph = 2 * np.pi * np.cumsum(760 - 60 * t + 45 * w) / SR; y = np.sin(ph) + 0.6 * np.sin(1.52 * ph) + 0.35 * np.sin(2.03 * ph)
+    y = np.tanh(1.5 * y) * 0.5 + 0.9 * np.convolve(r.standard_normal(n), np.ones(14) / 14, "same"); y *= np.minimum(1, t / 0.08) * np.minimum(1, (d - t) / 0.1); return y / np.abs(y).max()
+def _roar(d=2.4, seed=5):
+    r = np.random.default_rng(seed); n = int(SR * d); t = np.arange(n) / SR; y = 3 * np.convolve(r.standard_normal(n), np.ones(90) / 90, "same") + 0.5 * np.sign(np.sin(2 * np.pi * 47 * t)) * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * t))
+    y *= np.minimum(1, t / 0.1) * np.minimum(1, (d - t) / 0.5); return y / np.abs(y).max()
+SFX = {"crash": (lambda: _crash(), 0.62), "skid": (lambda: _skid(), 0.13), "engine": (lambda: _roar(), 0.12), "whoosh": (lambda: _whoosh(), 0.16), "pop": (lambda: _tone(700, 1500, 0.11, 0.03), 0.17),
        "thump": (lambda: _tone(90, 42, 0.45, 0.12, ((2, 0.3),)), 0.42), "ding": (lambda: _tone(1320, 1320, 0.9, 0.25, ((1.5, 0.35), (2, 0.2))), 0.16),
        "buzz": (lambda: np.sign(np.sin(2 * np.pi * 110 * np.arange(int(SR * 0.32)) / SR)) * _env(int(SR * 0.32), 0.005, 0.5) * 0.6, 0.12),
        "tick": (lambda: _tone(2400, 2400, 0.04, 0.008), 0.12)}
@@ -408,9 +442,10 @@ def main():
     cmd += ["-filter_complex", af, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "12",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out]
     blend = dissolve_plan(story) if "--no-dissolves" not in argv else {}
-    gk = 0.0 if "--no-grade" in argv else float(opt("--grade", 1.0))
+    gk = 0.0 if "--no-grade" in argv else float(opt("--grade", 1.0)); real = False
     try:      # Dec 18: the rk 3D route has its own bloom + raytraced light in the render: no second grade/glow on top
-        if json.load(open(os.path.join(story, "edit.json"))).get("engine") == "rk" and "--grade" not in argv: gk = 0.0
+        ej = json.load(open(os.path.join(story, "edit.json"))); real = bool(ej.get("real")) and "--no-grade" not in argv
+        if ej.get("engine") == "rk" and "--grade" not in argv: gk = 0.0
     except Exception: pass
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     ci = 0; _prev_pic = None
@@ -428,7 +463,8 @@ def main():
             if ob.size != (W, H): ob = ob.resize((W, H), Image.LANCZOS)
             a = np.asarray(im, dtype=np.float32); b = np.asarray(ob, dtype=np.float32)
             im = Image.fromarray(np.clip(a * (1 - w_other) + b * w_other + 0.5, 0, 255).astype(np.uint8))
-        if gk > 0 and os.environ.get("STUDIO_LOOK") == "ricks": im = ricks_glow(ricks_grade(im, gk), float(os.environ.get("STUDIO_GLOW", "1.0")))
+        if real: im = real_grade(im)
+        elif gk > 0 and os.environ.get("STUDIO_LOOK") == "ricks": im = ricks_glow(ricks_grade(im, gk), float(os.environ.get("STUDIO_GLOW", "1.0")))
         elif gk > 0: im = glow(grade(im, gk), float(os.environ.get("STUDIO_GLOW", "1.0")))
         if os.environ.get("STUDIO_LOOK") == "ricks":      # Rick's Clips hold ~1 frame in 5 (checker: 19-26 new pictures/s, ours 29)
             if i % 5 == 4 and _prev_pic is not None and fnum not in blend: im = _prev_pic
