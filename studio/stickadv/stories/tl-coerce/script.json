@@ -1,0 +1,116 @@
+{
+ "title": "Drive It or Lose the Load",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "\"DRIVE OR LOSE THE LOAD\" CAN BE ILLEGAL",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Drive it tonight, or you lose the load. That threat can be illegal."
+  },
+  {
+   "text": "You're out of hours. The broker says run it anyway, or no more freight."
+  },
+  {
+   "text": "Federal rules call that coercion."
+  },
+  {
+   "text": "And it covers everybody. Your carrier, the broker, the shipper, even the receiver."
+  },
+  {
+   "text": "But there's a catch. You have to speak up first."
+  },
+  {
+   "text": "Tell them the trip breaks a rule, and say which one."
+  },
+  {
+   "text": "I'm out of hours. I can't legally drive."
+  },
+  {
+   "text": "If they still threaten your work, now it counts."
+  },
+  {
+   "text": "Save that text. You have ninety days to file a complaint."
+  },
+  {
+   "text": "Ray saves his, and finds a better load on TruLoader. One search across his load boards."
+  },
+  {
+   "text": "Name the rule. Save the text."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "hours",
+   "line": 1,
+   "text": "0 HOURS LEFT",
+   "color": "red"
+  },
+  {
+   "word": "coercion",
+   "line": 2,
+   "text": "= COERCION",
+   "color": "yellow"
+  },
+  {
+   "word": "everybody",
+   "line": 3,
+   "text": "ALL 4 ARE COVERED",
+   "color": "yellow"
+  },
+  {
+   "word": "catch",
+   "line": 4,
+   "text": "THE CATCH",
+   "color": "red"
+  },
+  {
+   "word": "rule",
+   "line": 5,
+   "text": "NAME THE RULE",
+   "color": "yellow"
+  },
+  {
+   "word": "counts",
+   "line": 7,
+   "text": "NOW IT COUNTS",
+   "color": "green"
+  },
+  {
+   "word": "ninety",
+   "line": 8,
+   "text": "90 DAYS TO FILE",
+   "color": "yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "illegal",
+   "line": 0,
+   "kind": "buzz"
+  },
+  {
+   "word": "catch",
+   "line": 4,
+   "kind": "buzz"
+  },
+  {
+   "word": "counts",
+   "line": 7,
+   "kind": "ding"
+  },
+  {
+   "word": "Save",
+   "line": 8,
+   "kind": "pop"
+  }
+ ]
+}
