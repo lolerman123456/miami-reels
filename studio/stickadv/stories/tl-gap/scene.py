@@ -101,7 +101,7 @@ def drive(ob, pos, y, step=0.2):
 # ================================================================ tl-gap: realism preview (Dec 28). 65 mph, brakes 214 ft out, hits an EMPTY dead car.
 from rk_real import *
 SUN = (54, 0, 38)
-realism(sky="day", sky_strength=0.75, sun_rot=SUN)
+realism(sky="day", blur=0.35, sky_strength=0.75, sun_rot=SUN)
 MARCO = dict(outfit="#c8352f", hair="#1b1410", hair_style="short", hat="cap", hat_color="#1d2a44", seed=1281, patches=())
 CABCOL = "#1769ff"
 TB, TI, V0, DEC = 3.3, 6.55, 29.0, 5.5          # brakes, impact, 65 mph in m/s, braking m/s2
@@ -198,19 +198,12 @@ sun(E + V((0, 0, 40)), energy=4.0, rot=(-62, 6, 300), col=(1.0, 0.84, 0.64), nam
 light("AREA", E + V((1.15, 0, 2.6)), 26, col=(0.95, 0.96, 1.0), size=1.6, rot=(0, -80, 0), name="e_fill")
 
 # ================================================================ cameras
-def RT(t, dx=0.0, dy=0.0, dz=0.0): return V((PX(t) + dx, LY + dy, dz))
-def ride(t0, t1, e, g, lens, **k):      # waypoints in the truck's frame, sampled finely so the camera travels with it
-    n = max(6, int((t1 - t0) * 10)); ip = lambda P, u: rk._cr(*[V(P[max(0, min(len(P) - 1, int(u * (len(P) - 1)) + j))]) for j in (-1, 0, 1, 2)], u * (len(P) - 1) - int(u * (len(P) - 1)))
-    us = [i / n for i in range(n + 1)]; fly(t0, t1, [RT(t0 + (t1 - t0) * u, *ip(e, u)) for u in us], [RT(t0 + (t1 - t0) * u, *ip(g, u)) for u in us], lens=lens, ease="linear", energy=0, into="cut", **k)
-ride(0.0, 1.3, [(-15.5, -3.4, 0.55), (-9, -4.0, 0.8), (-1, -5.2, 1.4), (6, -6.4, 1.7)], [(-11, -1, 0.6), (-4, -1, 0.9), (2.5, -0.6, 1.5), (3.5, 0, 1.9)], 17)
-ride(1.3, 2.3, [(17, -3.4, 1.3), (13, -4.2, 2.0), (10.5, -4.8, 2.9)], [(4, 0, 1.8), (3, 0, 1.9), (2, 0, 2.0)], 24)
-fly(2.3, TB, [V((12.5, -5.6, 1.5)), V((9.5, -4.9, 1.25)), V((6.6, -4.3, 1.1))], [V((1.5, -2.0, 0.8)), V((0, -1.9, 0.9)), V((-6, -1.9, 1.3))], lens=[22, 24, 28], into="cut", energy=0)
-face_zoom(TB, 4.35, mE, "shocked", side=-14, d0=1.35, d1=0.86, lens=(14, 16), up=0.14, blur=3.0)
-ride(4.35, 5.45, [(-15, -4.4, 0.45), (-14, -4.6, 0.6), (-7, -5.4, 0.8), (4, -6.2, 1.0)], [(-11, -1, 0.5), (-10.4, -1, 0.6), (-3, -1, 0.8), (4, 0, 1.4)], 18)
-fly(5.45, 6.12, [V((8.8, -12.4, 1.95)), V((7.7, -12.7, 1.9)), V((6.8, -12.9, 1.85))], [V((4.5, -9.0, 1.2)), V((0, -5, 1.4)), V((-9, -1.8, 1.6))], lens=[24, 22, 20], into="cut", energy=0)     # over Dana's shoulder, whip to the truck
-c1, c2, c3 = CP(TI + 0.6), CP(TI + 1.3), CP(9.1); print('car', c1, c2, c3, 'truck nose', XS + 6.4)
-fly(6.12, 7.95, [V((5.2, -6.3, 0.8)), V((5.6, -6.4, 0.9)), V((c1.x + 4.0, -6.6, 1.4)), V((c2.x + 4.5, -6.6, 2.0))], [V((-3, -1.8, 1.9)), V((0.2, -1.8, 1.5)), c1 + V((-1.5, 0, 0.9)), V((c2.x * 0.6 + (XS + 6) * 0.4, c2.y * 0.6 - 0.8, 1.0))], lens=[16, 16, 16, 17], into="cut", ease="linear", energy=0)
+# owner Dec 28: ONE flowing camera per place; it cuts only when the place changes (road -> cab -> road)
+TK = lambda t: V((PX(t), LY, 0)); CR = lambda t: CP(max(t, TI))
+flow(0.0, TB, [(0.0, (TK, (-13.5, -4.4, 0.7)), (TK, (-7, -0.8, 0.9)), 17), (0.85, (TK, (0.5, -6.3, 1.3)), (TK, (2.8, -0.6, 1.4)), 17), (1.7, (TK, (12.5, -5.0, 1.8)), (TK, (3.5, 0, 1.8)), 20),
+               (2.7, (11.5, -5.8, 1.7), (2.5, -1.9, 0.9), 19), (TB, (7.6, -6.3, 1.2), (1.2, -1.9, 0.9), 19)])
+face_zoom(TB, 4.35, mE, "shocked", side=14, d0=1.4, d1=1.0, lens=(14, 16), up=0.12, blur=3.0)
+flow(4.35, DUR, [(4.35, (TK, (-13.5, -4.6, 0.6)), (TK, (-8.5, -0.8, 0.7)), 17), (5.15, (TK, (0.0, -6.3, 1.1)), (TK, (2.6, -0.6, 1.2)), 17), (5.9, (TK, (11, -5.4, 1.4)), (TK, (4, 0, 1.6)), 17),
+                 (6.5, (6.2, -6.3, 1.0), (0.0, -1.8, 1.4), 16), (7.1, (9.8, -6.4, 1.2), (5.6, -1.7, 1.0), 16), (7.9, (XS + 10.4, LY - 3.4, 0.75), (XS + 5.8, LY - 0.6, 0.9), 18),
+                 (9.0, (18.4, -6.6, 1.7), (9.2, -1.7, 1.1), 17), (DUR, (26.0, -7.2, 5.2), (12.0, -1.6, 0.6), 17)])
 shake(TI, 0.30, 0.75); shake(TI + 0.75, 0.07, 0.4)
-fly(7.95, 8.7, [V((XS + 10.2, LY - 1.9, 0.38)), V((XS + 9.7, LY - 2.4, 0.50)), V((XS + 9.0, LY - 2.9, 0.7))], [V((XS + 5.6, LY - 0.6, 0.85)), V((XS + 5.4, LY - 0.5, 0.95)), V((XS + 5.2, LY - 0.4, 1.05))], lens=[18, 18, 18], into="cut", energy=0)
-fly(8.7, 9.55, [c3 + V((-4.5, -4.2, 0.5)), c3 + V((-1.0, -4.8, 0.9)), c3 + V((3.0, -4.2, 1.5))], [c3 + V((0, 0, 0.7)), c3 + V((0, 0, 0.7)), c3 + V((-1.5, 0, 0.8))], lens=[18, 18, 18], into="cut", energy=0)     # around the wreck
-fly(9.55, DUR, [V((XS + 13, -7.6, 2.0)), V((XS + 16, -10, 4.4)), V((XS + 19, -13, 7.5))], [V((XS + 6, -1.6, 1.4)), V((XS + 6.5, -1.4, 1.2)), V((XS + 7, -1.2, 0.6))], lens=[18, 18, 18], into="cut", energy=0)

@@ -162,6 +162,46 @@ def fog(at, size=(120, 80, 14), density=0.006, col=(0.95, 0.93, 0.88), aniso=0.5
 def shake(t, amp=0.12, dur=0.6): rk.SHAKES.append((t, amp, dur))
 
 
+def flow(t0, t1, keys, lens=18, roll=0.0, into="cut", max_turn=190.0):
+    """ONE unbroken camera for a whole scene (owner, Dec 28): it never stops and never cuts, it flies and swings from the thing being
+    said to the next one. keys = [(t, eye, target[, lens]), ...]; eye / target are world points, or (anchor, offset) with
+    anchor(t) -> point, so the camera can travel with a moving truck and then let go of it without a jump."""
+    ks = [(k[0], k[1], k[2], k[3] if len(k) > 3 else lens) for k in keys]; T = [k[0] for k in ks]; n = len(ks)
+    zero = lambda t: V((0, 0, 0))
+    def split(e): return (e[0], V(e[1])) if isinstance(e, tuple) and callable(e[0]) else (zero, V(e))
+    def track(col):
+        an, of = zip(*[split(k[col]) for k in ks])
+        # offsets are re-based so a change of anchor is a blend, not a leap: position = blended anchors + a smooth spline of offsets
+        tan = []
+        for i in range(n):
+            if i in (0, n - 1): j = min(i, n - 2); tan.append((of[j + 1] - of[j]) / (T[j + 1] - T[j]) * 0.8 if an[j] is an[j + 1] else V((0, 0, 0)))
+            else:
+                a, b = T[i] - T[i - 1], T[i + 1] - T[i]; d0, d1 = (of[i] - of[i - 1]) / a, (of[i + 1] - of[i]) / b
+                if an[i - 1] is not an[i]: d0 = d1
+                if an[i + 1] is not an[i]: d1 = d0
+                tan.append(V((0, 0, 0)) if (an[i - 1] is not an[i] and an[i + 1] is not an[i]) else (d0 * b + d1 * a) / (a + b))
+        def at(t):
+            i = max(0, min(n - 2, next((j for j in range(n - 1) if t < T[j + 1]), n - 2))); h = T[i + 1] - T[i]; u = max(0, min(1, (t - T[i]) / h))
+            if an[i] is an[i + 1]:
+                u2, u3 = u * u, u * u * u
+                return an[i](t) + of[i] * (2 * u3 - 3 * u2 + 1) + tan[i] * h * (u3 - 2 * u2 + u) + of[i + 1] * (3 * u2 - 2 * u3) + tan[i + 1] * h * (u3 - u2)
+            w = u * u * (3 - 2 * u)
+            return (an[i](t) + of[i] + tan[i] * h * u) * (1 - w) + (an[i + 1](t) + of[i + 1] - tan[i + 1] * h * (1 - u)) * w
+        return at
+    E, G = track(1), track(2); m = max(8, int((t1 - t0) * 15)); ts = [t0 + (t1 - t0) * i / m for i in range(m + 1)]; dt = (t1 - t0) / m
+    raw = [(E(t), G(t)) for t in ts]
+    def sm(P): return [P[0]] + [(P[i - 1] + P[i] * 2 + P[i + 1]) / 4 for i in range(1, len(P) - 1)] + [P[-1]]
+    ey, tg = sm([a for a, _ in raw]), sm(sm([b for _, b in raw]))
+    def L_(t):
+        i = max(0, min(n - 2, next((j for j in range(n - 1) if t < T[j + 1]), n - 2))); u = max(0, min(1, (t - T[i]) / (T[i + 1] - T[i]))); w = u * u * (3 - 2 * u); return ks[i][3] * (1 - w) + ks[i + 1][3] * w
+    worst, wt = 0, t0
+    for i in range(m):
+        a, b = tg[i] - ey[i], tg[i + 1] - ey[i + 1]
+        if a.length > .01 and b.length > .01 and math.degrees(a.angle(b)) / dt > worst: worst, wt = math.degrees(a.angle(b)) / dt, ts[i]
+    print(f"flow {t0:.2f}-{t1:.2f}: {n} stops, fastest turn {worst:.0f} deg/s at {wt:.2f} s" + ("  <- TOO FAST to read, give that move more time" if worst > max_turn else ""), flush=True)
+    fly(t0, t1, ey, tg, lens=[L_(t) for t in ts], ease="linear", energy=0, into=into, roll=roll)
+
+
 def head_at(p, t):
     k = p.k; return V(p.pos.at(t)) + V((0, 0, p.hip_z + p.body_h * 0.97 + p.R * 0.75))
 
