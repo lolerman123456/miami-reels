@@ -2,3 +2,4 @@ near near-laughalone
 truloader tl-restart
 truloader tl-nolog
 truloader tl-coerce
+truloader tl-mile50
