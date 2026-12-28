@@ -23,7 +23,9 @@ jobs:
           pip install -q vastai
           vastai set api-key "$VAST_API_KEY" >/dev/null
           J=requests/vast.json; MAXP=$(jq -r '.max_price // 0.20' $J)
-          vastai search offers "gpu_name=RTX_3090 num_gpus=1 verified=true reliability>=0.99 dph<=$MAXP rentable=true geolocation notin [CN,RU] inet_down>=100 disk_space>=40" -o dph --raw > offers.json
+          vastai search offers "gpu_name=RTX_3090 num_gpus=1 verified=true reliability>=0.99 dph<=$MAXP rentable=true geolocation notin [CN,RU] inet_down>=100 inet_up>=200 disk_space>=40" -o dph --raw > offers.json
+          # Dec 28: prefer a fast upload line (tl-coerce was lost on a slow one); none -> any verified machine
+          [ "$(jq length offers.json 2>/dev/null || echo 0)" -gt 0 ] || vastai search offers "gpu_name=RTX_3090 num_gpus=1 verified=true reliability>=0.99 dph<=$MAXP rentable=true geolocation notin [CN,RU] inet_down>=100 disk_space>=40" -o dph --raw > offers.json
           python3 -c "import json;o=json.load(open('offers.json'));print(len(o),'offers');[print(x['id'],x.get('geolocation'),round(x['dph_total'],3),x.get('reliability2')) for x in o[:5]]"
           K=$(jq -r .kind $J); T=$(jq -r .target $J); TP=$(jq -r '.target_path // ""' $J)
           ENVS="-p 8000:8000 -e NVIDIA_DRIVER_CAPABILITIES=all -e SHA=${{ github.sha }} -e KIND=$K -e TARGET=$T -e TARGET_PATH=$TP -e RES=$(jq -r '.res // 100' $J) -e SAMPLES=$(jq -r '.samples // 32' $J) -e PROCS=$(jq -r '.procs // 3' $J)"
@@ -44,15 +46,15 @@ jobs:
             if [ -n "$IP" ] && [ -n "$PORT" ]; then
               S=$(curl -s -m 10 http://$IP:$PORT/status.txt || true)
               [ $((i % 6)) = 0 ] && echo "$(date -u +%H:%M) $S | $(curl -s -m 10 http://$IP:$PORT/gpu.txt | tail -1) | $(curl -s -m 10 http://$IP:$PORT/progress.txt)"
-              if [ "$S" = done ]; then   # Dec 18: cut transfers lost tl-box and tl-idle -> fetch 8 MB parts, verify every checksum
+              if [ "$S" = done ]; then   # Dec 18: cut transfers lost tl-box and tl-idle -> fetch small parts, verify every checksum
                 curl -s -m 30 -o parts.txt http://$IP:$PORT/parts.txt; curl -s -m 30 -o final.sha256 http://$IP:$PORT/final.sha256
                 ok=1; : > final.mp4
                 while read -r name size sum; do
                   [ -n "$name" ] || continue; got=0
-                  for k in $(seq 1 15); do
-                    curl -s -m 300 -o "$name" "http://$IP:$PORT/$name" || true
+                  for k in $(seq 1 40); do
+                    curl -s -m 120 --connect-timeout 10 -y 15 -Y 2000 -o "$name" "http://$IP:$PORT/$name" || true
                     [ "$(sha256sum "$name" 2>/dev/null | cut -d' ' -f1)" = "$sum" ] && { got=1; break; }
-                    echo "  $name try $k: $(stat -c %s "$name" 2>/dev/null || echo 0) / $size"; sleep 5
+                    echo "  $name try $k: $(stat -c %s "$name" 2>/dev/null || echo 0) / $size"; sleep 2
                   done
                   [ $got = 1 ] || { ok=0; echo "PART $name FAILED"; break; }
                   cat "$name" >> final.mp4; rm -f "$name"
