@@ -83,4 +83,22 @@ const md = [`# TruLoader performance (last ${days} days, pulled ${out.at.slice(0
   '', '## Instagram @truloader (sorted by views)', '', '| date | video | views | reach | likes | shares | saves | avg watch | hook |', '|---|---|---|---|---|---|---|---|---|',
   ...[...ig].sort((a, b) => (b.views || 0) - (a.views || 0)).map(r => `| ${r.at.slice(0, 10)} | ${r.video || '?'} | ${r.views ?? '?'} | ${r.reach ?? '?'} | ${r.likes ?? '?'} | ${r.shares ?? '?'} | ${r.saves ?? '?'} | ${sec(r.avg_ms)} | ${r.hook || r.cap.slice(0, 50)} |`)];
 fs.writeFileSync(path.join(ROOT, 'state', 'tlstats.md'), md.join('\n') + '\n');
+
+// Data loop (owner, Dec 28): rank every video 48 h+ old so the night build makes more of what wins and stops what flops.
+{
+  const fam = {};
+  try { for (const l of fs.readFileSync(path.join(ROOT, 'state', 'tl-hooks.md'), 'utf8').split('\n')) { const m = l.match(/^\|\s*(tl-[a-z0-9-]+)\s*\|\s*([^|]*)\|\s*([^|]*)\|/); if (m) fam[m[1]] = { hook: m[2].trim(), family: m[3].trim().split('·').slice(0, 2).join('·').trim() }; } } catch {}
+  const old = ig.filter(r => r.video && Date.now() - Date.parse(r.at.replace(/([+-]\d\d)(\d\d)$/, '$1:$2')) > 48 * 3600e3 && r.views != null);
+  const score = r => (r.views || 0) * (1 + 20 * ((r.shares || 0) + (r.saves || 0)) / Math.max(1, r.views || 0));
+  const ranked = [...old].sort((a, b) => score(b) - score(a));
+  const q = Math.max(1, Math.round(ranked.length / 4));
+  const row = r => `| ${r.video} | ${r.views} | ${r.shares ?? '?'} | ${r.saves ?? '?'} | ${(((r.shares || 0) + (r.saves || 0)) * 1000 / Math.max(1, r.views)).toFixed(1)} | ${fam[r.video]?.hook || r.hook || ''} | ${fam[r.video]?.family || ''} |`;
+  const hd = ['| video | views | shares | saves | sh+sv per 1k | hook | type |', '|---|---|---|---|---|---|---|'];
+  const loop = [`# TruLoader data loop (Instagram, videos 48 h+ old, pulled ${out.at.slice(0, 16)}Z)`, '',
+    'Score = views x (1 + 20 x (shares+saves)/views). Night build: copy the TOPIC TYPE and hook shape of the winners, never their topic; avoid the flop types for the next 5 videos.', '',
+    '## Make more like these (top quarter)', '', ...hd, ...ranked.slice(0, q).map(row), '',
+    '## Stop / change these (bottom quarter)', '', ...hd, ...ranked.slice(-q).reverse().map(row), '',
+    '## All', '', ...hd, ...ranked.map(row)];
+  fs.writeFileSync(path.join(ROOT, 'state', 'tl-loop.md'), loop.join('\n') + '\n');
+}
 console.log(md.join('\n'));

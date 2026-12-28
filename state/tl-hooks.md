@@ -66,6 +66,7 @@ Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @t
 | tl-pushrod | TWO INCHES DECIDES YOUR BRAKES | tiny-detail number reveal · rule explainer (brake stroke) · integration L2 (phone + line before the end) · Jett | (rendering) |
 | tl-adverse | THE LAW CAN GIVE YOU 2 MORE HOURS | gift + catch · rule explainer (HOS adverse conditions) · integration L2 (phone + line before the end) · Jett | (rendering) |
 | tl-whisper | YOUR CDL HEARING TEST IS A WHISPER | weird-method reveal · rule explainer (DOT physical) · integration L2 (phone + line before the end) · Jett | (rendering) |
+| tl-restart | 34 HOURS OFF RESETS YOUR WHOLE WEEK | number + payoff · rule explainer (34-hour restart, on-duty time) · integration L2 (phone + line before the end) · Jett · callouts + sfx (first) | (rendering) |
 
 ### Dec 27 (evening) review — what breaks 1.5k
 Winners = clock/money/ticket rules drivers get wrong + state gotchas, with shares/saves (tl-split 502 shares / 562 saves). Trivia parts stall at ~1.5k with 0 shares. Blame hook (tl-belt) held only 13.8 s. Next builds: ~70% clock/money/state topics, 30–38 s, cheat-sheet end frame, share line + comment question in the caption. Full rules: truloader-engine.md "WHAT BREAKS THE 1.5K CEILING".

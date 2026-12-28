@@ -1,0 +1,110 @@
+{
+ "title": "The 34-Hour Restart",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "34 HOURS OFF RESETS YOUR WHOLE WEEK",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Thirty-four hours off. That's all it takes to get your whole seventy back."
+  },
+  {
+   "text": "Marco is on day seven. His clock says sixty-seven hours used."
+  },
+  {
+   "text": "Three hours left for the whole week."
+  },
+  {
+   "text": "Then the shipper makes him wait four hours at the dock."
+  },
+  {
+   "text": "He never moved the truck. It still counts."
+  },
+  {
+   "text": "Waiting, loading, fueling, inspecting. All of it is on duty time."
+  },
+  {
+   "text": "So Marco is out of hours."
+  },
+  {
+   "text": "The fix is the restart. Thirty-four hours off duty, in a row."
+  },
+  {
+   "text": "Then your seventy starts over from zero."
+  },
+  {
+   "text": "But it has to be all thirty-four."
+  },
+  {
+   "text": "One fuel stop in the middle, and the count starts again."
+  },
+  {
+   "text": "Marco parks and books Monday's load on TruLoader. One search across his load boards."
+  },
+  {
+   "text": "Thirty-four hours. A brand new seventy."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "sixty-seven",
+   "line": 1,
+   "text": "67 OF 70 USED",
+   "color": "yellow"
+  },
+  {
+   "word": "four",
+   "line": 3,
+   "text": "4 HOURS WAITING",
+   "color": "red"
+  },
+  {
+   "word": "counts",
+   "line": 4,
+   "text": "STILL ON DUTY",
+   "color": "red"
+  },
+  {
+   "word": "row",
+   "line": 7,
+   "text": "34 HOURS IN A ROW",
+   "color": "green"
+  },
+  {
+   "word": "fuel",
+   "line": 10,
+   "text": "FUEL STOP = START OVER",
+   "color": "red"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "clock",
+   "line": 1,
+   "kind": "tick"
+  },
+  {
+   "word": "counts",
+   "line": 4,
+   "kind": "buzz"
+  },
+  {
+   "word": "zero",
+   "line": 8,
+   "kind": "ding"
+  },
+  {
+   "word": "again",
+   "line": 10,
+   "kind": "buzz"
+  }
+ ]
+}
