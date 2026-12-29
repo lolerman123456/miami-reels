@@ -1,0 +1,105 @@
+{
+  "title": "Eighty A Day",
+  "engine": "eleven",
+  "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+  "el_speed": 1.15,
+  "pause": 0.12,
+  "el_settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.8,
+    "style": 0.55,
+    "use_speaker_boost": true
+  },
+  "hook": "$80 A DAY. NO FOOD RECEIPTS.",
+  "label": "TRUCKERS ONLY",
+  "lines": [
+    {
+      "text": "Eighty dollars a day for food. And the IRS doesn't need one food receipt."
+    },
+    {
+      "text": "It's called per diem. A flat amount for every full day you're out on the road."
+    },
+    {
+      "text": "Marco owns his truck, so he can write off eighty percent of it. Sixty-four dollars a day."
+    },
+    {
+      "text": "Now count his days. Two hundred and fifty on the road? That's sixteen thousand dollars off his taxable income."
+    },
+    {
+      "text": "The day he leaves and the day he gets home count for three quarters."
+    },
+    {
+      "text": "He still has to prove the days. That's what his logs are for."
+    },
+    {
+      "text": "Here's the catch. Company drivers on a W-2 can't write this off. Ask if your company pays it instead."
+    },
+    {
+      "text": "Marco books his next week out on TruLoader. One search across his load boards."
+    },
+    {
+      "text": "Eighty a day. Count your days."
+    }
+  ],
+  "callouts": [
+    {
+      "word": "receipt",
+      "line": 0,
+      "text": "NO FOOD RECEIPTS",
+      "color": "green",
+      "y": 0.40
+    },
+    {
+      "word": "diem",
+      "line": 1,
+      "text": "PER DIEM",
+      "color": "yellow"
+    },
+    {
+      "word": "Sixty-four",
+      "line": 2,
+      "text": "$64 A DAY",
+      "color": "green"
+    },
+    {
+      "word": "sixteen",
+      "line": 3,
+      "text": "$16,000",
+      "color": "green"
+    },
+    {
+      "word": "prove",
+      "line": 5,
+      "text": "KEEP YOUR LOGS",
+      "color": "yellow"
+    },
+    {
+      "word": "W-2",
+      "line": 6,
+      "text": "W-2 = NO",
+      "color": "red"
+    }
+  ],
+  "sfx": [
+    {
+      "word": "receipt",
+      "line": 0,
+      "kind": "ding"
+    },
+    {
+      "word": "sixteen",
+      "line": 3,
+      "kind": "thump"
+    },
+    {
+      "word": "catch",
+      "line": 6,
+      "kind": "buzz"
+    },
+    {
+      "word": "Count",
+      "line": 8,
+      "kind": "ding"
+    }
+  ]
+}
