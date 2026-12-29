@@ -67,9 +67,9 @@ else
   python3 kit/finish.py $S && cp $S/final.mp4 /out/final.mp4
 fi
 echo finishing > /out/status.txt; ls /out
-# Dec 18 (tl-idle lost to a cut transfer): serve the result in 1 MB parts (8 MB lost tl-coerce on a flaky line, Dec 28) with checksums so the runner can fetch and verify each one
+# Dec 18 (tl-idle lost to a cut transfer): serve the result in 256 KB parts (bigger ones stalled on flaky lines, Dec 28-29; fetch.sh pulls 8 at a time) with checksums so the runner can fetch and verify each one
 if [ -s /out/final.mp4 ]; then
-  cd /out && sha256sum final.mp4 | cut -d' ' -f1 > final.sha256 && split -b 1M -d -a 3 final.mp4 part_ && \
+  cd /out && sha256sum final.mp4 | cut -d' ' -f1 > final.sha256 && split -b 256K -d -a 4 final.mp4 part_ && \
     for f in part_*; do echo "$f $(stat -c %s $f) $(sha256sum $f | cut -d' ' -f1)"; done > parts.txt && cd - >/dev/null
 fi
 [ -s /out/final.mp4 ] && [ -s /out/parts.txt ] && echo done > /out/status.txt || echo error > /out/status.txt
