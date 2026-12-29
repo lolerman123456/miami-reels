@@ -1,0 +1,108 @@
+{
+  "title": "Fifty Three Feet",
+  "engine": "eleven",
+  "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+  "el_speed": 1.15,
+  "pause": 0.12,
+  "el_settings": {
+    "stability": 0.3,
+    "similarity_boost": 0.8,
+    "style": 0.55,
+    "use_speaker_boost": true
+  },
+  "hook": "YOUR 53-FOOT TRAILER ISN'T LEGAL IN BROOKLYN",
+  "label": "TRUCKERS ONLY",
+  "lines": [
+    {
+      "text": "Your fifty-three-foot trailer isn't legal in Brooklyn."
+    },
+    {
+      "text": "Or on almost any other street in New York City."
+    },
+    {
+      "text": "The city lets it cross on parts of four highways. That's it. No getting off to deliver."
+    },
+    {
+      "text": "Nina just got offered a drop in Brooklyn."
+    },
+    {
+      "text": "On city truck routes, the whole rig can be fifty-five feet. Bumper to bumper."
+    },
+    {
+      "text": "Hers is about seventy."
+    },
+    {
+      "text": "Can't she just get a permit? Only for a load that can't be split up. Pallets can."
+    },
+    {
+      "text": "So the freight has to switch to a shorter truck outside the city."
+    },
+    {
+      "text": "Nina passes, and finds a better drop on TruLoader. One search across her load boards."
+    },
+    {
+      "text": "Fifty-three feet? Check the address."
+    }
+  ],
+  "callouts": [
+    {
+      "word": "Brooklyn",
+      "line": 0,
+      "text": "NOT LEGAL",
+      "color": "red",
+      "y": 0.40
+    },
+    {
+      "word": "highways",
+      "line": 2,
+      "text": "4 HIGHWAYS ONLY",
+      "color": "yellow"
+    },
+    {
+      "word": "Bumper",
+      "line": 4,
+      "text": "55 FT TOTAL",
+      "color": "yellow"
+    },
+    {
+      "word": "seventy",
+      "line": 5,
+      "text": "TOO LONG",
+      "color": "red"
+    },
+    {
+      "word": "Pallets",
+      "line": 6,
+      "text": "NO PERMIT",
+      "color": "red"
+    },
+    {
+      "word": "shorter",
+      "line": 7,
+      "text": "SHORT TRUCK = OK",
+      "color": "green"
+    }
+  ],
+  "sfx": [
+    {
+      "word": "Brooklyn",
+      "line": 0,
+      "kind": "buzz"
+    },
+    {
+      "word": "four",
+      "line": 2,
+      "kind": "ding"
+    },
+    {
+      "word": "seventy",
+      "line": 5,
+      "kind": "thump"
+    },
+    {
+      "word": "Pallets",
+      "line": 6,
+      "kind": "buzz"
+    }
+  ]
+}

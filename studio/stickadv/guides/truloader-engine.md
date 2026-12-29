@@ -451,6 +451,7 @@ Average watch is about the same on every video (20–35 s). The 10k–56k hits (
   - Pulling back to reveal the next thing in the foreground beats turning to look for it. Check stills between the stops, not only at them.
   - At most one `face_zoom()` per video, and only as its own place (a cab) or as a stop inside a flow. No dissolves inside a place.
 - Sounds in script.json "sfx": `crash`, `skid`, `engine` besides the older ones.
+- City topics: `nyc_map(at, width)` (rk_modern) = the five boroughs in 3D; `["p"](lon, lat, up)` places routes and signs on it (tl-nyc53).
 - To render without queuing it to post: `"queue": false` in requests/vast.json.
 - Police: use `patrol_car()` in `kit/rk_real.py` (detailed black-and-white, light bar), never the old `police_car()`. Officer hat = `"police_cap"`. Things held with `p.hold()` ignore `vis()`: hide them with scale keys. Scenes over ~8,000 objects: at most 2 still groups at once.
 - Stills crash with "Illegal instruction" after a container restart = a stale graphics cache from another CPU: delete `~/.cache/mesa_shader_cache` (or run with `MESA_SHADER_CACHE_DISABLE=1`). The EGL_BAD_MATCH lines are harmless. A truck without the logo: `semi(..., logo=False)`.

@@ -1555,3 +1555,20 @@ def freight_load(at, length=13.0, name="load", seed=2):
             P.append(box((1.08, 0.98, hgt), o + V((-length / 2 + 0.65 + k * 1.3, sy, 0.14)), M(rr.choice(["#c9a774", "#b8945e", "#d4b483"]), rough=0.8), bevel=0.02, name=name + "_box"))
             P.append(box((1.1, 1.0, 0.03), o + V((-length / 2 + 0.65 + k * 1.3, sy, 0.14 + hgt * 0.6)), M("#3f5f8a", rough=0.6), bevel=0.0, name=name + "_strap"))
     return P
+
+
+def nyc_map(at, width=30.0, depth=0.5, cols=None, name="nyc"):
+    """New York City's five boroughs (true shapes, kit/data/nyc-boroughs.json) as extruded 3D slabs lying flat, north = +Y, `width`
+    metres west to east. -> dict(states={borough: object}, p=lambda lon, lat, up=0: world point on top of the land)."""
+    import json as _j
+    d = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "nyc-boroughs.json")))["boroughs"]
+    o = V(at); lon0, lat0 = -73.98, 40.705; k = width / 0.56; ky = k / math.cos(math.radians(lat0)); out = {}
+    cols = cols or {"Manhattan": "#4b6d9c", "Brooklyn": "#3c5a86", "Queens": "#5478a6", "Bronx": "#3f6090", "Staten Island": "#4a6a98"}
+    for b, polys in d.items():
+        cu = bpy.data.curves.new(f"{name}_{b}", "CURVE"); cu.dimensions = "2D"; cu.fill_mode = "BOTH"; cu.extrude = depth / 2; cu.bevel_depth = 0.02
+        for pts in polys:
+            sp = cu.splines.new("POLY"); sp.points.add(len(pts) - 1); sp.use_cyclic_u = True
+            for j, (x, y) in enumerate(pts): sp.points[j].co = ((x - lon0) * k, (y - lat0) * ky, 0, 1)
+        cu.materials.append(M(cols[b], rough=0.6)); ob = bpy.data.objects.new(f"{name}_{b}", cu)
+        bpy.context.scene.collection.objects.link(ob); ob.location = o + V((0, 0, depth / 2)); out[b] = ob
+    return dict(states=out, p=lambda lon, lat, up=0.0: o + V(((lon - lon0) * k, (lat - lat0) * ky, depth + 0.02 + up)))
