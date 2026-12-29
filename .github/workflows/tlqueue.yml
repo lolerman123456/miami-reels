@@ -23,6 +23,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
+          # GitHub's timer can fire hours late, after a hand post: never more than 3 a day (New York date)
+          DAY=$(TZ=America/New_York date +%F); N=0
+          while read -r T; do [ "$(TZ=America/New_York date -d "$T" +%F)" = "$DAY" ] && N=$((N+1)); done < <(grep -P '\ttruloader:explainer-' posted.log | tail -12 | cut -f1) || true
+          if [ "$N" -ge 3 ]; then echo "already $N TruLoader posts today"; exit 0; fi
           ID=$(awk '$1=="truloader"{print $2; exit}' plan/stickadv-ready.txt 2>/dev/null || true)
           if [ -z "$ID" ]; then echo "ready list has no truloader video"; exit 0; fi
           [ -f "explainers/$ID.json" ] || { echo "missing explainers/$ID.json"; exit 1; }
