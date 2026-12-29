@@ -453,3 +453,4 @@ Average watch is about the same on every video (20–35 s). The 10k–56k hits (
 - Sounds in script.json "sfx": `crash`, `skid`, `engine` besides the older ones.
 - To render without queuing it to post: `"queue": false` in requests/vast.json.
 - Police: use `patrol_car()` in `kit/rk_real.py` (detailed black-and-white, light bar), never the old `police_car()`. Officer hat = `"police_cap"`. Things held with `p.hold()` ignore `vis()`: hide them with scale keys. Scenes over ~8,000 objects: at most 2 still groups at once.
+- Stills crash with "Illegal instruction" after a container restart = a stale graphics cache from another CPU: delete `~/.cache/mesa_shader_cache` (or run with `MESA_SHADER_CACHE_DISABLE=1`). The EGL_BAD_MATCH lines are harmless. A truck without the logo: `semi(..., logo=False)`.

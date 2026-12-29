@@ -1,0 +1,107 @@
+{
+ "title": "Zero Hours Left",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "0 HOURS LEFT. YOU CAN STILL DRIVE.",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Zero hours left. And your truck can still legally move."
+  },
+  {
+   "text": "It's called personal conveyance. You're driving, but your log says off duty."
+  },
+  {
+   "text": "Say the shipper held you all day, and your hours ran out at the dock."
+  },
+  {
+   "text": "You can drive to the first safe place to rest. Even with the load on."
+  },
+  {
+   "text": "The feds set no mile limit. But your company can, or ban it."
+  },
+  {
+   "text": "Truck stop to a restaurant? That counts too."
+  },
+  {
+   "text": "Now here's the trap."
+  },
+  {
+   "text": "Skip an open truck stop to get closer to your next pickup, and that's work. It counts as driving time."
+  },
+  {
+   "text": "Dana takes the first open spot, then finds her next load on TruLoader. One search across her load boards."
+  },
+  {
+   "text": "Zero hours? First safe spot."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "off",
+   "line": 1,
+   "text": "LOGGED OFF DUTY",
+   "color": "green"
+  },
+  {
+   "word": "ran",
+   "line": 2,
+   "text": "OUT OF HOURS",
+   "color": "red"
+  },
+  {
+   "word": "load",
+   "line": 3,
+   "text": "LOADED IS OK",
+   "color": "green"
+  },
+  {
+   "word": "ban",
+   "line": 4,
+   "text": "ASK YOUR COMPANY",
+   "color": "yellow"
+  },
+  {
+   "word": "trap",
+   "line": 6,
+   "text": "THE TRAP",
+   "color": "red"
+  },
+  {
+   "word": "work",
+   "line": 7,
+   "text": "THAT'S WORK",
+   "color": "red"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "legally",
+   "line": 0,
+   "kind": "ding"
+  },
+  {
+   "word": "ran",
+   "line": 2,
+   "kind": "buzz"
+  },
+  {
+   "word": "trap",
+   "line": 6,
+   "kind": "thump"
+  },
+  {
+   "word": "work",
+   "line": 7,
+   "kind": "buzz"
+  }
+ ]
+}
