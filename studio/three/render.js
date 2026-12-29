@@ -98,7 +98,7 @@ const VERT = `attribute float mid;varying vec3 wp,op,vn_;flat varying int vm;uni
 #include <batching_pars_vertex>
 void main(){
 #include <batching_vertex>
-op=position;vec4 w=batchingMatrix*vec4(position,1.);wp=w.xyz;mat3 m=mat3(batchingMatrix);vec3 s=vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]));vn_=m*(normal/max(s,vec3(1e-9)));vm=int(mid+.5);gl_Position=projectionMatrix*viewMatrix*w;if(getIndirectIndex(gl_DrawID)>=${ns}.){vec3 e_=w.xyz-cameraPosition;vec4 b_=projectionMatrix*viewMatrix*vec4(w.xyz+normalize(e_)*.006,1.);gl_Position.z=b_.z/b_.w*gl_Position.w;}}`;
+op=position;vec4 w=batchingMatrix*vec4(position,1.);wp=w.xyz;mat3 m=mat3(batchingMatrix);vec3 s=vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]));vn_=m*(normal/max(s,vec3(1e-9)));vm=int(mid+.5);gl_Position=projectionMatrix*viewMatrix*w;if(getIndirectIndex(gl_DrawID)>=${ns}.){vec4 b_=projectionMatrix*viewMatrix*vec4(w.xyz-vec3(0.,0.,.006),1.);gl_Position.z=b_.z/b_.w*gl_Position.w;}}`;
 const FRAG = SHADE + `varying vec3 wp,op,vn_;flat varying int vm;
 void main(){
  vec4 A0=texelFetch(mats,ivec2(0,vm),0),A1=texelFetch(mats,ivec2(1,vm),0);vec3 em=texelFetch(mats,ivec2(2,vm),0).rgb;int t=int(A1.z+.5);
