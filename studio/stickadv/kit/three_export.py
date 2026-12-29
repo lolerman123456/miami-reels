@@ -31,7 +31,19 @@ def matrow(m):
     elif I["Alpha"].default_value < 1 or I["Transmission Weight"].default_value > .3: t = "glass"
     elif not m.get("real") or es > .35 or (ad and ad.action): t = "plain"
     else: t = "paint" if ro < .4 and me < .6 else "chrome" if me >= .6 else "rough"
-    return dict(n=nm, c=[float(x) for x in I["Base Color"].default_value[:3]], r=float(ro), m=float(me), s=float(I["Specular IOR Level"].default_value),
+    col = [float(x) for x in I["Base Color"].default_value[:3]]
+    if I["Base Color"].is_linked and all(abs(x - .8) < 1e-4 for x in col):       # colour drawn by nodes (hair strands ...): use the mean of its ramp
+        q, seen, el = [I["Base Color"].links[0].from_node], set(), None
+        while q and el is None:
+            k = q.pop(0)
+            if k.name in seen: continue
+            seen.add(k.name)
+            if k.type == "VALTORGB": el = [e.color[:3] for e in k.color_ramp.elements]
+            q += [l.from_node for i_ in k.inputs for l in i_.links]
+        if el: w = [.75] + [.25 / max(1, len(el) - 1)] * (len(el) - 1); col = [float(sum(a * e[j] for a, e in zip(w, el)) / sum(w)) for j in range(3)]
+        else: print("WARNING three_export: material", nm, "gets its colour from nodes I can't read; it will be drawn light grey", flush=True)
+    if img: print("WARNING three_export: material", nm, "uses an image texture; three.js draws its plain colour", flush=True)
+    return dict(n=nm, c=col, r=float(ro), m=float(me), s=float(I["Specular IOR Level"].default_value),
                 e=[float(x) for x in I["Emission Color"].default_value[:3]], es=float(es), t=t, a=float(I["Alpha"].default_value), img=img)
 def mat_id(m):
     k = m.name if m else None

@@ -1,7 +1,9 @@
 name: Three.js render (free)
-# Owner Dec 29: "can we make our exact videos in three.js so we save rendering money". Blender only bakes the story (no pixel), then 20 free
+# Owner Dec 29: "can we make our exact videos in three.js so we save rendering money". Blender only bakes the story (no pixel), then 17 free
 # GitHub machines draw the frames with three.js in a headless browser, then kit/finish.py adds captions, grade and sound. Costs $0.
-# requests/three.json: {"story":"studio/stickadv/stories/<id>","id":"<video id>","samples":16,"at":"..."}
+# THE DEFAULT RENDER for every TruLoader video since Dec 29 (owner: "let's do three js from now on"). Blender on Vast (vast.yml) is the fallback.
+# requests/three.json: {"story":"studio/stickadv/stories/<id>","id":"<video id>","samples":16,"at":"..."}   ("queue": false = don't add it to
+# the ready list; "tail": F = draw only frames F..end and join them onto the finished video)
 on:
   push:
     branches: [main]
@@ -9,7 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: "three-${{ github.sha }}", cancel-in-progress: false }
+concurrency: { group: three-render, cancel-in-progress: false }     # one video at a time: the account runs 20 machines at once
 jobs:
   bake:
     runs-on: ubuntu-latest
@@ -35,18 +37,21 @@ jobs:
   draw:
     needs: bake
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 200
     strategy:
       fail-fast: false
-      max-parallel: 20
-      matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] }
+      max-parallel: 17        # 3 machines stay free for the posting jobs
+      matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: data, path: data }
       - run: |
           mkdir -p ~/js && cd ~/js && npm init -y >/dev/null && npm i --silent --no-audit --no-fund three@0.188.0 playwright && npx playwright install --with-deps --only-shell chromium >/dev/null 2>&1
-          cd $GITHUB_WORKSPACE; NODE_PATH=~/js/node_modules THREE_DIR=~/js/node_modules/three/build node studio/three/render.mjs data out --every ${{ matrix.k }}/20 --samples $(jq -r '.samples // 16' requests/three.json)
+          cd $GITHUB_WORKSPACE; F=$(jq -r '.tail // 1' requests/three.json); N=$(jq .frames data/scene.json)
+          for k in 1 2 3; do      # finished frames are kept, so a crash only costs the rest
+            NODE_PATH=~/js/node_modules THREE_DIR=~/js/node_modules/three/build node studio/three/render.mjs data out --skip --frames $F-$N --every ${{ matrix.k }}/17 --samples $(jq -r '.samples // 16' requests/three.json) && exit 0; sleep 5
+          done; exit 1
       - uses: actions/upload-artifact@v4
         with: { name: "f-${{ matrix.k }}", path: out/, retention-days: 2, compression-level: 0 }
   finish:
@@ -58,10 +63,20 @@ jobs:
         with: { pattern: f-*, path: parts }
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          S=${{ needs.bake.outputs.story }}; mkdir -p $S/frames; cp parts/*/*.jpg $S/frames/
-          N=$(ls $S/frames | wc -l); W=$(jq .frames $S/edit.json); echo "$N of $W frames"; [ "$N" = "$W" ] || exit 1
+          S=${{ needs.bake.outputs.story }}; ID=$(jq -r .id requests/three.json); F=$(jq -r '.tail // 1' requests/three.json); FIN=""
+          mkdir -p $S/frames; cp parts/*/*.jpg $S/frames/
+          N=$(ls $S/frames | wc -l); W=$(( $(jq .frames $S/edit.json) - F + 1 )); echo "$N of $W frames"; [ "$N" = "$W" ] || exit 1
+          [ "$F" -gt 1 ] && { curl -sfL --retry 5 -o base.mp4 https://github.com/${{ github.repository }}/releases/download/videos/explainer-$ID.mp4; FIN="--tail $F --base $PWD/base.mp4"; }
           pip install -q numpy pillow imageio-ffmpeg soundfile
           FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
           echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"$PWD/assets/fonts/ArchivoBlack-Regular.ttf\"}" > studio/stickadv/kit/env.json
-          python3 studio/stickadv/kit/finish.py $S
-          ID=$(jq -r .id requests/three.json); cp $S/final.mp4 explainer-$ID.mp4; gh release upload videos explainer-$ID.mp4 --clobber
+          python3 studio/stickadv/kit/finish.py $S $FIN
+          cp $S/final.mp4 explainer-$ID.mp4; cp $S/final.mp4 stickadv-$ID.mp4; gh release upload videos explainer-$ID.mp4 stickadv-$ID.mp4 --clobber
+          # ready list for tlqueue.yml, once the caption exists
+          B=$(jq -r '.brand // empty' explainers/$ID.json 2>/dev/null || true)
+          if [ "$(jq -r '.queue != false' requests/three.json)" = true ] && [ -n "$B" ]; then
+            [ "$B" = near ] || B=truloader
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git checkout -q -- studio 2>/dev/null || true
+            for i in 1 2 3 4; do git fetch -q origin main; git reset -q --hard origin/main; grep -qs " $ID\$" plan/stickadv-ready.txt && break
+              echo "$B $ID" >> plan/stickadv-ready.txt; git add plan/stickadv-ready.txt; git commit -qm "Ready list: $B $ID (rendered)"; git push -q origin HEAD:main && break; sleep 5; done
+          fi

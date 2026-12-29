@@ -468,3 +468,12 @@ When only the last place changes (a new plug line, a fixed sign), don't render t
 1. Change the line(s) in script.json, then `voice.py . --only 7` (line numbers; the other lines keep their saved vo/ files, so everything before stays identical).
 2. Fix scene.py, run the stills (they rewrite edit.json). The last place must start on a hard cut: use its `edit` number as F.
 3. requests/vast.json as usual plus `"tail": F`. The machine renders frames F..end, copies the untouched part out of the finished explainer-<id>.mp4 without re-encoding, mixes the sound new, and checks the joined frame count.
+
+## THREE.JS RENDER (owner, Dec 29: "let's do three js from now on")
+The default render. Nothing changes in how a story is written, built or checked with stills; only the last step does.
+1. Commit the story, then `requests/three.json` = `{"story":"studio/stickadv/stories/<id>","id":"<id>","samples":16,"at":"<now>"}` (+ `"queue": false` to keep it off the ready list, + `"tail": F` to redo only frames F..end). One video renders at a time; a second request waits, and a THIRD one would replace the waiting one, so never have more than one waiting.
+2. When it lands, look at 6+ frames of the finished video (hair, hats, sign text, ground, glass, night lights). Wrong or failed: render it with Blender instead (`requests/vast.json` as before) and fix the renderer afterwards.
+- How it works: `kit/three_export.py` builds the scene in Blender and bakes meshes, motion, camera, sky and the film curve; `studio/three/render.js` draws each frame 16 times with tiny shifts (motion blur, soft shadows, ambient occlusion, depth of field). Each page loads only the meshes its frames need.
+- What it can't draw: image textures and node-drawn colours (the bake prints `WARNING three_export`, the material becomes a plain colour), more than 4 lamps near the camera (the nearest 4 are used), shadows from lamps other than the sun, light cones in fog from headlights. A NIGHT story or an indoor one lit by lamps has not been compared with Blender yet: compare its first frames with the Blender stills before posting.
+- Crushed metal (`crumple`) comes out a little different in every bake, in Blender too.
+- Check a scene locally: `BLENDER -b --factory-startup --python kit/three_export.py -- stories/<id> OUT`, then `THREE_DIR=<three/build> node studio/three/render.mjs OUT FRAMES --at 1.0,8.0 --w 540 --h 960 --samples 8`.
