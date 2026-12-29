@@ -461,3 +461,10 @@ Average watch is about the same on every video (20–35 s). The 10k–56k hits (
 - To render without queuing it to post: `"queue": false` in requests/vast.json.
 - Police: use `patrol_car()` in `kit/rk_real.py` (detailed black-and-white, light bar), never the old `police_car()`. Officer hat = `"police_cap"`. Things held with `p.hold()` ignore `vis()`: hide them with scale keys. Scenes over ~8,000 objects: at most 2 still groups at once.
 - Stills crash with "Illegal instruction" after a container restart = a stale graphics cache from another CPU: delete `~/.cache/mesa_shader_cache` (or run with `MESA_SHADER_CACHE_DISABLE=1`). The EGL_BAD_MATCH lines are harmless. A truck without the logo: `semi(..., logo=False)`.
+
+## Redo only the end of a finished video (owner, Dec 29: "cut the last part out and redo it")
+
+When only the last place changes (a new plug line, a fixed sign), don't render the whole video again:
+1. Change the line(s) in script.json, then `voice.py . --only 7` (line numbers; the other lines keep their saved vo/ files, so everything before stays identical).
+2. Fix scene.py, run the stills (they rewrite edit.json). The last place must start on a hard cut: use its `edit` number as F.
+3. requests/vast.json as usual plus `"tail": F`. The machine renders frames F..end, copies the untouched part out of the finished explainer-<id>.mp4 without re-encoding, mixes the sound new, and checks the joined frame count.

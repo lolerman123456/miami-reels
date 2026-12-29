@@ -28,7 +28,7 @@ jobs:
           [ "$(jq length offers.json 2>/dev/null || echo 0)" -gt 0 ] || vastai search offers "gpu_name=RTX_3090 num_gpus=1 verified=true reliability>=0.99 dph<=$MAXP rentable=true geolocation notin [CN,RU] inet_down>=100 disk_space>=40" -o dph --raw > offers.json
           python3 -c "import json;o=json.load(open('offers.json'));print(len(o),'offers');[print(x['id'],x.get('geolocation'),round(x['dph_total'],3),x.get('reliability2')) for x in o[:5]]"
           K=$(jq -r .kind $J); T=$(jq -r .target $J); TP=$(jq -r '.target_path // ""' $J)
-          ENVS="-p 8000:8000 -e NVIDIA_DRIVER_CAPABILITIES=all -e SHA=${{ github.sha }} -e KIND=$K -e TARGET=$T -e TARGET_PATH=$TP -e RES=$(jq -r '.res // 100' $J) -e SAMPLES=$(jq -r '.samples // 32' $J) -e PROCS=$(jq -r '.procs // 3' $J)"
+          ENVS="-p 8000:8000 -e NVIDIA_DRIVER_CAPABILITIES=all -e SHA=${{ github.sha }} -e KIND=$K -e TARGET=$T -e TARGET_PATH=$TP -e RES=$(jq -r '.res // 100' $J) -e SAMPLES=$(jq -r '.samples // 32' $J) -e PROCS=$(jq -r '.procs // 3' $J) -e TAIL=$(jq -r '.tail // 0' $J)"
           ON="curl -sL https://raw.githubusercontent.com/lolerman123456/miami-reels/${{ github.sha }}/studio/stickadv/vast/job.sh -o /job.sh && bash /job.sh"
           for OID in $(python3 -c "import json;[print(x['id']) for x in json.load(open('offers.json'))[:4]]"); do
             R=$(vastai create instance $OID --image nvidia/cuda:12.4.1-runtime-ubuntu22.04 --disk 40 --env "$ENVS" --onstart-cmd "$ON" --raw 2>&1 || true)

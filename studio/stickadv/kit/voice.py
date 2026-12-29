@@ -20,6 +20,8 @@ KIT = os.path.dirname(os.path.abspath(__file__))
 ENV = json.load(open(os.path.join(KIT, "env.json"), encoding="utf-8"))
 FF = ENV["ffmpeg"]
 story = sys.argv[1]
+# --only 7,8 : speak just these lines again, keep the saved vo/lineNN.wav of the others (Dec 29: change one line cheaply)
+ONLY = {int(x) for x in sys.argv[sys.argv.index("--only") + 1].split(",")} if "--only" in sys.argv else None
 spec = json.load(open(os.path.join(story, "script.json"), encoding="utf-8"))
 VOICE = spec.get("voice", "am_liam+am_puck")
 SPEED = float(spec.get("speed", 1.22))
@@ -173,6 +175,9 @@ def eleven_tts(text, path, voice_id, prev="", nxt=""):
 def speak(i, line, engine, speed_k):
     text = line["text"].strip()
     path = os.path.join(story, "vo", f"line{i:02d}")
+    if ONLY is not None and i not in ONLY:
+        if not os.path.exists(path + ".wav"): raise SystemExit(f"--only: {path}.wav is missing, voice the whole story")
+        raw = decode(path + ".wav"); return raw, align(text, raw)
     if engine == "eleven":
         L = spec["lines"]
         eleven_tts(text, path, line.get("el_voice", spec.get("el_voice", "iP95p4xoKVk53GoZ742B")),

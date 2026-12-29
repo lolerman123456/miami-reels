@@ -54,17 +54,20 @@ else
   echo "{\"blender\": \"$BL\", \"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"/w/repo/assets/fonts/ArchivoBlack-Regular.ttf\"}" > kit/env.json
   # Dec 18: PROCS Blender processes side by side on the one GPU (frames split in ranges), then the dissolve handles
   ( while true; do n=$(ls $S/frames 2>/dev/null | wc -l); echo "$n frames $(date -u +%H:%M)" > /out/progress.txt; sleep 30; done ) &
-  N=$(python3 -c "import json;print(json.load(open('$S/edit.json'))['frames'])"); P=${PROCS:-3}; STEP=$(( (N + P - 1) / P ))
-  for k in $(seq 0 $((P-1))); do a=$((k*STEP+1)); b=$(( (k+1)*STEP )); [ $b -gt $N ] && b=$N
+  N=$(python3 -c "import json;print(json.load(open('$S/edit.json'))['frames'])"); P=${PROCS:-3}
+  # Dec 29: TAIL=F renders only frames F..end and joins them onto the finished video (finish.py --tail)
+  F0=0; FIN=""; [ "${TAIL:-0}" -gt 1 ] && { F0=$((TAIL-1)); curl -sfL --retry 5 -o /w/base.mp4 https://github.com/lolerman123456/miami-reels/releases/download/videos/explainer-$TARGET.mp4 || { echo error > /out/status.txt; exit 1; }; FIN="--tail $TAIL --base /w/base.mp4"; }
+  STEP=$(( (N - F0 + P - 1) / P ))
+  for k in $(seq 0 $((P-1))); do a=$((F0+k*STEP+1)); b=$(( F0+(k+1)*STEP )); [ $b -gt $N ] && b=$N
     STUDIO_RES=$RES STUDIO_SAMPLES=$SAMPLES RK_SAMPLES=$SAMPLES $BL -b --factory-startup --python kit/render.py -- $S --frames $a-$b --v3b > /out/blender$k.txt 2>&1 &
     PIDS="$PIDS $!"
   done; wait $PIDS; PIDS=""
-  for k in $(seq 0 $((P-1))); do a=$((k*STEP+1)); b=$(( (k+1)*STEP )); [ $b -gt $N ] && b=$N
+  for k in $(seq 0 $((P-1))); do a=$((F0+k*STEP+1)); b=$(( F0+(k+1)*STEP )); [ $b -gt $N ] && b=$N
     STUDIO_RES=$RES STUDIO_SAMPLES=$SAMPLES RK_SAMPLES=$SAMPLES $BL -b --factory-startup --python kit/render.py -- $S --handles --frames $a-$b --v3b > /out/handles$k.txt 2>&1 &
     PIDS="$PIDS $!"
   done; wait $PIDS
   ls $S/frames | wc -l; ls $S/frames_h 2>/dev/null | wc -l
-  python3 kit/finish.py $S && cp $S/final.mp4 /out/final.mp4
+  python3 kit/finish.py $S $FIN && cp $S/final.mp4 /out/final.mp4
 fi
 echo finishing > /out/status.txt; ls /out
 # Dec 18 (tl-idle lost to a cut transfer): serve the result in 256 KB parts (bigger ones stalled on flaky lines, Dec 28-29; fetch.sh pulls 8 at a time) with checksums so the runner can fetch and verify each one

@@ -397,6 +397,17 @@ def main():
     frames = sorted(glob.glob(os.path.join(story, opt("--frames-dir", "frames"), "*.jpg")))
     if not frames: sys.exit("no frames in story/frames: render first")
     n = len(frames)
+    # Dec 29 (owner: "cut the last part out and redo it"): --tail F --base old.mp4 -> only frames F..end were rendered again
+    # (F = file number of a hard cut); everything before is copied from the finished video, the sound is mixed new.
+    tail = int(opt("--tail", 0)); off = 0; T0 = 0
+    if tail:
+        base = opt("--base"); off = tail - 1; n = json.load(open(os.path.join(story, "edit.json")))["frames"]
+        frames = [f for f in frames if int(os.path.splitext(os.path.basename(f))[0]) >= tail]
+        if len(frames) != n - off: sys.exit(f"tail: {len(frames)} frames, expected {n - off}")
+        inf = subprocess.run([FF, "-hide_banner", "-skip_frame", "nokey", "-i", base, "-an", "-vf", "showinfo", "-fps_mode", "passthrough", "-f", "null", "-"], capture_output=True, text=True).stderr
+        ks = [round(float(x) * FPS) for x in re.findall(r"pts_time:([\d.]+)", inf)]
+        T0 = max(k for k in ks if k <= off)       # last keyframe at or before the cut: the copied part ends there
+        print(f"tail: copying frames 0-{T0 - 1}, re-encoding {T0}-{off - 1} from the old video, {n - off} new frames")
     caps = [] if "--no-captions" in argv else chunks(caption_words(timing))
     json.dump(caps, open(os.path.join(story, "captions.json"), "w", encoding="utf-8"), indent=0)
     out = os.path.join(story, opt("--out", "final.mp4"))
@@ -442,15 +453,21 @@ def main():
     af = chain(1, 2, ln + ",aresample=48000[a]", (3 if music else 2) if sfx else None)
     cmd += ["-filter_complex", af, "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-maxrate", "24M", "-bufsize", "48M",     # Dec 28: motion blur + grain made 85 Mbit files
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", "-movflags", "+faststart", out]
+    if tail:
+        vcmd = cmd[:cmd.index("-i") + 2] + ["-an", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-maxrate", "24M", "-bufsize", "48M", "-pix_fmt", "yuv420p", "-f", "mpegts", os.path.join(story, "tail.ts")]
     blend = dissolve_plan(story) if "--no-dissolves" not in argv else {}
     gk = 0.0 if "--no-grade" in argv else float(opt("--grade", 1.0)); real = False
     try:      # Dec 18: the rk 3D route has its own bloom + raytraced light in the render: no second grade/glow on top
         ej = json.load(open(os.path.join(story, "edit.json"))); real = bool(ej.get("real")) and "--no-grade" not in argv
         if ej.get("engine") == "rk" and "--grade" not in argv: gk = 0.0
     except Exception: pass
-    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    p = subprocess.Popen(vcmd if tail else cmd, stdin=subprocess.PIPE)
+    if tail and off > T0:
+        old = subprocess.run([FF, "-loglevel", "error", "-i", base, "-vf", f"select=between(n\\,{T0}\\,{off - 1})", "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        if len(old) != (off - T0) * W * H * 3: sys.exit("tail: could not read the old frames")
+        p.stdin.write(old)
     ci = 0; _prev_pic = None
-    for i, fp in enumerate(frames):
+    for i, fp in enumerate(frames, off):
         t = i / FPS
         try:
             im = Image.open(fp).convert("RGB"); last_ok = im
@@ -498,6 +515,18 @@ def main():
         if i % 300 == 0: print(f"frame {i}/{n}", flush=True)
     p.stdin.close(); p.wait()
     if p.returncode != 0: sys.exit("ffmpeg failed")
+    if tail:
+        hd, aud, lst = (os.path.join(story, x) for x in ("head.ts", "tail_audio.m4a", "tail.txt"))
+        run = lambda *a: subprocess.run([FF, "-y", "-loglevel", "error", *a], check=True)
+        run("-i", base, "-an", "-c", "copy", "-frames:v", str(T0), "-f", "mpegts", hd)
+        ai = cmd[cmd.index("-i") + 2:cmd.index("-map")]       # the same sound inputs and mix as a full finish
+        ai[ai.index("-filter_complex") + 1] = chain(0, 1, ln + ",aresample=48000[a]", (2 if music else 1) if sfx else None)
+        run(*ai, "-map", "[a]", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", aud)
+        open(lst, "w").write("".join(f"file '{os.path.abspath(x)}'\n" for x in (hd, os.path.join(story, "tail.ts"))))
+        run("-f", "concat", "-safe", "0", "-i", lst, "-i", aud, "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", out)
+        got = subprocess.run([FF, "-hide_banner", "-i", out, "-map", "0:v", "-c", "copy", "-f", "null", "-"], capture_output=True, text=True).stderr
+        got = int(re.findall(r"frame=\s*(\d+)", got)[-1])
+        if got != n: os.remove(out); sys.exit(f"tail: joined video has {got} frames, expected {n}")
     print(f"FINISH DONE: {out} ({dur:.2f} s, {len(caps)} caption chunks{', music: ' + os.path.basename(music) if music else ', voice only'})")
 
 
