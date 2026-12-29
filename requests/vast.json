@@ -1,1 +1,1 @@
-{"kind":"story","target":"tl-perdiem","target_path":"studio/stickadv/stories/tl-perdiem","id":"tl-perdiem","res":100,"samples":16,"procs":3,"tail":711,"max_price":0.20,"at":"2026-12-29T15:52:23Z"}
+{"kind":"story","engine":"three","target":"tl-gap","target_path":"studio/stickadv/stories/tl-gap","id":"tl-gap-three","res":100,"samples":32,"procs":3,"queue":false,"max_price":0.20,"at":"2026-12-29T16:05:00Z"}

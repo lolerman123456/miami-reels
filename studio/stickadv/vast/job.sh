@@ -12,7 +12,7 @@ pip3 install -q pillow numpy soundfile imageio-ffmpeg 2>/dev/null || pip3 instal
 nvidia-smi; ls /usr/share/glvnd/egl_vendor.d/ 2>/dev/null
 mkdir -p /w/repo && cd /w/repo && git init -q && git remote add origin https://github.com/lolerman123456/miami-reels
 git config core.sparseCheckout true
-printf 'studio/stickadv/kit/\nstudio/stickadv/study/\nassets/fonts/\n%s\n' "${TARGET_PATH:-studio/stickadv/study/}" > .git/info/sparse-checkout
+printf 'studio/three/\nstudio/stickadv/kit/\nstudio/stickadv/study/\nassets/fonts/\n%s\n' "${TARGET_PATH:-studio/stickadv/study/}" > .git/info/sparse-checkout
 git fetch -q --depth 1 --filter=blob:none origin $SHA && git checkout -q FETCH_HEAD || { echo error > /out/status.txt; exit 1; }
 mkdir -p /opt/blender && curl -sL https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz | tar -xJ -C /opt/blender --strip-components=1
 BL=/opt/blender/blender; FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
@@ -49,6 +49,19 @@ if [ "$KIND" = study ]; then
   python3 $S/blend.py /w/frames && python3 $S/burn.py $S/ref_timing.json /w/frames /usr/share/fonts/opentype/inter/Inter-ExtraBold.otf
   AUD=""; [ -d $S/vo ] && FFMPEG=$FF python3 $S/align.py $S && AUD="-i $S/voice_aligned.wav -map 0:v -map 1:a -c:a aac -b:a 192k -shortest"
   $FF -v error -y -framerate 30 -start_number 0 -i /w/frames/f%05d.jpg $AUD -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p /out/final.mp4
+elif [ "${ENGINE:-blender}" = three ]; then
+  # Dec 29 (owner: "can we do our exact videos in three.js"): Blender only bakes the scene (no pixel), Chromium + three.js draws it on the GPU
+  S=/w/repo/$TARGET_PATH; cd /w/repo/studio/stickadv; tick() { echo "$(date -u +%H:%M:%S) $*" | tee -a /out/times.txt; }
+  echo "{\"blender\": \"$BL\", \"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"/w/repo/assets/fonts/ArchivoBlack-Regular.ttf\"}" > kit/env.json
+  tick "tools start"; mkdir -p /w/js && cd /w/js && curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz | tar -xJ --strip-components=1 -C /usr/local
+  npm init -y >/dev/null; npm i --silent --no-audit --no-fund three@0.188.0 playwright; npx playwright install --with-deps chromium >/out/pw.txt 2>&1; tick "tools ready"
+  cd /w/repo/studio/stickadv; $BL -b --factory-startup --python kit/three_export.py -- $S /w/data > /out/export.txt 2>&1; grep -E "EXPORT DONE|Error" /out/export.txt; tick "scene baked"
+  export NODE_PATH=/w/js/node_modules THREE_DIR=/w/js/node_modules/three/build; R3="node /w/repo/studio/three/render.mjs /w/data"; OK=""
+  for A in "--use-gl=angle --use-angle=gl-egl" "--use-gl=angle --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface" "--use-gl=egl"; do
+    GPU_ARGS="$A" timeout 120 $R3 /w/probe --gpu --at 0 --w 270 --h 480 --samples 1 > /out/probe.txt 2>&1; cat /out/probe.txt; grep -q NVIDIA /out/probe.txt && { export GPU_ARGS="$A"; OK=1; break; }; done
+  [ -n "$OK" ] || { echo "error: the browser is not drawing on the GPU"; echo error > /out/status.txt; sleep 1800; exit 1; }
+  tick "GPU browser: $GPU_ARGS"; $R3 $S/frames --gpu --samples ${SAMPLES:-32} --pages ${PROCS:-3} --shadow 3072 | tee /out/three.txt; tick "frames drawn: $(tail -1 /out/three.txt)"
+  python3 kit/finish.py $S && cp $S/final.mp4 /out/final.mp4; tick "finished video"
 else
   S=/w/repo/$TARGET_PATH; cd /w/repo/studio/stickadv
   echo "{\"blender\": \"$BL\", \"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"/w/repo/assets/fonts/ArchivoBlack-Regular.ttf\"}" > kit/env.json
