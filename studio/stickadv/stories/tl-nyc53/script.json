@@ -46,13 +46,6 @@
   ],
   "callouts": [
     {
-      "word": "Brooklyn",
-      "line": 0,
-      "text": "NOT LEGAL",
-      "color": "red",
-      "y": 0.40
-    },
-    {
       "word": "highways",
       "line": 2,
       "text": "4 HIGHWAYS ONLY",

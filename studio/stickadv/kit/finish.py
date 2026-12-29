@@ -316,7 +316,8 @@ def callouts(story, timing):
         if t0 is None: print("callout word not found, skipped:", c); continue
         t0 = max(0.0, float(t0) - 0.05); t1 = t0 + float(c.get("dur", 1.8))
         out.append((t0, t1, callout_img(c.get("text", ""), c.get("color", "yellow"), int(c.get("px", 92))), c.get("y")))
-    return out
+    out.sort(key=lambda c: c[0])                                   # Dec 29: never two boxes on screen at once (tl-nyc53 stacked two)
+    return [(t0, min(t1, out[i + 1][0] - 0.02) if i + 1 < len(out) else t1, im, y) for i, (t0, t1, im, y) in enumerate(out)]
 
 
 SR = 48000
