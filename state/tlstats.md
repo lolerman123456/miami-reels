@@ -1,9 +1,11 @@
-# TruLoader performance (last 30 days, pulled 2026-12-28T20:49Z)
+# TruLoader performance (last 30 days, pulled 2026-12-29T10:19Z)
 
 ## Facebook Page Reels (sorted by plays)
 
 | date | video | plays | reach | avg watch | hook | first line |
 |---|---|---|---|---|---|---|
+| 2026-12-29 | tl-coerce | ? | ? | ? | "DRIVE OR LOSE THE LOAD" CAN BE ILLEGAL | Drive it tonight, or you lose the load. That threat can be illegal. |
+| 2026-12-28 | tl-nolog | ? | ? | ? | THIS TRUCKER DOESN'T NEED A LOGBOOK | Some truckers never fill out a logbook. And it's legal. |
 | 2026-12-28 | tl-restart | ? | ? | ? | 34 HOURS OFF RESETS YOUR WHOLE WEEK | Thirty-four hours off. That's all it takes to get your whole seventy b |
 | 2026-12-28 | tl-whisper | ? | ? | ? | YOUR CDL HEARING TEST IS A WHISPER | Part of your DOT physical is a whisper. From five feet away. |
 | 2026-12-28 | tl-adverse | ? | ? | ? | THE LAW CAN GIVE YOU 2 MORE HOURS | Your eleven hours are almost up. The law can give you two more. There' |
@@ -124,60 +126,58 @@
 | 2026-11-29 | ? | ? | ? | ? |  | Only a trucker’s family understands this. Send it to yours. |
 | 2026-11-29 | ? | ? | ? | ? |  | Pre-trip checks drivers skip. Number five is the scary one. |
 | 2026-11-29 | ? | ? | ? | ? |  | Ask the broker these five questions before you say yes. |
-| 2026-11-29 | ? | ? | ? | ? |  | Spend less time on the load board and find better loads. |
-| 2026-11-28 | ? | ? | ? | ? |  | Five ways to burn less fuel, starting today. |
 
 ## Instagram @truloader (sorted by views)
 
 | date | video | views | reach | likes | shares | saves | avg watch | hook |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-24 | tl-split | 59288 | 36838 | 1462 | 540 | 598 | 30.7s | YOUR 10-HOUR BREAK CAN BE CUT IN TWO |
-| 2026-12-25 | tl-ca55 | 46038 | 33266 | 728 | 136 | 55 | 29.8s | IN CALIFORNIA, YOUR LIMIT IS 55 |
-| 2026-12-24 | tl-break | 19454 | 13076 | 280 | 7 | 22 | 31.4s | YOUR 30-MINUTE BREAK ISN'T WHAT YOU THINK |
-| 2026-12-20 | tl-kingpin | 12387 | 8539 | 267 | 24 | 38 | 32.6s | CALIFORNIA'S 40-FOOT TRAILER RULE |
-| 2026-12-26 | tl-bunk | 8569 | 5737 | 72 | 7 | 5 | 30.7s | THERE'S A LAW ABOUT YOUR TRUCK BED |
-| 2026-12-22 | tl-gate | 4786 | 3279 | 49 | 0 | 1 | 33.5s | CALIFORNIA CAN FINE YOU FOR IDLING |
-| 2026-12-25 | tl-triangles | 4700 | 3332 | 78 | 0 | 12 | 27.4s | YOU HAVE 10 MINUTES AFTER YOU BREAK DOWN |
-| 2026-12-20 | tl-roofice | 3290 | 2319 | 60 | 4 | 2 | 31.7s | THIS ROOF SNOW CAN COST $1,500 |
-| 2026-12-25 | tl-redlight | 3038 | 2447 | 56 | 1 | 4 | 22.7s | STOPPED AT A RED LIGHT? YOU'RE STILL DRIVING |
-| 2026-12-22 | tl-detour | 2445 | 1639 | 38 | 0 | 2 | 26.0s | THIS SHORTCUT COULD COST YOU $2,250 |
-| 2026-12-20 | tl-ifta | 2073 | 1444 | 43 | 2 | 4 | 28.5s | CHEAP-TAX FUEL DOESN'T SAVE THE TAX |
-| 2026-12-28 | tl-whisper | 1866 | 1554 | 37 | 1 | 2 | 19.1s | YOUR CDL HEARING TEST IS A WHISPER |
-| 2026-12-24 | tl-doornum | 1866 | 1295 | 50 | 1 | 7 | 36.0s | THE NUMBER ON EVERY TRUCK DOOR |
-| 2026-12-19 | tl-idle | 1818 | 1390 | 51 | 0 | 5 | 29.5s | THIS SOUND COSTS YOU $8,000 A YEAR |
-| 2026-12-27 | tl-pushrod | 1802 | 1556 | 25 | 0 | 5 | 14.5s | TWO INCHES DECIDES YOUR BRAKES |
-| 2026-12-23 | tl-gladhands | 1773 | 1307 | 13 | 0 | 1 | 22.1s | WHAT HAPPENS IF YOU CROSS THESE |
-| 2026-12-16 | tl-decal | 1725 | 1314 | 79 | 0 | 3 | 35.4s | THIS LITTLE STICKER SAVES HOURS |
-| 2026-12-22 | tl-mansfield | 1724 | 1295 | 36 | 2 | 1 | 20.5s | THE BAR UNDER EVERY TRAILER |
-| 2026-12-28 | tl-restart | 1695 | 1164 | 29 | 0 | 1 | 22.2s | 34 HOURS OFF RESETS YOUR WHOLE WEEK |
-| 2026-12-27 | tl-straps | 1695 | 1349 | 38 | 0 | 4 | 23.1s | HOW MANY STRAPS DOES THIS NEED? |
-| 2026-12-19 | tl-wind | 1676 | 1220 | 27 | 2 | 0 | 25.6s | 157 TRUCKS BLOWN OVER IN ONE YEAR |
-| 2026-12-16 | tl-weighstation | 1673 | 1345 | 50 | 2 | 4 | 34.7s | THE SCALE SAID ONE THOUSAND OVER |
-| 2026-12-20 | tl-skirts | 1657 | 1194 | 31 | 0 | 2 | 40.0s | WHY TRAILERS WEAR SKIRTS |
-| 2026-12-28 | tl-adverse | 1656 | 1295 | 18 | 0 | 1 | 20.1s | THE LAW CAN GIVE YOU 2 MORE HOURS |
-| 2026-12-27 | tl-extinguisher | 1620 | 1339 | 28 | 0 | 3 | 22.1s | WHAT DOES 5 B:C MEAN? |
-| 2026-12-26 | tl-belt | 1556 | 1264 | 20 | 0 | 1 | 13.8s | THEIR SEAT BELT IS YOUR PROBLEM |
-| 2026-12-19 | tl-dock | 1539 | 1267 | 45 | 0 | 5 | 30.8s | ONE FOOT OF ROOM, IN THE RAIN |
-| 2026-12-19 | tl-banana | 1499 | 1134 | 30 | 0 | 0 | 20.3s | THIS REEFER KEEPS BANANAS WARM |
-| 2026-12-18 | tl-blade | 1495 | 1271 | 39 | 4 | 2 | 26.9s | THIS LOAD IS LONGER THAN TWO SEMIS |
-| 2026-12-18 | tl-tape | 1468 | 1211 | 41 | 0 | 0 | 32.4s | THIS TAPE STOPS CARS FROM HITTING YOU |
-| 2026-12-18 | tl-placard | 1459 | 1205 | 75 | 0 | 5 | 29.6s | THIS NUMBER TELLS FIREFIGHTERS EVERYTHING |
+| 2026-12-24 | tl-split | 60199 | 37426 | 1481 | 553 | 607 | 30.7s | YOUR 10-HOUR BREAK CAN BE CUT IN TWO |
+| 2026-12-25 | tl-ca55 | 46293 | 33472 | 728 | 136 | 55 | 29.7s | IN CALIFORNIA, YOUR LIMIT IS 55 |
+| 2026-12-24 | tl-break | 19513 | 13119 | 281 | 7 | 22 | 31.4s | YOUR 30-MINUTE BREAK ISN'T WHAT YOU THINK |
+| 2026-12-20 | tl-kingpin | 12399 | 8543 | 268 | 24 | 39 | 32.6s | CALIFORNIA'S 40-FOOT TRAILER RULE |
+| 2026-12-28 | tl-nolog | 10034 | 7507 | 155 | 60 | 67 | 21.2s | THIS TRUCKER DOESN'T NEED A LOGBOOK |
+| 2026-12-26 | tl-bunk | 8621 | 5754 | 73 | 7 | 6 | 30.7s | THERE'S A LAW ABOUT YOUR TRUCK BED |
+| 2026-12-22 | tl-gate | 4802 | 3289 | 49 | 0 | 1 | 33.5s | CALIFORNIA CAN FINE YOU FOR IDLING |
+| 2026-12-25 | tl-triangles | 4712 | 3341 | 78 | 0 | 12 | 27.4s | YOU HAVE 10 MINUTES AFTER YOU BREAK DOWN |
+| 2026-12-20 | tl-roofice | 3296 | 2325 | 60 | 4 | 2 | 31.7s | THIS ROOF SNOW CAN COST $1,500 |
+| 2026-12-25 | tl-redlight | 3046 | 2454 | 56 | 1 | 4 | 22.7s | STOPPED AT A RED LIGHT? YOU'RE STILL DRIVING |
+| 2026-12-22 | tl-detour | 2450 | 1643 | 38 | 0 | 2 | 26.0s | THIS SHORTCUT COULD COST YOU $2,250 |
+| 2026-12-20 | tl-ifta | 2087 | 1452 | 43 | 2 | 4 | 28.5s | CHEAP-TAX FUEL DOESN'T SAVE THE TAX |
+| 2026-12-28 | tl-restart | 1986 | 1418 | 30 | 1 | 2 | 22.3s | 34 HOURS OFF RESETS YOUR WHOLE WEEK |
+| 2026-12-28 | tl-whisper | 1953 | 1628 | 38 | 1 | 2 | 19.0s | YOUR CDL HEARING TEST IS A WHISPER |
+| 2026-12-24 | tl-doornum | 1870 | 1299 | 50 | 1 | 7 | 35.9s | THE NUMBER ON EVERY TRUCK DOOR |
+| 2026-12-27 | tl-pushrod | 1823 | 1570 | 25 | 0 | 5 | 14.5s | TWO INCHES DECIDES YOUR BRAKES |
+| 2026-12-19 | tl-idle | 1820 | 1393 | 51 | 0 | 5 | 29.5s | THIS SOUND COSTS YOU $8,000 A YEAR |
+| 2026-12-23 | tl-gladhands | 1776 | 1311 | 13 | 0 | 1 | 22.0s | WHAT HAPPENS IF YOU CROSS THESE |
+| 2026-12-22 | tl-mansfield | 1728 | 1297 | 36 | 2 | 1 | 20.4s | THE BAR UNDER EVERY TRAILER |
+| 2026-12-16 | tl-decal | 1726 | 1316 | 79 | 0 | 3 | 35.4s | THIS LITTLE STICKER SAVES HOURS |
+| 2026-12-27 | tl-straps | 1713 | 1357 | 38 | 0 | 4 | 23.1s | HOW MANY STRAPS DOES THIS NEED? |
+| 2026-12-19 | tl-wind | 1680 | 1225 | 27 | 2 | 0 | 25.6s | 157 TRUCKS BLOWN OVER IN ONE YEAR |
+| 2026-12-16 | tl-weighstation | 1677 | 1351 | 50 | 2 | 4 | 34.7s | THE SCALE SAID ONE THOUSAND OVER |
+| 2026-12-28 | tl-adverse | 1663 | 1301 | 18 | 0 | 2 | 20.1s | THE LAW CAN GIVE YOU 2 MORE HOURS |
+| 2026-12-20 | tl-skirts | 1661 | 1200 | 31 | 0 | 2 | 39.9s | WHY TRAILERS WEAR SKIRTS |
+| 2026-12-27 | tl-extinguisher | 1627 | 1351 | 28 | 0 | 4 | 22.1s | WHAT DOES 5 B:C MEAN? |
+| 2026-12-26 | tl-belt | 1565 | 1271 | 21 | 0 | 1 | 13.8s | THEIR SEAT BELT IS YOUR PROBLEM |
+| 2026-12-19 | tl-dock | 1556 | 1282 | 45 | 0 | 5 | 30.8s | ONE FOOT OF ROOM, IN THE RAIN |
+| 2026-12-19 | tl-banana | 1501 | 1138 | 30 | 0 | 0 | 20.3s | THIS REEFER KEEPS BANANAS WARM |
+| 2026-12-18 | tl-blade | 1499 | 1275 | 40 | 4 | 2 | 26.9s | THIS LOAD IS LONGER THAN TWO SEMIS |
+| 2026-12-18 | tl-tape | 1471 | 1212 | 41 | 0 | 0 | 32.4s | THIS TAPE STOPS CARS FROM HITTING YOU |
+| 2026-12-18 | tl-placard | 1463 | 1209 | 75 | 0 | 5 | 29.5s | THIS NUMBER TELLS FIREFIGHTERS EVERYTHING |
+| 2026-12-29 | tl-coerce | 1457 | 1196 | 25 | 0 | 5 | 14.5s | "DRIVE OR LOSE THE LOAD" CAN BE ILLEGAL |
 | 2026-12-16 | tl-tugtest | 1392 | 1155 | 75 | 1 | 2 | 31.9s | HE SKIPPED ONE STEP AT 5 AM |
 | 2026-12-17 | tl-parking | 1344 | 1136 | 59 | 1 | 4 | 28.3s | THE NIGHT NO LOT HAD ROOM |
-| 2026-12-17 | tl-gators | 1322 | 1090 | 46 | 0 | 0 | 31.1s | A TIRE CHUNK FLEW AT HER WINDSHIELD |
-| 2026-12-15 | zack-truck-air-brakes | 1311 | 1046 | 43 | 0 | 2 | 18.7s | If a semi loses all its air, the brakes don't fail |
-| 2026-12-19 | tl-tvboard | 1290 | 1119 | 17 | 1 | 1 | 21.1s | THE FIRST LOAD BOARD WAS A TV |
-| 2026-12-18 | tl-liftaxle | 1230 | 1079 | 52 | 1 | 1 | 39.2s | WHY ARE THOSE TRUCK WHEELS IN THE AIR |
-| 2026-12-16 | tl-bridge | 1222 | 1048 | 47 | 0 | 1 | 28.8s | THIS BRIDGE EATS TRUCKS |
-| 2026-12-17 | tl-jackknife | 784 | 678 | 34 | 0 | 1 | 23.0s | HE SLAMMED THE BRAKES ON ICE |
-| 2026-12-21 | tl-crossing | 675 | 575 | 13 | 0 | 2 | 17.3s | ONE ROAD. TWO CROSSINGS. WHICH ONE? |
-| 2026-12-15 | zack-truck-jake-brake | 616 | 500 | 8 | 0 | 0 | 21.0s | That loud BRRRAP on the highway? Here's what a jak |
-| 2026-12-25 | tl-8sec | 362 | 290 | 6 | 1 | 1 | 18.9s | YOUR RIG NEEDS 8 SECONDS |
-| 2026-12-24 | tl-threelights | 298 | 234 | 5 | 0 | 0 | 18.7s | WHY TRUCKS HAVE 3 LIGHTS ON TOP |
-| 2026-12-23 | tl-tread | 298 | 210 | 4 | 1 | 1 | 21.3s | WHY TRUCKERS KEEP A QUARTER |
-| 2026-12-19 | tl-house | 244 | 169 | 8 | 0 | 0 | 25.2s | SIX HOURS TO DRIVE SIX BLOCKS |
+| 2026-12-17 | tl-gators | 1323 | 1091 | 46 | 0 | 0 | 31.1s | A TIRE CHUNK FLEW AT HER WINDSHIELD |
+| 2026-12-19 | tl-tvboard | 1293 | 1122 | 17 | 1 | 1 | 21.1s | THE FIRST LOAD BOARD WAS A TV |
+| 2026-12-18 | tl-liftaxle | 1231 | 1079 | 52 | 1 | 1 | 39.2s | WHY ARE THOSE TRUCK WHEELS IN THE AIR |
+| 2026-12-16 | tl-bridge | 1223 | 1048 | 47 | 0 | 1 | 28.8s | THIS BRIDGE EATS TRUCKS |
+| 2026-12-17 | tl-jackknife | 785 | 678 | 34 | 0 | 1 | 23.0s | HE SLAMMED THE BRAKES ON ICE |
+| 2026-12-21 | tl-crossing | 679 | 579 | 13 | 0 | 2 | 17.2s | ONE ROAD. TWO CROSSINGS. WHICH ONE? |
+| 2026-12-25 | tl-8sec | 369 | 297 | 7 | 1 | 1 | 18.7s | YOUR RIG NEEDS 8 SECONDS |
+| 2026-12-23 | tl-tread | 306 | 217 | 5 | 1 | 1 | 20.9s | WHY TRUCKERS KEEP A QUARTER |
+| 2026-12-24 | tl-threelights | 303 | 238 | 5 | 0 | 0 | 18.7s | WHY TRUCKS HAVE 3 LIGHTS ON TOP |
+| 2026-12-19 | tl-house | 246 | 171 | 8 | 0 | 0 | 25.0s | SIX HOURS TO DRIVE SIX BLOCKS |
 | 2026-12-15 | tl-stopping | 188 | 135 | 3 | 0 | 0 | 12.3s | A car cuts you off at 65 mph. Now what? 🚛💨 |
-| 2026-12-18 | tl-box | 184 | 153 | 5 | 0 | 1 | 26.2s | A TRUCKER GOT BORED AND CHANGED THE WORLD |
+| 2026-12-18 | tl-box | 186 | 155 | 5 | 0 | 1 | 25.9s | A TRUCKER GOT BORED AND CHANGED THE WORLD |
 | 2026-12-16 | tl-nozone | 179 | 166 | 3 | 0 | 0 | 13.7s | HE COULDN'T SEE THE CAR |
 | 2026-12-15 | tl-72percent | 168 | 140 | 2 | 0 | 0 | 8.4s | Look around any grocery store. Almost everything i |
 | 2026-12-17 | tl-chains | 162 | 151 | 1 | 0 | 0 | 18.5s | NO CHAINS? THAT'S $1,000 |
