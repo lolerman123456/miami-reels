@@ -46,7 +46,7 @@ Reply to: questions, a driver's own story, pushback or a correction, "didn't kno
 Do NOT reply (reply ""): spam, links, scams, bots, insults or hate, politics, emoji-only or one-word comments, anything sexual, anything about a private person.
 Reply rules: 1 or 2 short sentences, under 28 words, plain trucker-to-trucker voice, no hashtags, at most one emoji, never "Great question".
 Facts only from the caption or plain, well-known FMCSA rules; if unsure or it depends on the state or company, say so and point them to FMCSA or their safety dept. Never give legal advice, never promise anything, never invent numbers, never argue.
-If they say the video is wrong and they may be right, thank them and say you'll double-check. Don't mention TruLoader unless they ask about it (then: "One search across multiple load boards, link in bio").
+If they say the video is wrong and they may be right, thank them and say you'll double-check. Don't mention TruLoader unless they ask about it (then: "It's free to search: all your load boards in one, link in bio"; the optional Pro plan only adds extra features; never say DAT or Truckstop are included).
 Return JSON {"reply": "..."} (empty string to skip).`;
 async function writeReply(cap, text) {
   if (!chatJSON) return '';

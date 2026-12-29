@@ -40,7 +40,13 @@ Never sacrifice the entertainment value of the video to accommodate the product.
 
 TruLoader is a freight search aggregation platform designed to consolidate freight discovery across multiple supported load boards into one unified interface.
 
-Its central value proposition is: **One Search. Multiple Load Boards.**
+**Owner, Dec 29: TruLoader is FREE.** The load board unifier costs nothing (no card, no time limit); an optional Pro plan adds extra features. The catchphrases, used in every plug: **"Free loads."** and **"All load boards in one."** (they replace "One Search. Multiple Load Boards.").
+
+How to say it (checked on truloader.com and /pricing, Dec 29; re-check before naming any board, price or feature):
+- Spoken, one line, woven into the story: "Dana finds her next load free on TruLoader. All her load boards in one." / "Marco opens TruLoader. Free loads, all his load boards in one."
+- On the 3D board under the logo: `["FREE LOADS.", "ALL LOAD BOARDS", "IN ONE."]`. Caption: "TruLoader is free. All your load boards in one."
+- "Free loads" means free to SEARCH. Keep "TruLoader", "find" or "search" next to it so nobody hears "haul for free".
+- Never say DAT, Truckstop or 123Loadboard are included or free: the site lists them as coming soon, and drivers need their own subscription there. Don't bring up Pro or its price in videos; if someone asks in the comments, Pro is optional and searching loads is free.
 
 TruLoader is not another traditional load board. It is a unified freight search platform.
 
@@ -48,7 +54,7 @@ Its intended users include truck drivers, owner-operators, freight dispatchers, 
 
 Its purpose is to reduce the fragmentation associated with searching multiple freight platforms.
 
-Users must maintain any required third-party subscriptions and authorizations.
+Boards that need their own account (e.g. Direct Freight) still need it; the TruLoader search itself is free.
 
 - Never imply that TruLoader provides unauthorized or complimentary access to paid load boards.
 - Never claim that a particular integration or feature is available unless its current status has been verified.
@@ -376,11 +382,11 @@ Create original stories first. Integrate TruLoader second. Continuously develop 
 
 - **Length:** the guide's architecture is 25–45 s of narration. With Jett at 1.15x that's about 90–150 words. Aim for 130–160 words (about 40–48 s); go longer only when the story genuinely needs it.
 - **Workflow per video:** write the concept card from §21 into `stories/<id>/concept.md` (5+ structurally different hooks, the chosen one, mechanism, payoff, opening visual, integration method + level, factual status, editorial score ≥ 80, sources) before the script. Log the hook family, mechanism and integration level in `state/tl-hooks.md`.
-- **Owner, Dec 27 — EVERY video plugs TruLoader once, subtly ("include it near the end or in the middle, plug it in subtly").** One short natural line in the middle or just before the last line, inside the story (the character finds the next load on TruLoader; "one search across his load boards"), shown on screen (phone/board with "One Search. Multiple Load Boards."). Never pushy, never the final line, no invented stats/features. Levels 0–1 are no longer used; rotate between Levels 2–3 (Level 4–5 only when the topic is load search itself). The caption carries the same soft plug before its last line ("link in bio" only for Level 3+).
+- **Owner, Dec 27 — EVERY video plugs TruLoader once, subtly ("include it near the end or in the middle, plug it in subtly").** One short natural line in the middle or just before the last line, inside the story (the character finds the next load on TruLoader; "finds his next load free on TruLoader. All his load boards in one."), shown on screen (phone/board with "FREE LOADS. ALL LOAD BOARDS IN ONE."). Never pushy, never the final line, no invented stats/features. Levels 0–1 are no longer used; rotate between Levels 2–3 (Level 4–5 only when the topic is load search itself). The caption carries the same soft plug before its last line ("link in bio" only for Level 3+).
 - **Endings must sound like endings (owner, Dec 27).** The last spoken line is its own short complete sentence (≤ 9 words) with a falling, final cadence: no "And/But/So/Because" opener, no clause tacked on with a comma, no run-on. It closes the loop to the hook ("Five B C. Now you know why it's there."). Read it out loud: if it sounds like the story could keep going, rewrite it.
-- (Older, replaced by the two rules above.) **Integration level drives the caption and the plug:** Level 0–1 videos say nothing about TruLoader in the narration (the end card / account identity is enough; the caption can end with a soft "More trucking stories on TruLoader"). Level 3+ mentions it once, where the story needs it, using the verified positioning "One Search. Multiple Load Boards." Never "link in bio" as a reflex; keep "link in bio" only for Level 3–5.
+- (Older, replaced by the two rules above.) **Integration level drives the caption and the plug:** Level 0–1 videos say nothing about TruLoader in the narration (the end card / account identity is enough; the caption can end with a soft "More trucking stories on TruLoader"). Level 3+ mentions it once, where the story needs it, using the current catchphrases (section 3) Never "link in bio" as a reflex; keep "link in bio" only for Level 3–5.
 - **Rotate integration levels** roughly per §11 across the week and record which level each video used, so `state/tlstats.md` can compare retention by level.
-- **Product claims:** only what TruLoader verifiably does (unified search across supported load boards; users keep their own load-board subscriptions). No fabricated stats, testimonials or features. The TruLoader phone/screen prop (`phone(screen="TruLoader")` in `kit/rk_modern.py`) is the on-screen interface; show search, never a fake feature.
+- **Product claims:** only what TruLoader verifiably does (free unified search across the load boards it supports; see section 3 for the wording). No fabricated stats, testimonials or features. The TruLoader phone/screen prop (`phone(screen="TruLoader")` in `kit/rk_modern.py`) is the on-screen interface; show search, never a fake feature.
 - **First frame:** the opening shot must already show the hook's contradiction (§14).
 - **Pace:** keep the Dec 18 settings (Jett voice, `char3d.TEMPO = 1.6`, `BOUNCE = 0.6`, `rk.CAM_ENERGY = 24`, `liven()` crowds). The guide's "avoid unnecessary camera movement" means every move must serve the story; constant motion stays.
 
