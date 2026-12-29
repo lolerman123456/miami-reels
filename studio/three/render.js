@@ -20,10 +20,16 @@ const matTex = new T.DataTexture(mt, MW, MH, T.RGBAFormat, T.FloatType); matTex.
 
 // ------------------------------------------------------------------ geometry
 const geos = D.geo.map(([off, nv, ni]) => {
-  const st = 20, raw = new DataView(gb, off, nv * st), p = new Float32Array(nv * 3), n = new Float32Array(nv * 3), m = new Float32Array(nv);
+  const st = 20, raw = new DataView(gb, off, nv * st); let p = new Float32Array(nv * 3), n = new Float32Array(nv * 3), m = new Float32Array(nv);
   for (let i = 0; i < nv; i++) { const o = i * st; for (let k = 0; k < 3; k++) { p[i * 3 + k] = raw.getFloat32(o + k * 4, true); n[i * 3 + k] = raw.getInt16(o + 12 + k * 2, true) / 32767; } m[i] = raw.getUint16(o + 18, true); }
-  const idx = new Uint32Array(gb.slice(off + nv * st, off + nv * st + ni * 4)), a = [], g = [];
-  for (let i = 0; i < ni; i += 3) { const t = D.mats[m[idx[i]]].t; if (t === 'skip') continue; (t === 'glass' ? g : a).push(idx[i], idx[i + 1], idx[i + 2]); }
+  let idx = new Uint32Array(gb.slice(off + nv * st, off + nv * st + ni * 4)); const a = [], g = [];
+  let ext = 0; for (let i = 0; i < nv * 3; i++) ext = Math.max(ext, Math.abs(p[i]));
+  if (ext > 40) {      // road and ground slabs hundreds of metres long: split their triangles, or depth and edges lose precision near the camera
+    const P = [...p], N_ = [...n], M_ = [...m], out = [], mid = new Map(), stack = []; for (let i = 0; i < ni; i += 3) stack.push([idx[i], idx[i + 1], idx[i + 2]]);
+    const len = (a, b) => Math.hypot(P[a * 3] - P[b * 3], P[a * 3 + 1] - P[b * 3 + 1], P[a * 3 + 2] - P[b * 3 + 2]), half = (a, b) => { const k = a < b ? a * 1e7 + b : b * 1e7 + a; if (!mid.has(k)) { mid.set(k, M_.length); for (let q = 0; q < 3; q++) { P.push((P[a * 3 + q] + P[b * 3 + q]) / 2); N_.push(N_[a * 3 + q]); } M_.push(M_[a]); } return mid.get(k); };
+    while (stack.length) { const [x, y, z] = stack.pop(), l = [len(x, y), len(y, z), len(z, x)], w = Math.max(...l); if (w < 30) { out.push(x, y, z); continue; } if (l[0] === w) { const h = half(x, y); stack.push([x, h, z], [h, y, z]); } else if (l[1] === w) { const h = half(y, z); stack.push([x, y, h], [x, h, z]); } else { const h = half(z, x); stack.push([x, y, h], [h, y, z]); } }
+    p = new Float32Array(P); n = new Float32Array(N_); m = new Float32Array(M_); idx = new Uint32Array(out); }
+  for (let i = 0; i < idx.length; i += 3) { const t = D.mats[m[idx[i]]].t; if (t === 'skip') continue; (t === 'glass' ? g : a).push(idx[i], idx[i + 1], idx[i + 2]); }
   const mk = ix => { if (!ix.length) return null; const G = new T.BufferGeometry(); G.setAttribute('position', new T.BufferAttribute(p, 3)); G.setAttribute('normal', new T.BufferAttribute(n, 3)); G.setAttribute('mid', new T.BufferAttribute(m, 1)); G.setIndex(new T.BufferAttribute(new Uint32Array(ix), 1)); return G; };
   return [mk(a), mk(g), a.length / 3];
 });
@@ -92,7 +98,7 @@ const VERT = `attribute float mid;varying vec3 wp,op,vn_;flat varying int vm;uni
 #include <batching_pars_vertex>
 void main(){
 #include <batching_vertex>
-op=position;vec4 w=batchingMatrix*vec4(position,1.);wp=w.xyz;mat3 m=mat3(batchingMatrix);vec3 s=vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]));vn_=m*(normal/max(s,vec3(1e-9)));vm=int(mid+.5);gl_Position=projectionMatrix*viewMatrix*w;}`;
+op=position;vec4 w=batchingMatrix*vec4(position,1.);wp=w.xyz;mat3 m=mat3(batchingMatrix);vec3 s=vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]));vn_=m*(normal/max(s,vec3(1e-9)));vm=int(mid+.5);gl_Position=projectionMatrix*viewMatrix*w;if(getIndirectIndex(gl_DrawID)>=${ns}.){vec3 e_=w.xyz-cameraPosition;vec4 b_=projectionMatrix*viewMatrix*vec4(w.xyz+normalize(e_)*.006,1.);gl_Position.z=b_.z/b_.w*gl_Position.w;}}`;
 const FRAG = SHADE + `varying vec3 wp,op,vn_;flat varying int vm;
 void main(){
  vec4 A0=texelFetch(mats,ivec2(0,vm),0),A1=texelFetch(mats,ivec2(1,vm),0);vec3 em=texelFetch(mats,ivec2(2,vm),0).rgb;int t=int(A1.z+.5);
@@ -115,7 +121,7 @@ void main(){
   if(coat>0.&&nl>0.){float g2=ggx(gn,V,sunD,.08,vh);L+=sunL*sh*coat*min(g2,60.)*(.04+.96*pow(1.-vh,5.))*nl;}}
  if(coat>0.){float f=coat*(.04+.96*pow(1.-max(dot(gn,V),0.),5.));L=L*(1.-f)+envS(reflect(-V,gn),.06)*f*so;}
  for(int i=0;i<nA;i++){vec3 q=aP[i]-wp;float d2=dot(q,q);q/=sqrt(d2);float k=max(dot(n,q),0.)*max(dot(aD[i],-q),0.)/max(d2,.05);if(k>0.){float g=ggx(n,V,q,max(r,.3),vh);L+=aC[i]*k*(dc/PI+g*F0);}}
- if(t==7){vec2 u=gl_FragCoord.xy/res;vec3 M_=texture(mir,vec2(u.x,u.y)+n.xy*.02).rgb;float f=.04+.96*pow(1.-nv,5.);f=min(1.,f*2.3+.05);L=dc*I*ao+M_*f;}
+ if(t==7){vec3 g_=vec3(vn(op*3.1)-.5,vn(op*3.1+40.)-.5,0.)+.6*vec3(vn(op*9.)-.5,vn(op*9.+40.)-.5,0.);n=normalize(n+g_*.16);nv=max(dot(n,V),.02);vec2 u=gl_FragCoord.xy/res;vec3 M_=mix(texture(mir,u+g_.xy*vec2(.05,.09)).rgb,envS(reflect(-V,n),.05),.4);float f=.04+.96*pow(1.-nv,5.);f=min(1.,f*2.3+.05);L=dc*I*ao+M_*f;}
  L+=em;
 #ifdef GLASS
  float fc=1.-nv;fc=pow(fc,.35<.5?2.*.35:.5/(1.-.35));float a=mix(.30,.9,clamp(fc,0.,1.));gl_FragColor=vec4(fogit(L,wp),a);
@@ -180,6 +186,7 @@ function shadow(target, dir, c, rad, mat, tex) {
 }
 const bgM = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: { ...U, ipv: { value: new T.Matrix4() } }, depthWrite: false, vertexShader: 'varying vec4 q;uniform mat4 ipv;void main(){vec4 a=ipv*vec4(position.xy,1.,1.);q=a;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: SHADE + 'varying vec4 q;void main(){vec3 d=normalize(q.xyz/q.w-cameraPosition);vec3 c=skyK>0.?textureLod(sky,eq(d),0.).rgb*skyK:bg;gl_FragColor=vec4(min(fogit(c,cameraPosition+d*2000.),vec3(400.)),1.);}' })); bgM.frustumCulled = false; bgM.renderOrder = -1; scene.add(bgM);
 const hdr = new T.WebGLRenderTarget(W, H, { type: T.HalfFloatType, magFilter: T.LinearFilter, minFilter: T.LinearFilter }), acc = rt(W, H, T.FloatType);
+for (const r of [hdr, mirRT]) r.depthTexture = new T.DepthTexture(r.width, r.height, T.FloatType);     // the default 16-bit depth let surfaces 1 cm apart fight
 const addM = fs('uniform sampler2D a;uniform float k;void main(){gl_FragColor=vec4(min(texture2D(a,u).rgb,vec3(60.))*k,k);}', { a: { value: hdr.texture }, k: { value: 1 } }, { transparent: true, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendSrcAlpha: T.OneFactor, blendDstAlpha: T.OneFactor });
 const ML = 7, dn = [], up = []; for (let i = 1; i <= ML; i++) { dn.push(rt(W >> i, H >> i)); up.push(rt(W >> i, H >> i)); }
 const dnM = fs(`uniform sampler2D a;uniform vec2 t;uniform float th;void main(){vec3 s=vec3(0);float w=0.;for(int y=-1;y<=2;y++)for(int x=-1;x<=2;x++){vec2 o=(vec2(x,y)-.5);float k=(abs(o.x)<1.?3.:1.)*(abs(o.y)<1.?3.:1.);s+=k*texture2D(a,u+o*t).rgb;w+=k;}s/=w;if(th>0.){float l=max(s.r,max(s.g,s.b));s*=max(l-th,0.)/max(l,1e-4);s=min(s,vec3(20.));}gl_FragColor=vec4(s,1.);}`, { a: { value: null }, t: { value: new T.Vector2() }, th: { value: 0 } });
@@ -187,7 +194,7 @@ const upM = fs(`uniform sampler2D a,b;uniform vec2 t;uniform float k;void main()
 const LT = D.lut, lut3 = new T.Data3DTexture(new Uint8Array(lb), LT, LT, LT); lut3.minFilter = lut3.magFilter = T.LinearFilter; lut3.unpackAlignment = 1; lut3.needsUpdate = true;
 const outM = fs(`uniform sampler2D a,b;uniform highp sampler3D lut;uniform float bk;void main(){vec3 c=texture2D(a,u).rgb+bk*texture2D(b,u).rgb;vec3 x=clamp((log2(max(c,vec3(1e-5)))+10.)/16.,0.,1.);gl_FragColor=vec4(texture(lut,x*${((LT - 1) / LT).toFixed(6)}+${(.5 / LT).toFixed(6)}).rgb,1.);}`, { a: { value: acc.texture }, b: { value: up[0].texture }, lut: { value: lut3 }, bk: { value: +(Q.get('bloom') || .55) } });
 
-const hal = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+const NEAR = .1, hal = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 const lights = D.lights.map(l => { const m = new T.Matrix4().set(...l.m), d = V3(0, 0, 1).transformDirection(m), p = V3().setFromMatrixPosition(m); return { ...l, d, p, col: V3(...l.c) }; });
 const fog = D.fog[0]; const emK = Object.keys(D.emis);
 window.renderFrame = async function (f, save = true) {
@@ -203,10 +210,10 @@ window.renderFrame = async function (f, save = true) {
     const u = SHUT * (s + .5) / S, jx = hal(s + 1, 2) - .5, jy = hal(s + 1, 3) - .5, h5 = hal(s + 1, 5), h7 = hal(s + 1, 7);
     pose(f, u);
     Pp.set(c0[0] + (c1[0] - c0[0]) * u, c0[1] + (c1[1] - c0[1]) * u, c0[2] + (c1[2] - c0[2]) * u); Qq.set(c0[3], c0[4], c0[5], c0[6]).slerp(Q2.set(c1[3], c1[4], c1[5], c1[6]), u); const eye = Pp.clone(), q = Qq.clone(), lens = c0[7] + (c1[7] - c0[7]) * u;
-    const X = V3(1, 0, 0).applyQuaternion(q), Y = V3(0, 1, 0).applyQuaternion(q), Z = V3(0, 0, -1).applyQuaternion(q), hh = .03 * 12 / lens, hw = hh * W / H; let ox = 0, oy = 0; const fd = c0[8];
+    const X = V3(1, 0, 0).applyQuaternion(q), Y = V3(0, 1, 0).applyQuaternion(q), Z = V3(0, 0, -1).applyQuaternion(q), hh = NEAR * 12 / lens, hw = hh * W / H; let ox = 0, oy = 0; const fd = c0[8];
     if (fd > 0 && c0[9] < 60) { const ap = lens / 1000 / c0[9] / 2, r = Math.sqrt(h5) * ap, a = h7 * 6.2832; ox = r * Math.cos(a); oy = r * Math.sin(a); }
-    eye.addScaledVector(X, ox).addScaledVector(Y, oy); const sx = 2 * hw * jx / W - ox * .03 / (fd || 1), sy = 2 * hh * jy / H - oy * .03 / (fd || 1);
-    cam.projectionMatrix.makePerspective(-hw + sx, hw + sx, hh + sy, -hh + sy, .03, 3000); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.matrixWorld.compose(eye, q, V3(1, 1, 1)); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); cam.matrix.copy(cam.matrixWorld); cam.matrixWorldAutoUpdate = false;
+    eye.addScaledVector(X, ox).addScaledVector(Y, oy); const sx = 2 * hw * jx / W - ox * NEAR / (fd || 1), sy = 2 * hh * jy / H - oy * NEAR / (fd || 1);
+    cam.projectionMatrix.makePerspective(-hw + sx, hw + sx, hh + sy, -hh + sy, NEAR, 2500); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.matrixWorld.compose(eye, q, V3(1, 1, 1)); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); cam.matrix.copy(cam.matrixWorld); cam.matrixWorldAutoUpdate = false;
     const fwd = V3(Z.x, Z.y, 0).normalize(), ce = eye.clone().addScaledVector(fwd, 11), cf = eye.clone().addScaledVector(fwd, 70); ce.z = Math.max(0, Math.min(eye.z, 1.5)); cf.z = 0;
     if (sun) { const a = Math.sqrt(h5) * Math.max(sun.ang, .038) / 2, b = h7 * 6.2832, up = V3(0, 0, 1), t = up.clone().cross(sun.d).normalize(), w = sun.d.clone().cross(t); const d = sun.d.clone().addScaledVector(t, a * Math.cos(b)).addScaledVector(w, a * Math.sin(b)).normalize(); U.sunD.value.copy(d);
       U.bias.value.x = shadow(shA, d, ce, 16, U.mA.value) * 1.2; U.tx.value.x = .9 / shA.width; U.bias.value.y = shadow(shB, d, cf, 90, U.mB.value) * 1.2; U.tx.value.y = .7 / shB.width; }

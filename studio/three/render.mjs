@@ -12,6 +12,7 @@ await new Promise(r => srv.on('listening', r)); const port = srv.address().port,
 const args = ['--no-sandbox', '--ignore-gpu-blocklist', '--disable-frame-rate-limit', ...(av.includes('--gpu') ? (process.env.GPU_ARGS || '--use-gl=angle --use-angle=gl-egl').split(' ') : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])];
 const br = await pw.chromium.launch({ args, executablePath: process.env.CHROME || undefined }), sc = JSON.parse(fs.readFileSync(path.join(data, 'scene.json')));
 let list; if (opt('--at')) list = opt('--at').split(',').map(t => Math.round(t * sc.fps)); else { const [a, b] = (opt('--frames', `1-${sc.frames}`)).split('-').map(Number); list = []; for (let i = a; i <= Math.min(b, sc.frames); i++) list.push(i - 1); }
+if (opt('--every')) { const [k, K] = opt('--every').split('/').map(Number); list = list.filter((_, i) => i % K === k); }
 let done = 0, gpu = 0, enc = 0; const one = async k => { const pg = await br.newPage(); pg.on('console', m => { if (!/GPU stall|deprecated/i.test(m.text())) console.log('page:', m.text().slice(0, 1500)); }); pg.on('pageerror', e => console.log('PAGE ERROR', String(e).slice(0, 900)));
   await pg.goto(`http://127.0.0.1:${port}/page/render.html?w=${opt('--w', 1080)}&h=${opt('--h', 1920)}&s=${opt('--samples', 16)}&sm=${opt('--shadow', 2048)}`); await pg.waitForFunction('window.READY', null, { timeout: 240000 });
   if (!k) console.log(`ready in ${((Date.now() - t0) / 1000).toFixed(1)} s`, JSON.stringify(await pg.evaluate('INFO')));

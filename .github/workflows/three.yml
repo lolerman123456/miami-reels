@@ -1,0 +1,67 @@
+name: Three.js render (free)
+# Owner Dec 29: "can we make our exact videos in three.js so we save rendering money". Blender only bakes the story (no pixel), then 20 free
+# GitHub machines draw the frames with three.js in a headless browser, then kit/finish.py adds captions, grade and sound. Costs $0.
+# requests/three.json: {"story":"studio/stickadv/stories/<id>","id":"<video id>","samples":16,"at":"..."}
+on:
+  push:
+    branches: [main]
+    paths: [requests/three.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: "three-${{ github.sha }}", cancel-in-progress: false }
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs: { story: "${{ steps.b.outputs.story }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.2-v1 }
+      - id: b
+        run: |
+          S=$(jq -r .story requests/three.json); echo "story=$S" >> $GITHUB_OUTPUT
+          sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null
+          if [ ! -x ~/blender/blender ]; then
+            F=$(curl -s https://download.blender.org/release/Blender5.2/ | grep -o 'blender-5\.2\.[0-9]*-linux-x64\.tar\.xz' | sort -V | tail -1)
+            mkdir -p ~/blender && curl -sL https://download.blender.org/release/Blender5.2/$F | tar -xJ -C ~/blender --strip-components=1
+          fi
+          echo "{\"blender\": \"$HOME/blender/blender\", \"python\": \"python3\"}" > studio/stickadv/kit/env.json
+          cd studio/stickadv && ~/blender/blender -b --factory-startup --python kit/three_export.py -- $GITHUB_WORKSPACE/$S $GITHUB_WORKSPACE/data 2>&1 | grep -v "EGL Error" | tail -25
+          test -s $GITHUB_WORKSPACE/data/scene.json
+      - uses: actions/upload-artifact@v4
+        with: { name: data, path: data/, retention-days: 2, compression-level: 1 }
+  draw:
+    needs: bake
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: data, path: data }
+      - run: |
+          mkdir -p ~/js && cd ~/js && npm init -y >/dev/null && npm i --silent --no-audit --no-fund three@0.188.0 playwright && npx playwright install --with-deps --only-shell chromium >/dev/null 2>&1
+          cd $GITHUB_WORKSPACE; NODE_PATH=~/js/node_modules THREE_DIR=~/js/node_modules/three/build node studio/three/render.mjs data out --every ${{ matrix.k }}/20 --samples $(jq -r '.samples // 16' requests/three.json)
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.k }}", path: out/, retention-days: 2, compression-level: 0 }
+  finish:
+    needs: [bake, draw]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: f-*, path: parts }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          S=${{ needs.bake.outputs.story }}; mkdir -p $S/frames; cp parts/*/*.jpg $S/frames/
+          N=$(ls $S/frames | wc -l); W=$(jq .frames $S/edit.json); echo "$N of $W frames"; [ "$N" = "$W" ] || exit 1
+          pip install -q numpy pillow imageio-ffmpeg soundfile
+          FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"$PWD/assets/fonts/ArchivoBlack-Regular.ttf\"}" > studio/stickadv/kit/env.json
+          python3 studio/stickadv/kit/finish.py $S
+          ID=$(jq -r .id requests/three.json); cp $S/final.mp4 explainer-$ID.mp4; gh release upload videos explainer-$ID.mp4 --clobber
