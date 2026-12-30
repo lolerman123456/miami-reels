@@ -4,7 +4,7 @@
 set -u; U=$1; export U; mkdir -p parts
 curl -s -m 60 --retry 5 -o parts.txt "$U/parts.txt"; curl -s -m 60 --retry 5 -o final.sha256 "$U/final.sha256"
 [ -s parts.txt ] && [ -s final.sha256 ] || { echo "::error::no parts list"; exit 1; }
-END=$(( $(date +%s) + 720 )); export END   # Dec 30: a video is ~30 MB; not down in 12 min = bad line, the workflow rents another machine
+END=$(( $(date +%s) + 1500 )); export END   # Dec 30: a video is ~115 MB; not down in 25 min = bad line, the workflow rents another machine
 one() { # name size sum
   for k in $(seq 1 60); do [ $(date +%s) -gt $END ] && break
     curl -s -m 45 --connect-timeout 8 -y 8 -Y 2000 -o "parts/$1" "$U/$1" || true

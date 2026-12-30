@@ -2,7 +2,7 @@
 # Runs ON the rented GPU (Vast onstart). Renders one job and serves the result on :8000 for the GitHub runner to
 # download (no GitHub token ever reaches this machine). Env: SHA, KIND=study|story, TARGET, RES, SAMPLES, PROCS
 set -x
-mkdir -p /out && cd /out && echo "starting" > status.txt
+mkdir -p /out && cd /out && head -c 2000000 /dev/urandom > probe.bin && echo "starting" > status.txt   # probe.bin = the runner's speed test
 nohup python3 -m http.server 8000 --directory /out > /tmp/http.log 2>&1 &
 exec > >(tee -a /out/log.txt) 2>&1
 export DEBIAN_FRONTEND=noninteractive
