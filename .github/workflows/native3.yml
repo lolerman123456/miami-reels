@@ -1,0 +1,43 @@
+name: Native three.js render (free, fast)
+# Dec 30: scenes written directly in three.js (studio/three/native/<scene>), 2.5D ink characters in a 3D world. No Blender, no bake: 17 free machines draw
+# the frames straight away. requests/native.json: {"scene":"gap25","story":"studio/stickadv/stories/tl-gap25","id":"tl-gap25","samples":20,"at":"..."}
+on:
+  push:
+    branches: [main]
+    paths: [requests/native.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: three-render, cancel-in-progress: false }
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 17
+      matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "studio/three\nassets/fonts\nrequests" }
+      - run: |
+          mkdir -p ~/js && cd ~/js && npm init -y >/dev/null && npm i --silent --no-audit --no-fund three@0.188.0 @dimforge/rapier3d-compat@0.21.0 playwright
+          export JS=~/js/node_modules CHROME=$(command -v google-chrome) SIM_DIR=$RUNNER_TEMP; cd $GITHUB_WORKSPACE
+          for i in 1 2 3; do timeout 1800 node studio/three/native/render.mjs $(jq -r .scene requests/native.json) out --skip --every ${{ matrix.k }}/17 --samples $(jq -r '.samples // 20' requests/native.json) && exit 0; sleep 3; done; exit 1
+      - uses: actions/upload-artifact@v4
+        with: { name: "f-${{ matrix.k }}", path: "out/*.jpg", retention-days: 2, compression-level: 0 }
+  finish:
+    needs: draw
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: f-*, path: parts }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          S=$(jq -r .story requests/native.json); ID=$(jq -r .id requests/native.json); mkdir -p $S/frames; cp parts/*/*.jpg $S/frames/
+          N=$(ls $S/frames | wc -l); W=$(jq .frames $S/edit.json); echo "$N of $W frames"; [ "$N" = "$W" ] || exit 1
+          pip install -q numpy pillow imageio-ffmpeg soundfile; FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"$PWD/assets/fonts/ArchivoBlack-Regular.ttf\"}" > studio/stickadv/kit/env.json
+          python3 studio/stickadv/kit/finish.py $S --no-grade
+          cp $S/final.mp4 native-$ID.mp4; gh release upload videos native-$ID.mp4 --clobber
