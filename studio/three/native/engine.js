@@ -66,7 +66,7 @@ vec3 sky(vec3 d){ float h=max(d.y,0.), s=max(dot(d,uSun),0.); vec3 c=mix(vec3(.7
   float ci=smoothstep(.55,.8,texture2D(uNoise,vec2(p.x*.012+p.y*.03,p.y*.004)).r+.05); c=mix(c,vec3(1.1,1.08,1.05),ci*.28*smoothstep(.2,.6,d.y)); }
  if(d.y<0.) c=mix(c,vec3(.26,.22,.15),smoothstep(0.,-.12,d.y)); return c; }`;
 
-export function engine(W, H, NS) {
+export function engine(W, H, NS0) {
   const canvas = document.getElementById('c'); canvas.width = W; canvas.height = H; const R = new T.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); R.setPixelRatio(1); R.setSize(W, H, false);
   R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.NoToneMapping; R.outputColorSpace = T.LinearSRGBColorSpace; R.autoClear = false; NOISE.value = noiseTex();
   const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false; qs.add(quad);
@@ -113,7 +113,7 @@ void main(){ vec2 d=vUv-.5; vec3 c=vec3(texture2D(t,vUv+d*uCA).r,texture2D(t,vUv
  c=pow(clamp(c,0.,1.),vec3(1./2.2)); c+=(h(vUv*uRes+uF)-.5)*.022; gl_FragColor=vec4(c,1.); }`, gu);
   const scene = new T.Scene(); scene.environment = env; scene.environmentIntensity = .60; const sun = new T.DirectionalLight('#ffd6a2', 6.2), cam = new T.PerspectiveCamera(50, W / H, .12, 6000); sun.castShadow = true; const SMAP = 2048; sun.shadow.mapSize.set(SMAP, SMAP); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035; scene.add(sun, sun.target);
   const c0 = new T.Color(0), rt = new T.Vector3(), upv = new T.Vector3(), fw = new T.Vector3(), jl = new T.Vector3();
-  function frame(sc, f) {
+  function frame(sc, f, NS = NS0) {
     R.setRenderTarget(acc); R.setClearColor(c0, 0); R.clear();
     for (let s = 0; s < NS; s++) { const t = Math.max(0, f / sc.fps + ((s + .5) / NS - .5) * (sc.shutter ?? .55) / sc.fps), C = sc.update(t, cam, s); // C: {focus, half, dof, aperture}
       cam.updateMatrixWorld(); cam.updateProjectionMatrix(); cam.matrixWorld.extractBasis(rt, upv, fw); const a = 2 * Math.PI * halton(s + 1, 5), q = Math.sqrt(halton(s + 1, 7)) * (C.aperture ?? .01), dx = Math.cos(a) * q, dy = Math.sin(a) * q; cam.position.addScaledVector(rt, dx).addScaledVector(upv, dy); cam.updateMatrixWorld();
