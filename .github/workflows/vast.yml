@@ -105,7 +105,7 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do git pull -q --no-rebase origin main; cp credit.txt state/vast-credit.txt; git add state/vast-credit.txt; git diff --cached --quiet && break
             git commit -qm "Vast credit left"; git push -q origin HEAD:main && break; git reset -q --hard origin/main; sleep 5; done
-      - name: Bad machine - remember it and rent another one (at most 3 tries)
+      - name: Bad machine - remember it and rent another one (at most 5 tries; a dropped machine costs ~2 cents)
         if: failure() && steps.wait.outputs.badline == '1'
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -113,7 +113,7 @@ jobs:
             git commit -qm "Vast: avoid a machine with a slow line"; git push -q origin HEAD:main && break; git reset -q --hard origin/main; sleep 5; done
           # only if nobody asked for another render meanwhile
           git diff --quiet ${{ github.sha }} HEAD -- requests/vast.json 2>/dev/null || { echo "requests/vast.json changed, no retry"; exit 0; }
-          N=${{ inputs.attempt || '1' }}; [ "$N" -lt 3 ] && gh workflow run vast.yml --ref main -f attempt=$((N+1)) || echo "no more tries"
+          N=${{ inputs.attempt || '1' }}; [ "$N" -lt 5 ] && gh workflow run vast.yml --ref main -f attempt=$((N+1)) || echo "no more tries"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: vast-result, path: "result/", retention-days: 14, if-no-files-found: ignore }
