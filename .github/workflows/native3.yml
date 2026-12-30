@@ -12,7 +12,7 @@ concurrency: { group: three-render, cancel-in-progress: false }
 jobs:
   draw:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 170   # Dec 30: ~85 min per machine at 20 samples; 90 cut 13 of 17 off
     strategy:
       fail-fast: false
       max-parallel: 17
