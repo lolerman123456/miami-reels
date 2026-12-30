@@ -62,6 +62,19 @@ elif [ "${ENGINE:-blender}" = three ]; then
   [ -n "$OK" ] || { echo "error: the browser is not drawing on the GPU"; echo error > /out/status.txt; sleep 1800; exit 1; }
   tick "GPU browser: $GPU_ARGS"; $R3 $S/frames --gpu --samples ${SAMPLES:-32} --pages ${PROCS:-3} --shadow 3072 | tee /out/three.txt; tick "frames drawn: $(tail -1 /out/three.txt)"
   python3 kit/finish.py $S && cp $S/final.mp4 /out/final.mp4; tick "finished video"
+elif [ "${ENGINE:-blender}" = native ]; then
+  # Dec 30: the 2.5D format. Scenes written directly in three.js (studio/three/native/<scene>, named in the story's edit.json); no Blender, no bake
+  S=/w/repo/$TARGET_PATH; tick() { echo "$(date -u +%H:%M:%S) $*" | tee -a /out/times.txt; }
+  ( while true; do echo "$(ls $S/frames 2>/dev/null | wc -l) frames $(date -u +%H:%M)" > /out/progress.txt; sleep 30; done ) &
+  echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"/w/repo/assets/fonts/ArchivoBlack-Regular.ttf\"}" > /w/repo/studio/stickadv/kit/env.json
+  tick "tools start"; mkdir -p /w/js && cd /w/js && curl -fsSL https://nodejs.org/dist/v22.12.0/node-v22.12.0-linux-x64.tar.xz | tar -xJ --strip-components=1 -C /usr/local
+  npm init -y >/dev/null; npm i --silent --no-audit --no-fund three@0.188.0 @dimforge/rapier3d-compat@0.21.0 playwright; npx playwright install --with-deps chromium >/out/pw.txt 2>&1; tick "tools ready"
+  export JS=/w/js/node_modules SIM_DIR=/w; SC=$(python3 -c "import json;print(json.load(open('$S/edit.json'))['scene'])"); R3="node /w/repo/studio/three/native/render.mjs $SC"; OK=""
+  for A in "--use-gl=angle --use-angle=gl-egl" "--use-gl=angle --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface" "--use-gl=egl"; do
+    GPU_ARGS="$A" timeout 180 $R3 /w/probe --gpu --at 0 --w 270 --h 480 --samples 1 > /out/probe.txt 2>&1; cat /out/probe.txt; grep -q NVIDIA /out/probe.txt && { export GPU_ARGS="$A"; OK=1; break; }; done
+  [ -n "$OK" ] || { echo "error: the browser is not drawing on the GPU"; echo error > /out/status.txt; sleep 1800; exit 1; }
+  tick "GPU browser: $GPU_ARGS"; $R3 $S/frames --gpu --samples ${SAMPLES:-24} --pages ${PROCS:-2} | tee /out/three.txt; tick "frames drawn: $(tail -1 /out/three.txt)"
+  python3 /w/repo/studio/stickadv/kit/finish.py $S --no-grade && cp $S/final.mp4 /out/final.mp4; tick "finished video"
 else
   S=/w/repo/$TARGET_PATH; cd /w/repo/studio/stickadv
   echo "{\"blender\": \"$BL\", \"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"/w/repo/assets/fonts/ArchivoBlack-Regular.ttf\"}" > kit/env.json

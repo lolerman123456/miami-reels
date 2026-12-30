@@ -1,0 +1,117 @@
+{
+ "title": "Sixteen Once",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "YOUR 14-HOUR DAY CAN BE 16",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Your fourteen-hour day can be sixteen. Once a week."
+  },
+  {
+   "text": "Say Ray clocks in at six in the morning. Normally, he has to quit driving by eight at night."
+  },
+  {
+   "text": "The sixteen-hour exception moves that to ten."
+  },
+  {
+   "text": "But he has to pass three tests."
+  },
+  {
+   "text": "One. His last five work days all ended back at his home terminal."
+  },
+  {
+   "text": "Two. He gets back there tonight, and he's off the clock by hour sixteen."
+  },
+  {
+   "text": "Three. He hasn't used it in the last six days."
+  },
+  {
+   "text": "Here's the catch. It adds zero driving hours. Eleven is still the limit."
+  },
+  {
+   "text": "And one night in a truck stop this week? Then he can't use it."
+  },
+  {
+   "text": "Ray finds his next load free on TruLoader. All his load boards in one."
+  },
+  {
+   "text": "Fourteen most days. Sixteen once."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "sixteen",
+   "line": 0,
+   "text": "16 HOURS",
+   "color": "green",
+   "y": 0.4
+  },
+  {
+   "word": "eight",
+   "line": 1,
+   "text": "8 PM",
+   "color": "red"
+  },
+  {
+   "word": "ten",
+   "line": 2,
+   "text": "10 PM",
+   "color": "green"
+  },
+  {
+   "word": "five",
+   "line": 4,
+   "text": "LAST 5 DAYS",
+   "color": "yellow"
+  },
+  {
+   "word": "sixteen",
+   "line": 5,
+   "text": "DONE BY HOUR 16",
+   "color": "yellow"
+  },
+  {
+   "word": "six",
+   "line": 6,
+   "text": "ONCE IN 7 DAYS",
+   "color": "yellow"
+  },
+  {
+   "word": "zero",
+   "line": 7,
+   "text": "+0 DRIVING HOURS",
+   "color": "red"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "sixteen",
+   "line": 0,
+   "kind": "thump"
+  },
+  {
+   "word": "ten",
+   "line": 2,
+   "kind": "ding"
+  },
+  {
+   "word": "catch",
+   "line": 7,
+   "kind": "buzz"
+  },
+  {
+   "word": "Sixteen",
+   "line": 10,
+   "kind": "ding"
+  }
+ ]
+}
