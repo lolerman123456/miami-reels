@@ -2,3 +2,4 @@ near near-laughalone
 truloader tl-perdiem
 truloader tl-sixteen
 truloader tl-dashcam
+truloader tl-eld8
