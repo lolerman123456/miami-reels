@@ -310,11 +310,15 @@ def callouts(story, timing):
     -> [(t0, t1, image, y_px)]. A box pops in on its word, holds, fades. y = centre as a fraction of the height (default 0.19,
     under the hook area; while the hook is up it drops to 0.40)."""
     out = []
+    try: cuts = [float(e["t"]) for e in json.load(open(os.path.join(story, "edit.json"))).get("edits", [])]
+    except Exception: cuts = []
     for c in _sj(story).get("callouts") or []:
         t0 = c.get("t")
         if t0 is None: t0 = word_time(timing, c.get("word", ""), c.get("line"), c.get("k", 1))
         if t0 is None: print("callout word not found, skipped:", c); continue
         t0 = max(0.0, float(t0) - 0.05); t1 = t0 + float(c.get("dur", 1.8))
+        for e in cuts:  # Dec 30: a text box never hangs over into the next place
+            if t0 + 0.6 < e < t1: t1 = e
         out.append((t0, t1, callout_img(c.get("text", ""), c.get("color", "yellow"), int(c.get("px", 92))), c.get("y")))
     out.sort(key=lambda c: c[0])                                   # Dec 29: never two boxes on screen at once (tl-nyc53 stacked two)
     return [(t0, min(t1, out[i + 1][0] - 0.02) if i + 1 < len(out) else t1, im, y) for i, (t0, t1, im, y) in enumerate(out)]
