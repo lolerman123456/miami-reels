@@ -6,8 +6,11 @@ on:
     branches: [main]
     paths: [requests/vast.json]
   workflow_dispatch:
+    inputs:
+      attempt: { description: 'which try this is (set by the retry step)', default: '1' }
 permissions:
   contents: write
+  actions: write   # the retry step starts this workflow again
 jobs:
   gpu:
     runs-on: ubuntu-latest
@@ -26,6 +29,8 @@ jobs:
           vastai search offers "gpu_name=RTX_3090 num_gpus=1 verified=true reliability>=0.99 dph<=$MAXP rentable=true geolocation notin [CN,RU] inet_down>=100 inet_up>=200 disk_space>=40" -o dph --raw > offers.json
           # Dec 28: prefer a fast upload line (tl-coerce was lost on a slow one); none -> any verified machine
           [ "$(jq length offers.json 2>/dev/null || echo 0)" -gt 0 ] || vastai search offers "gpu_name=RTX_3090 num_gpus=1 verified=true reliability>=0.99 dph<=$MAXP rentable=true geolocation notin [CN,RU] inet_down>=100 disk_space>=40" -o dph --raw > offers.json
+          # Dec 30: skip machines whose line lost a video before (state/vast-avoid.txt: machine or offer id, reason)
+          python3 -c "import json,os;p='state/vast-avoid.txt';bad={l.split()[0] for l in open(p) if l.strip()} if os.path.exists(p) else set();o=[x for x in json.load(open('offers.json')) if not {str(x['id']),str(x.get('machine_id'))}&bad];json.dump(o,open('offers.json','w'))"
           python3 -c "import json;o=json.load(open('offers.json'));print(len(o),'offers');[print(x['id'],x.get('geolocation'),round(x['dph_total'],3),x.get('reliability2')) for x in o[:5]]"
           K=$(jq -r .kind $J); T=$(jq -r .target $J); TP=$(jq -r '.target_path // ""' $J)
           ENVS="-p 8000:8000 -e NVIDIA_DRIVER_CAPABILITIES=all -e SHA=${{ github.sha }} -e KIND=$K -e TARGET=$T -e TARGET_PATH=$TP -e RES=$(jq -r '.res // 100' $J) -e SAMPLES=$(jq -r '.samples // 32' $J) -e PROCS=$(jq -r '.procs // 3' $J) -e TAIL=$(jq -r '.tail // 0' $J) -e ENGINE=$(jq -r '.engine // "blender"' $J)"
@@ -36,21 +41,27 @@ jobs:
             [ -n "$ID" ] && break; echo "offer $OID failed: $R"
           done
           [ -n "$ID" ] || { echo "no machine"; exit 1; }
-          echo "id=$ID" >> $GITHUB_OUTPUT; echo "instance $ID"
+          M=$(python3 -c "import json;print(next(x.get('machine_id') or x['id'] for x in json.load(open('offers.json')) if x['id']==$OID))")
+          echo "id=$ID" >> $GITHUB_OUTPUT; echo "machine=$M" >> $GITHUB_OUTPUT; echo "instance $ID (machine $M)"
       - name: Wait for the render
+        id: wait
         run: |
-          ID=${{ steps.rent.outputs.id }}
+          ID=${{ steps.rent.outputs.id }}; SECONDS=0; UP=""; S=""
+          # Dec 30: a native video needs ~15 min in all; a machine still installing after 25 min has a bad line -> try another
+          CAP=14400; [ "$(jq -r '.engine // "blender"' requests/vast.json)" = native ] && CAP=3600
           for i in $(seq 1 480); do
             vastai show instance $ID --raw > inst.json 2>/dev/null || true
             IP=$(jq -r '.public_ipaddr // empty' inst.json); PORT=$(jq -r '.ports["8000/tcp"][0].HostPort // empty' inst.json)
             if [ -n "$IP" ] && [ -n "$PORT" ]; then
               S=$(curl -s -m 10 http://$IP:$PORT/status.txt || true)
+              case "$S" in rendering|finishing|done) UP=1;; esac
               [ $((i % 6)) = 0 ] && echo "$(date -u +%H:%M) $S | $(curl -s -m 10 http://$IP:$PORT/gpu.txt | tail -1) | $(curl -s -m 10 http://$IP:$PORT/progress.txt)"
               if [ "$S" = done ]; then curl -s -m 10 http://$IP:$PORT/times.txt | grep -v "<" || true    # Dec 18: cut transfers lost tl-box and tl-idle -> fetch small parts, verify every checksum
-                bash studio/stickadv/vast/fetch.sh "http://$IP:$PORT" || exit 1
+                bash studio/stickadv/vast/fetch.sh "http://$IP:$PORT" || { echo "badline=1" >> $GITHUB_OUTPUT; exit 1; }
                 break; fi
               if [ "$S" = error ]; then curl -s http://$IP:$PORT/gpu.txt; curl -s http://$IP:$PORT/log.txt | tail -60; for f in blender0 blender1 blender2; do curl -s http://$IP:$PORT/$f.txt | grep -v EGL | tail -15; done; exit 1; fi
             fi
+            if { [ -z "$UP" ] && [ $SECONDS -gt 1500 ]; } || [ $SECONDS -gt $CAP ]; then echo "::error::machine too slow (${SECONDS}s, status '$S')"; echo "badline=1" >> $GITHUB_OUTPUT; exit 1; fi
             sleep 30
           done
           [ -s final.mp4 ]
@@ -90,6 +101,15 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do git pull -q --no-rebase origin main; cp credit.txt state/vast-credit.txt; git add state/vast-credit.txt; git diff --cached --quiet && break
             git commit -qm "Vast credit left"; git push -q origin HEAD:main && break; git reset -q --hard origin/main; sleep 5; done
+      - name: Bad machine - remember it and rent another one (at most 3 tries)
+        if: failure() && steps.wait.outputs.badline == '1'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do git pull -q --no-rebase origin main; echo "${{ steps.rent.outputs.machine }} slow line $(date -u +%F)" >> state/vast-avoid.txt; git add state/vast-avoid.txt
+            git commit -qm "Vast: avoid a machine with a slow line"; git push -q origin HEAD:main && break; git reset -q --hard origin/main; sleep 5; done
+          # only if nobody asked for another render meanwhile
+          git diff --quiet ${{ github.sha }} HEAD -- requests/vast.json 2>/dev/null || { echo "requests/vast.json changed, no retry"; exit 0; }
+          N=${{ inputs.attempt || '1' }}; [ "$N" -lt 3 ] && gh workflow run vast.yml --ref main -f attempt=$((N+1)) || echo "no more tries"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: vast-result, path: "result/", retention-days: 14, if-no-files-found: ignore }
