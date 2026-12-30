@@ -310,7 +310,7 @@ def callouts(story, timing):
     -> [(t0, t1, image, y_px)]. A box pops in on its word, holds, fades. y = centre as a fraction of the height (default 0.19,
     under the hook area; while the hook is up it drops to 0.40)."""
     out = []
-    try: cuts = [float(e["t"]) for e in json.load(open(os.path.join(story, "edit.json"))).get("edits", [])]
+    try: _e = json.load(open(os.path.join(story, "edit.json"))); cuts = [float(e["t"]) for e in _e.get("edits", [])] + [float(x) for x in _e.get("stops", [])]   # stops = one-take travels
     except Exception: cuts = []
     for c in _sj(story).get("callouts") or []:
         t0 = c.get("t")
@@ -370,8 +370,8 @@ def sfx_track(story, timing, dur, cos, hook_t):
     if sj.get("sfx") is False or os.environ.get("STUDIO_SFX") == "0": return None
     ev = []
     try:
-        for e in json.load(open(os.path.join(story, "edit.json"))).get("edits", []):
-            ev.append((float(e["t"]) - 0.22, "whoosh"))
+        _e = json.load(open(os.path.join(story, "edit.json")))
+        for t in [float(e["t"]) for e in _e.get("edits", [])] + [float(x) for x in _e.get("stops", [])]: ev.append((t - 0.22, "whoosh"))
     except Exception: pass
     if hook_t is not None: ev.append((hook_t, "thump"))
     for t0, _, _, _ in cos: ev.append((t0, "pop"))
