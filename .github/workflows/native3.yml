@@ -41,3 +41,11 @@ jobs:
           echo "{\"python\": \"python3\", \"ffmpeg\": \"$FF\", \"font\": \"$PWD/assets/fonts/ArchivoBlack-Regular.ttf\"}" > studio/stickadv/kit/env.json
           python3 studio/stickadv/kit/finish.py $S --no-grade
           cp $S/final.mp4 native-$ID.mp4; gh release upload videos native-$ID.mp4 --clobber
+          # Dec 30: "deliver": true = the real thing, same as vast.yml (backup when the rented machines are down)
+          [ "$(jq -r '.deliver // false' requests/native.json)" = true ] || exit 0
+          cp $S/final.mp4 explainer-$ID.mp4; cp $S/final.mp4 stickadv-$ID.mp4; gh release upload videos explainer-$ID.mp4 stickadv-$ID.mp4 --clobber
+          [ -s explainers/$ID.json ] || exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do git fetch -q origin main; git reset -q --hard origin/main; grep -qs " $ID\$" plan/stickadv-ready.txt && break
+            echo "truloader $ID" >> plan/stickadv-ready.txt; git add plan/stickadv-ready.txt; git commit -qm "Ready list: truloader $ID (rendered)"
+            git push -q origin HEAD:main && break; sleep 5; done
