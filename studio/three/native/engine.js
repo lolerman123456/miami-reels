@@ -25,7 +25,9 @@ vec3 crush(vec3 p){ float s=sign(uCrush.z), a=clamp(1.-abs(uCrush.y-p.x)/abs(uCr
 T.ShaderChunk.dithering_pars_fragment += `\nlayout(location=1) out highp vec4 gNR; uniform float uInk;`;
 T.ShaderChunk.dithering_fragment += `\n gNR=vec4(normal, roughnessFactor*.98+uInk*2.); gl_FragColor.a=1.;`;
 // mat({color,rough,metal, frag: GLSL on (vec3 alb, float rgh, float hgt, float mtl) using vO = object point, vW = world point, N = noise at vO; bump; dirt; ink; vert; crush: {value:Vector4}})
-export function mat(o = {}) {
+// LOOK.shine = 1 (set before building a scene): cleaner paint, clear coat on everything hard, so the sky and the lamps slide over the surfaces
+export const LOOK = { shine: 0 };
+export function mat(o = {}) { if (LOOK.shine && !o.transparent && !o.alphaTest && !o.map) { o = { ...o, dirt: (o.dirt ?? 0) * .38 || undefined }; if (o.coat || o.metal || (o.rough ?? .6) <= .5) { o.coat = Math.max(o.coat ?? 0, .9); o.rough = (o.rough ?? .6) * .62; o.env = (o.env ?? 1) * 1.25; } }
   const m = new (o.coat ? T.MeshPhysicalMaterial : T.MeshStandardMaterial)({ color: o.color ?? '#fff', roughness: o.rough ?? .6, metalness: o.metal ?? 0, side: o.side ?? T.FrontSide, map: o.map ?? null, alphaTest: o.alphaTest ?? 0, transparent: !!o.transparent, opacity: o.opacity ?? 1, vertexColors: !!o.vc, emissive: o.emissive ?? '#000', emissiveIntensity: o.ei ?? 1, emissiveMap: o.emissiveMap ?? null, envMapIntensity: o.env ?? 1 });
   if (o.coat) { m.clearcoat = o.coat; m.clearcoatRoughness = .06; }
   const U = { uNoise: NOISE, uTime: TIME, uInk: { value: o.ink ?? 1 }, uSun: SUN, ...(o.uniforms || {}) }; if (o.crush) U.uCrush = o.crush;

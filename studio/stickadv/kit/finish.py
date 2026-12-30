@@ -379,7 +379,11 @@ def sfx_track(story, timing, dur, cos, hook_t):
         t = x.get("t")
         if t is None: t = word_time(timing, x.get("word", ""), x.get("line"), x.get("k", 1))
         if t is not None: ev.append((float(t), x.get("kind", "pop")))
-    if not ev: return None
+    # Dec 30 owner: "sound effects for everything" -> the native scene writes cues.json, one sound for every action (kit/sfx_cartoon.py)
+    cues = []
+    try: cues = [c for c in json.load(open(os.path.join(story, "cues.json"))) if 0 <= c["t"] < dur]
+    except Exception: pass
+    if not ev and not cues: return None
     n = int(SR * (dur + 1)); mix = np.zeros(n); cache = {}; last = {}
     for t, kind in sorted(ev):
         if kind not in SFX or t < 0 or t >= dur: continue
@@ -387,13 +391,24 @@ def sfx_track(story, timing, dur, cos, hook_t):
         last[kind] = t
         if kind not in cache: cache[kind] = SFX[kind][0]() * SFX[kind][1]
         b = cache[kind]; i = int(t * SR); j = min(n, i + len(b)); mix[i:j] += b[:j - i]
+    if cues:
+        import sfx_cartoon as sc
+        lc = {}
+        for c in cues:
+            k, t = c["k"], float(c["t"])
+            if t - lc.get(k, -9) < 0.09: continue
+            if k in sc.K: b = sc.make(k, c.get("d"))
+            elif k in SFX: b = SFX[k][0]() * SFX[k][1]
+            else: print("no sound for cue", k); continue
+            lc[k] = t; b = b * float(c.get("v", 1)); i = int(t * SR); j = min(n, i + len(b)); mix[i:j] += b[:j - i]
+        mix = 0.5 * np.tanh(mix / 0.5)                      # many sounds at once: round the peaks off instead of turning everything down
     pk = np.abs(mix).max()
     if pk > 0.5: mix *= 0.5 / pk
     path = os.path.join(story, "sfx.wav")
     import wave
     with wave.open(path, "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((mix * 32767).astype("<i2").tobytes())
-    print(f"sound design: {len(ev)} cues -> sfx.wav")
+    print(f"sound design: {len(ev)} cues + {len(cues)} action sounds -> sfx.wav")
     return path
 
 def main():
