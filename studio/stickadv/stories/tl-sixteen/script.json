@@ -49,13 +49,6 @@
  ],
  "callouts": [
   {
-   "word": "sixteen",
-   "line": 0,
-   "text": "16 HOURS",
-   "color": "green",
-   "y": 0.4
-  },
-  {
    "word": "eight",
    "line": 1,
    "text": "8 PM",
@@ -113,5 +106,6 @@
    "line": 10,
    "kind": "ding"
   }
- ]
+ ],
+ "cap_y": 0.765
 }

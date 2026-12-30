@@ -426,6 +426,7 @@ def main():
     HK_S = float(sj.get("hook_start", os.environ.get("STUDIO_HOOK_START", "0.9" if rk_story else "0")))
     HK_T = float(sj.get("hook_end", os.environ.get("STUDIO_HOOK_S", "3.6" if HK_S > 0 else "3.2")))
     cos = callouts(story, timing)
+    cap_y = float(_sj(story).get("cap_y") or CAP_Y)        # Dec 30: script.json "cap_y" moves the captions (native 2.5D scenes keep the ground free at 0.765)
     sfx = sfx_track(story, timing, dur, cos, HK_S if hook_layer(story) is not None and HK_S > 0 else None)
     def chain(v, m, tail, x=None):
         lim = "alimiter=limit=0.3:attack=2:release=50:level=disabled"
@@ -510,7 +511,7 @@ def main():
             age = t - caps[ci]["s"]
             scale = 1.0 + 0.14 * max(0.0, 1 - age / 0.1)
             c = render_caption(caps[ci]["text"], scale)
-            im.paste(c, (int(W / 2 - c.width / 2), int(H * CAP_Y - c.height / 2)), c)
+            im.paste(c, (int(W / 2 - c.width / 2), int(H * cap_y - c.height / 2)), c)
         p.stdin.write(im.tobytes())
         if i % 300 == 0: print(f"frame {i}/{n}", flush=True)
     p.stdin.close(); p.wait()

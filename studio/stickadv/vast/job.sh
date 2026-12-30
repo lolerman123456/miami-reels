@@ -73,7 +73,8 @@ elif [ "${ENGINE:-blender}" = native ]; then
   for A in "--use-gl=angle --use-angle=gl-egl" "--use-gl=angle --use-angle=vulkan --enable-features=Vulkan --disable-vulkan-surface" "--use-gl=egl"; do
     GPU_ARGS="$A" timeout 180 $R3 /w/probe --gpu --at 0 --w 270 --h 480 --samples 1 > /out/probe.txt 2>&1; cat /out/probe.txt; grep -q NVIDIA /out/probe.txt && { export GPU_ARGS="$A"; OK=1; break; }; done
   [ -n "$OK" ] || { echo "error: the browser is not drawing on the GPU"; echo error > /out/status.txt; sleep 1800; exit 1; }
-  tick "GPU browser: $GPU_ARGS"; $R3 $S/frames --gpu --samples ${SAMPLES:-24} --pages ${PROCS:-2} | tee /out/three.txt; tick "frames drawn: $(tail -1 /out/three.txt)"
+  tick "GPU browser: $GPU_ARGS"; OK=""; for k in 1 2 3; do $R3 $S/frames --gpu --skip --samples ${SAMPLES:-24} --pages ${PROCS:-2} >> /out/three.txt 2>&1 && { OK=1; break; }; done; tick "frames drawn: $(tail -1 /out/three.txt)"; grep -c reopening /out/three.txt; cp /out/three.txt /out/blender0.txt
+  [ -n "$OK" ] && [ "$(ls $S/frames | wc -l)" = "$(python3 -c "import json;print(json.load(open('$S/edit.json'))['frames'])")" ] || { echo "error: frames missing or frozen"; tail -20 /out/three.txt; echo error > /out/status.txt; sleep 1800; exit 1; }
   python3 /w/repo/studio/stickadv/kit/finish.py $S --no-grade && cp $S/final.mp4 /out/final.mp4; tick "finished video"
 else
   S=/w/repo/$TARGET_PATH; cd /w/repo/studio/stickadv
