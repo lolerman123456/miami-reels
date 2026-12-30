@@ -1,0 +1,108 @@
+{
+ "title": "Eight and a Half Inches",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "8.5 INCHES. IS YOUR DASH CAM LEGAL?",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Your dash cam could be a violation right now. It comes down to eight and a half inches."
+  },
+  {
+   "text": "Look at Dana's windshield. The wipers clear this part."
+  },
+  {
+   "text": "Up top, her camera can hang eight and a half inches into it."
+  },
+  {
+   "text": "Down low, it can sit up to seven inches from the bottom."
+  },
+  {
+   "text": "The middle is off limits. And it can never block her view of the road or the signs."
+  },
+  {
+   "text": "Same inches for her GPS and her transponder."
+  },
+  {
+   "text": "Inspection stickers get their own number. Bottom four and a half inches of the glass, clear of the wipers."
+  },
+  {
+   "text": "Here's the catch. Those inches are only for safety gear. A plain antenna can't be in the wiper area at all."
+  },
+  {
+   "text": "So Dana moves the camera up, then finds her next load free on TruLoader. All her load boards in one."
+  },
+  {
+   "text": "Measure yours before an officer does."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "violation",
+   "line": 0,
+   "text": "VIOLATION?",
+   "color": "red"
+  },
+  {
+   "word": "half",
+   "line": 2,
+   "text": "TOP: 8.5 INCHES",
+   "color": "green"
+  },
+  {
+   "word": "seven",
+   "line": 3,
+   "text": "BOTTOM: 7 INCHES",
+   "color": "green"
+  },
+  {
+   "word": "limits",
+   "line": 4,
+   "text": "MIDDLE: NO",
+   "color": "red"
+  },
+  {
+   "word": "half",
+   "line": 6,
+   "text": "STICKERS: 4.5 INCHES",
+   "color": "yellow"
+  },
+  {
+   "word": "antenna",
+   "line": 7,
+   "text": "ANTENNA: OUT",
+   "color": "red"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "violation",
+   "line": 0,
+   "kind": "buzz"
+  },
+  {
+   "word": "half",
+   "line": 2,
+   "kind": "ding"
+  },
+  {
+   "word": "limits",
+   "line": 4,
+   "kind": "buzz"
+  },
+  {
+   "word": "catch",
+   "line": 7,
+   "kind": "thump"
+  }
+ ],
+ "cap_y": 0.765
+}
