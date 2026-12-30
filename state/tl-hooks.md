@@ -78,3 +78,4 @@ Winners = clock/money/ticket rules drivers get wrong + state gotchas, with share
 | tl-perdiem | $80 A DAY. NO FOOD RECEIPTS. | money gift · money rule explainer (IRS per diem, Notice 2026-60) · integration L2 (line + board before the end) · Jett · realism kit + flow camera | (rendering) |
 | tl-sixteen | YOUR 14-HOUR DAY CAN BE 16 | you + number that breaks a known rule · clock rule explainer (16-hour exception, 395.1(o)) · integration L2 (line + board before the end) · Jett · FIRST in the native 2.5D look | (ready, checked Dec 30) |
 | tl-dashcam | 8.5 INCHES. IS YOUR DASH CAM LEGAL? | direct self-check question · ticket rule explainer (dash cam placement, 393.60(e)) · integration L2 (line + board before the end) · Jett · native 2.5D | (ready, checked Dec 30) |
+| tl-eld8 | YOUR ELD DIED. YOU HAVE 8 DAYS. | emergency + deadline · clock rule explainer (ELD malfunction, 395.34) · integration L2 (line + board before the end) · Jett · native 2.5D | (rendering) |

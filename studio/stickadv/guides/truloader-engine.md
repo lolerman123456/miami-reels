@@ -481,6 +481,7 @@ The default render. Nothing changes in how a story is written, built or checked 
 ## NATIVE 2.5D (owner, Dec 30: "It's perfect, this is the new format from now on") — replaces scene.py, realism(), flow(), rk_trucks and the THREE.JS bake
 
 Trucks in film.js (Dec 30): `rig(p, t => x, y, dir, {col, box, driver})` = one that moves, `fleet(p, [[x, colour, 'cam'|'right'|'left', y]…])` = parked ones; `yard(p, {turn})` rotates the mountains so places differ. `dashcam/scene.js` has a giant windshield (`glass()`) to copy.
+`panel(p, [x,y,z], w, h, draw(c,W,H,t), {post, frame})` = a board whose picture is alive; `eld8/scene.js` has a tablet that dies (`eld()`) and a paper log with a giant pencil (`paper()`).
 
 Flat inked puppets in a true 3D world, written directly in three.js. No Blender. Script, facts, voice, plug, captions, callouts, sfx, caption file and hook log work exactly as before (`stories/<id>/`, no scene.py).
 - **Files:** scene = `studio/three/native/<scene>/scene.js` (template `sixteen/scene.js`; crash with physics: `gap25/`). `stories/<id>/edit.json` = `{"engine":"native","scene":"<scene>","frames":round(video_end*30),"fps":30,"shots":[],"edits":[{"t":<each place change>}]}`. script.json gets `"cap_y": 0.765` (captions on the free ground).

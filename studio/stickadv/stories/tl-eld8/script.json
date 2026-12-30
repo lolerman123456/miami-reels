@@ -1,0 +1,108 @@
+{
+ "title": "Eight Days on Paper",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "YOUR ELD DIED. YOU HAVE 8 DAYS.",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Your electronic logbook just died. You can still drive, for up to eight days."
+  },
+  {
+   "text": "Theo's two states from home when his screen goes black."
+  },
+  {
+   "text": "First deadline. Twenty-four hours to tell his company, in writing."
+  },
+  {
+   "text": "Next, he grabs paper. He fills in today, plus the last seven days."
+  },
+  {
+   "text": "If he can still pull those days off the device, he skips that part."
+  },
+  {
+   "text": "Then he logs by hand, every day, until it's fixed."
+  },
+  {
+   "text": "His company gets eight days to fix it."
+  },
+  {
+   "text": "Here's the catch. The blank paper has to be in the truck before it breaks. Enough for eight days. No paper? That's its own violation."
+  },
+  {
+   "text": "Theo had his. So he keeps rolling, and finds his next load free on TruLoader. All load boards in one."
+  },
+  {
+   "text": "Check for that paper before your screen dies."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "died",
+   "line": 0,
+   "text": "ELD: DEAD",
+   "color": "red"
+  },
+  {
+   "word": "Twenty",
+   "line": 2,
+   "text": "24 HOURS: TELL THEM",
+   "color": "yellow"
+  },
+  {
+   "word": "seven",
+   "line": 3,
+   "text": "TODAY + LAST 7 DAYS",
+   "color": "green"
+  },
+  {
+   "word": "eight",
+   "line": 6,
+   "text": "8 DAYS TO FIX IT",
+   "color": "yellow"
+  },
+  {
+   "word": "before",
+   "line": 7,
+   "text": "PAPER FIRST",
+   "color": "red"
+  },
+  {
+   "word": "violation",
+   "line": 7,
+   "text": "VIOLATION",
+   "color": "red"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "died",
+   "line": 0,
+   "kind": "buzz"
+  },
+  {
+   "word": "seven",
+   "line": 3,
+   "kind": "ding"
+  },
+  {
+   "word": "catch",
+   "line": 7,
+   "kind": "thump"
+  },
+  {
+   "word": "violation",
+   "line": 7,
+   "kind": "buzz"
+  }
+ ],
+ "cap_y": 0.765
+}
