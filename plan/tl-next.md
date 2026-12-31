@@ -42,3 +42,14 @@ Pulled Dec 31, Instagram: skip rate is fine (median about 24%) and does NOT deci
 - T5. "Get the dock to sign your arrival time. That's how you get paid for waiting."
 - T6. "A little heavy at the scale? Check your fuel. A hundred gallons weighs about 700 pounds."
 - T7. "Walk past every wheel when you stop. If one feels hotter than the rest, don't drive yet." Hand near it, never on it.
+
+### REAL COMPLAINTS (owner, Dec 31: "look up on Reddit things that happen to truckers or pet peeves or things you can fix"). Reddit blocks automated reading; taken from The Truckers Report forum, trucking news and ATRI surveys. Waiting for the owner's pick.
+- P1. "In Washington, a warehouse has to let you use the bathroom." RCW 70.54.500, since July 23, 2023: shippers and receivers, existing restrooms, safety exception; sources disagree on the fine, check. To: a driver who got told no.
+- P2. "The officer who wrote you up can't decide your appeal anymore." DataQs reform, requests from Sept 18, 2026; first answer within 21 days; free. Not a replacement for court. Read the FMCSA page first.
+- P3. "Your trailer brakes froze overnight. Don't pour rubbing alcohol in the line." Air brake antifreeze instead (rubbing alcohol eats the rubber); chock both ways, never strike a brake loose in gear (NIOSH death report). Season: now.
+- P4. "The pins won't let go and you've been pulling that handle for ten minutes." Build full air first, then rock gently; check the pins are locked again after.
+- P5. "Drivers get stuck waiting at four out of ten stops, and about half the bills for it never get paid." ATRI 2024 study, 2023 data: 39% of stops; under 50% of detention invoices paid.
+- P6. "A tow company can hold your truck until you pay. Take these photos first." ATRI: 82.7% of carriers saw excessive rates; check what helps in a dispute.
+- P7. "You're at a red light trying to turn right, and a car stops past the white line." Skit for car drivers, from the truck's view.
+- P8. "He finished fueling twenty minutes ago. His truck is still at the pump." Skit; pull forward past the line.
+- P9. "He's going 63. You move over to pass him. Now he's going 72." Skit.
