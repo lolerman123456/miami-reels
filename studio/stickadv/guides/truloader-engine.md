@@ -518,3 +518,15 @@ Occasional, never forced: 1–3 per video, on the word that names the part. This
 - **Build it for the close-up:** a detail version of the part with its real shape (bolts, edges, seams, tread, threads), fine surface detail (scratches, dust, rust, grain, oil film, heat colour) and something moving at that scale (sparks, grit, vapour, a drip, a trembling needle). Photo-like materials and no cartoon ink line on the part (`ink: 0`); characters stay flat and inked.
 - **Camera:** part of the running move: fly in, keep drifting 0.8–1.5 s, fly out to the action. Shallow focus on the part. Keep the caption zone readable.
 - **Check:** one still per zoom at 540x960 or larger, 4+ samples. Flat, blurry, plastic-looking or low-poly = add detail or drop the zoom.
+
+## PACE AND OPENING (owner, Dec 31 day): halfway between lobster and dashcam
+| per ~37 s | lobster | **target** | dashcam |
+|---|---|---|---|
+| sounds | 143 | **~190** | 243 |
+| cuts | 6 | **8–10** | 12 |
+| spins + flips | ~6–9 | **10–12** | 16 |
+| throws, dives, falls | 0 | **3–4** | 7 |
+| words a minute | 222 | **225–230** | 232 |
+- Something new about every 1.3–1.5 s; no shot holds the same picture for more than ~2 s (tl-ramp's ticket and ramp-sign shots sat too long).
+- **Opening:** frame 1 is mid-action in the wildest true moment. Zoom into its key detail by ~1.5 s (built to the MACRO ZOOMS standard), then pull out to the whole scene. One zoom only. Keep it clear of the hook box (lands ~0.9 s, top of frame). Write the opening moment and its detail in concept.md.
+- Count `cues.json`, `edit.json` cuts and the acts before rendering, and compare with this table.
