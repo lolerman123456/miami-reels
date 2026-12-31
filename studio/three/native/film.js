@@ -116,3 +116,7 @@ export * from './action.js';
 export { shape, kf, DRIVER, hold, ss, mix, clamp, rnd, back, particles, logo };
 
 export { BUILD, tallness };
+
+// Calm camera (owner, Dec 31: "less camera movements since truckers are older"): keeps a shot's framing but shrinks its swing around the average view.
+// k = how much of the movement stays (0 = locked, 1 = as written). Use it on every shot that stays in one place; flights between places stay as written.
+export const calm = (shot, k = .3, roll = 0) => { const n = shot.length, av = i => shot.reduce((a, s) => a + s[i], 0) / n, m = [0, 1, 2, 3, 4, 5, 6, 7].map(av); return shot.map(s => s.map((v, i) => i === 0 ? v : i === 8 ? (v || 0) * roll : i > 7 ? v : m[i] + (v - m[i]) * k)); };
