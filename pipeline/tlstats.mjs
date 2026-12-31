@@ -66,8 +66,9 @@ if (igAcc) {
     for (const m of j.data || []) {
       if (Date.parse(m.timestamp.replace(/([+-]\d\d)(\d\d)$/, '$1:$2')) < since) continue;
       const x = await ins(m.id, user, 'views,reach,saved,shares,total_interactions,ig_reels_avg_watch_time');
+      const k = await ins(m.id, user, 'reels_skip_rate'); if (k.error && !ig.length) console.log('skip rate:', k.error.replace(/EAA[A-Za-z0-9]+/g, '***'));  // share of viewers who leave in the first 3 s
       ig.push({ id: m.id, at: m.timestamp, url: m.permalink, cap: (m.caption || '').split('\n')[0].slice(0, 90), likes: m.like_count, comments: m.comments_count,
-                views: x.views ?? null, reach: x.reach ?? null, shares: x.shares ?? null, saves: x.saved ?? null, avg_ms: x.ig_reels_avg_watch_time ?? null });
+                views: x.views ?? null, reach: x.reach ?? null, shares: x.shares ?? null, saves: x.saved ?? null, avg_ms: x.ig_reels_avg_watch_time ?? null, skip: k.reels_skip_rate ?? null });
     }
   } catch (e) { console.log('Instagram:', String(e.message).replace(/access_token=[^&\s]+/g, 'access_token=***').replace(/EAA[A-Za-z0-9]+/g, '***')); }
 } else console.log('Instagram @truloader not visible to the token');
@@ -80,8 +81,8 @@ const sec = ms => ms == null ? '?' : (ms / 1000).toFixed(1) + 's';
 const md = [`# TruLoader performance (last ${days} days, pulled ${out.at.slice(0, 16)}Z)`, '',
   '## Facebook Page Reels (sorted by plays)', '', '| date | video | plays | reach | avg watch | hook | first line |', '|---|---|---|---|---|---|---|',
   ...[...fb].sort((a, b) => (b.plays || 0) - (a.plays || 0)).map(r => `| ${r.at.slice(0, 10)} | ${r.video || '?'} | ${r.plays ?? '?'} | ${r.reach ?? '?'} | ${sec(r.avg_ms)} | ${r.hook || ''} | ${(r.first || r.cap).slice(0, 70)} |`),
-  '', '## Instagram @truloader (sorted by views)', '', '| date | video | views | reach | likes | shares | saves | avg watch | hook |', '|---|---|---|---|---|---|---|---|---|',
-  ...[...ig].sort((a, b) => (b.views || 0) - (a.views || 0)).map(r => `| ${r.at.slice(0, 10)} | ${r.video || '?'} | ${r.views ?? '?'} | ${r.reach ?? '?'} | ${r.likes ?? '?'} | ${r.shares ?? '?'} | ${r.saves ?? '?'} | ${sec(r.avg_ms)} | ${r.hook || r.cap.slice(0, 50)} |`)];
+  '', '## Instagram @truloader (sorted by views)', '', '| date | video | views | reach | likes | shares | saves | avg watch | skip rate | hook |', '|---|---|---|---|---|---|---|---|---|---|',
+  ...[...ig].sort((a, b) => (b.views || 0) - (a.views || 0)).map(r => `| ${r.at.slice(0, 10)} | ${r.video || '?'} | ${r.views ?? '?'} | ${r.reach ?? '?'} | ${r.likes ?? '?'} | ${r.shares ?? '?'} | ${r.saves ?? '?'} | ${sec(r.avg_ms)} | ${r.skip == null ? '?' : (+r.skip).toFixed(1) + '%'} | ${r.hook || r.cap.slice(0, 50)} |`)];
 fs.writeFileSync(path.join(ROOT, 'state', 'tlstats.md'), md.join('\n') + '\n');
 
 // Data loop (owner, Dec 28): rank every video 48 h+ old so the night build makes more of what wins and stops what flops.
