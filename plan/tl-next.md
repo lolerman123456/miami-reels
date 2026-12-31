@@ -22,3 +22,14 @@ Build the first unchecked line, tick it when the video is on the ready list. Pla
 - [ ] M7. (owner, Dec 31) GETTING PAID: "The broker won't pay you? You can go after their $75,000 bond." 49 CFR 387.307; how to file the claim step by step.
 
 Reserve: unopened beer (392.5) · 24 hours awake (NIOSH) · front tire blowout (CDL manual) · 400 gallons NY to LA · 1976 vs today · own-car ticket 30 days (383.31) · two tailgating tickets (383.51) · CBD (ODAPC)
+
+## SEND-WORTHY (owner, Dec 31: "skip rates are good, now we need shares to go up: information videos that are engaging with a good skip rate but will get sent")
+Pulled Dec 31, Instagram: skip rate is fine (median about 24%) and does NOT decide sends (tl-idle 15.7% skip, 0 sends; tl-nolog 36.9% skip, 87 sends). Three videos made 89% of all sends: tl-split, tl-ca55, tl-nolog. What they share: a rule about hours or a place that many drivers don't know or argue about, and that changes another driver's day. Object trivia, how-it-works and story videos got almost none. Waiting for the owner to pick and order:
+- S1. "Stuck at a dock for three hours? That can stop your fourteen-hour clock." 395.1(g)(1)(ii)-(iii): only counts paired with 7+ hours in the sleeper, 10 total. Must not be a repeat of tl-split. To: a driver stuck at a dock.
+- S2. "You have the right to see what the broker got paid on your load." 371.3(c); many contracts ask carriers to waive it. New FMCSA proposal Dec 9, 2026, comments due Feb 8, 2027 (check the text). To: an owner-operator.
+- S3. "If you drove trucks in the military, you may not have to take the CDL road test." 383.77: 2 years, within 1 year of leaving, state decides. To: a veteran.
+- S4. "Your co-driver can sit up front for three hours and still be on break." 395.1(g)(1)(i)(D): right before or after 7+ hours in the sleeper, truck moving. To: a co-driver.
+- S5. "In Michigan, cars can go 75. Your truck has to stay at 65." MCL 257.627; check pending HB 6272. To: someone running through Michigan.
+- S6. "You can drive this truck for a living without a CDL." 383.5: under 26,001 lb, no placarded hazmat, under 16 seats. To: a friend who needs a job.
+- S7. "Hauling farm loads? The first 150 miles don't count against your hours." 395.1(k): air miles, harvest and planting periods set by each state. To: a produce driver.
+- S8. "Drive a small delivery truck? Your boss may owe you overtime." FLSA small vehicle exception, 10,000 lb or less (DOL Fact Sheet 19; read the page itself first). To: a delivery driver.
