@@ -107,14 +107,19 @@ void main(){ float dz=texture2D(tD,vUv).r; vec3 col=texture2D(tC,vUv).rgb; vec4 
   const mips = [1, 2, 3, 4, 5, 6].map(i => RT(Math.max(2, W >> i), Math.max(2, H >> i))), ups = mips.map(m => RT(m.width, m.height));
   const down = SM(`uniform sampler2D t; uniform vec2 p; uniform float k; varying vec2 vUv; void main(){ vec3 c=(texture2D(t,vUv+p).rgb+texture2D(t,vUv-p).rgb+texture2D(t,vUv+p*vec2(1,-1)).rgb+texture2D(t,vUv-p*vec2(1,-1)).rgb)*.25; gl_FragColor=vec4(c,1.); }`, { t: V(null), p: V(new T.Vector2()), k: V(0) });
   const up = SM(`uniform sampler2D a,b; uniform vec2 p; varying vec2 vUv; void main(){ vec3 c=texture2D(b,vUv).rgb*4.; for(int i=0;i<4;i++){ float s=i<2?1.:-1.; vec2 o=vec2(i%2==0?1.:-1.,s)*p; c+=texture2D(b,vUv+o).rgb*1.+texture2D(b,vUv+o*vec2(1,0)).rgb+texture2D(b,vUv+o*vec2(0,1)).rgb; } gl_FragColor=vec4(texture2D(a,vUv).rgb*.55+c/16.*.75,1.); }`, { a: V(null), b: V(null), p: V(new T.Vector2()) });
-  const gu = { t: V(acc.texture), b: V(null), m: V(null), uF: V(0), uRes: V(new T.Vector2(W, H)), uExp: V(1), uCA: V(0), uSunS: V(new T.Vector3()) };
-  const grade = SM(`uniform sampler2D t,b,m; uniform vec2 uRes; uniform float uF,uExp,uCA; uniform vec3 uSunS; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+  const gu = { t: V(acc.texture), b: V(null), m: V(null), uF: V(0), uRes: V(new T.Vector2(W, H)), uExp: V(1), uCA: V(0), uSunS: V(new T.Vector3()), uTr: V(new T.Vector4(0, 0, 0, 1)) };
+  const grade = SM(`uniform sampler2D t,b,m; uniform vec2 uRes; uniform float uF,uExp,uCA; uniform vec3 uSunS; uniform vec4 uTr; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+vec2 mir(vec2 u){ return 1.-abs(1.-mod(u,2.)); }
 vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
-void main(){ vec2 d=vUv-.5; vec3 c=vec3(texture2D(t,vUv+d*uCA).r,texture2D(t,vUv).g,texture2D(t,vUv-d*uCA).b); vec3 bl=texture2D(b,vUv).rgb; c+=max(c-texture2D(m,vUv).rgb,-c*.5)*.16; c=mix(c,bl,.045)+max(bl-1.1,0.)*.10;
+void main(){ vec2 d=vUv-.5, u0=.5+d*uTr.w; vec3 c=vec3(texture2D(t,mir(u0+d*uCA)).r,texture2D(t,mir(u0)).g,texture2D(t,mir(u0-d*uCA)).b); if(abs(uTr.x)+abs(uTr.y)+uTr.z>.0005){ float j=h(vUv*uRes+uF)-.5; c=vec3(0.); for(int i=0;i<28;i++){ float k=(float(i)+.5+j)/28.-.5; c+=min(texture2D(t,mir(u0+uTr.xy*k-d*uTr.z*(k+.5))).rgb,vec3(6.)); } c/=28.; } vec3 bl=texture2D(b,vUv).rgb; c+=max(c-texture2D(m,vUv).rgb,-c*.5)*.16; c=mix(c,bl,.045)+max(bl-1.1,0.)*.10;
  c*=uExp*(1.-.42*smoothstep(.35,.95,length(d*vec2(.95,1.)))); c=aces(c*.70); float l=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(l),c,1.22); c+=(vec3(.010,.022,.060)*(1.-smoothstep(0.,.45,l))+vec3(.03,.012,-.03)*smoothstep(.5,1.,l)); c=mix(c,c*c*(3.-2.*c),.62);
  c=pow(clamp(c,0.,1.),vec3(1./2.2)); c+=(h(vUv*uRes+uF)-.5)*.022; gl_FragColor=vec4(c,1.); }`, gu);
   const scene = new T.Scene(); scene.environment = env; scene.environmentIntensity = .60; const sun = new T.DirectionalLight('#ffd6a2', 6.2), cam = new T.PerspectiveCamera(50, W / H, .12, 6000); sun.castShadow = true; const SMAP = 2048; sun.shadow.mapSize.set(SMAP, SMAP); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035; scene.add(sun, sun.target);
   const c0 = new T.Color(0), rt = new T.Vector3(), upv = new T.Vector3(), fw = new T.Vector3(), jl = new T.Vector3();
+  // scene changes (owner, Dec 31: "a millisecond blur or a bounce instead of abruptly switching"): about 3 frames before and 4-8 after every cut. whip = sideways blur, bounce = lands a little too close and springs back, zoom = blur towards the middle.
+  // sc.transitions: false = plain cuts, or a list of kinds in cut order
+  function transition(sc, f) { const L = sc.transitions ?? ['whip', 'bounce', 'zoom'], E = sc.edits ?? []; if (!L || !E.length) return [0, 0, 0, 1]; const t = f / sc.fps + 1e-4; let i = 0; for (let k = 1; k < E.length; k++) if (Math.abs(t - E[k]) < Math.abs(t - E[i])) i = k; const d = t - E[i], K = L[i % L.length], a = d < 0 ? Math.max(0, 1 + d / .10) ** 1.6 : Math.max(0, 1 - d / .14) ** 1.6, s = i % 2 ? -1 : 1, spring = d < 0 ? 0 : Math.exp(-9 * d) * Math.cos(24 * d);
+    if (K === 'cut' || d < -.1 || d > .5) return [0, 0, 0, 1]; if (K === 'whip') return [s * .42 * a, .03 * a, 0, 1 - .05 * a]; if (K === 'bounce') return [0, .10 * a, .06 * a, d < 0 ? 1 - .10 * a : 1 - .11 * spring]; return [0, 0, .40 * a, 1 - .16 * a]; }
   function frame(sc, f, NS = NS0) {
     R.setRenderTarget(acc); R.setClearColor(c0, 0); R.clear();
     for (let s = 0; s < NS; s++) { const t = Math.max(0, f / sc.fps + ((s + .5) / NS - .5) * (sc.shutter ?? .55) / sc.fps), C = sc.update(t, cam, s); // C: {focus, half, dof, aperture}
@@ -124,7 +129,7 @@ void main(){ vec2 d=vUv-.5; vec3 c=vec3(texture2D(t,vUv+d*uCA).r,texture2D(t,vUv
       R.setRenderTarget(G); R.setClearColor(c0, 0); R.clear(); R.render(scene, cam);
       cu.uIP.value.copy(cam.projectionMatrixInverse); cu.uP.value.copy(cam.projectionMatrix); cu.uVW.value.copy(cam.matrixWorld); cu.uCam.value.copy(cam.position); cu.uSM.value.copy(sun.shadow.matrix); cu.tSh.value = sun.shadow.map.depthTexture ?? sun.shadow.map.texture; cu.uJ.value.set(halton(s + 1, 2), halton(s + 1, 3), 0, 0); cu.uW.value = 1 / NS; pass(comp, acc); if (s % 4 === 3) R.getContext().finish(); /* short GPU jobs: long queues get the session killed */ }
     let src = acc.texture; mips.forEach((m, i) => { down.uniforms.t.value = src; down.uniforms.p.value.set(.5 / m.width, .5 / m.height); pass(down, m); src = m.texture; }); let b = mips[5].texture; for (let i = 4; i >= 0; i--) { up.uniforms.a.value = mips[i].texture; up.uniforms.b.value = b; up.uniforms.p.value.set(1 / mips[i + 1].width, 1 / mips[i + 1].height); pass(up, ups[i]); b = ups[i].texture; }
-    gu.b.value = b; gu.m.value = mips[2].texture; gu.uF.value = f % 97; gu.uCA.value = sc.ca ?? .0016; gu.uExp.value = sc.exposure ?? 1; pass(grade, null);
+    gu.uTr.value.set(...transition(sc, f)); gu.b.value = b; gu.m.value = mips[2].texture; gu.uF.value = f % 97; gu.uCA.value = sc.ca ?? .0016; gu.uExp.value = sc.exposure ?? 1; pass(grade, null);
   }
   return { T, R, scene, sun, cam, frame, canvas, env, cu, W, H };
 }

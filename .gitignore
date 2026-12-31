@@ -16,3 +16,4 @@ posts/*/*.png
 .igdev/
 .ig-settings.json
 __pycache__/
+studio/stickadv/stories/*/sfx.wav

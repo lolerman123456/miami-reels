@@ -537,3 +537,12 @@ Occasional, never forced: 1–3 per video, on the word that names the part. This
 - Room for one: `kit/retime.py STORY SPEED lead:.62 3:14:.32` speeds the finished narration up and opens a pause at the start or after a word (line:word from 0), so no new ElevenLabs voicing is needed. ~225–230 words a minute.
 - Opening on a face: `rig(..., { res: 3.2 })` sharpens the driver for the close-up; tl-ramp holds the face ~0.45 s, then whips out by ~0.95 s, as the narrator starts at 0.62 s.
 - Check: mix voice + sfx, transcribe it; every narrated word must still come back.
+
+## CAST (owner, Dec 31): Robert leads, everyone else looks different
+- `ROBERT()` = regular lead (male voice). Driver in a rig: `{ ...ROBERT(), base: 60 }`.
+- `person({ build })`: avg, big, heavy, skinny, tall, giant, short, stocky, petite, curvy, or your own numbers `{ w, leg, torso, arm, limb, hand, head, belly, hips }`. `style`: short, spiky, crew, bald, sides, curly, long, wavy, bob, pony (+ `bun`). Clothes: `over` jacket | hoodie | overalls, `skirt`, `shorts`, `sleeves: 'short'`, `straps`, `tex`, `vest`, `hat`. `beard`, `tash`, `old`.
+- `anyone(n)` = a ready-made different person for every number. `tallness(look)` = height against the average (things held over the head, tall people near signs).
+- Look at the whole cast: `tools/stills.sh cast OUT 1,3,5,7,9,11` (scene `cast/`; it writes tl-ramp's cues.json/edit.json, restore them with git afterwards).
+
+## SCENE CHANGES (owner, Dec 31)
+Every cut gets a very short whip blur, bounce or zoom blur by itself. Don't put key text or a gag in the first 0.15 s after a cut. A cut inside one place that should stay invisible: `F.transitions` with `'cut'` at that position.
