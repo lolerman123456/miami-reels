@@ -59,3 +59,12 @@ Pulled Dec 31, Instagram: skip rate is fine (median about 24%) and does NOT deci
 - P7. "You're at a red light trying to turn right, and a car stops past the white line." Skit for car drivers, from the truck's view.
 - P8. "He finished fueling twenty minutes ago. His truck is still at the pump." Skit; pull forward past the line.
 - P9. "He's going 63. You move over to pass him. Now he's going 72." Skit.
+
+### CRAZY TRICKS AND FACTS (owner, Dec 31: "keep looking for crazy tricks and information"). Waiting for the owner's pick.
+- C1. "Your truck is making a weird noise. Hold the seat belt to your ear." Old-timer trick, The Truckers Report forum: the belt carries sound like a stethoscope. Forum only, no official source: say "old drivers do this". The PASSENGER does it with a spare stretch of belt; the driver stays buckled and watches the road.
+- C2. "Don't park on fresh snow with hot tires. They can freeze to the ground." Roll back and forth a few times first to pack the snow and cool the tires. Forum; look for a second source. In season now.
+- C3. "Your company has a score from 1 to 100. At 75 or higher, inspectors check you first." FMCSA ISS algorithm PDF: 75-100 inspect, 50-74 optional, under 50 pass. The score belongs to the company, the officer still decides. Show how to look it up.
+- C4. "You wake up and drive right away. For a few minutes, your brain can work worse than if you were drunk." Wright et al., JAMA 2006: 16 people, worst in the first 3 minutes; FMCSA says wait at least 15 minutes. Say "can", small study.
+- C5. "The shipper asks how you want it loaded. Say: like a forty-eight." Keeps a heavy load off the last 5 feet of a 53-foot trailer. Forum; check with a loading guide.
+- C6. "Look at one text at 55, and you drive a football field blind." FMCSA: 4.6 seconds, 371 feet.
+- C7. "After 7 at night, most truck parking is gone." ATRI parking diaries, 2016: 56 minutes a day lost looking. Old data, say the year.
