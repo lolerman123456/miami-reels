@@ -2,7 +2,7 @@
 **Owner approved this list Dec 30: "these are good, use them for upcoming videos and work around these same concepts".** When fewer than 4 unchecked lines are left, add new ones in the same mix of kinds (money, story, driving, how it works, brands/design, what if, traffic, rule), never two of the same kind in a row.
 Build the first unchecked line, tick it when the video is on the ready list. Plain hook wording, sources.md for every fact.
 
-- [ ] 1. MONEY: "This load pays $2,500. Watch how much the driver keeps." 1,000 miles; ATRI 2026 report: $2.336/mile average (includes driver wages). Check the category split in the ATRI report itself.
+- [x] 1. MONEY: "This load pays $2,500. Watch how much the driver keeps." 1,000 miles; ATRI 2026 report: $2.336/mile average (includes driver wages). Check the category split in the ATRI report itself.
 - [ ] 2. STORY: "This thief stole a whole truckload, and the warehouse helped him load it." Fictitious pickup, about 25% of Q3 2026 thefts (CargoNet). Show what happened and how to check a pickup, never a how-to for thieves.
 - [ ] 3. DRIVING: "Your brakes stop working halfway down a mountain. Here's what to do." CDL manual: low gear, escape ramp.
 - [ ] 4. HOW IT WORKS: "That loud noise a truck makes going downhill is the engine slowing it down." Compression release (Jake) brake.
