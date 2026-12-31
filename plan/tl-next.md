@@ -5,12 +5,20 @@ Build the first unchecked line, tick it when the video is on the ready list. Pla
 - [x] 1. MONEY: "This load pays $2,500. Watch how much the driver keeps." 1,000 miles; ATRI 2026 report: $2.336/mile average (includes driver wages). Check the category split in the ATRI report itself.
 - [x] 2. (tl-lobster) STORY: "This thief stole a whole truckload, and the warehouse helped him load it." Fictitious pickup, about 25% of Q3 2026 thefts (CargoNet). Show what happened and how to check a pickup, never a how-to for thieves.
 - [x] 3. DRIVING: "Your brakes stop working halfway down a mountain. Here's what to do." CDL manual: low gear, escape ramp.
+- [ ] (owner, Dec 31: "do number 6") tl-paystates. MONEY MAP: "Loads from these five states pay the most per mile this week." truloader.com top-lanes, week of Dec 28; twist: few loads in West Virginia, 1,584 in Illinois. Must post by Jan 3. Can come back with new numbers.
 - [ ] 4. HOW IT WORKS: "That loud noise a truck makes going downhill is the engine slowing it down." Compression release (Jake) brake.
+- [ ] M1. (owner, Dec 31) MONEY: "This load pays $2,000. This one pays $1,600. Take the $1,600." Both 500 loaded miles; 300 empty vs 20 empty; at ATRI $2.336 a mile he keeps about $131 vs $385. Not a repeat of tl-keeps: this one is a choice between two loads.
 - [ ] 5. BRANDS: "Peterbilt or Freightliner: which one costs less to run?" Long-nose Peterbilt 389 vs Freightliner Cascadia. 2025 US Class 8 share: Freightliner 35.4%, Peterbilt 15.1% (ATD via FleetOwner). Mpg numbers so far are blogs/owners only: find a solid source or stay qualitative. Fair to both, no invented claims.
+- [ ] M2. (owner, Dec 31) MONEY: "Before you take a $3,000 load, check what pays to get you back." $3,000 out + $700 back = $3,700; $2,200 each way = $4,400 for the same miles (example numbers, say so).
 - [ ] 6. WHAT IF: "What happens if every truck in America stops tonight?" Get the original ATA report "When Trucks Stop, America Stops" for the timeline first.
+- [ ] M3. (owner, Dec 31) MONEY: "If a load pays less than this per mile, you're paying to drive it." Robert's own number: monthly bills divided by miles, plus fuel. Cheat sheet to save.
 - [ ] 7. TRAFFIC: "Your lane is closing. Don't merge yet." Zipper merge; say to follow the signs (some states want early merging).
+- [ ] M4. (owner, Dec 31) FUEL: "Diesel costs $1.25 more a gallon in California. Fill up before you cross." EIA Dec 28: CA $6.306, West Coast without CA $5.055. FIRST work out what is left after IFTA (tax follows the miles, see tl-ifta) and use that number; refresh prices.
 - [ ] 8. RULE: "Your wife needs written permission to ride in your truck." 49 CFR 392.60.
+- [ ] M5. (owner, Dec 31) FUEL MAP: "Same truck, same 150 gallons. Here it costs $153 more." EIA Dec 28: Gulf Coast $4.379, Central Atlantic $5.398. Refresh prices before building; mention that fuel tax follows the miles.
 - [ ] 9. HOW IT WORKS: "If a truck loses all its air, the brakes lock on." Spring brakes come fully on at 20 to 45 psi (CDL manual). Not a repeat of tl-gladhands (crossed lines).
+- [ ] M6. (owner, Dec 31) MONEY: "In Michigan, this trailer pays $4.47 a mile. This one pays $6.31." Dry van vs reefer, top-lanes by equipment; refresh numbers, source why reefers pay more (and cost more to run).
 - [ ] 10. TRUCK DESIGN: "Trucks in Europe have flat noses. American trucks don't. Here's why." Length laws: confirm EU and US rules first.
+- [ ] M7. (owner, Dec 31) GETTING PAID: "The broker won't pay you? You can go after their $75,000 bond." 49 CFR 387.307; how to file the claim step by step.
 
-Reserve: unopened beer (392.5) · 24 hours awake (NIOSH) · front tire blowout (CDL manual) · 400 gallons NY to LA · 1976 vs today · own-car ticket 30 days (383.31) · two tailgating tickets (383.51) · broker $75,000 bond (387.307) · CBD (ODAPC)
+Reserve: unopened beer (392.5) · 24 hours awake (NIOSH) · front tire blowout (CDL manual) · 400 gallons NY to LA · 1976 vs today · own-car ticket 30 days (383.31) · two tailgating tickets (383.51) · CBD (ODAPC)
