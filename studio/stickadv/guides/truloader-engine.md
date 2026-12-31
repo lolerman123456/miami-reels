@@ -511,3 +511,10 @@ Flat inked puppets in a true 3D world, written directly in three.js. No Blender.
 
 ## Action level (owner, Dec 31, test)
 One notch calmer than tl-keeps: every spin, jump and sound has a cause in the story; ~8–10 spins, 140–200 sounds, 6–10 cuts, camera always moving in one readable sweep. Reference `studio/three/native/lobster/`. Bad actors' trucks: `rig(..., { plain: true })`, no logo.
+
+## MACRO ZOOMS (owner, Dec 31)
+Occasional, never forced: 1–3 per video, on the word that names the part. This replaces the fixed "2+ macro material shots" in CARTOON ACTION.
+- **Pick it in concept.md:** which exact part, on which word, and what the viewer learns from seeing it that close. No answer = no zoom.
+- **Build it for the close-up:** a detail version of the part with its real shape (bolts, edges, seams, tread, threads), fine surface detail (scratches, dust, rust, grain, oil film, heat colour) and something moving at that scale (sparks, grit, vapour, a drip, a trembling needle). Photo-like materials and no cartoon ink line on the part (`ink: 0`); characters stay flat and inked.
+- **Camera:** part of the running move: fly in, keep drifting 0.8–1.5 s, fly out to the action. Shallow focus on the part. Keep the caption zone readable.
+- **Check:** one still per zoom at 540x960 or larger, 4+ samples. Flat, blurry, plastic-looking or low-poly = add detail or drop the zoom.
