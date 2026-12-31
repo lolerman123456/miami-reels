@@ -1,1 +1,673 @@
-{"weekStart":"2026-12-28","weekEnd":"2027-01-03","generatedAt":"2026-12-31T20:01:20.325571Z","equipment":"all","lanes":[{"rank":1,"origin":{"city":"Anderson","state":"CA","lat":40.4481,"lng":-122.2979},"destination":{"city":"Sparks","state":"NV","lat":39.5097,"lng":-119.938},"avgRatePerMile":5.91,"avgRate":1052,"miles":178,"loadCount":25,"equipment":"flatbed"},{"rank":2,"origin":{"city":"Winston","state":"OR","lat":43.1224,"lng":-123.4128},"destination":{"city":"Tooele","state":"UT","lat":40.5454,"lng":-112.2983},"avgRatePerMile":5.29,"avgRate":3800,"miles":719,"loadCount":23,"equipment":"flatbed"},{"rank":3,"origin":{"city":"Martinsville","state":"VA","lat":36.6878,"lng":-79.8758},"destination":{"city":"Easton","state":"MD","lat":38.9806,"lng":-76.1423},"avgRatePerMile":5.09,"avgRate":1542,"miles":303,"loadCount":27,"changeVsLastWeekPct":-13.6,"equipment":"flatbed"},{"rank":4,"origin":{"city":"La Porte","state":"TX","lat":29.6656,"lng":-95.0193},"destination":{"city":"Austin","state":"TX","lat":30.223,"lng":-97.6782},"avgRatePerMile":5.07,"avgRate":1025,"miles":202,"loadCount":27,"changeVsLastWeekPct":-18.8,"equipment":"flatbed"},{"rank":5,"origin":{"city":"Weldon","state":"NC","lat":36.4273,"lng":-77.5953},"destination":{"city":"Rebersburg","state":"PA","lat":40.8195,"lng":-77.6477},"avgRatePerMile":5,"avgRate":1874,"miles":375,"loadCount":20,"changeVsLastWeekPct":-16.9,"equipment":"flatbed"},{"rank":6,"origin":{"city":"Franklin","state":"VA","lat":36.678,"lng":-76.9228},"destination":{"city":"Orange","state":"VA","lat":37.9428,"lng":-78.1141},"avgRatePerMile":4.75,"avgRate":722,"miles":152,"loadCount":40,"equipment":"flatbed"},{"rank":7,"origin":{"city":"Houston","state":"TX","lat":29.7631,"lng":-95.3629},"destination":{"city":"San Antonio","state":"TX","lat":29.4349,"lng":-98.4964},"avgRatePerMile":4.5,"avgRate":1023,"miles":228,"loadCount":36,"changeVsLastWeekPct":-13,"equipment":"flatbed"},{"rank":8,"origin":{"city":"Florien","state":"LA","lat":31.4439,"lng":-93.456},"destination":{"city":"Houston","state":"TX","lat":29.7621,"lng":-95.3721},"avgRatePerMile":4.4,"avgRate":858,"miles":195,"loadCount":24,"equipment":"flatbed"},{"rank":9,"origin":{"city":"New Haven","state":"CT","lat":41.3132,"lng":-72.9297},"destination":{"city":"Rutland","state":"VT","lat":43.4839,"lng":-72.8781},"avgRatePerMile":4.4,"avgRate":836,"miles":190,"loadCount":28,"changeVsLastWeekPct":-5.9,"equipment":"flatbed"},{"rank":10,"origin":{"city":"Baltimore","state":"MD","lat":39.2977,"lng":-76.6177},"destination":{"city":"Middleton","state":"NH","lat":43.1241,"lng":-70.8324},"avgRatePerMile":4.35,"avgRate":2141,"miles":492,"loadCount":49,"changeVsLastWeekPct":-7.9,"equipment":"flatbed"}],"topStates":[{"state":"WV","avgRatePerMile":4.99,"loadCount":128},{"state":"OR","avgRatePerMile":4.87,"loadCount":105},{"state":"PA","avgRatePerMile":4.66,"loadCount":1216},{"state":"IA","avgRatePerMile":4.62,"loadCount":259},{"state":"MI","avgRatePerMile":4.62,"loadCount":784},{"state":"ID","avgRatePerMile":4.6,"loadCount":74},{"state":"NY","avgRatePerMile":4.58,"loadCount":606},{"state":"IL","avgRatePerMile":4.55,"loadCount":1584},{"state":"IN","avgRatePerMile":4.45,"loadCount":1092},{"state":"WA","avgRatePerMile":4.36,"loadCount":72}]}
+{
+ "all": {
+  "weekStart": "2026-12-28",
+  "weekEnd": "2027-01-03",
+  "generatedAt": "2026-12-31T22:02:23.431516Z",
+  "equipment": "all",
+  "lanes": [
+   {
+    "rank": 1,
+    "origin": {
+     "city": "Anderson",
+     "state": "CA",
+     "lat": 40.4481,
+     "lng": -122.2979
+    },
+    "destination": {
+     "city": "Sparks",
+     "state": "NV",
+     "lat": 39.5097,
+     "lng": -119.938
+    },
+    "avgRatePerMile": 5.91,
+    "avgRate": 1052,
+    "miles": 178,
+    "loadCount": 25,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 2,
+    "origin": {
+     "city": "Winston",
+     "state": "OR",
+     "lat": 43.1224,
+     "lng": -123.4128
+    },
+    "destination": {
+     "city": "Tooele",
+     "state": "UT",
+     "lat": 40.5454,
+     "lng": -112.2983
+    },
+    "avgRatePerMile": 5.29,
+    "avgRate": 3800,
+    "miles": 719,
+    "loadCount": 23,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 3,
+    "origin": {
+     "city": "Martinsville",
+     "state": "VA",
+     "lat": 36.6878,
+     "lng": -79.8758
+    },
+    "destination": {
+     "city": "Easton",
+     "state": "MD",
+     "lat": 38.9806,
+     "lng": -76.1423
+    },
+    "avgRatePerMile": 5.09,
+    "avgRate": 1542,
+    "miles": 303,
+    "loadCount": 27,
+    "changeVsLastWeekPct": -13.6,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 4,
+    "origin": {
+     "city": "La Porte",
+     "state": "TX",
+     "lat": 29.6656,
+     "lng": -95.0193
+    },
+    "destination": {
+     "city": "Austin",
+     "state": "TX",
+     "lat": 30.223,
+     "lng": -97.6782
+    },
+    "avgRatePerMile": 5.07,
+    "avgRate": 1025,
+    "miles": 202,
+    "loadCount": 27,
+    "changeVsLastWeekPct": -18.8,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 5,
+    "origin": {
+     "city": "Weldon",
+     "state": "NC",
+     "lat": 36.4273,
+     "lng": -77.5953
+    },
+    "destination": {
+     "city": "Rebersburg",
+     "state": "PA",
+     "lat": 40.8195,
+     "lng": -77.6477
+    },
+    "avgRatePerMile": 5,
+    "avgRate": 1874,
+    "miles": 375,
+    "loadCount": 20,
+    "changeVsLastWeekPct": -16.9,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 6,
+    "origin": {
+     "city": "Franklin",
+     "state": "VA",
+     "lat": 36.678,
+     "lng": -76.9228
+    },
+    "destination": {
+     "city": "Orange",
+     "state": "VA",
+     "lat": 37.9428,
+     "lng": -78.1141
+    },
+    "avgRatePerMile": 4.75,
+    "avgRate": 722,
+    "miles": 152,
+    "loadCount": 40,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 7,
+    "origin": {
+     "city": "Houston",
+     "state": "TX",
+     "lat": 29.7631,
+     "lng": -95.3629
+    },
+    "destination": {
+     "city": "San Antonio",
+     "state": "TX",
+     "lat": 29.4349,
+     "lng": -98.4964
+    },
+    "avgRatePerMile": 4.49,
+    "avgRate": 1020,
+    "miles": 228,
+    "loadCount": 37,
+    "changeVsLastWeekPct": -13.2,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 8,
+    "origin": {
+     "city": "Florien",
+     "state": "LA",
+     "lat": 31.4439,
+     "lng": -93.456
+    },
+    "destination": {
+     "city": "Houston",
+     "state": "TX",
+     "lat": 29.7621,
+     "lng": -95.3721
+    },
+    "avgRatePerMile": 4.4,
+    "avgRate": 858,
+    "miles": 195,
+    "loadCount": 25,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 9,
+    "origin": {
+     "city": "New Haven",
+     "state": "CT",
+     "lat": 41.3132,
+     "lng": -72.9297
+    },
+    "destination": {
+     "city": "Rutland",
+     "state": "VT",
+     "lat": 43.4839,
+     "lng": -72.8781
+    },
+    "avgRatePerMile": 4.4,
+    "avgRate": 836,
+    "miles": 190,
+    "loadCount": 28,
+    "changeVsLastWeekPct": -5.9,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 10,
+    "origin": {
+     "city": "Baltimore",
+     "state": "MD",
+     "lat": 39.2977,
+     "lng": -76.6177
+    },
+    "destination": {
+     "city": "Middleton",
+     "state": "NH",
+     "lat": 43.1241,
+     "lng": -70.8324
+    },
+    "avgRatePerMile": 4.35,
+    "avgRate": 2141,
+    "miles": 492,
+    "loadCount": 49,
+    "changeVsLastWeekPct": -7.9,
+    "equipment": "flatbed"
+   }
+  ],
+  "topStates": [
+   {
+    "state": "WV",
+    "avgRatePerMile": 5.03,
+    "loadCount": 131
+   },
+   {
+    "state": "OR",
+    "avgRatePerMile": 4.72,
+    "loadCount": 110
+   },
+   {
+    "state": "IA",
+    "avgRatePerMile": 4.66,
+    "loadCount": 266
+   },
+   {
+    "state": "PA",
+    "avgRatePerMile": 4.66,
+    "loadCount": 1227
+   },
+   {
+    "state": "MI",
+    "avgRatePerMile": 4.61,
+    "loadCount": 794
+   },
+   {
+    "state": "NY",
+    "avgRatePerMile": 4.58,
+    "loadCount": 613
+   },
+   {
+    "state": "IL",
+    "avgRatePerMile": 4.57,
+    "loadCount": 1613
+   },
+   {
+    "state": "IN",
+    "avgRatePerMile": 4.45,
+    "loadCount": 1103
+   },
+   {
+    "state": "WA",
+    "avgRatePerMile": 4.36,
+    "loadCount": 72
+   },
+   {
+    "state": "KY",
+    "avgRatePerMile": 4.34,
+    "loadCount": 602
+   }
+  ]
+ },
+ "dry_van": {
+  "weekStart": "2026-12-28",
+  "weekEnd": "2027-01-03",
+  "generatedAt": "2026-12-31T22:02:23.380365Z",
+  "equipment": "dry van",
+  "lanes": [
+   {
+    "rank": 1,
+    "origin": {
+     "city": "North Brunswick",
+     "state": "NJ",
+     "lat": 40.4529,
+     "lng": -74.4907
+    },
+    "destination": {
+     "city": "Blasdell",
+     "state": "NY",
+     "lat": 42.9453,
+     "lng": -78.7663
+    },
+    "avgRatePerMile": 3.03,
+    "avgRate": 1002,
+    "miles": 331,
+    "loadCount": 25,
+    "equipment": "dry van"
+   }
+  ],
+  "topStates": [
+   {
+    "state": "WV",
+    "avgRatePerMile": 5.34,
+    "loadCount": 61
+   },
+   {
+    "state": "WI",
+    "avgRatePerMile": 4.52,
+    "loadCount": 291
+   },
+   {
+    "state": "MI",
+    "avgRatePerMile": 4.47,
+    "loadCount": 366
+   },
+   {
+    "state": "PA",
+    "avgRatePerMile": 4.35,
+    "loadCount": 570
+   },
+   {
+    "state": "IL",
+    "avgRatePerMile": 4.31,
+    "loadCount": 724
+   },
+   {
+    "state": "CA",
+    "avgRatePerMile": 4.26,
+    "loadCount": 639
+   },
+   {
+    "state": "OH",
+    "avgRatePerMile": 4.17,
+    "loadCount": 822
+   },
+   {
+    "state": "IN",
+    "avgRatePerMile": 4.12,
+    "loadCount": 568
+   },
+   {
+    "state": "NY",
+    "avgRatePerMile": 4.03,
+    "loadCount": 242
+   },
+   {
+    "state": "KY",
+    "avgRatePerMile": 3.99,
+    "loadCount": 263
+   }
+  ]
+ },
+ "flatbed": {
+  "weekStart": "2026-12-28",
+  "weekEnd": "2027-01-03",
+  "generatedAt": "2026-12-31T22:02:23.533771Z",
+  "equipment": "flatbed",
+  "lanes": [
+   {
+    "rank": 1,
+    "origin": {
+     "city": "Anderson",
+     "state": "CA",
+     "lat": 40.4481,
+     "lng": -122.2979
+    },
+    "destination": {
+     "city": "Sparks",
+     "state": "NV",
+     "lat": 39.5097,
+     "lng": -119.938
+    },
+    "avgRatePerMile": 5.91,
+    "avgRate": 1052,
+    "miles": 178,
+    "loadCount": 25,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 2,
+    "origin": {
+     "city": "Winston",
+     "state": "OR",
+     "lat": 43.1224,
+     "lng": -123.4128
+    },
+    "destination": {
+     "city": "Tooele",
+     "state": "UT",
+     "lat": 40.5454,
+     "lng": -112.2983
+    },
+    "avgRatePerMile": 5.29,
+    "avgRate": 3800,
+    "miles": 719,
+    "loadCount": 23,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 3,
+    "origin": {
+     "city": "Martinsville",
+     "state": "VA",
+     "lat": 36.6878,
+     "lng": -79.8758
+    },
+    "destination": {
+     "city": "Easton",
+     "state": "MD",
+     "lat": 38.9806,
+     "lng": -76.1423
+    },
+    "avgRatePerMile": 5.09,
+    "avgRate": 1542,
+    "miles": 303,
+    "loadCount": 27,
+    "changeVsLastWeekPct": -13.6,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 4,
+    "origin": {
+     "city": "La Porte",
+     "state": "TX",
+     "lat": 29.6656,
+     "lng": -95.0193
+    },
+    "destination": {
+     "city": "Austin",
+     "state": "TX",
+     "lat": 30.223,
+     "lng": -97.6782
+    },
+    "avgRatePerMile": 5.07,
+    "avgRate": 1025,
+    "miles": 202,
+    "loadCount": 27,
+    "changeVsLastWeekPct": -18.8,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 5,
+    "origin": {
+     "city": "Weldon",
+     "state": "NC",
+     "lat": 36.4273,
+     "lng": -77.5953
+    },
+    "destination": {
+     "city": "Rebersburg",
+     "state": "PA",
+     "lat": 40.8195,
+     "lng": -77.6477
+    },
+    "avgRatePerMile": 5,
+    "avgRate": 1874,
+    "miles": 375,
+    "loadCount": 20,
+    "changeVsLastWeekPct": -16.9,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 6,
+    "origin": {
+     "city": "Franklin",
+     "state": "VA",
+     "lat": 36.678,
+     "lng": -76.9228
+    },
+    "destination": {
+     "city": "Orange",
+     "state": "VA",
+     "lat": 37.9428,
+     "lng": -78.1141
+    },
+    "avgRatePerMile": 4.75,
+    "avgRate": 722,
+    "miles": 152,
+    "loadCount": 40,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 7,
+    "origin": {
+     "city": "Houston",
+     "state": "TX",
+     "lat": 29.7631,
+     "lng": -95.3629
+    },
+    "destination": {
+     "city": "San Antonio",
+     "state": "TX",
+     "lat": 29.4349,
+     "lng": -98.4964
+    },
+    "avgRatePerMile": 4.55,
+    "avgRate": 1033,
+    "miles": 227,
+    "loadCount": 35,
+    "changeVsLastWeekPct": -12.2,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 8,
+    "origin": {
+     "city": "Florien",
+     "state": "LA",
+     "lat": 31.4439,
+     "lng": -93.456
+    },
+    "destination": {
+     "city": "Houston",
+     "state": "TX",
+     "lat": 29.7621,
+     "lng": -95.3721
+    },
+    "avgRatePerMile": 4.4,
+    "avgRate": 858,
+    "miles": 195,
+    "loadCount": 25,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 9,
+    "origin": {
+     "city": "New Haven",
+     "state": "CT",
+     "lat": 41.3132,
+     "lng": -72.9297
+    },
+    "destination": {
+     "city": "Rutland",
+     "state": "VT",
+     "lat": 43.4839,
+     "lng": -72.8781
+    },
+    "avgRatePerMile": 4.4,
+    "avgRate": 836,
+    "miles": 190,
+    "loadCount": 28,
+    "changeVsLastWeekPct": -5.9,
+    "equipment": "flatbed"
+   },
+   {
+    "rank": 10,
+    "origin": {
+     "city": "Baltimore",
+     "state": "MD",
+     "lat": 39.2977,
+     "lng": -76.6177
+    },
+    "destination": {
+     "city": "Middleton",
+     "state": "NH",
+     "lat": 43.1241,
+     "lng": -70.8324
+    },
+    "avgRatePerMile": 4.35,
+    "avgRate": 2141,
+    "miles": 492,
+    "loadCount": 49,
+    "changeVsLastWeekPct": -7.9,
+    "equipment": "flatbed"
+   }
+  ],
+  "topStates": [
+   {
+    "state": "PA",
+    "avgRatePerMile": 4.78,
+    "loadCount": 377
+   },
+   {
+    "state": "WV",
+    "avgRatePerMile": 4.77,
+    "loadCount": 66
+   },
+   {
+    "state": "OR",
+    "avgRatePerMile": 4.65,
+    "loadCount": 71
+   },
+   {
+    "state": "KY",
+    "avgRatePerMile": 4.28,
+    "loadCount": 223
+   },
+   {
+    "state": "OH",
+    "avgRatePerMile": 4.2,
+    "loadCount": 355
+   },
+   {
+    "state": "VA",
+    "avgRatePerMile": 4.17,
+    "loadCount": 636
+   },
+   {
+    "state": "IN",
+    "avgRatePerMile": 4.15,
+    "loadCount": 325
+   },
+   {
+    "state": "NY",
+    "avgRatePerMile": 3.98,
+    "loadCount": 176
+   },
+   {
+    "state": "UT",
+    "avgRatePerMile": 3.87,
+    "loadCount": 86
+   },
+   {
+    "state": "MI",
+    "avgRatePerMile": 3.83,
+    "loadCount": 267
+   }
+  ]
+ },
+ "reefer": {
+  "weekStart": "2026-12-28",
+  "weekEnd": "2027-01-03",
+  "generatedAt": "2026-12-31T22:02:24.244821Z",
+  "equipment": "reefer",
+  "lanes": [],
+  "topStates": [
+   {
+    "state": "MI",
+    "avgRatePerMile": 6.27,
+    "loadCount": 159
+   },
+   {
+    "state": "MN",
+    "avgRatePerMile": 6.18,
+    "loadCount": 72
+   },
+   {
+    "state": "IA",
+    "avgRatePerMile": 6.11,
+    "loadCount": 88
+   },
+   {
+    "state": "IL",
+    "avgRatePerMile": 6.07,
+    "loadCount": 389
+   },
+   {
+    "state": "IN",
+    "avgRatePerMile": 5.82,
+    "loadCount": 210
+   },
+   {
+    "state": "NY",
+    "avgRatePerMile": 5.8,
+    "loadCount": 195
+   },
+   {
+    "state": "UT",
+    "avgRatePerMile": 5.61,
+    "loadCount": 104
+   },
+   {
+    "state": "WI",
+    "avgRatePerMile": 5.58,
+    "loadCount": 270
+   },
+   {
+    "state": "OH",
+    "avgRatePerMile": 5.49,
+    "loadCount": 162
+   },
+   {
+    "state": "AZ",
+    "avgRatePerMile": 5.39,
+    "loadCount": 84
+   }
+  ]
+ }
+}

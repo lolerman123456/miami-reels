@@ -14,28 +14,31 @@
  "label": "TRUCKERS ONLY",
  "lines": [
   {
-   "text": "Loads from these five states pay the most per mile this week."
+   "text": "These five states pay the most per mile this week. And number one pays so much, you might not believe it."
   },
   {
-   "text": "Number five is Michigan. Four dollars and sixty-two cents a mile."
+   "text": "Number five is Michigan. Four sixty-one a mile. Refrigerated loads do even better there. They average over six dollars."
   },
   {
-   "text": "Iowa is tied with it. Also four sixty-two."
+   "text": "Number four is Iowa. Four sixty-six. It raises more pigs than any other state. And refrigerated loads there pay over six dollars too."
   },
   {
-   "text": "Number three, Pennsylvania. Four sixty-six."
+   "text": "Pennsylvania ties it, at four sixty-six. It's the best state for flatbeds this week."
   },
   {
-   "text": "Number two, Oregon. Four eighty-seven."
+   "text": "Number two is Oregon. Four seventy-two. It makes more lumber than any other state. One run to Utah averages thirty-eight hundred dollars."
   },
   {
-   "text": "And number one is West Virginia. Almost five dollars a mile."
+   "text": "Now, number one. West Virginia. Five dollars and three cents a mile."
   },
   {
-   "text": "There's a catch, though. We only found a hundred and twenty-eight loads there."
+   "text": "And you don't need a special trailer. A plain dry van averages five thirty-four there. The next best state pays four fifty-two."
   },
   {
-   "text": "Illinois pays forty-four cents less a mile. But we found almost sixteen hundred loads."
+   "text": "There's a catch, though. We only found a hundred and thirty-one loads there."
+  },
+  {
+   "text": "Illinois pays forty-six cents less a mile. But we found over sixteen hundred loads."
   },
   {
    "text": "So check the pay, and how many loads there are."
@@ -49,20 +52,26 @@
  ],
  "callouts": [
   {
+   "word": "next",
+   "line": 6,
+   "text": "NEXT BEST STATE: $4.52",
+   "color": "yellow"
+  },
+  {
    "word": "less",
-   "line": 7,
-   "text": "44¢ LESS A MILE",
+   "line": 8,
+   "text": "46¢ LESS A MILE",
    "color": "red"
   },
   {
    "word": "loads",
-   "line": 7,
+   "line": 8,
    "text": "12X MORE LOADS",
    "color": "green"
   },
   {
    "word": "many",
-   "line": 8,
+   "line": 9,
    "text": "CHECK BOTH NUMBERS",
    "color": "yellow"
   }
@@ -75,7 +84,7 @@
   },
   {
    "word": "catch",
-   "line": 6,
+   "line": 7,
    "kind": "buzz"
   }
  ],
