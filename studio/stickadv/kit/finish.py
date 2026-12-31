@@ -397,7 +397,16 @@ def sfx_track(story, timing, dur, cos, hook_t):
         for c in cues:
             k, t = c["k"], float(c["t"])
             if t - lc.get(k, -9) < 0.09: continue
-            if k in sc.K: b = sc.make(k, c.get("d"))
+            if k.startswith("v_"):                              # a character's own voice (kit/vox): full in a pause, tucked under the narrator while words are spoken
+                f = os.path.join(HERE_VOX, k[2:] + ".wav")
+                if not os.path.exists(f): print("no voice for cue", k); continue
+                import wave as _w
+                with _w.open(f) as wf: b = np.frombuffer(wf.readframes(wf.getnframes()), "<i2") / 32768.0
+                tt = t + np.arange(len(b)) / SR; talk = np.zeros(len(b))
+                for l in timing["lines"]:
+                    for w in l["words"]: talk[(tt > w["s"] - .05) & (tt < w["e"] + .05)] = 1
+                m = 2880; talk = np.convolve(np.pad(talk, m, "edge"), np.ones(m) / m, "same")[m:-m]; b = b * (.42 - .27 * talk)
+            elif k in sc.K: b = sc.make(k, c.get("d"))
             elif k in SFX: b = SFX[k][0]() * SFX[k][1]
             else: print("no sound for cue", k); continue
             lc[k] = t; b = b * float(c.get("v", 1)); i = int(t * SR); j = min(n, i + len(b)); mix[i:j] += b[:j - i]
@@ -411,6 +420,7 @@ def sfx_track(story, timing, dur, cos, hook_t):
     print(f"sound design: {len(ev)} cues + {len(cues)} action sounds -> sfx.wav")
     return path
 
+HERE_VOX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vox")
 def main():
     timing = json.load(open(os.path.join(story, "timing.json"), encoding="utf-8"))
     frames = sorted(glob.glob(os.path.join(story, opt("--frames-dir", "frames"), "*.jpg")))

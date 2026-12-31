@@ -530,3 +530,10 @@ Occasional, never forced: 1–3 per video, on the word that names the part. This
 - Something new about every 1.3–1.5 s; no shot holds the same picture for more than ~2 s (tl-ramp's ticket and ramp-sign shots sat too long).
 - **Opening:** frame 1 is mid-action in the wildest true moment. Zoom into its key detail by ~1.5 s (built to the MACRO ZOOMS standard), then pull out to the whole scene. One zoom only. Keep it clear of the hook box (lands ~0.9 s, top of frame). Write the opening moment and its detail in concept.md.
 - Count `cues.json`, `edit.json` cuts and the acts before rendering, and compare with this table.
+
+## CHARACTER VOICES (owner, Dec 31): screams and emotions, only when the story causes them
+- `actor(..., { say: [[t, 'yelp'], [t2, 'cheer', .7]] })`: plays `kit/vox/<kind>_<f|m>.wav` and makes the matching face for its length. Kinds: scream, yelp, gasp, laugh, cheer, strain, ow, whoa, groan, phew. Buns get the female voice; `person({ voice: 'f' })` overrides. A driver in a rig: `F.cue(t, 'v_scream_f')` plus `mood`.
+- `finish.py` plays them at full level in pauses and pulls them down while the narrator speaks. 4–7 a video; never two in the same 2 s; no scream without a reason on screen.
+- Room for one: `kit/retime.py STORY SPEED lead:.62 3:14:.32` speeds the finished narration up and opens a pause at the start or after a word (line:word from 0), so no new ElevenLabs voicing is needed. ~225–230 words a minute.
+- Opening on a face: `rig(..., { res: 3.2 })` sharpens the driver for the close-up; tl-ramp holds the face ~0.45 s, then whips out by ~0.95 s, as the narrator starts at 0.62 s.
+- Check: mix voice + sfx, transcribe it; every narrated word must still come back.
