@@ -508,3 +508,6 @@ Flat inked puppets in a true 3D world, written directly in three.js. No Blender.
 - **Checks (each ≤ 1 min):** `tools/stills.sh` (12–24 times, 270x480), `tools/motion.sh` (every 7th frame: camera flow, single-frame glitches), then 4 stills at 540x960 with 5 samples. Two huge flat planes closer than ~0.3 m flicker: split and separate them.
 - **Render:** `requests/vast.json` → `{"kind":"story","engine":"native","target":"<id>","target_path":"studio/stickadv/stories/<id>","id":"<id>","samples":24,"procs":2,"max_price":0.20,"at":"<now>"}` (rented 3090, about 10 cents, adds itself to the ready list). `requests/native.json` = 17 free machines, slow (65 min for 10 s): only for short clips or when Vast is empty. render.mjs reopens a dropped GPU session and refuses frozen frames.
 - After it lands: look at 6+ frames spread over the whole finished video, incl. the last third.
+
+## Action level (owner, Dec 31, test)
+One notch calmer than tl-keeps: every spin, jump and sound has a cause in the story; ~8–10 spins, 140–200 sounds, 6–10 cuts, camera always moving in one readable sweep. Reference `studio/three/native/lobster/`. Bad actors' trucks: `rig(..., { plain: true })`, no logo.

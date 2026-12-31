@@ -3,7 +3,7 @@
 Build the first unchecked line, tick it when the video is on the ready list. Plain hook wording, sources.md for every fact.
 
 - [x] 1. MONEY: "This load pays $2,500. Watch how much the driver keeps." 1,000 miles; ATRI 2026 report: $2.336/mile average (includes driver wages). Check the category split in the ATRI report itself.
-- [ ] 2. STORY: "This thief stole a whole truckload, and the warehouse helped him load it." Fictitious pickup, about 25% of Q3 2026 thefts (CargoNet). Show what happened and how to check a pickup, never a how-to for thieves.
+- [ ] 2. (BUILT as tl-lobster, rendering: don't build again) STORY: "This thief stole a whole truckload, and the warehouse helped him load it." Fictitious pickup, about 25% of Q3 2026 thefts (CargoNet). Show what happened and how to check a pickup, never a how-to for thieves.
 - [ ] 3. DRIVING: "Your brakes stop working halfway down a mountain. Here's what to do." CDL manual: low gear, escape ramp.
 - [ ] 4. HOW IT WORKS: "That loud noise a truck makes going downhill is the engine slowing it down." Compression release (Jake) brake.
 - [ ] 5. BRANDS: "Peterbilt or Freightliner: which one costs less to run?" Long-nose Peterbilt 389 vs Freightliner Cascadia. 2025 US Class 8 share: Freightliner 35.4%, Peterbilt 15.1% (ATD via FleetOwner). Mpg numbers so far are blogs/owners only: find a solid source or stay qualitative. Fair to both, no invented claims.

@@ -1,0 +1,100 @@
+{
+ "title": "The Lobster Pickup",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "THE WAREHOUSE HANDED IT TO HIM",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Someone stole four hundred thousand dollars of lobster, and the warehouse handed it over."
+  },
+  {
+   "text": "This was Massachusetts, December 2025. The load was going to Costco."
+  },
+  {
+   "text": "The broker says it started with an email. It looked like a real trucking company."
+  },
+  {
+   "text": "So the thieves got the job."
+  },
+  {
+   "text": "At the dock, the driver showed a license. It was fake."
+  },
+  {
+   "text": "The name on the truck matched. They had changed it."
+  },
+  {
+   "text": "Then he drove off, and the GPS went dark."
+  },
+  {
+   "text": "It's called a fictitious pickup. That's now about one in four reported cargo crimes."
+  },
+  {
+   "text": "So don't trust the number in the email. Look the company up with the government, and call that number."
+  },
+  {
+   "text": "If you need your own next load, search free on TruLoader. All load boards in one."
+  },
+  {
+   "text": "One phone call can save the whole load."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "Massachusetts",
+   "line": 1,
+   "text": "TRUE STORY",
+   "color": "yellow"
+  },
+  {
+   "word": "real",
+   "line": 2,
+   "text": "FAKE EMAIL",
+   "color": "red"
+  },
+  {
+   "word": "dark",
+   "line": 6,
+   "text": "NOBODY CAN TRACK HIM",
+   "color": "red"
+  },
+  {
+   "word": "four",
+   "line": 7,
+   "text": "Q3 2026, CARGONET",
+   "color": "white"
+  },
+  {
+   "word": "government",
+   "line": 8,
+   "text": "SAFER.FMCSA.DOT.GOV",
+   "color": "yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "fake",
+   "line": 4,
+   "kind": "buzz"
+  },
+  {
+   "word": "dark",
+   "line": 6,
+   "kind": "thump"
+  },
+  {
+   "word": "government",
+   "line": 8,
+   "kind": "ding"
+  }
+ ],
+ "cap_y": 0.765
+}
