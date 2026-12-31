@@ -1,0 +1,91 @@
+{
+ "title": "Runaway Ramp",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "hook": "YOUR BRAKES JUST QUIT. NOW WHAT?",
+ "label": "TRUCKERS ONLY",
+ "lines": [
+  {
+   "text": "Your brakes stop working halfway down a mountain. Here's what to do."
+  },
+  {
+   "text": "First, know why. You stayed on the pedal too long, and the brakes got too hot to grip."
+  },
+  {
+   "text": "Pushing harder only makes it worse."
+  },
+  {
+   "text": "Don't count on a lower gear either. At this speed, it may not go in."
+  },
+  {
+   "text": "Look for this sign. Runaway truck ramp. Take the first one you see."
+  },
+  {
+   "text": "It's a deep bed of loose gravel. The wheels sink, and the truck stops."
+  },
+  {
+   "text": "Worried about a ticket? Colorado says it won't write you one for using the ramp. You may still pay for the tow."
+  },
+  {
+   "text": "The real fix is at the top. Get in a low gear before the hill starts."
+  },
+  {
+   "text": "Then find your next load free on TruLoader. All load boards in one."
+  },
+  {
+   "text": "Low gear first. Then the mountain."
+  }
+ ],
+ "callouts": [
+  {
+   "word": "hot",
+   "line": 1,
+   "text": "THIS IS BRAKE FADE",
+   "color": "red"
+  },
+  {
+   "word": "speed",
+   "line": 3,
+   "text": "TOO FAST TO SHIFT",
+   "color": "red"
+  },
+  {
+   "word": "first",
+   "line": 4,
+   "text": "DON'T WAIT",
+   "color": "yellow"
+  },
+  {
+   "word": "starts",
+   "line": 7,
+   "text": "BEFORE, NOT DURING",
+   "color": "yellow"
+  }
+ ],
+ "sfx": [
+  {
+   "word": "worse",
+   "line": 2,
+   "kind": "buzz"
+  },
+  {
+   "word": "stops",
+   "line": 5,
+   "kind": "thump"
+  },
+  {
+   "word": "write",
+   "line": 6,
+   "kind": "ding"
+  }
+ ],
+ "cap_y": 0.765
+}

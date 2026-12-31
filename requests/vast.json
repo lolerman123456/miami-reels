@@ -1,11 +1,11 @@
 {
  "kind": "story",
  "engine": "native",
- "target": "tl-lobster",
- "target_path": "studio/stickadv/stories/tl-lobster",
- "id": "tl-lobster",
+ "target": "tl-ramp",
+ "target_path": "studio/stickadv/stories/tl-ramp",
+ "id": "tl-ramp",
  "samples": 24,
  "procs": 2,
  "max_price": 0.2,
- "at": "2026-12-31T04:52:10Z"
+ "at": "2026-12-31T05:44:47Z"
 }
