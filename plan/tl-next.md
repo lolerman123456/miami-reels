@@ -33,3 +33,12 @@ Pulled Dec 31, Instagram: skip rate is fine (median about 24%) and does NOT deci
 - S6. "You can drive this truck for a living without a CDL." 383.5: under 26,001 lb, no placarded hazmat, under 16 seats. To: a friend who needs a job.
 - S7. "Hauling farm loads? The first 150 miles don't count against your hours." 395.1(k): air miles, harvest and planting periods set by each state. To: a produce driver.
 - S8. "Drive a small delivery truck? Your boss may owe you overtime." FLSA small vehicle exception, 10,000 lb or less (DOL Fact Sheet 19; read the page itself first). To: a delivery driver.
+
+### TRICKS (owner, Dec 31: "maybe we can use tricks? tricks truckers don't know"). Real, legal, safe tricks only; check every number at the source before building. Waiting for the owner's pick.
+- T1. = S1 as a trick: "This trick stops your 14-hour clock while you wait at the dock."
+- T2. "Trailer too heavy in the back? Move the wheels one hole, and about 250 pounds moves." Depends on hole spacing: verify.
+- T3. "Put your hand at the bottom of the wheel. Now the trailer goes where your hand goes." Backing, for a new driver.
+- T4. "Got written up for something that's wrong? You can fight it online for free." FMCSA DataQs.
+- T5. "Get the dock to sign your arrival time. That's how you get paid for waiting."
+- T6. "A little heavy at the scale? Check your fuel. A hundred gallons weighs about 700 pounds."
+- T7. "Walk past every wheel when you stop. If one feels hotter than the rest, don't drive yet." Hand near it, never on it.
