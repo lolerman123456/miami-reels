@@ -30,7 +30,7 @@ export const LOOK = { shine: 0 };
 export function mat(o = {}) { if (LOOK.shine && !o.transparent && !o.alphaTest && !o.map) { o = { ...o, dirt: (o.dirt ?? 0) * .38 || undefined }; if (o.coat || o.metal || (o.rough ?? .6) <= .5) { o.coat = Math.max(o.coat ?? 0, .9); o.rough = (o.rough ?? .6) * .62; o.env = (o.env ?? 1) * 1.25; } }
   const m = new (o.coat ? T.MeshPhysicalMaterial : T.MeshStandardMaterial)({ color: o.color ?? '#fff', roughness: o.rough ?? .6, metalness: o.metal ?? 0, side: o.side ?? T.FrontSide, map: o.map ?? null, alphaTest: o.alphaTest ?? 0, transparent: !!o.transparent, opacity: o.opacity ?? 1, vertexColors: !!o.vc, emissive: o.emissive ?? '#000', emissiveIntensity: o.ei ?? 1, emissiveMap: o.emissiveMap ?? null, envMapIntensity: o.env ?? 1 });
   if (o.coat) { m.clearcoat = o.coat; m.clearcoatRoughness = .06; }
-  const U = { uNoise: NOISE, uTime: TIME, uInk: { value: o.ink ?? 1 }, uSun: SUN, ...(o.uniforms || {}) }; if (o.crush) U.uCrush = o.crush;
+  const U = { uNoise: NOISE, uTime: TIME, uInk: { value: o.ink ?? LOOK.ink ?? 1 }, uSun: SUN, ...(o.uniforms || {}) }; if (o.crush) U.uCrush = o.crush;
   const vtx = s => s.replace('#include <common>', `#include <common>\nvarying vec3 vO; varying vec3 vON; varying vec3 vW; varying float vId; ${GLSL} ${o.crush ? CRUSH : ''} ${o.vpars || ''}`)
     .replace('#include <begin_vertex>', `#include <begin_vertex>\n vO=position; vId=0.;
 #ifdef USE_INSTANCING
@@ -80,8 +80,8 @@ export function engine(W, H, NS0) {
   const env = new T.PMREMGenerator(R).fromEquirectangular(skyRT.texture).texture;
   const G = RT(W, H, { count: 2, depthBuffer: true, minFilter: T.NearestFilter, magFilter: T.NearestFilter }); G.depthTexture = new T.DepthTexture(W, H, T.FloatType); G.textures[0].minFilter = G.textures[0].magFilter = T.LinearFilter;
   const acc = RT(W, H, { type: T.FloatType, minFilter: T.NearestFilter, magFilter: T.NearestFilter });
-  const V = v => ({ value: v }), cu = { tC: V(G.textures[0]), tN: V(G.textures[1]), tD: V(G.depthTexture), tS: V(skyRT.texture), tSh: V(null), uSM: V(new T.Matrix4()), uIP: V(new T.Matrix4()), uP: V(new T.Matrix4()), uVW: V(new T.Matrix4()), uCam: V(new T.Vector3()), uSun: SUN, uJ: V(new T.Vector4()), uRes: V(new T.Vector2(W, H)), uW: V(1), uHaze: V(new T.Vector2(.00042, .6)), uNoise: NOISE };
-  const comp = SM(`precision highp float; precision highp sampler2DShadow; uniform sampler2D tC,tN,tD,tS,uNoise; uniform sampler2DShadow tSh; uniform mat4 uIP,uP,uVW,uSM; uniform vec3 uCam,uSun; uniform vec4 uJ; uniform vec2 uRes,uHaze; uniform float uW; varying vec2 vUv;
+  const V = v => ({ value: v }), cu = { tC: V(G.textures[0]), tN: V(G.textures[1]), tD: V(G.depthTexture), tS: V(skyRT.texture), tSh: V(null), uSM: V(new T.Matrix4()), uIP: V(new T.Matrix4()), uP: V(new T.Matrix4()), uVW: V(new T.Matrix4()), uCam: V(new T.Vector3()), uSun: SUN, uJ: V(new T.Vector4()), uRes: V(new T.Vector2(W, H)), uW: V(1), uHaze: V(new T.Vector2(.00042, .6)), uHz0: V(new T.Vector3(.40, .56, .86)), uHz1: V(new T.Vector3(1.2, .86, .56)), uNoise: NOISE };
+  const comp = SM(`precision highp float; precision highp sampler2DShadow; uniform sampler2D tC,tN,tD,tS,uNoise; uniform sampler2DShadow tSh; uniform mat4 uIP,uP,uVW,uSM; uniform vec3 uCam,uSun,uHz0,uHz1; uniform vec4 uJ; uniform vec2 uRes,uHaze; uniform float uW; varying vec2 vUv;
 vec3 vp(vec2 uv){ float d=texture2D(tD,uv).r; vec4 p=uIP*vec4(vec3(uv,d)*2.-1.,1.); return p.xyz/p.w; }
 vec3 skyAt(vec3 d){ return texture2D(tS,vec2(atan(d.z,d.x)/6.2831853+.5,asin(clamp(d.y,-1.,1.))/3.14159265+.5)).rgb; }
 float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
@@ -101,7 +101,7 @@ void main(){ float dz=texture2D(tD,vUv).r; vec3 col=texture2D(tC,vUv).rgb; vec4 
   if(ink>.5){ vec2 px=vec2(1.75)/uRes*uRes.y/1920.; float z0=P.z, k=0., nk=0.; for(int i=0;i<4;i++){ vec2 o=(i==0?vec2(1,0):i==1?vec2(0,1):i==2?vec2(.7,.7):vec2(.7,-.7))*px; float a=vp(vUv+o).z,b=vp(vUv-o).z; k=max(k,abs(a+b-2.*z0)); nk=max(nk,length(texture2D(tN,vUv+o).xyz-texture2D(tN,vUv-o).xyz)); }
    float e=max(smoothstep(.05,.16,k/(.35+dist*.10)),smoothstep(.55,1.25,nk)*.75)*smoothstep(75.,18.,dist); col=mix(col,col*.10+vec3(.004,.006,.014),e*.88*Tr*Tr); } }
  // air: haze that turns warm toward the sun, plus shafts of light through the shadow map
- float s=max(dot(rd,uSun),0.); vec3 hz=mix(vec3(.40,.56,.86),vec3(1.2,.86,.56),pow(s,4.)*.75+.10); float hy=uCam.y+rd.y*min(dist,900.)*.5, f=1.-exp(-dist*uHaze.x*exp(-max(hy,0.)*.006)); if(dz<1.) col=mix(col,hz,f*.9);
+ float s=max(dot(rd,uSun),0.); vec3 hz=mix(uHz0,uHz1,pow(s,4.)*.75+.10); float hy=uCam.y+rd.y*min(dist,900.)*.5, f=1.-exp(-dist*uHaze.x*exp(-max(hy,0.)*.006)); if(dz<1.) col=mix(col,hz,f*.9);
  float sh=0.; for(int i=0;i<3;i++){ float t=(float(i)+r2)/3.; t=t*min(dist,38.); vec4 q=uSM*vec4(uCam+rd*t,1.); vec3 c=q.xyz/q.w; sh+=(c.x<0.||c.x>1.||c.y<0.||c.y>1.)?1.:texture(tSh,c); } col+=vec3(1.,.74,.46)*(sh/3.)*min(dist,38.)*.0011*(1.+5.*pow(s,3.))*uHaze.y;
  gl_FragColor=vec4(min(max(col,0.),vec3(24.))*uW,uW); }`, cu, { blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneFactor, blendEquation: T.AddEquation, transparent: true });
   const mips = [1, 2, 3, 4, 5, 6].map(i => RT(Math.max(2, W >> i), Math.max(2, H >> i))), ups = mips.map(m => RT(m.width, m.height));
@@ -120,6 +120,8 @@ void main(){ vec2 d=vUv-.5, u0=.5+d*uTr.w; vec3 c=vec3(texture2D(t,mir(u0+d*uCA)
   // sc.transitions: false = plain cuts, or a list of kinds in cut order
   function transition(sc, f) { const L = sc.transitions ?? ['whip', 'bounce', 'zoom'], E = sc.edits ?? []; if (!L || !E.length) return [0, 0, 0, 1]; const t = f / sc.fps + 1e-4; let i = 0; for (let k = 1; k < E.length; k++) if (Math.abs(t - E[k]) < Math.abs(t - E[i])) i = k; const d = t - E[i], K = L[i % L.length], a = d < 0 ? Math.max(0, 1 + d / .10) ** 1.6 : Math.max(0, 1 - d / .14) ** 1.6, s = i % 2 ? -1 : 1, spring = d < 0 ? 0 : Math.exp(-9 * d) * Math.cos(24 * d);
     if (K === 'cut' || d < -.1 || d > .5) return [0, 0, 0, 1]; if (K === 'whip') return [s * .42 * a, .03 * a, 0, 1 - .05 * a]; if (K === 'bounce') return [0, .10 * a, .06 * a, d < 0 ? 1 - .10 * a : 1 - .11 * spring]; return [0, 0, .40 * a, 1 - .16 * a]; }
+  // another sky (Jan 1, realistic night scenes): glsl = a 'vec3 sky(vec3 d)' body, env = equirect HDR photo that lights the scene, hz0/hz1 = colour of the air, sun = moonlight
+  const relight = ({ sky, env: e, envI = .6, hz0, hz1, haze, sun: sc, sunI }) => { if (sky) pass(SM(`uniform sampler2D uNoise; uniform vec3 uSun; varying vec2 vUv;\n${sky}\nvoid main(){ float a=(vUv.x-.5)*6.2831853, b=(vUv.y-.5)*3.14159265; gl_FragColor=vec4(sky(vec3(cos(a)*cos(b),sin(b),sin(a)*cos(b))),1.); }`, { uNoise: NOISE, uSun: SUN }), skyRT); R.setRenderTarget(null); if (e) { e.mapping = T.EquirectangularReflectionMapping; scene.environment = new T.PMREMGenerator(R).fromEquirectangular(e).texture; } scene.environmentIntensity = envI; if (hz0) cu.uHz0.value.set(...hz0); if (hz1) cu.uHz1.value.set(...hz1); if (haze) cu.uHaze.value.set(...haze); if (sc) sun.color.set(sc); if (sunI !== undefined) sun.intensity = sunI; };
   function frame(sc, f, NS = NS0) {
     R.setRenderTarget(acc); R.setClearColor(c0, 0); R.clear();
     for (let s = 0; s < NS; s++) { const t = Math.max(0, f / sc.fps + ((s + .5) / NS - .5) * (sc.shutter ?? .55) / sc.fps), C = sc.update(t, cam, s); // C: {focus, half, dof, aperture}
@@ -131,5 +133,5 @@ void main(){ vec2 d=vUv-.5, u0=.5+d*uTr.w; vec3 c=vec3(texture2D(t,mir(u0+d*uCA)
     let src = acc.texture; mips.forEach((m, i) => { down.uniforms.t.value = src; down.uniforms.p.value.set(.5 / m.width, .5 / m.height); pass(down, m); src = m.texture; }); let b = mips[5].texture; for (let i = 4; i >= 0; i--) { up.uniforms.a.value = mips[i].texture; up.uniforms.b.value = b; up.uniforms.p.value.set(1 / mips[i + 1].width, 1 / mips[i + 1].height); pass(up, ups[i]); b = ups[i].texture; }
     gu.uTr.value.set(...transition(sc, f)); gu.b.value = b; gu.m.value = mips[2].texture; gu.uF.value = f % 97; gu.uCA.value = sc.ca ?? .0016; gu.uExp.value = sc.exposure ?? 1; pass(grade, null);
   }
-  return { T, R, scene, sun, cam, frame, canvas, env, cu, W, H };
+  return { relight, T, R, scene, sun, cam, frame, canvas, env, cu, W, H };
 }
