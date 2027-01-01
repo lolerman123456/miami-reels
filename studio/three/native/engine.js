@@ -27,7 +27,7 @@ T.ShaderChunk.dithering_fragment += `\n gNR=vec4(normal, roughnessFactor*.98+uIn
 // mat({color,rough,metal, frag: GLSL on (vec3 alb, float rgh, float hgt, float mtl) using vO = object point, vW = world point, N = noise at vO; bump; dirt; ink; vert; crush: {value:Vector4}})
 // LOOK.shine = 1 (set before building a scene): cleaner paint, clear coat on everything hard, so the sky and the lamps slide over the surfaces
 export const LOOK = { shine: 0 };
-export function mat(o = {}) { if (LOOK.shine && !o.transparent && !o.alphaTest && !o.map) { o = { ...o, dirt: (o.dirt ?? 0) * .38 || undefined }; if (o.coat || o.metal || (o.rough ?? .6) <= .5) { o.coat = Math.max(o.coat ?? 0, .9); o.rough = (o.rough ?? .6) * .62; o.env = (o.env ?? 1) * 1.25; } }
+export function mat(o = {}) { const FL = LOOK.flat; if (FL) o = { ...o, ink: o.ink2 ?? LOOK.flatInk ?? 0, uniforms: { ...(o.uniforms || {}), ...FL }, vpars: (o.vpars || '') + ' uniform vec3 uFC,uFN; uniform float uFS;', fpars: (o.fpars || '') + ' uniform vec3 uFN; uniform float uFK;', nfrag: (o.nfrag || '') + ' normal=normalize(mix(normal,(viewMatrix*vec4(uFN,0.)).xyz,uFK));' }; if (LOOK.shine && !o.transparent && !o.alphaTest && !o.map) { o = { ...o, dirt: (o.dirt ?? 0) * .38 || undefined }; if (o.coat || o.metal || (o.rough ?? .6) <= .5) { o.coat = Math.max(o.coat ?? 0, .9); o.rough = (o.rough ?? .6) * .62; o.env = (o.env ?? 1) * 1.25; } }
   const m = new (o.coat ? T.MeshPhysicalMaterial : T.MeshStandardMaterial)({ color: o.color ?? '#fff', roughness: o.rough ?? .6, metalness: o.metal ?? 0, side: o.side ?? T.FrontSide, map: o.map ?? null, alphaTest: o.alphaTest ?? 0, transparent: !!o.transparent, opacity: o.opacity ?? 1, vertexColors: !!o.vc, emissive: o.emissive ?? '#000', emissiveIntensity: o.ei ?? 1, emissiveMap: o.emissiveMap ?? null, envMapIntensity: o.env ?? 1 });
   if (o.coat) { m.clearcoat = o.coat; m.clearcoatRoughness = .06; }
   const U = { uNoise: NOISE, uTime: TIME, uInk: { value: o.ink ?? LOOK.ink ?? 1 }, uSun: SUN, ...(o.uniforms || {}) }; if (o.crush) U.uCrush = o.crush;
@@ -40,7 +40,7 @@ export function mat(o = {}) { if (LOOK.shine && !o.transparent && !o.alphaTest &
 #ifdef USE_INSTANCING
  _w=instanceMatrix*_w;
 #endif
- vW=(modelMatrix*_w).xyz;`);
+ vW=(modelMatrix*_w).xyz;`).replace('#include <project_vertex>', `#include <project_vertex>${FL ? '\n{ vec3 fc=(viewMatrix*vec4(uFC,1.)).xyz, fn=normalize((viewMatrix*vec4(uFN,0.)).xyz); mvPosition.xyz-=fn*dot(mvPosition.xyz-fc,fn)*(1.-uFS); gl_Position=projectionMatrix*mvPosition; }' : ''}`);
   m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = vtx(s.vertexShader).replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n vON=objectNormal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; varying vec3 vON; varying vec3 vW; varying float vId; uniform vec3 uSun; ${GLSL} ${o.crush ? CRUSH : ''} ${o.fpars || ''}`)
       .replace('#include <color_fragment>', `#include <color_fragment>\n vec4 N=tri(vO*${(o.scale ?? .37).toFixed(4)},vON), Nf=tri(vO*${((o.scale ?? .37) * 6.3).toFixed(4)},vON.yzx); vec3 alb=diffuseColor.rgb; float rgh=roughness, hgt=0., mtl=metalness; vec3 emi=vec3(0.);
@@ -54,7 +54,7 @@ export function mat(o = {}) { if (LOOK.shine && !o.transparent && !o.alphaTest &
  { hgt*=${(o.bump ?? 1).toFixed(3)}; vec3 px=dFdx(-vViewPosition), py=dFdy(-vViewPosition); float hx=dFdx(hgt), hy=dFdy(hgt); vec3 r1=cross(py,normal), r2=cross(normal,px); float det=dot(px,r1); vec3 g=sign(det)*(hx*r1+hy*r2); normal=normalize(abs(det)*normal-g); }
  ${o.nfrag || ''}`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance+=emi;'); };
-  const key = JSON.stringify([o.frag, o.vert, o.vpars, o.fpars, o.nfrag, o.dirt, o.scale, o.bump, !!o.crush]); m.customProgramCacheKey = () => key;
+  const key = JSON.stringify([o.frag, o.vert, o.vpars, o.fpars, o.nfrag, o.dirt, o.scale, o.bump, !!o.crush, !!FL]); m.customProgramCacheKey = () => key;
   if (o.vert || o.crush) { const d = new T.MeshDepthMaterial({ side: T.DoubleSide }); d.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = vtx(s.vertexShader); }; d.customProgramCacheKey = () => 'd' + key; m.userData.depth = d; }
   return m;
 }
