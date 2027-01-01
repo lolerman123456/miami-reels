@@ -570,3 +570,12 @@ Approved test: `studio/three/native/loadboard/scene.js` (copy its set-up: world,
 - Sets ready: `road.js` highway, desert, cockpit (driver's view), cabin (the driver seen from the dash), pump, lot, canopy; `dock.js` day, wetGround, dockWall, office, clipboard, clock, phone (`own: .8` = screen stays readable in strong light); `night.js`.
 - Check along every move for a camera inside a trailer, a person cut in half, and words W() that occur twice in the script (give the occurrence).
 - Plug: pick from `truloader-plugs.md`.
+
+## HANDS (owner, Jan 1 2027) — `studio/three/native/grab.js`
+- `const G = grabs(); real(p, 'ROBERT', { snow: false, extra: (P, t) => { ...; G.pose(P, t); } })` (call `G.pose` last). One `grabs()` per person.
+- `G.phone(R, p, draw, { t0, t1, taps: [[time, u, v]] })`: reach into the bib at t0, phone up at t0 + .54, finger taps at u, v of the screen, put away before t1. Start it ~.62 s before the close-up so the grab is seen in the wide shot. `cut: true` = already in his hand when the shot starts. Draw on 720 x 1500; keep text off the right 90 px and left 90 px between v .6 and .95 (fingers, thumb).
+- Close-up: the phone sits at person x + .26, y - .08, height 1.43; camera 1.3-1.7 m away, fov 25-30. The screen glows by itself.
+- `G.steer(R, p, t => driving, { free: t => [left, right] })`: wheel + both hands on it; build the cab with `cabin(p, x, { wheel: false })`, parked cab: `still: true`.
+- `const shown = G.take(t0, { hold: [.36, 1.66], t1 })`: money or anything else from the pocket, held up in frame; hang the object on `R.R.hands[1]`, visible from `shown`.
+- Own poses: `P.HL / P.HR = { p: wrist, d: finger direction, n: palm, g: grip, k: 0..1, el: forearm length, out: elbow outward }`.
+- The old `phone()` in dock.js (floating hand) is not for new scenes.
