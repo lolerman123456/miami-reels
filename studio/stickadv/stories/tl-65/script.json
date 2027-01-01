@@ -39,20 +39,82 @@
    "text": "Tight delivery time? Then the clock wins."
   },
   {
-   "text": "If not, keep the money. And find your next load free on TruLoader. All load boards in one."
+   "text": "If not, keep the money. TruLoader does this kind of math on every load. Put in your cost per mile, and see what you'd keep. It's free."
   },
   {
    "text": "Five miles an hour slower. Twenty-six dollars kept."
   }
  ],
- "hook_end": 1.9,
+ "hook_end": 1.75,
  "callouts": [
+  {
+   "word": "hundred",
+   "line": 1,
+   "text": "500 MILES",
+   "color": "yellow",
+   "y": 0.13
+  },
+  {
+   "word": "half",
+   "line": 2,
+   "text": "70 MPH = 6.5 MPG",
+   "color": "red",
+   "y": 0.13,
+   "dur": 1.2
+  },
+  {
+   "word": "seven",
+   "line": 2,
+   "text": "65 MPH = 7 MPG",
+   "color": "yellow",
+   "y": 0.13,
+   "dur": 0.9
+  },
   {
    "word": "Air",
    "line": 3,
    "text": "IT'S THE AIR",
    "color": "yellow",
    "y": 0.13
+  },
+  {
+   "word": "Thirty-three",
+   "line": 5,
+   "text": "33 MINUTES LONGER",
+   "color": "red",
+   "y": 0.13,
+   "dur": 1.1
+  },
+  {
+   "word": "forty-seven",
+   "line": 6,
+   "text": "$47 AN HOUR",
+   "color": "yellow",
+   "y": 0.13,
+   "dur": 2.0
+  },
+  {
+   "word": "clock",
+   "line": 7,
+   "text": "ON TIME COMES FIRST",
+   "color": "red",
+   "y": 0.13
+  },
+  {
+   "word": "free",
+   "line": 8,
+   "text": "FREE ON TRULOADER",
+   "color": "yellow",
+   "y": 0.13,
+   "dur": 0.8
+  },
+  {
+   "word": "slower",
+   "line": 9,
+   "text": "500 MILES: +33 MIN, ABOUT $26 KEPT",
+   "color": "yellow",
+   "y": 0.15,
+   "dur": 2.2
   }
  ],
  "sfx": [
