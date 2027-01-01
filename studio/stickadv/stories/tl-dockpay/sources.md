@@ -1,0 +1,6 @@
+# tl-dockpay sources (checked Jan 1)
+- ATRI, "Costs and Consequences of Truck Driver Detention: A Comprehensive Analysis", Sept 2024 (2023 data), PDF read directly: carriers billed 75% of detention incidents and 55% of those invoices were paid (p. 22), so about 41% of incidents were paid: **about six in ten never get paid, one in four is never billed**. Table 7, % of all incidents paid: refrigerated 36.0, specialized 45.9, truckload 43.5. Detention = more than two hours at the customer. https://truckingresearch.org/wp-content/uploads/2024/09/ATRI-Costs-and-Consequences-of-Truck-Driver-Detention-09-2024.pdf
+  NOTE: "fewer than 50% of invoices paid" (press coverage, our old plan line) is NOT what the report says. Don't use it.
+- Late = may lose the claim: same report, p. 23 ("a carrier may not be able to bill for detention if the driver was late to the scheduled appointment").
+- Free time usually two hours, set by the rate confirmation: FreightWaves "Understanding Detention Pay Clauses"; 67% of carriers that charge start at two hours (coverage of the same study).
+- Tell the broker before free time ends, keep signed in/out times: DAT blog (dat.com/blog ?p=16282, "approaching the end of the free time"); otrucking.com detention guides.
