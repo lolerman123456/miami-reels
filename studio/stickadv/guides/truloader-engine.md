@@ -560,3 +560,13 @@ Approved test: `studio/three/native/loadboard/scene.js` (copy its set-up: world,
 
 **Day scenes (Jan 1, template `studio/three/native/dockpay/scene.js`):** `dock.js` has `day()` (overcast light + sky), `wetGround()`, `dockWall()`, `office()`, `clipboard()`, `clock()`; `handMesh('pen'|'grip')` in `human.js` is a real hand for close-ups. Boards that change content carry the message, so set script.json `"hook_end": 1.05` and keep callouts off the board (`"y": .62` or the top edge).
 `road.js` (Jan 1, template `sixtyfive/scene.js`): `desert()` puts a real photographed landscape behind the set (crop a Poly Haven tonemapped panorama; sun side must match SUN), `highway()`, `cockpit()` (driver's view with live gauges), `wind()` (air streams on a rig); `phone()` in `dock.js`.
+
+## MANY PLACES, MOVING CAMERA (owner, Jan 1 2027; replaces the calm-camera and calm-hero targets)
+- Write the script, then give EVERY line its own place or a clearly new set-up (6+ places, 12-18 shots, one every ~2-3.5 s). Measured on the owner's reference: ~18 cuts in 53 s after a long travelling opening take, each shot with an own action and prop.
+- The camera travels in every shot: 3-4 keys per shot with different heights and sides, ride beside a moving truck (`p.ride` + key[9]), fly along a row of trucks, macro that pulls out to a person, low track in front of somebody walking, push onto a phone. Words that must be read get ~0.8 s of slow drift at the end of the move. Check `camera_motion.py`: median well above the held shots (tl-65 v1 was 0, tl-dockpay v1 was 4), around tl-ramp/tl-keeps (17-27).
+- No wall board that changes text. The number lives on a thing: pump display, form, phone, wall clock, signs dropped in front of trucks.
+- One `place` can hold all sets far apart on x (fuel stop at -200, cab at -330); a person jumps between them with `acts: [[T - .02, 'set', { to: [x, y] }]]`.
+- Out of sync: different `seed`, cue times taken from different words, side people with an own errand (Bert walking through, June at her window, Marcus on his phone).
+- Sets ready: `road.js` highway, desert, cockpit (driver's view), cabin (the driver seen from the dash), pump, lot, canopy; `dock.js` day, wetGround, dockWall, office, clipboard, clock, phone (`own: .8` = screen stays readable in strong light); `night.js`.
+- Check along every move for a camera inside a trailer, a person cut in half, and words W() that occur twice in the script (give the occurrence).
+- Plug: pick from `truloader-plugs.md`.
