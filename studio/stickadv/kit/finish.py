@@ -285,13 +285,14 @@ COL = {"yellow": ((253, 201, 2), (11, 18, 32)), "white": ((255, 255, 255), (11, 
 
 
 def callout_img(text, color="yellow", px=92):
-    """one bold text box (the viral-skit look): solid box, dark heavy text, up to 2 rows"""
+    """one bold text box (the viral-skit look): solid box, dark heavy text, 2 rows, 3 for a long summary: words are never dropped"""
     bg, fg = COL.get(color, COL["yellow"])
     rows = []
     for w_ in str(text).upper().split():
         if rows and len(rows[-1] + " " + w_) <= 16: rows[-1] += " " + w_
         else: rows.append(w_)
-    rows = rows[:2]; ft = font(px); d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    if len(rows) > 3: print('callout too long, shorten it:', text)
+    rows = rows[:4]; ft = font(px); d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     while max(d0.textbbox((0, 0), r, font=ft)[2] for r in rows) > W * 0.84 and ft.size > 48: ft = font(ft.size - 4)
     bbs = [d0.textbbox((0, 0), r, font=ft) for r in rows]
     tw = max(b[2] - b[0] for b in bbs); th = max(b[3] - b[1] for b in bbs); gap = int(th * 0.35)

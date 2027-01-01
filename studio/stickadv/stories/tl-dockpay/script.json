@@ -59,7 +59,7 @@
    "line": 3,
    "text": "LATE CAN COST YOU",
    "color": "red",
-   "y": 0.13,
+   "y": 0.62,
    "dur": 0.9
   },
   {
@@ -72,7 +72,7 @@
   {
    "word": "signed",
    "line": 9,
-   "text": "SIGNED IN, SIGNED OUT, BILLED TODAY",
+   "text": "GET BOTH TIMES SIGNED",
    "color": "yellow",
    "y": 0.14,
    "dur": 2.0
