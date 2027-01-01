@@ -557,3 +557,5 @@ Approved test: `studio/three/native/loadboard/scene.js` (copy its set-up: world,
 - **Camera**: `calm()`, `tools/camera_motion.py` median about 10 or less. One fast opening zoom is fine.
 - **Sound**: same automatic cues at a lower, more serious level (fewer boings, more steps, metal, engine, wind). Ambience recipe: `studio/stickadv/stories/tl-realtest/ambience.py`.
 - **Checks**: look at the first 10 finished frames (blank frames) and at every logo (black boxes): both came from one bad rental host, now in `state/vast-avoid.txt`.
+
+**Day scenes (Jan 1, template `studio/three/native/dockpay/scene.js`):** `dock.js` has `day()` (overcast light + sky), `wetGround()`, `dockWall()`, `office()`, `clipboard()`, `clock()`; `handMesh('pen'|'grip')` in `human.js` is a real hand for close-ups. Boards that change content carry the message, so set script.json `"hook_end": 1.05` and keep callouts off the board (`"y": .62` or the top edge).
