@@ -20,11 +20,10 @@
   {"text": "When you leave, get that time signed too. Send the bill the same day."},
   {"text": "No signed times, no proof."}
  ],
+ "hook_end": 1.05,
  "callouts": [
-  {"word": "simple", "line": 1, "text": "NO BILL = NO PAY", "color": "red"},
-  {"word": "claim", "line": 3, "text": "LATE CAN COST YOU", "color": "red"},
-  {"word": "before", "line": 6, "text": "BEFORE, NOT AFTER", "color": "yellow"},
-  {"word": "same", "line": 8, "text": "DON'T WAIT A WEEK", "color": "yellow"}
+  {"word": "claim", "line": 3, "text": "LATE CAN COST YOU", "color": "red", "y": 0.62, "dur": 0.9},
+  {"word": "before", "line": 6, "text": "BEFORE, NOT AFTER", "color": "yellow", "y": 0.115}
  ],
  "sfx": [
   {"word": "late", "line": 3, "kind": "buzz"},
