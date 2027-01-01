@@ -1,4 +1,2 @@
 near near-laughalone
 truloader tl-paystates
-truloader tl-dockpay
-truloader tl-65
