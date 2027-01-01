@@ -455,6 +455,7 @@ def main():
     # Dec 27 owner (idea 6): the 3D shot owns the first second; the hook box lands at ~1 s with a thump, then fades
     HK_S = float(sj.get("hook_start", os.environ.get("STUDIO_HOOK_START", "0.9" if rk_story else "0")))
     HK_T = float(sj.get("hook_end", os.environ.get("STUDIO_HOOK_S", "3.6" if HK_S > 0 else "3.2")))
+    if sj.get("hook") and HK_T - HK_S < 2.0: print(f"WARNING: hook text on screen for only {HK_T - HK_S:.2f} s; owner (Jan 1) wants about 2.75 s")
     cos = callouts(story, timing)
     cap_y = float(_sj(story).get("cap_y") or CAP_Y)        # Dec 30: script.json "cap_y" moves the captions (native 2.5D scenes keep the ground free at 0.765)
     sfx = sfx_track(story, timing, dur, cos, HK_S if hook_layer(story) is not None and HK_S > 0 else None)

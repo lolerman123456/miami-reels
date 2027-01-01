@@ -558,7 +558,7 @@ Approved test: `studio/three/native/loadboard/scene.js` (copy its set-up: world,
 - **Sound**: same automatic cues at a lower, more serious level (fewer boings, more steps, metal, engine, wind). Ambience recipe: `studio/stickadv/stories/tl-realtest/ambience.py`.
 - **Checks**: look at the first 10 finished frames (blank frames) and at every logo (black boxes): both came from one bad rental host, now in `state/vast-avoid.txt`.
 
-**Day scenes (Jan 1, template `studio/three/native/dockpay/scene.js`):** `dock.js` has `day()` (overcast light + sky), `wetGround()`, `dockWall()`, `office()`, `clipboard()`, `clock()`; `handMesh('pen'|'grip')` in `human.js` is a real hand for close-ups. Boards that change content carry the message, so set script.json `"hook_end": 1.05` and keep callouts off the board (`"y": .62` or the top edge).
+**Day scenes (Jan 1, template `studio/three/native/dockpay/scene.js`):** `dock.js` has `day()` (overcast light + sky), `wetGround()`, `dockWall()`, `office()`, `clipboard()`, `clock()`; `handMesh('pen'|'grip')` in `human.js` is a real hand for close-ups. Boards that change content carry the message, so keep the hook text box (`"hook_end": 2.75`, owner Jan 1: one second longer than tl-65) clear of them in the first shots and keep callouts off the board (`"y": .62` or the top edge).
 `road.js` (Jan 1, template `sixtyfive/scene.js`): `desert()` puts a real photographed landscape behind the set (crop a Poly Haven tonemapped panorama; sun side must match SUN), `highway()`, `cockpit()` (driver's view with live gauges), `wind()` (air streams on a rig); `phone()` in `dock.js`.
 
 ## MANY PLACES, MOVING CAMERA (owner, Jan 1 2027; replaces the calm-camera and calm-hero targets)
