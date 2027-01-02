@@ -4,6 +4,14 @@
 
 Read this and `state/tlstats.md` (daily "TruLoader stats" workflow: Instagram @truloader views/reach/watch time per video; Facebook plays need the read_insights permission on the token, not granted yet) BEFORE writing a new script. Pick the opening style that has been used least lately among the ones performing well, and add a row to the log when the video is built.
 
+
+## READ FIRST: what tl-65 showed (Jan 1, checked 2.4 h after posting)
+tl-65 had 168 Instagram views at 2.4 h (tl-dashcam had 1,209 at 2.5 h). No copyright match, published normally. 43% left in the first 3 s (median of the older 3D videos: 25%) and the average viewer watched 10.6 of 34.4 s (31%; tl-split 75%, tl-nyc53 69%, tl-nolog 60%).
+- Likely reason (not proven, about 150 viewers): line one gives the whole answer ("drop to 65, save $26"), so nothing is left to wait for, then about 8 s of math over two trucks driving side by side.
+- So: line one states the plain rule or problem, and the key part of the answer (the number, the exception, the how) comes later. No "Here's an example" as line two. Something must go wrong or change on screen by second 4.
+- Since the drawn style started (Dec 30) no video has passed 4,000 views and most are watched 41-48%. tl-eld8 (67%) and tl-sixteen (60%) held up: both are HOURS rules with an exception, like the big hits (tl-split, tl-nolog, tl-mile50, tl-pc). Money math holds worst (tl-65 31%, tl-paystates 32%).
+- One post doesn't judge the realistic Robert look. Compare tl-dockpay and the next two first.
+
 ## What the numbers say so far (Instagram @truloader, Dec 8–18; young videos, small samples)
 - 3D story videos hold viewers about 30 s on average vs ~10–15 s for meme clips.
 - Best on-screen hooks name an OBJECT + a SURPRISING PAYOFF or a SPECIFIC NUMBER: "THIS LITTLE STICKER SAVES HOURS" (1,690), "THE SCALE SAID ONE THOUSAND OVER" (1,565), "THIS NUMBER TELLS FIREFIGHTERS EVERYTHING" (1,357), "HE SKIPPED ONE STEP AT 5 AM" (1,357).
