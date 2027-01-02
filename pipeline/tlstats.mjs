@@ -73,6 +73,17 @@ if (igAcc) {
   } catch (e) { console.log('Instagram:', String(e.message).replace(/access_token=[^&\s]+/g, 'access_token=***').replace(/EAA[A-Za-z0-9]+/g, '***')); }
 } else console.log('Instagram @truloader not visible to the token');
 
+// Anything holding a fresh post back (copyright check, publishing state): newest 8 posts on each side.
+const clean = e => String(e.message || e).replace(/access_token=[^&\s]+/g, '***').replace(/EAA[A-Za-z0-9]+/g, '***').slice(0, 160);
+for (const r of ig.slice(0, 8)) {
+  try { const c = await graph(r.id, { fields: 'copyright_check_information', access_token: user }); r.copyright = c.copyright_check_information || null; } catch (e) { r.copyright = clean(e); }
+  console.log('IG state', r.at, r.cap.slice(0, 40), r.views, JSON.stringify(r.copyright));
+}
+for (const r of fb.slice(0, 8)) {
+  try { const c = await graph(r.id, { fields: 'status,published,views,length', access_token: ptoken }); r.state = c.status; r.published = c.published; r.plays ??= c.views ?? null; } catch (e) { r.state = clean(e); }
+  console.log('FB state', r.at, r.cap.slice(0, 40), r.plays, r.published, JSON.stringify(r.state));
+}
+
 for (const r of [...fb, ...ig]) { const o = match(r.cap); if (o) Object.assign(r, { video: o.id, hook: o.hook, first: o.first, voice: o.voice }); }
 const out = { at: new Date().toISOString(), days, page: page?.name, fb, ig };
 fs.mkdirSync(path.join(ROOT, 'state'), { recursive: true });
