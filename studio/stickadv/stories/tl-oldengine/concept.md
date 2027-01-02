@@ -1,0 +1,5 @@
+# tl-oldengine: a 2014 truck that can log on paper
+Kind: RULE with an exception (hours/logs family, our best holder). Send to: a driver who hates the ELD, or an owner with an older engine.
+Hooks: (1) This truck is a 2014, and it legally doesn't need an electronic logbook. [chosen: plain, sounds wrong, answer held until second 12] (2) Two trucks look the same. Only one needs an electronic logbook. (3) An officer asks for the logbook. Robert hands him paper, and that's legal. (4) The year on your door doesn't decide whether you need an ELD. (5) He keeps his log on paper in 2027. No ticket.
+Something changes by second 5 (officer at the window, paper comes out). Answer: open hood, 1999 plate. Twist at 75%: right engine, no papers, $15,000 fine.
+Integration L2, plug 6 (new loads show up by themselves). Places: snowy inspection pull-off, engine close-up, engine shop (two set-ups), cab, parked cab, office with file drawer, door plate. Cast: Robert, Marcus (officer), Bert (mechanic), June (office). Facts: sources.md. Score 88.

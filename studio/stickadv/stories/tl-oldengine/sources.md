@@ -1,0 +1,7 @@
+# tl-oldengine sources (checked Jan 2, 2027)
+- 49 CFR 395.8(a)(1) (law.cornell.edu): a carrier may have the driver record duty status by hand when the vehicle was "manufactured before model year 2000, as reflected in the vehicle identification number as shown on the vehicle's registration."
+- FMCSA ELD FAQ, "When does the pre-2000 model year exception apply?" (eld.fmcsa.dot.gov, updated March 10, 2022): also covers engines: "Vehicles with engines predating model year 2000" are not required to have an ELD, even if the VIN shows a newer year (glider kit, engine swap). Carriers keep "all documentation on motor and engine changes at the principal place of business."
+- Reissued Oct 2, 2026 as FMCSA-HOS-ELD-395-FAQ020 according to lucideld.com (Oct 20, 2026; a vendor, FMCSA page itself not reachable). Same test for the engine. The line that drivers need not carry proof was dropped there, so we do NOT say "you don't need to carry the papers".
+- Paper log = record of duty status: 395.8(a)(2), (k)(2) (previous 7 days in the truck). 11-hour driving limit: 395.3(a)(3)(i) (property-carrying).
+- $15,000 fine + conditional rating: a small fleet with a glider kit, paper logs, "no documentation to show engine is manufactured prior to 2000" / "nothing to tie the engine to the paperwork" (Heavy Duty Trucking, truckinginfo.com/351779, Feb 24, 2020; fleet not named).
+- We do not say "no ELD ever": other exceptions (8 days in 30, short haul) exist and are not in this video.
