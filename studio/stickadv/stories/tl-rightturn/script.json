@@ -1,0 +1,146 @@
+{
+ "title": "Right Turn",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "label": "TRUCKERS ONLY",
+ "cap_y": 0.765,
+ "hook": "HOW DOES HE TURN RIGHT HERE?",
+ "lines": [
+  {
+   "text": "I need to turn right here, and my truck is seventy feet long. What should I do?"
+  },
+  {
+   "text": "A. Swing left first."
+  },
+  {
+   "text": "B. Stay close, and turn tight."
+  },
+  {
+   "text": "C. Pull forward, then turn wide."
+  },
+  {
+   "text": "You've got five seconds. Pause if you need more."
+  },
+  {
+   "text": "Let's try A. I swing left. The car behind me thinks I'm turning left, so he pulls up on my right."
+  },
+  {
+   "text": "And I turn right into him. It's not A."
+  },
+  {
+   "text": "Let's try B. I turn tight. My cab makes it. My trailer cuts the corner, climbs the curb, and hits the light pole."
+  },
+  {
+   "text": "Two wrong, and I've still got this load to deliver. I found it free on TruLoader."
+  },
+  {
+   "text": "So it's C. I stay close to the curb, so no car fits beside me. I pull forward."
+  },
+  {
+   "text": "Then I check for cars coming at me, and turn wide at the end."
+  },
+  {
+   "text": "Close first. Wide last."
+  }
+ ],
+ "hook_end": 2.75,
+ "callouts": [],
+ "sfx": [],
+ "quiz": {
+  "options": [
+   {
+    "k": "A",
+    "text": "SWING LEFT FIRST",
+    "color": "orange",
+    "at": [
+     1
+    ]
+   },
+   {
+    "k": "B",
+    "text": "STAY CLOSE, TURN TIGHT",
+    "color": "blue",
+    "at": [
+     2
+    ]
+   },
+   {
+    "k": "C",
+    "text": "PULL FORWARD, TURN WIDE",
+    "color": "yellow",
+    "at": [
+     3
+    ]
+   }
+  ],
+  "timer": {
+   "at": [
+    4,
+    null,
+    0.0
+   ],
+   "n": 5
+  },
+  "end": [
+   5
+  ],
+  "tries": [
+   {
+    "k": "A",
+    "at": [
+     5,
+     null,
+     0.05
+    ],
+    "verdict": [
+     6,
+     "him",
+     0.25
+    ],
+    "ok": false,
+    "end": [
+     7
+    ]
+   },
+   {
+    "k": "B",
+    "at": [
+     7,
+     null,
+     0.05
+    ],
+    "verdict": [
+     7,
+     "pole",
+     0.1
+    ],
+    "ok": false,
+    "end": [
+     8
+    ]
+   },
+   {
+    "k": "C",
+    "at": [
+     9,
+     null,
+     0.05
+    ],
+    "verdict": [
+     11,
+     "Close",
+     0
+    ],
+    "ok": true
+   }
+  ]
+ }
+}

@@ -1,1 +1,1 @@
-{"kind": "story", "engine": "native", "target": "tl-dockpay", "target_path": "studio/stickadv/stories/tl-dockpay", "id": "tl-dockpay", "samples": 24, "procs": 2, "max_price": 0.2, "at": "2027-01-01T23:43:00Z"}
+{"kind": "story", "engine": "native", "target": "tl-rightturn", "target_path": "studio/stickadv/stories/tl-rightturn", "id": "tl-rightturn", "samples": 24, "procs": 2, "max_price": 0.2, "at": "2027-01-02T02:36:36Z"}

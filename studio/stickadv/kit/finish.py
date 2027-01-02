@@ -325,6 +325,53 @@ def callouts(story, timing):
     return [(t0, min(t1, out[i + 1][0] - 0.02) if i + 1 < len(out) else t1, im, y) for i, (t0, t1, im, y) in enumerate(out)]
 
 
+def _at(timing, a):
+    """[line, word or null, seconds after] -> time"""
+    l = timing["lines"][a[0]]; t = l["words"][0]["s"] if len(a) < 2 or not a[1] else word_time(timing, a[1], a[0], 1)
+    return float(t) + (a[2] if len(a) > 2 else 0)
+QZ = {"orange": (255, 122, 26), "blue": (33, 183, 255), "yellow": (255, 194, 26)}
+def _qrow(k, text, col, verdict=None, px=60):
+    """one answer card: coloured letter disc + white box; verdict False = red with an X, True = green with a check"""
+    ft = font(px); d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10))); tw = d0.textbbox((0, 0), text, font=ft)[2]
+    if tw > W * .86 - px * 3.9 and px > 36: return _qrow(k, text, col, verdict, px - 2)
+    h = int(px * 1.72); mk = h if verdict is not None else 0
+    w = h + 14 + tw + 34 + mk; im = Image.new("RGBA", (w + 12, h + 14), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    bg, fg = ((255, 255, 255), (11, 18, 32)) if verdict is None else ((222, 44, 36), (255, 255, 255)) if not verdict else ((24, 158, 72), (255, 255, 255))
+    d.rounded_rectangle((6, 8, w + 8, h + 10), radius=h // 2, fill=(0, 0, 0, 110)); d.rounded_rectangle((3, 3, w + 3, h + 3), radius=h // 2, fill=bg + (250,))
+    d.ellipse((8, 8, h - 2, h - 2), fill=col + (255,), outline=(11, 18, 32, 255), width=5)
+    d.text((3 + h / 2, 3 + h / 2), k, font=font(int(px * 1.05)), fill=(11, 18, 32, 255), anchor="mm"); d.text((h + 12, 3 + h / 2), text, font=ft, fill=fg + (255,), anchor="lm")
+    if verdict is not None:
+        x, y, r = w - h / 2 - 2, 3 + h / 2, h * .24
+        for a in ([((-1, -1), (1, 1)), ((-1, 1), (1, -1))] if not verdict else [((-1, .1), (-.25, .8)), ((-.25, .8), (1.1, -.8))]): d.line([(x + a[0][0] * r, y + a[0][1] * r), (x + a[1][0] * r, y + a[1][1] * r)], fill=(255, 255, 255, 255), width=13)
+    return im
+def _qtimer(u, n):
+    """the countdown: a ring that empties and the seconds left"""
+    S_ = 250; k = 2; im = Image.new("RGBA", (S_ * k, S_ * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im); left = max(0.0, n - u); num = max(1, int(np.ceil(left - 1e-6))); hot = num <= 2
+    d.ellipse((6, 6, S_ * k - 6, S_ * k - 6), fill=(11, 18, 32, 235)); d.arc((26, 26, S_ * k - 26, S_ * k - 26), -90, -90 + 360 * left / n, fill=(226, 48, 40, 255) if hot else (253, 201, 2, 255), width=44)
+    f = left - int(left); d.text((S_ * k / 2, S_ * k / 2 + 6), str(num), font=font(int(250 * (1 + .18 * max(0, (f - .8) / .2)))), fill=(255, 255, 255, 255), anchor="mm"); return im.resize((S_, S_), Image.LANCZOS)
+def quiz(story, timing):
+    """Jan 1 owner: a quiz people can pause. script.json "quiz": {"options": [{"k","text","color","at":[line,word,+s]}], "timer": {"at":[..], "n": 5}, "end": [..],
+    "tries": [{"k", "at":[..], "verdict":[..], "ok": false, "end":[..]}]} -> draw(im, t): cards on top, a countdown, then one card per try that turns red or green"""
+    q = _sj(story).get("quiz")
+    if not q: return None
+    px = 60
+    while px > 36 and max(ImageDraw.Draw(Image.new("RGBA", (10, 10))).textbbox((0, 0), o["text"], font=font(px))[2] for o in q["options"]) > W * .86 - px * 3.9: px -= 2      # every card the same size
+    O = [(o, _at(timing, o["at"]), _qrow(o["k"], o["text"], QZ[o["color"]], px=px)) for o in q["options"]]; end = _at(timing, q["end"]); t0, n = _at(timing, q["timer"]["at"]), q["timer"]["n"]; by = {o["k"]: o for o in q["options"]}
+    X = [(_at(timing, r["at"]), _at(timing, r["verdict"]), _at(timing, r["end"]) if r.get("end") else 1e9, _qrow(r["k"], by[r["k"]]["text"], QZ[by[r["k"]]["color"]]), _qrow(r["k"], by[r["k"]]["text"], QZ[by[r["k"]]["color"]], bool(r["ok"]))) for r in q["tries"]]
+    def put_(im, c, x, y, sc=1.0, mid=False):
+        if sc != 1.0: c = c.resize((max(1, int(c.width * sc)), max(1, int(c.height * sc))), Image.BILINEAR)
+        im.paste(c, (int(x - (c.width / 2 if mid else 0)), int(y - c.height / 2)), c)
+    back = lambda u: 1.0 if u >= 1 else .5 + .62 * min(1, u / .6) - .12 * max(0, (u - .6) / .4)
+    def draw(im, t):
+        if t < end:
+            for i, (o, a, c) in enumerate(O):
+                if t >= a: put_(im, c, 60, H * (.118 + .058 * i), back((t - a) / .18))
+            if t0 <= t < t0 + n: put_(im, _qtimer(t - t0, n), W - 155, H * .372, 1.0, True)
+        for a, v, e, c0, c1 in X:
+            if a <= t < e: put_(im, c1 if t >= v else c0, W / 2, H * .125, back((t - (v if t >= v else a)) / .18), True)
+    draw.times = dict(options=[o[1] for o in O], timer=(t0, t0 + n), end=end, tries=[x[:3] for x in X]); return draw
+
+
 SR = 48000
 def _env(n, a=0.01, r=0.3):
     t = np.linspace(0, 1, n); e = np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / max(r, 1e-4) * 3); return e
@@ -456,7 +503,7 @@ def main():
     HK_S = float(sj.get("hook_start", os.environ.get("STUDIO_HOOK_START", "0.9" if rk_story else "0")))
     HK_T = float(sj.get("hook_end", os.environ.get("STUDIO_HOOK_S", "3.6" if HK_S > 0 else "3.2")))
     if sj.get("hook") and HK_T - HK_S < 2.0: print(f"WARNING: hook text on screen for only {HK_T - HK_S:.2f} s; owner (Jan 1) wants about 2.75 s")
-    cos = callouts(story, timing)
+    cos = callouts(story, timing); qz = quiz(story, timing)
     cap_y = float(_sj(story).get("cap_y") or CAP_Y)        # Dec 30: script.json "cap_y" moves the captions (native 2.5D scenes keep the ground free at 0.765)
     sfx = sfx_track(story, timing, dur, cos, HK_S if hook_layer(story) is not None and HK_S > 0 else None)
     def chain(v, m, tail, x=None):
@@ -537,6 +584,7 @@ def main():
             if a_ < 1: c_ = Image.fromarray((np.asarray(c_).astype(np.float32) * [1, 1, 1, a_]).astype(np.uint8))
             yc = float(cy) if cy is not None else (0.40 if hook_up else 0.19)
             im.paste(c_, (int(W / 2 - c_.width / 2), int(H * yc - c_.height / 2)), c_)
+        if qz: qz(im, t)
         while ci < len(caps) and t >= caps[ci]["e"]: ci += 1
         if ci < len(caps) and caps[ci]["s"] <= t < caps[ci]["e"]:
             age = t - caps[ci]["s"]

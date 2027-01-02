@@ -1,0 +1,5 @@
+# tl-ridealong: three hours in the passenger seat can count as rest
+Kind: HOURS rule with an exception (sister of tl-split, 63.9k views). Owner, Jan 1: "another concept to truly see if Robert works": proven topic type, Robert on screen almost the whole time. Send to: your co-driver.
+Hooks: (1) Robert is doing sixty-five down the highway, and this counts as his ten-hour break. [chosen: plain, impossible-looking, answer held back] (2) You can finish your ten-hour break in a moving truck. (3) Your co-driver drives. Your break keeps counting. (4) Seven hours of sleep can be a full ten-hour break. (5) An officer stopped them. Robert's break was legal.
+Mechanism held back until line 4. Something goes wrong by second 5 (traffic stop). Twist at 65%: the fuel pump. Payoff: Robert takes the wheel.
+Integration L2, plug 10 (the whole team, free), by Tina. Places: moving cab, roadside stop, bunk from above, second team's cab, fuel stop, bench, cab. Cast: Robert, Eddie, Marcus (officer), Tina, Bert. Facts: sources.md. Score 90.

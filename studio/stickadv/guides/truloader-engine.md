@@ -579,3 +579,8 @@ Approved test: `studio/three/native/loadboard/scene.js` (copy its set-up: world,
 - `const shown = G.take(t0, { hold: [.36, 1.66], t1 })`: money or anything else from the pocket, held up in frame; hang the object on `R.R.hands[1]`, visible from `shown`.
 - Own poses: `P.HL / P.HR = { p: wrist, d: finger direction, n: palm, g: grip, k: 0..1, el: forearm length, out: elbow outward }`.
 - The old `phone()` in dock.js (floating hand) is not for new scenes.
+
+## QUIZ FORMAT (owner, Jan 1 2027) — first one: `studio/three/native/rightturn/`
+Robert asks on screen, the camera goes to a sky view, three answers A/B/C are drawn on the road, a 5-second countdown runs so people can choose or pause, each wrong answer is played out with what it costs, the right one comes last. Every answer must be something drivers really do; the popular mistake is one of the wrong ones. Source for why each one is wrong.
+- Cards, countdown and verdicts are 2D, drawn by `kit/finish.py` from script.json `"quiz"` (options / timer / end / tries; `at` = [line, word or null, seconds]). Leave the silent seconds after "Pause if you need more" with retime.py (`4:8:3.1` style gap).
+- `street.js`: `corner(p)` (four-lane city corner), `signal`, `car`, `arrow`, and `semi(p)` + `drive(path)`: a 70-foot truck whose trailer follows the cab by itself. Get crash moments from geometry (`sAt`), never by eye, and time them to the words with `mono([[t, s], ...])`.
