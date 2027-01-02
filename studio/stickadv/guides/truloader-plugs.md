@@ -28,3 +28,4 @@ Still one plug per video, in the story, never the last line; the caption names t
 | tl-rightturn | free loads on a phone, short ("I found it free on TruLoader") |
 | tl-ridealong | 10 (the whole team, free) |
 | tl-oldengine | 6 (new loads show up by themselves) |
+| tl-headon | 9 (broker's phone number on the load) |

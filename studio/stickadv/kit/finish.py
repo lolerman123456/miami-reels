@@ -356,7 +356,7 @@ def quiz(story, timing):
     if not q: return None
     px = 60
     while px > 36 and max(ImageDraw.Draw(Image.new("RGBA", (10, 10))).textbbox((0, 0), o["text"], font=font(px))[2] for o in q["options"]) > W * .86 - px * 3.9: px -= 2      # every card the same size
-    O = [(o, _at(timing, o["at"]), _qrow(o["k"], o["text"], QZ[o["color"]], px=px)) for o in q["options"]]; end = _at(timing, q["end"]); t0, n = _at(timing, q["timer"]["at"]), q["timer"]["n"]; by = {o["k"]: o for o in q["options"]}
+    O = [(o, _at(timing, o["at"]), _qrow(o["k"], o["text"], QZ[o["color"]], px=px)) for o in q["options"]]; end = _at(timing, q["end"]); t0, n = _at(timing, q["timer"]["at"]), q["timer"]["n"]; tp = q["timer"].get("xy") or [1 - 155 / W, .372]; by = {o["k"]: o for o in q["options"]}
     X = [(_at(timing, r["at"]), _at(timing, r["verdict"]), _at(timing, r["end"]) if r.get("end") else 1e9, _qrow(r["k"], by[r["k"]]["text"], QZ[by[r["k"]]["color"]]), _qrow(r["k"], by[r["k"]]["text"], QZ[by[r["k"]]["color"]], bool(r["ok"]))) for r in q["tries"]]
     def put_(im, c, x, y, sc=1.0, mid=False):
         if sc != 1.0: c = c.resize((max(1, int(c.width * sc)), max(1, int(c.height * sc))), Image.BILINEAR)
@@ -366,7 +366,7 @@ def quiz(story, timing):
         if t < end:
             for i, (o, a, c) in enumerate(O):
                 if t >= a: put_(im, c, 60, H * (.118 + .058 * i), back((t - a) / .18))
-            if t0 <= t < t0 + n: put_(im, _qtimer(t - t0, n), W - 155, H * .372, 1.0, True)
+            if t0 <= t < t0 + n: put_(im, _qtimer(t - t0, n), tp[0] * W, tp[1] * H, 1.0, True)
         for a, v, e, c0, c1 in X:
             if a <= t < e: put_(im, c1 if t >= v else c0, W / 2, H * .125, back((t - (v if t >= v else a)) / .18), True)
     draw.times = dict(options=[o[1] for o in O], timer=(t0, t0 + n), end=end, tries=[x[:3] for x in X]); return draw

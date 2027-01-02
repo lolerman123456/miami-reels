@@ -1,0 +1,4 @@
+# Sources
+- Georgia DDS CDL manual (AAMVA text) 2.17.1, https://dds.georgia.gov/node/34296 (read Jan 2 2027): "If an oncoming driver has drifted into your lane, a move to your right is best." If that driver realizes what has happened, the natural response is to return to his or her own lane. "Do not apply the brake while you are turning. It's very easy to lock your wheels while turning." Leaving the road: avoid the brakes until about 20 mph, keep one set of wheels on the pavement if possible, stay on the shoulder until stopped. "Stopping is not always the safest thing to do in an emergency."
+- Georgia DDS 2.6.1, https://dds.georgia.gov/section-26: at 55 mph the total minimum is 419 feet in ideal conditions (142 perception + 61 reaction + 216 braking).
+- Limits: the manual also says top-heavy vehicles can flip, and braking is right when there IS room to stop. The caption says so. No claim that going right is always safe.

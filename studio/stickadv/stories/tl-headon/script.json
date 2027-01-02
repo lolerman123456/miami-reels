@@ -1,0 +1,153 @@
+{
+ "title": "Head On",
+ "engine": "eleven",
+ "el_voice": "Hi6tnmUNNYzDCgW5eJyH",
+ "el_speed": 1.15,
+ "pause": 0.12,
+ "el_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8,
+  "style": 0.55,
+  "use_speaker_boost": true
+ },
+ "label": "TRUCKERS ONLY",
+ "cap_y": 0.765,
+ "hook": "WHAT SHOULD ROBERT DO HERE?",
+ "lines": [
+  {
+   "text": "Quick! What should Robert do here? A car is in his lane, and it's coming right at him."
+  },
+  {
+   "text": "A. Go left, into the empty lane."
+  },
+  {
+   "text": "B. Hit the brakes, and stay straight."
+  },
+  {
+   "text": "C. Go right, onto the gravel by the cliff."
+  },
+  {
+   "text": "Five seconds. Pause if you need more."
+  },
+  {
+   "text": "Let's try A. Robert goes left. Then the other driver looks up from his phone, and jumps back into that same lane."
+  },
+  {
+   "text": "Now they're both in it. It's not A."
+  },
+  {
+   "text": "Let's try B. At fifty-five, a truck needs over four hundred feet to stop. Robert doesn't have that."
+  },
+  {
+   "text": "So it's C. Robert goes right, and he stays off the brakes. Braking in a turn can lock the wheels."
+  },
+  {
+   "text": "The other driver swerves back to his own lane. They miss."
+  },
+  {
+   "text": "Robert stops, and calls the broker about the delay. TruLoader puts the number right on the load. It's free."
+  },
+  {
+   "text": "Left looks empty. Go right."
+  }
+ ],
+ "hook_end": 2.75,
+ "callouts": [],
+ "sfx": [],
+ "quiz": {
+  "options": [
+   {
+    "k": "A",
+    "text": "GO LEFT, EMPTY LANE",
+    "color": "orange",
+    "at": [
+     1
+    ]
+   },
+   {
+    "k": "B",
+    "text": "BRAKE, STAY STRAIGHT",
+    "color": "blue",
+    "at": [
+     2
+    ]
+   },
+   {
+    "k": "C",
+    "text": "GO RIGHT, ONTO GRAVEL",
+    "color": "yellow",
+    "at": [
+     3
+    ]
+   }
+  ],
+  "timer": {
+   "at": [
+    4,
+    null,
+    0.0
+   ],
+   "n": 5,
+   "xy": [
+    0.145,
+    0.47
+   ]
+  },
+  "end": [
+   5
+  ],
+  "tries": [
+   {
+    "k": "A",
+    "at": [
+     5,
+     null,
+     0.05
+    ],
+    "verdict": [
+     6,
+     "both",
+     0.25
+    ],
+    "ok": false,
+    "end": [
+     7
+    ]
+   },
+   {
+    "k": "B",
+    "at": [
+     7,
+     null,
+     0.05
+    ],
+    "verdict": [
+     7,
+     "that",
+     0.2
+    ],
+    "ok": false,
+    "end": [
+     8
+    ]
+   },
+   {
+    "k": "C",
+    "at": [
+     8,
+     null,
+     0.05
+    ],
+    "verdict": [
+     9,
+     "miss",
+     0.05
+    ],
+    "ok": true,
+    "end": [
+     10
+    ]
+   }
+  ]
+ }
+}
