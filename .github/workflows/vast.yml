@@ -63,7 +63,7 @@ jobs:
               if [ "$S" = done ]; then curl -s -m 10 http://$IP:$PORT/times.txt | grep -v "<" || true    # Dec 18: cut transfers lost tl-box and tl-idle -> fetch small parts, verify every checksum
                 bash studio/stickadv/vast/fetch.sh "http://$IP:$PORT" || { echo "badline=1" >> $GITHUB_OUTPUT; exit 1; }
                 break; fi
-              if [ "$S" = error ]; then curl -s http://$IP:$PORT/gpu.txt; curl -s http://$IP:$PORT/log.txt | tail -60; for f in blender0 blender1 blender2; do curl -s http://$IP:$PORT/$f.txt | grep -v EGL | tail -15; done; exit 1; fi
+              if [ "$S" = error ]; then curl -s http://$IP:$PORT/gpu.txt; curl -s -m 20 http://$IP:$PORT/log.txt | grep -q "^error: the browser is not drawing on the GPU" && echo "badline=1" >> $GITHUB_OUTPUT; curl -s http://$IP:$PORT/log.txt | tail -60; for f in blender0 blender1 blender2; do curl -s http://$IP:$PORT/$f.txt | grep -v EGL | tail -15; done; exit 1; fi
             fi
             if { [ -z "$UP" ] && [ $SECONDS -gt 1500 ]; } || [ $SECONDS -gt $CAP ]; then echo "::error::machine too slow (${SECONDS}s, status '$S')"; echo "badline=1" >> $GITHUB_OUTPUT; exit 1; fi
             sleep 30
@@ -109,7 +109,7 @@ jobs:
         if: failure() && steps.wait.outputs.badline == '1'
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3; do git pull -q --no-rebase origin main; echo "${{ steps.rent.outputs.machine }} slow line $(date -u +%F)" >> state/vast-avoid.txt; git add state/vast-avoid.txt
+          for i in 1 2 3; do git pull -q --no-rebase origin main; echo "${{ steps.rent.outputs.machine }} slow line or no GPU drawing $(date -u +%F)" >> state/vast-avoid.txt; git add state/vast-avoid.txt
             git commit -qm "Vast: avoid a machine with a slow line"; git push -q origin HEAD:main && break; git reset -q --hard origin/main; sleep 5; done
           # only if nobody asked for another render meanwhile
           git diff --quiet ${{ github.sha }} HEAD -- requests/vast.json 2>/dev/null || { echo "requests/vast.json changed, no retry"; exit 0; }

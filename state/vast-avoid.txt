@@ -4,3 +4,4 @@
 h656572 slow line 2026-12-30
 h849620 slow line 2026-12-31
 h443829 2027-01-01 black boxes behind transparent pictures + blank 2nd frame (tl-realtest4, 5)
+h75481 2027-01-02 browser does not draw on the GPU (tl-rightturn)
