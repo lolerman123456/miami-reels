@@ -26,3 +26,4 @@ Still one plug per video, in the story, never the last line; the caption names t
 | tl-65 | 1 |
 | tl-dockpay | 2 |
 | tl-rightturn | free loads on a phone, short ("I found it free on TruLoader") |
+| tl-ridealong | 10 (the whole team, free) |

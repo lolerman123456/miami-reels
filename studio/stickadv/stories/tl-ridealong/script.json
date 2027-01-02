@@ -78,14 +78,6 @@
    "y": 0.13
   },
   {
-   "word": "work",
-   "line": 7,
-   "text": "FUELING = WORK",
-   "color": "red",
-   "y": 0.13,
-   "dur": 1.2
-  },
-  {
    "word": "bunk",
    "line": 9,
    "text": "7 IN THE BUNK + 3 UP FRONT = 10",
@@ -94,16 +86,5 @@
    "dur": 2.4
   }
  ],
- "sfx": [
-  {
-   "word": "ticket",
-   "line": 2,
-   "kind": "ding"
-  },
-  {
-   "word": "work",
-   "line": 7,
-   "kind": "buzz"
-  }
- ]
+ "sfx": []
 }
