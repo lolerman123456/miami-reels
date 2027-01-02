@@ -60,7 +60,7 @@
    "text": "Left looks empty. Go right."
   }
  ],
- "hook_end": 3.7,
+ "hook_end": 4.85,
  "callouts": [],
  "sfx": [],
  "quiz": {
@@ -222,5 +222,5 @@
   }
  ],
  "hook_style": "alarm",
- "hook_shake": 1.77
+ "hook_shake": 2.92
 }

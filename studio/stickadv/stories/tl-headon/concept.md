@@ -9,3 +9,6 @@ Owner, Jan 2 2027: "do another scenario maybe on the road and make it crazier ..
 
 ## v2 (owner, Jan 2 2027)
 Opening: Robert screams, we look through his eyes as the SUV comes at the windshield, freeze + pause button, zoom out to the sky, rewind. A new pull every few seconds: freeze, rewind, cards, countdown, crash A, rewind, crash B, rewind, the cliff, the near miss, "don't steer back yet". The red car is now a glossy coupe SUV (suv.js), our own design without a badge. "Stay on the gravel until you stop" = CDL manual 2.17.1 (if the wheels drop off the pavement, stay on the shoulder until the vehicle has come to a stop).
+
+## v3 (owner, Jan 2 2027, evening)
+Opening is one unbroken first-person take: no face, no cuts, long scream, TruLoader FREE LOADS on the dash phone, then the pause.
