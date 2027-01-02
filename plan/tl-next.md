@@ -80,3 +80,14 @@ Pulled Dec 31, Instagram: skip rate is fine (median about 24%) and does NOT deci
 - C5. "The shipper asks how you want it loaded. Say: like a forty-eight." Keeps a heavy load off the last 5 feet of a 53-foot trailer. Forum; check with a loading guide.
 - C6. "Look at one text at 55, and you drive a football field blind." FMCSA: 4.6 seconds, 371 feet.
 - C7. "After 7 at night, most truck parking is gone." ATRI parking diaries, 2016: 56 minutes a day lost looking. Old data, say the year.
+
+## POV SKITS (owner, Jan 2 2027; rotate in, about one in four; first person, old-trucker slang, wacky but true to the job)
+- [ ] P1 "You're rolling down a California interstate when a knucklehead cuts you off." Coffee on the lap, air horn, the one-finger salute (pixel blurred), he zooms away... and you both stop at the same red light. He won't look at you. TruLoader: phone dings with a load going the other way.
+- [ ] P2 "You've been at this dock for five hours." Beard grows, a spider moves in, the forklift guy goes to lunch again. TruLoader: you already have the next load lined up.
+- [ ] P3 "It's 11 p.m. and there's one parking spot left." Two trucks see it. Western stare-down, backing in with 12 people watching. TruLoader: shorter deadhead tomorrow.
+- [ ] P4 "Your GPS says turn left. The bridge says 11 foot 8." GPS keeps insisting, louder. Back up a mile with a line of cars honking.
+- [ ] P5 "Your dispatcher calls. 'It's an easy one.'" Every line of the call gets worse while the scenery gets worse: mountain, snow, goats. TruLoader: you pick your own.
+- [ ] P6 "You just wanted a shower." Shower number 87, they are on 12; flip flops, the line, the guy who tells his life story.
+- [ ] P7 "A broker offers you 400 dollars to go to Florida." You laugh, the truck laughs, the trailer laughs. TruLoader: you open the app and see the other loads.
+- [ ] P8 "Your wife is riding along. Day one." Curtains, scented candle, a dog, and she's a better backer than you.
+

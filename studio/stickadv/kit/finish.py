@@ -85,6 +85,21 @@ _cache = {}
 
 
 _HOOK = None
+def _hook_alarm(hook):
+    """Jan 2 2027 owner: "you can change the way text hooks look, it can be a question". First sentence = white on a slanted red strip, the question under it = huge yellow with a black edge, all tilted a little"""
+    import re as _re
+    S = [x.strip() for x in _re.split(r"(?<=[.!?])\s+", hook) if x.strip()]; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y = 215
+    def fit(t, px, mx):
+        f = font(px)
+        while d.textbbox((0, 0), t, font=f)[2] > mx and f.size > 40: f = font(f.size - 2)
+        return f
+    for i, t in enumerate(S[:2]):
+        if i == 0 and len(S) > 1:
+            f = fit(t, 74, W * .74); b = d.textbbox((0, 0), t, font=f); tw, th = b[2] - b[0], b[3] - b[1]; x = (W - tw) / 2
+            d.polygon([(x - 22, y - 20), (x + tw + 46, y - 20), (x + tw + 22, y + th + 22), (x - 46, y + th + 22)], fill=(222, 30, 24, 255)); d.text((x - b[0], y - b[1]), t, font=f, fill=(255, 255, 255, 255)); y += th + 52
+        else:
+            f = fit(t, 104, W * .86); b = d.textbbox((0, 0), t, font=f, stroke_width=12); d.text(((W - (b[2] - b[0])) / 2 - b[0], y - b[1]), t, font=f, fill=(255, 212, 0, 255), stroke_width=12, stroke_fill=(8, 10, 16, 255)); y += b[3] - b[1] + 20
+    return im.rotate(2.2, resample=Image.BICUBIC, center=(W / 2, 320))
 def hook_layer(story):
     """Dec 15 owner: the hook on top like the viral TruLoader skits: a small yellow label + up to 3 white boxes with dark text"""
     global _HOOK
@@ -93,6 +108,7 @@ def hook_layer(story):
     except Exception: sj = {}
     hook = (sj.get("hook") or "").upper().strip(); label = (sj.get("label") or "").upper().strip()
     if not hook: _HOOK = False; return None
+    if sj.get("hook_style") == "alarm": _HOOK = _hook_alarm(hook); return _HOOK
     rows = []
     for w_ in hook.split():
         if rows and len(rows[-1] + " " + w_) <= 17: rows[-1] += " " + w_
@@ -371,6 +387,29 @@ def quiz(story, timing):
             if a <= t < e: put_(im, c1 if t >= v else c0, W / 2, H * .125, back((t - (v if t >= v else a)) / .18), True)
     draw.times = dict(options=[o[1] for o in O], timer=(t0, t0 + n), end=end, tries=[x[:3] for x in X]); return draw
 
+def _icon(kind, S=420):
+    """a player button: pause bars, or two rewind triangles with the word under them"""
+    k = 2; n = S * k; im = Image.new("RGBA", (n, int(n * (1.30 if kind == "rewind" else 1))), (0, 0, 0, 0)); d = ImageDraw.Draw(im); w = (255, 255, 255, 255)
+    d.ellipse((8, 8, n - 8, n - 8), fill=(11, 18, 32, 190), outline=w, width=int(n * .035))
+    if kind == "pause":
+        for x in (.36, .64): d.rounded_rectangle((n * (x - .075), n * .27, n * (x + .075), n * .73), radius=int(n * .025), fill=w)
+    else:
+        for x in (.20, .47): d.polygon([(n * x, n * .5), (n * (x + .27), n * .28), (n * (x + .27), n * .72)], fill=w)
+        d.text((n / 2, n * 1.15), "REWIND", font=font(int(n * .19)), fill=w, stroke_width=int(n * .022), stroke_fill=(11, 18, 32, 255), anchor="mm")
+    return im.resize((S, im.height // k), Image.LANCZOS)
+def marks(story, timing):
+    """Jan 2 2027 owner: "a pause button appears". script.json "marks": [{"icon": "pause"|"rewind", "at": [line, word, +s], "dur": 1.2, "gray": .7, "y": .45}]: the button pops in, the picture under it goes gray while the scene stands still"""
+    M = [(_at(timing, m["at"]), m.get("dur", 1.0), _icon(m["icon"], int(m.get("size", 420))), m.get("gray", 0), m.get("y", .45), m["icon"], m.get("x", .5), m.get("pop", True), m.get("keep")) for m in _sj(story).get("marks") or []]
+    def draw(im, t):
+        for a, d, ic, g, y, kind, x, pop, keep in M:
+            if not a <= t < a + d: continue
+            u = t - a; out = min(1.0, (a + d - t) / .15)
+            if g: im.paste(Image.blend(im, im.convert("L").convert("RGB"), g * (1 if keep else out)))
+            sc = (1.45 - .45 * min(1, u / .10)) if kind == "pause" and pop else 1 if kind == "pause" else 1 + .05 * np.sin(u * 22); c = ic if abs(sc - 1) < .004 else ic.resize((int(ic.width * sc), int(ic.height * sc)), Image.BILINEAR)
+            if out < 1: c = Image.fromarray((np.asarray(c).astype(np.float32) * [1, 1, 1, out]).astype(np.uint8))
+            im.paste(c, (int(W * x - c.width / 2), int(H * y - c.height / 2)), c)
+    return draw if M else None
+
 
 SR = 48000
 def _env(n, a=0.01, r=0.3):
@@ -503,7 +542,7 @@ def main():
     HK_S = float(sj.get("hook_start", os.environ.get("STUDIO_HOOK_START", "0.9" if rk_story else "0")))
     HK_T = float(sj.get("hook_end", os.environ.get("STUDIO_HOOK_S", "3.6" if HK_S > 0 else "3.2")))
     if sj.get("hook") and HK_T - HK_S < 2.0: print(f"WARNING: hook text on screen for only {HK_T - HK_S:.2f} s; owner (Jan 1) wants about 2.75 s")
-    cos = callouts(story, timing); qz = quiz(story, timing)
+    cos = callouts(story, timing); qz = quiz(story, timing); mk = marks(story, timing)
     cap_y = float(_sj(story).get("cap_y") or CAP_Y)        # Dec 30: script.json "cap_y" moves the captions (native 2.5D scenes keep the ground free at 0.765)
     sfx = sfx_track(story, timing, dur, cos, HK_S if hook_layer(story) is not None and HK_S > 0 else None)
     def chain(v, m, tail, x=None):
@@ -566,6 +605,7 @@ def main():
         if os.environ.get("STUDIO_LOOK") == "ricks":      # Rick's Clips hold ~1 frame in 5 (checker: 19-26 new pictures/s, ours 29)
             if i % 5 == 4 and _prev_pic is not None and fnum not in blend: im = _prev_pic
             _prev_pic = im
+        if mk: mk(im, t)
         hk = hook_layer(story)    # Dec 15 owner: the hook covered the video -> only the first ~3 s, then fades
         if hk is not None and HK_S <= t < HK_T + 0.4:
             a_ = 1.0 if t < HK_T else max(0.0, 1 - (t - HK_T) / 0.4)
@@ -574,7 +614,9 @@ def main():
             if HK_S > 0 and age < 0.14:      # slam in: 112% -> 100%
                 sc = 1.12 - 0.12 * age / 0.14; hm = hm.resize((int(W * sc), int(H * sc)), Image.BILINEAR)
                 im.paste(hm, (int((W - hm.width) / 2), int(250 - 250 * sc)), hm)
-            else: im.paste(hm, (0, 0), hm)
+            else:
+                jx, jy = (int(11 * np.sin(t * 71)), int(9 * np.sin(t * 93 + 1))) if t < float(sj.get("hook_shake", 0)) else (0, 0)
+                im.paste(hm, (jx, jy), hm)
         hook_up = hk is not None and HK_S <= t < HK_T
         for t0, t1, ci_im, cy in cos:        # Dec 27 owner: on-screen text boxes on their words
             if not (t0 <= t < t1 + 0.2): continue

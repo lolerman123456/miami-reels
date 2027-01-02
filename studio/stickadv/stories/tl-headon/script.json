@@ -12,10 +12,13 @@
  },
  "label": "TRUCKERS ONLY",
  "cap_y": 0.765,
- "hook": "WHAT SHOULD ROBERT DO HERE?",
+ "hook": "HE'S IN YOUR LANE! WHAT DO YOU DO?",
  "lines": [
   {
-   "text": "Quick! What should Robert do here? A car is in his lane, and it's coming right at him."
+   "text": "Pause! What should Robert do?"
+  },
+  {
+   "text": "Let's rewind. That car drifted into his lane, and it's coming right at him."
   },
   {
    "text": "A. Go left, into the empty lane."
@@ -27,7 +30,7 @@
    "text": "C. Go right, onto the gravel by the cliff."
   },
   {
-   "text": "Five seconds. Pause if you need more."
+   "text": "You get five seconds. Pause if you need more."
   },
   {
    "text": "Let's try A. Robert goes left. Then the other driver looks up from his phone, and jumps back into that same lane."
@@ -36,22 +39,28 @@
    "text": "Now they're both in it. It's not A."
   },
   {
-   "text": "Let's try B. At fifty-five, a truck needs over four hundred feet to stop. Robert doesn't have that."
+   "text": "Rewind. Let's try B. At fifty-five, a truck needs over four hundred feet to stop. Robert doesn't have that."
   },
   {
-   "text": "So it's C. Robert goes right, and he stays off the brakes. Braking in a turn can lock the wheels."
+   "text": "So it's C. But look how close that cliff is."
+  },
+  {
+   "text": "Robert goes right, and he stays off the brakes. Braking in a turn can lock the wheels."
   },
   {
    "text": "The other driver swerves back to his own lane. They miss."
   },
   {
-   "text": "Robert stops, and calls the broker about the delay. TruLoader puts the number right on the load. It's free."
+   "text": "But don't steer back yet. Stay on the gravel until you stop."
+  },
+  {
+   "text": "Robert calls the broker about the delay. TruLoader puts the number right on the load. It's free."
   },
   {
    "text": "Left looks empty. Go right."
   }
  ],
- "hook_end": 2.75,
+ "hook_end": 3.7,
  "callouts": [],
  "sfx": [],
  "quiz": {
@@ -61,7 +70,7 @@
     "text": "GO LEFT, EMPTY LANE",
     "color": "orange",
     "at": [
-     1
+     2
     ]
    },
    {
@@ -69,7 +78,7 @@
     "text": "BRAKE, STAY STRAIGHT",
     "color": "blue",
     "at": [
-     2
+     3
     ]
    },
    {
@@ -77,13 +86,13 @@
     "text": "GO RIGHT, ONTO GRAVEL",
     "color": "yellow",
     "at": [
-     3
+     4
     ]
    }
   ],
   "timer": {
    "at": [
-    4,
+    5,
     null,
     0.0
    ],
@@ -94,37 +103,20 @@
    ]
   },
   "end": [
-   5
+   6
   ],
   "tries": [
    {
     "k": "A",
     "at": [
-     5,
+     6,
      null,
      0.05
     ],
     "verdict": [
-     6,
+     7,
      "both",
      0.25
-    ],
-    "ok": false,
-    "end": [
-     7
-    ]
-   },
-   {
-    "k": "B",
-    "at": [
-     7,
-     null,
-     0.05
-    ],
-    "verdict": [
-     7,
-     "that",
-     0.2
     ],
     "ok": false,
     "end": [
@@ -132,22 +124,103 @@
     ]
    },
    {
-    "k": "C",
+    "k": "B",
     "at": [
      8,
+     "Let's",
+     0.05
+    ],
+    "verdict": [
+     8,
+     "that",
+     0.2
+    ],
+    "ok": false,
+    "end": [
+     9
+    ]
+   },
+   {
+    "k": "C",
+    "at": [
+     9,
      null,
      0.05
     ],
     "verdict": [
-     9,
+     11,
      "miss",
      0.05
     ],
     "ok": true,
     "end": [
-     10
+     13
     ]
    }
   ]
- }
+ },
+ "marks": [
+  {
+   "icon": "pause",
+   "at": [
+    0,
+    null,
+    0.02
+   ],
+   "dur": 0.62,
+   "gray": 0.6,
+   "y": 0.36,
+   "size": 320,
+   "keep": true
+  },
+  {
+   "icon": "pause",
+   "at": [
+    0,
+    null,
+    0.64
+   ],
+   "dur": 1.13,
+   "gray": 0.6,
+   "x": 0.83,
+   "y": 0.29,
+   "size": 170,
+   "pop": false
+  },
+  {
+   "icon": "rewind",
+   "at": [
+    1,
+    "rewind",
+    -0.05
+   ],
+   "dur": 0.75,
+   "y": 0.4,
+   "size": 300
+  },
+  {
+   "icon": "rewind",
+   "at": [
+    8,
+    null,
+    0
+   ],
+   "dur": 0.72,
+   "y": 0.4,
+   "size": 300
+  },
+  {
+   "icon": "rewind",
+   "at": [
+    9,
+    null,
+    0
+   ],
+   "dur": 0.72,
+   "y": 0.4,
+   "size": 300
+  }
+ ],
+ "hook_style": "alarm",
+ "hook_shake": 1.77
 }

@@ -6,3 +6,6 @@ Owner, Jan 2 2027: "do another scenario maybe on the road and make it crazier ..
 - Time slows down while the answers are read, so the danger stays on screen.
 - Hooks considered: "What should Robert do here?" (chosen, owner's words) / "A car is in your lane. Left or right?" / "The left lane is empty. Don't take it." / "You have three seconds and three choices." / "This car is coming right at him."
 - Plug: #9 broker's number on the load, once he is stopped. Sent to: a new driver, a CDL student, a spouse who drives.
+
+## v2 (owner, Jan 2 2027)
+Opening: Robert screams, we look through his eyes as the SUV comes at the windshield, freeze + pause button, zoom out to the sky, rewind. A new pull every few seconds: freeze, rewind, cards, countdown, crash A, rewind, crash B, rewind, the cliff, the near miss, "don't steer back yet". The red car is now a glossy coupe SUV (suv.js), our own design without a badge. "Stay on the gravel until you stop" = CDL manual 2.17.1 (if the wheels drop off the pavement, stay on the shoulder until the vehicle has come to a stop).
