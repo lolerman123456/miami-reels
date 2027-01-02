@@ -1,1 +1,1 @@
-{"kind": "story", "engine": "native", "target": "tl-oldengine", "target_path": "studio/stickadv/stories/tl-oldengine", "id": "tl-oldengine", "samples": 24, "procs": 2, "max_price": 0.2, "at": "2027-01-02T03:57:13.649049Z"}
+{"kind": "story", "engine": "native", "target": "tl-rightturn", "target_path": "studio/stickadv/stories/tl-rightturn", "id": "tl-rightturn", "samples": 24, "procs": 2, "max_price": 0.2, "at": "2027-01-02T06:35:59.153858+00:00"}
