@@ -12,3 +12,6 @@ Opening: Robert screams, we look through his eyes as the SUV comes at the windsh
 
 ## v3 (owner, Jan 2 2027, evening)
 Opening is one unbroken first-person take: no face, no cuts, long scream, TruLoader FREE LOADS on the dash phone, then the pause.
+
+## v4 (owner, Jan 2 2027, night)
+Wide cab view, the car starts in its own lane, swerves over and speeds up at the truck, phone low beside the wheel.
